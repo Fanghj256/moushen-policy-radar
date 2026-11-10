@@ -1,0 +1,211 @@
+# 政策监测工作台 · 信源配置（v0.1 草案）
+# ------------------------------------------------------------------
+# 状态：待信源审计。
+# 规则：
+#   1. link_pattern / date_from_url 必须打开网站实测后填写，不要猜。
+#   2. 未审计的源保持 enabled: false，脚本跳过。
+#   3. 公众号先用 manual_urls.txt 人工入库，不做全量爬取。
+#   4. 一个源一个 adapter；政府站优先找 JSON 接口，其次 HTML，最后人工。
+# ------------------------------------------------------------------
+
+defaults:
+  frequency: weekly
+  source_tier: L1
+  enabled: false
+
+sources:
+  # ---------- 上海市（P0） ----------
+  - name: 上海市经信委·通知公告
+    level: 上海市
+    type: html
+    url: https://sheitc.sh.gov.cn/
+    section: 通知公告
+    list_url: "TODO"          # 审计后填列表页
+    link_pattern: "TODO"      # 审计后填文章链接正则
+    date_from_url: "TODO"     # 可选
+    keywords: ["人工智能", "机器人", "具身智能", "智能制造", "技术改造", "专精特新", "产业"]
+    frequency: daily
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "先看列表页是否 JS 渲染；如有 JSON 接口优先用 json_api。"
+
+  - name: 上海市科委·通知公告
+    level: 上海市
+    type: html
+    url: https://stcsm.sh.gov.cn/
+    section: 通知公告
+    list_url: "TODO"
+    link_pattern: "TODO"
+    date_from_url: "TODO"
+    keywords: ["高新技术企业", "科技计划", "重点研发", "成果转化", "创新平台", "人工智能", "机器人"]
+    frequency: daily
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "重点盯高企、科技计划、具身智能相关专项。"
+
+  - name: 上海市数据局
+    level: 上海市
+    type: html
+    url: "TODO"               # 待核实官网
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["数据要素", "算力", "公共数据", "语料", "智算"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "官网地址待核实；先人工。"
+
+  - name: 上海市委网信办
+    level: 上海市
+    type: html
+    url: "TODO"               # 待核实官网
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["生成式人工智能", "算法备案", "数据出境", "数据安全", "个人信息"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "备案类信息可能在上海市委网信办/网信中国/备案系统，分别审计。"
+
+  - name: 上海市市监局·标准
+    level: 上海市
+    type: html
+    url: https://scjgj.sh.gov.cn/
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["标准", "标准化", "地方标准", "团体标准", "认证"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+
+  - name: 上海市知识产权局
+    level: 上海市
+    type: html
+    url: https://sipa.sh.gov.cn/
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["专利", "优先审查", "知识产权", "转化"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+
+  # ---------- 徐汇 / 杨浦（P0） ----------
+  - name: 徐汇区人民政府
+    level: 徐汇区
+    type: html
+    url: https://www.xuhui.gov.cn/
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["人工智能", "机器人", "具身智能", "产业", "申报", "高企", "园区"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "注册地；区级政策按税收户管认定，和杨浦分开维护。"
+
+  - name: 杨浦区人民政府
+    level: 杨浦区
+    type: html
+    url: https://www.shyp.gov.cn/
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["人工智能", "机器人", "具身智能", "产业", "申报", "场景", "园区"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "办公地；重点盯区科经委、区数据局、园区。"
+
+  # ---------- 媒体 / 同行（P0，先人工） ----------
+  - name: 机器人大讲堂
+    level: 媒体
+    type: manual
+    url: ""
+    keywords: ["具身智能", "人形机器人", "落地", "场景", "融资"]
+    frequency: daily
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "公众号；先人工转发链接到 manual_urls.txt。"
+
+  - name: 量子位
+    level: 媒体
+    type: rss
+    url: "TODO"               # 审计 RSS 地址
+    keywords: ["具身智能", "机器人", "大模型", "端侧", "世界模型"]
+    frequency: daily
+    priority: P0
+    source_tier: L3
+    enabled: false
+
+  - name: 高工机器人
+    level: 媒体
+    type: rss
+    url: "TODO"               # 审计 RSS 地址
+    keywords: ["机器人", "具身智能", "人形机器人", "工业机器人"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+
+  # ---------- 同行（P0，先人工） ----------
+  - name: 宇树科技
+    level: 同行
+    type: manual
+    url: https://www.unitree.com/
+    keywords: ["资质", "补贴", "场景", "标准", "合作", "处罚"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "同行只看资质/补贴/场景/标准/风险，不看产品/融资八卦。"
+
+  - name: 智元机器人
+    level: 同行
+    type: manual
+    url: https://www.agibot.com/
+    keywords: ["资质", "补贴", "场景", "标准", "合作", "处罚"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+
+  - name: 傅利叶
+    level: 同行
+    type: manual
+    url: https://www.fftai.com/
+    keywords: ["资质", "补贴", "场景", "标准", "合作", "处罚"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+
+  - name: 优必选
+    level: 同行
+    type: manual
+    url: https://www.ubtrobot.com/
+    keywords: ["资质", "补贴", "场景", "标准", "合作", "处罚"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+
+  - name: 银河通用
+    level: 同行
+    type: manual
+    url: "TODO"
+    keywords: ["资质", "补贴", "场景", "标准", "合作", "处罚"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+
+# ---------- 国家部委（P1，每周汇总，第二版） ----------
+# 工信部 / 科技部 / 国家数据局 / 中央网信办 / 市场监管总局 / 国家知识产权局
+# 先按同样格式补，enabled: false，审计后再开。
