@@ -377,6 +377,10 @@ def fetch_html(src, no_detail=False):
                         node = parent.select_one(src["list_date_selector"])
                 if node:
                     date = parse_date(node.get_text(" ", strip=True))
+            if not date and src.get("date_from_title"):
+                m = re.search(src["date_from_title"], a.get_text(" ", strip=True))
+                if m:
+                    date = parse_date(m.group(1))
             add_item(href, extract_title(a), date)
             if len(items) >= int(src.get("max_items", 10)):
                 break

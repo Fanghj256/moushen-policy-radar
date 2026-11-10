@@ -65,6 +65,21 @@ sources:
     keywords: ["数据要素", "算力", "公共数据", "语料", "智算", "数据跨境"]
     notes: "列表 /gsgg/ 仅 2 页；/tzgg/ 是空栏目，勿用。"
 
+  - name: 上海市数据局·政策文件
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://sdb.sh.gov.cn/zcwj/zcwj/
+    link_pattern: '^/zcwj/zcwj/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    date_meta: PubDate
+    detail_selector: '#ivs_content'
+    max_items: 10
+    keywords: ["数据要素", "算力", "公共数据", "语料", "智算", "数据跨境"]
+    notes: "与 /gsgg/ 分开；政策文件栏目。"
+
   - name: 上海市知识产权局
     enabled: true
     adapter: html
@@ -460,15 +475,18 @@ sources:
     notes: "官网列表 SSR；详情 CSR，先只入库标题+链接；API 有 WAF 567，不用。同行信息统一进参考层。"
 
   - name: 智元机器人
-    enabled: false
+    enabled: true
     adapter: html
     signal: 同行
     level: 同行
     source_tier: L3
     list_url: https://www.agibot.com/news
     link_pattern: '^/article/231/detail/\d+\.html$'
+    date_from_title: '(20\d{2}-\d{2}-\d{2})\s*$'
     detail_selector: '.newsxq-editbox'
-    notes: "英文站；下一页 /news?page=N；下一批接。"
+    fetch_detail: false
+    max_items: 20
+    notes: "英文站；标题尾部带日期，用 date_from_title 提取；下一页 /news?page=N。"
 
   - name: 优必选
     enabled: false
