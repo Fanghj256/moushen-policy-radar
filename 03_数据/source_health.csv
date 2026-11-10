@@ -1,0 +1,22 @@
+﻿source_name,level,url,type,last_success,last_error,success_count,fail_count,status
+上海市经信委,上海市,https://sheitc.sh.gov.cn/zxgkxx/index.html,html,2026-11-10 18:32,,1,0,正常
+上海市科委,上海市,https://stcsm.sh.gov.cn/zwgk/zxgk/,html,2026-11-10 18:32,,1,0,正常
+上海市数据局,上海市,https://sdb.sh.gov.cn/gsgg/,html,2026-11-10 18:32,,1,0,正常
+上海市知识产权局,上海市,https://sipa.sh.gov.cn/tzgg/index.html,html,2026-11-10 18:32,,1,0,正常
+上海市市监局·标准化,上海市,https://scjgj.sh.gov.cn/912/,html,2026-11-10 18:32,,1,0,正常
+徐汇区·政策文件,徐汇区,https://www.xuhui.gov.cn/zwgk-search-front/api/data/affair,json,2026-11-10 18:32,,1,0,正常
+杨浦区·政府文件,杨浦区,https://www.shyp.gov.cn/front/api/data/search,json,2026-11-10 18:32,,1,0,正常
+科技部·重点研发申报,国家,https://service.most.gov.cn/kjjh_tztg/,html,2026-11-10 18:32,,1,0,正常
+国家数据局·通知公告,国家,https://www.nda.gov.cn/sjj/zwgk/tzgg/list/index_pc_1.html,html,2026-11-10 18:32,,1,0,正常
+第一财经·科技,媒体,https://www.yicai.com/news/kechuang/,html,2026-11-10 18:32,,1,0,正常
+量子位,媒体,"https://www.qbitai.com/wp-json/wp/v2/posts?per_page=20&page=1&_fields=id,date,link,title,excerpt",json,2026-11-10 18:32,,1,0,正常
+银河通用,同行,https://api.galbot.com/api/v1/web/news/list,json,2026-11-10 18:32,,1,0,正常
+工信部·政策文件通知,国家,https://www.miit.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit,json_html,2026-11-10 18:32,,1,0,正常
+中央网信办·政策法规,国家,https://www.cac.gov.cn/cms/JsonList,json,2026-11-10 18:32,,1,0,无新增
+中央网信办·网信要闻,国家,https://www.cac.gov.cn/cms/JsonList,json,2026-11-10 18:32,,1,0,正常
+市场监管总局·总局文件,国家,https://www.samr.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit,json_html,2026-11-10 18:32,,1,0,正常
+国家标准委·通知公告,国家,https://www.sac.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit,json_html,2026-11-10 18:32,,1,0,正常
+上海市政府·政策搜索,上海市,https://find.shanghai.gov.cn/search,json,2026-11-10 18:32,,1,0,正常
+上海市企业服务云·政策知识库,上海市,https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policyDoc,json,2026-11-10 18:32,,1,0,正常
+宇树科技,同行,https://www.unitree.com/cn/news/,html,2026-11-10 18:32,,1,0,正常
+上海市人社局·规范性文件,上海市,https://rsj.sh.gov.cn/tgwgfx_17726/index.html,html,2026-11-10 18:32,,1,0,无新增

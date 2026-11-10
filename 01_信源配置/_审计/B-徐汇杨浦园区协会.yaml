@@ -1,0 +1,155 @@
+# B-徐汇/杨浦/园区/协会 · 已验证信源片段
+# 说明：字段名是按现有 sources.yaml 的扁平风格提出的接入建议；api_*、channel_ids 为新增字段，
+# 接入 fetch.py 时按实际 schema 映射。所有 URL、栏目 id、选择器均已实测（2026-11-10）。
+# 不要直接覆盖 sources.yaml；先合并、再跑健康检查。
+
+sources:
+  # ---------- 徐汇（P0，auto_json） ----------
+  - name: 徐汇区人民政府·政策文件
+    level: 徐汇区
+    type: json
+    adapter: auto_json
+    url: "https://www.xuhui.gov.cn/"
+    section: 政策文件/公示公告
+    list_url: "https://www.xuhui.gov.cn/zhengwu/jcgk/zfwj/qzfwj/index.html"
+    api_url: "https://www.xuhui.gov.cn/zwgk-search-front/api/data/affair"
+    api_method: POST
+    api_body: '{"channelList":["8"],"pageNo":1,"pageSize":100}'
+    channel_ids:
+      区政府文件: "8"
+      行政规范性文件: "18"
+      区政府办公室文件: "21"
+      公示公告: "470"
+    api_url_dept: "https://www.xuhui.gov.cn/zwgk-search-front/api/data/search"
+    channel_ids_dept:
+      区科委·其他政策文件: "798"
+      区商务委·部门文件: "678"
+    link_pattern: "https?://www\\.xuhui\\.gov\\.cn/(zhengwu|xxgk)/.+\\.html"
+    detail_selector: "div#ivs_content"
+    date_field: "display_date"
+    date_from_url: null
+    keywords: ["人工智能", "机器人", "具身智能", "量子计算", "产业", "申报", "高企", "园区", "商务"]
+    frequency: daily
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "body 必须顶层 JSON，不要再包 data；channelList 被忽略时会返回全站列表（totalCount 20000，疑似上限），需用 totalCount 做健康检查。"
+
+  # ---------- 杨浦（P0，auto_json） ----------
+  - name: 杨浦区人民政府·政策文件
+    level: 杨浦区
+    type: json
+    adapter: auto_json
+    url: "https://www.shyp.gov.cn/shypq/index.html"
+    section: 政策文件/特别公告
+    list_url: "https://www.shyp.gov.cn/zhengwu/zwgk-zfwj/"
+    api_url: "https://www.shyp.gov.cn/front/api/data/search"
+    api_method: POST
+    api_body: '{"channelList":["1899"],"pageNo":1,"pageSize":100,"orderFields":["display_date","id"],"orderTypes":["desc","desc"]}'
+    channel_ids:
+      政府文件: "1899"
+      区科经委·政策文件: "256"
+      区数据局·政策文件: "2721"
+    link_pattern: "https?://www\\.shyp\\.gov\\.cn/zhengwu/[a-z0-9-]+/\\d{4}/\\d+/\\d+\\.html"
+    detail_selector: "div#ivs_content.Article_content"
+    date_field: "display_date"
+    date_from_url: null
+    keywords: ["人工智能", "机器人", "具身智能", "场景", "企业技术中心", "双新券", "小巨人", "数据"]
+    frequency: daily
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "根域是 meta refresh，必须直接请求 /shypq/index.html；区数据局栏目仅 1 条，别误判为抓取失败。"
+
+  # ---------- 漕河泾（semi） ----------
+  - name: 漕河泾开发区·园区公告/新闻
+    level: 园区
+    type: html
+    adapter: semi
+    url: "https://chj.shlingang.com/chj/home/"
+    section: 园区公告/新闻走廊
+    list_url: "https://chj.shlingang.com/chj/news/yqgg/"
+    list_url_news: "https://chj.shlingang.com/chj/news/xwzl/"
+    link_pattern: "https://mp\\.weixin\\.qq\\.com/s/[\\w-]+"
+    list_selector: ".yqgg-item .news-title, .news-title"
+    date_selector_news: ".news-time"
+    detail_selector: "#js_content"
+    date_field: "官网首页轮播 .news-time（公告）/ 列表 .news-time（新闻）；微信 create_time 兜底"
+    keywords: ["政策", "申报", "活动", "服务", "企业", "人才", "具身智能", "人工智能"]
+    frequency: weekly
+    priority: P1
+    source_tier: L2
+    enabled: false
+    notes: "公告列表无日期，详情在微信；翻页是 JS 无限滚动，第一页 10 条静态可用；不要高频抓微信。"
+
+  # ---------- 杨浦科创（替代入口，auto_html） ----------
+  - name: 杨浦科创（杨创集团）·集团动态
+    level: 园区
+    type: html
+    adapter: auto_html
+    url: "https://www.ypbase.com/"
+    section: 集团动态/新闻中心
+    list_url: "https://www.ypbase.com/archives/category/jtdt/"
+    list_url_news: "https://www.ypbase.com/archives/category/new/"
+    link_pattern: "https://www\\.ypbase\\.com/archives/\\d+"
+    detail_selector: ".elementor-widget-theme-post-content"
+    date_selector: "列表中文日期 YYYY年M月D日"
+    date_from_url: null
+    keywords: ["具身智能", "人工智能", "园区", "载体", "活动", "孵化", "湾谷", "长阳创谷"]
+    frequency: weekly
+    priority: P1
+    source_tier: L2
+    enabled: false
+    notes: "集团原站 ypsti.com 连接超时（dead）；本项为杨创集团官网替代入口，接入前需确认集团口径。requests 需强制 r.encoding='utf-8'。"
+
+  # ---------- 上海市人工智能行业协会（manual） ----------
+  - name: 上海市人工智能行业协会
+    level: 协会
+    type: manual
+    adapter: manual
+    url: "https://www.sh-aia.com/"
+    section: 活动/标准/政策解读
+    list_url: "TODO"
+    link_pattern: "TODO"
+    keywords: ["活动", "标准", "政策解读", "名单", "人工智能", "人形机器人"]
+    frequency: weekly
+    priority: P1
+    source_tier: L2
+    enabled: false
+    notes: "官网是 Vue SPA，内容打包在 JS，最新数据 2024-07-04；实际信息走公众号，人工转发到 manual_urls.txt。"
+
+  # ---------- 中国机器人产业联盟（semi） ----------
+  - name: 中国机器人产业联盟
+    level: 协会
+    type: html
+    adapter: semi
+    url: "https://cria.mei.net.cn/"
+    section: 公告/新闻/活动/标准
+    list_url: "https://cria.mei.net.cn/ggtz.asp"
+    list_url_news: "https://cria.mei.net.cn/lmzx.asp"
+    link_pattern: "news\\.asp\\?vid=\\d+"
+    list_selector: "正则：<LI><SPAN>(date)</SPAN><A href=\"news.asp?vid=...\">"
+    detail_selector: "div.txt"
+    date_selector: ".author（发布时间：）"
+    keywords: ["标准", "活动", "行业数据", "机器人", "人形机器人", "具身智能", "白皮书"]
+    frequency: weekly
+    priority: P1
+    source_tier: L2
+    enabled: false
+    notes: "HTML 不规范，lxml 可能丢日期，建议正则；正文常为图片，需 OCR 或只入库 PDF 链接。"
+
+  # ---------- 国地中心（manual） ----------
+  - name: 国地中心
+    level: 协会/平台
+    type: manual
+    adapter: manual
+    url: "https://www.openloong.net/"
+    section: 标准/场景/联合项目
+    list_url: "https://www.openloong.net/nr.jsp"
+    link_pattern: "/nd\\.jsp\\?id=\\d+"
+    keywords: ["标准", "场景", "联合项目", "训练场", "数据集", "人形机器人", "具身智能"]
+    frequency: weekly
+    priority: P1
+    source_tier: L2
+    enabled: false
+    notes: "官网 2024-08 后停更；实际信息走公众号“国地中心”和 OpenLoong 社区（客户端渲染），先人工。"

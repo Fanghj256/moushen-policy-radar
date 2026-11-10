@@ -1,6 +1,7 @@
-# 脚本（待开始）
+# 脚本（v0.1 已跑通）
 
-v0.1 先不写代码；等 P0 信源审计完成，再按下面顺序做。不要一上来铺 17 个源。
+当前只有一个入口：`fetch.py`。它已经能把 21 个源跑成 `policy_ledger.csv` + `政策台账.md` + 日报。
+下一步再拆 `ai_tag.py`、`build_report.py`、`publish_feishu.py`。
 
 ## 计划
 

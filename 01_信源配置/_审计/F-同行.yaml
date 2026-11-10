@@ -1,0 +1,102 @@
+# F-同行 · 5 个同行信源（审计 2026-11-10）
+# 详见同目录 F-同行.md。
+# 说明：adapter / api_url / api_method / api_body / requires_js 是本次审计的建议字段；
+#       若现有脚本只认 type，可先按 type 落地，其余字段作为实现提示。
+# 未验证的字段一律 TODO，不要猜。
+# 同行只收四维：资质/补贴/项目、政府合作/场景、标准/联盟/智库、风险/处罚/负面。
+
+sources:
+  # 1) 宇树科技 —— JSON API（列表+详情），需 Referer；更新慢
+  - name: 宇树科技
+    level: 同行
+    type: json
+    url: https://www.unitree.com/cn/
+    section: 新闻中心
+    list_url: "https://api.unitree.com/website/news/list/v2?lang=cn"
+    link_pattern: '^/cn/news/\d+$'
+    date_from_url: false
+    adapter: auto_json
+    api_url: "https://api.unitree.com/website/news/info?id={id}&lang=cn"
+    api_detail_content_path: "data.article.content"
+    requires_js: false
+    keywords: ["资质", "认定", "补贴", "专项", "项目", "中标", "订单", "政府", "合作", "战略", "协议", "场景", "示范", "标准", "国标", "行标", "团标", "联盟", "协会", "智库", "白皮书", "实验室", "基地", "风险", "处罚", "诉讼", "声明"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "列表 API 返回 23 条；详情页是 CSR，正文必须走 /news/info。api.unitree.com 需 Referer: https://www.unitree.com/ + 浏览器 UA，否则 567 拦截。2026 年仅 6 条，低频。"
+
+  # 2) 智元机器人 —— 静态 HTML，12 页；英文站
+  - name: 智元机器人
+    level: 同行
+    type: html
+    url: https://www.agibot.com/
+    section: Newsroom
+    list_url: https://www.agibot.com/news
+    link_pattern: '^/article/231/detail/\d+\.html$'
+    date_from_url: false
+    adapter: auto_html
+    requires_js: false
+    keywords: ["standard", "certification", "partnership", "agreement", "government", "ministry", "commission", "pilot", "demonstration", "deployment", "award", "laboratory", "institute", "risk", "recall", "lawsuit", "penalty"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "静态 PHP 模板；翻页 /news?page=N（1..12）；最新一条每页重复（sticky），按 URL 去重。详情正文 .newsxq-editbox；详情日期只在 HTML 注释里，日期取列表 .time。英文站，产品稿多。"
+
+  # 3) 傅利叶 —— 官网新闻 API 为空，人工
+  - name: 傅利叶
+    level: 同行
+    type: manual
+    url: https://www.fftai.com/
+    section: 新闻中心
+    list_url: "TODO"          # /fourier/newsroom 是 SPA，API totalSize=0
+    link_pattern: "TODO"
+    date_from_url: false
+    adapter: manual
+    requires_js: true
+    keywords: ["资质", "认定", "补贴", "专项", "项目", "中标", "订单", "政府", "合作", "战略", "协议", "场景", "示范", "标准", "联盟", "协会", "智库", "实验室", "基地", "风险", "处罚", "诉讼", "声明"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "2026-11-10 实测：/fourier/newsroom 的 8 个分类 API 全部 totalSize=0，findById 失败；官网只有产品/支持页。只能靠公众号（页脚二维码）+ 行业媒体（澎湃/上科大/21经济/经济参考报）。季度复测 API。"
+
+  # 4) 优必选 —— 全量列表静态，正文多在微信
+  - name: 优必选
+    level: 同行
+    type: html
+    url: https://www.ubtrobot.com/cn/
+    section: 新闻中心
+    list_url: https://www.ubtrobot.com/cn/news-list
+    link_pattern: '^(/cn/about/news/\d+|https://mp\.weixin\.qq\.com/s/[\w-]+)$'
+    date_from_url: false
+    adapter: semi
+    requires_js: false
+    keywords: ["标准", "国标", "行标", "团标", "标准立项", "白皮书", "资质", "认定", "5A", "补贴", "专项", "项目", "中标", "订单", "政府", "调研", "合作", "战略", "协议", "场景", "示范", "联盟", "协会", "智库", "实验室", "基地", "风险", "处罚", "诉讼", "声明", "诈骗"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "列表一页 82 条（2023-09-01→2026-11-09），按年分组；选择器 .list14 .hitem / a.uitem / p.time / p.h_tit。74 条指向微信公众号，8 条站内；站内正文 .rq div.text，微信不抓正文。政策信号最密（国家标准、伦理白皮书、政府调研）。"
+
+  # 5) 银河通用 —— 公开 JSON API，首选
+  - name: 银河通用
+    level: 同行
+    type: json
+    url: https://www.galbot.com/
+    section: 新闻
+    list_url: https://www.galbot.com/news/
+    link_pattern: '^https?://'      # 实际链接由 API 的 url 字段给出
+    date_from_url: false
+    adapter: auto_json
+    api_url: https://api.galbot.com/api/v1/web/news/list
+    api_method: POST
+    api_body: '{"page":1,"page_size":500}'
+    requires_js: false
+    keywords: ["资质", "认定", "补贴", "专项", "项目", "中标", "订单", "政府", "市委", "区委", "调研", "合作", "战略", "协议", "场景", "示范", "标准", "国标", "行标", "团标", "联盟", "协会", "智库", "白皮书", "实验室", "基地", "风险", "处罚", "诉讼", "声明"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "API 返回 50 条，无需鉴权；字段陷阱：content=文章标题、title=来源名称、source=列表/首屏、publish_time=日期、url=原文。HTML 只展示 6+1 条。请求新闻页用带斜杠的 https://www.galbot.com/news/（无斜杠会 301 到 http）。"

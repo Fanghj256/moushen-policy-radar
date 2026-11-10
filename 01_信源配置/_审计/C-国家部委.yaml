@@ -1,0 +1,145 @@
+# 国家部委信源 · 候选片段（审计产物，未合并到 sources.yaml）
+# 审计日期：2026-11-10
+# 说明：api_url / detail_selector / adapter 为接入脚本字段；当前 sources.yaml schema 可能不识别，合并时按需取用。
+# 未验证的字段不写；enabled 一律 false，等人工复核后再开。
+
+sources:
+  - name: 工信部·政策文件（通知）
+    level: 国家
+    type: json
+    url: https://www.miit.gov.cn/
+    section: 政策文件/通知
+    list_url: https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/index.html
+    api_url: https://www.miit.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    link_pattern: 'art_[0-9a-f]{32}\.html'
+    detail_selector: '#con_con'
+    date_from_url: false
+    keywords: ["人工智能", "机器人", "具身智能", "智能体", "揭榜挂帅", "标准", "智能制造"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: miit_jpaas
+    enabled: false
+    notes: "pageId=3e3ad1a3bec74939890a0d3e54815141; tplSetId=209741b2109044b5b7695700b2bec37e; paramJson={\"pageNo\":N,\"pageSize\":24}; 详情 meta PubDate + div.cmain 取文号。"
+
+  - name: 科技部·通知通告与政策
+    level: 国家
+    type: html
+    url: https://www.most.gov.cn/index.html
+    section: 通知通告/法规政策
+    list_url: https://www.most.gov.cn/tztg/
+    link_pattern: 't\d{8}_\d+\.html'
+    detail_selector: '.trs_editor_view'
+    date_from_url: false
+    keywords: ["科技计划", "重点研发", "成果转化", "人工智能", "机器人", "科技创新"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: most_html
+    enabled: false
+    notes: "响应头无 charset，必须强制 utf-8；分页第2页=index_1.html；偶发超时重试3次；政策另抓 /xxgk/xinxifenlei/fdzdgknr/fgzc/。"
+
+  - name: 科技部·重点研发申报（公共服务平台）
+    level: 国家
+    type: html
+    url: https://service.most.gov.cn/
+    section: 项目申报指南
+    list_url: https://service.most.gov.cn/kjjh_tztg/
+    link_pattern: '/kjjh_tztg_all/\d{8}/\d+\.html'
+    detail_selector: '.article-body'
+    date_from_url: false
+    keywords: ["重点研发", "揭榜挂帅", "申报指南", "人工智能", "机器人", "专项"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: most_service_html
+    enabled: false
+    notes: "10条/页，41页/406条；分页第2页=index_2.html；详情日期在 .news_content_box 的“发布时间”。"
+
+  - name: 国家数据局·通知公告
+    level: 国家
+    type: html
+    url: https://www.nda.gov.cn/sjj/index_pc.html
+    section: 通知公告
+    list_url: https://www.nda.gov.cn/sjj/zwgk/tzgg/list/index_pc_1.html
+    link_pattern: '/\d{4}/20\d+_pc\.html'
+    detail_selector: '.detail .article'
+    date_from_url: true
+    keywords: ["数据要素", "公共数据", "算力", "数据产权", "高质量数据集", "标准"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: nda_html
+    enabled: false
+    notes: "18条/页；分页 index_pc_N.html；URL 路径含 yyyyMMdd；政策发布另抓 /sjj/zwgk/zcfb/list/index_pc_1.html。"
+
+  - name: 中央网信办·政策法规与网信要闻
+    level: 国家
+    type: json
+    url: https://www.cac.gov.cn/
+    section: 政策法规/网信要闻
+    list_url: https://www.cac.gov.cn/wxzw/zcfg/A093703index_1.htm
+    api_url: https://www.cac.gov.cn/cms/JsonList
+    link_pattern: '/\d{4}-\d{2}/\d{2}/c_\d+\.htm'
+    detail_selector: '#BodyLabel'
+    date_from_url: true
+    keywords: ["生成式人工智能", "算法备案", "深度合成", "数据安全", "数据出境", "个人信息"]
+    frequency: daily
+    priority: P1
+    source_tier: L1
+    adapter: cac_json
+    enabled: false
+    notes: "POST channelCode=A093703(政策法规)/A093602(网信要闻)；perPage=20；pageno=N；必须带 Referer（建议同时带 X-Requested-With）；静态 index_2.htm 是 404。"
+
+  - name: 市场监管总局·总局文件
+    level: 国家
+    type: json
+    url: https://www.samr.gov.cn/
+    section: 总局文件
+    list_url: https://www.samr.gov.cn/zw/zjwj/index.html
+    api_url: https://www.samr.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    link_pattern: 'art_[0-9a-f]{32}\.html'
+    detail_selector: '.Three_xilan_07'
+    date_from_url: false
+    keywords: ["标准", "认证", "计量", "检验检测", "质量", "人工智能", "机器人"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: samr_jpaas
+    enabled: false
+    notes: "webId=29e9522dc89d4e088a953d8cede72f4c; tplSetId=5c30fb89ae5e48b9aefe3cdf49853830; pageId=5a1c443ecf8c471bb9577ba1ae5d2883; tagId=内容区域; paramJson 分页20条/页。"
+
+  - name: 国家标准委·通知公告
+    level: 国家
+    type: json
+    url: https://www.sac.gov.cn/
+    section: 通知公告/征求意见
+    list_url: https://www.sac.gov.cn/xw/tzgg/index.html
+    api_url: https://www.sac.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    link_pattern: 'art_[0-9a-f]{32}\.html'
+    detail_selector: '#content1'
+    date_from_url: false
+    keywords: ["国家标准", "标准立项", "征求意见", "强制性国家标准", "标准化"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: sac_jpaas
+    enabled: false
+    notes: "webId=f3187110e3f846379be2d3c60c38b110; tplSetId=35d7bf76af174a6bab69f983d72d4912; pageId=efa11ae185454136a324ab3c6039a9a5; tagId=ajax分页; 征求意见另抓 /xw/zqyj/。"
+
+  - name: 国家知识产权局·公告与通知
+    level: 国家
+    type: html
+    url: https://www.cnipa.gov.cn/
+    section: 公告/通知
+    list_url: https://www.cnipa.gov.cn/col/col74/index.html
+    link_pattern: '/art/\d{4}/\d{1,2}/\d{1,2}/art_(74|75)_\d+\.html'
+    detail_selector: '.article-content.cont'
+    date_from_url: true
+    keywords: ["专利", "优先审查", "知识产权", "转化", "地理标志", "集成电路"]
+    frequency: weekly
+    priority: P1
+    source_tier: L1
+    adapter: cnipa_regex
+    enabled: false
+    notes: "列表在 script 内嵌 XML/CDATA，需正则；首屏60条；日期非严格倒序，按URL去重；部分政策只有PDF。"

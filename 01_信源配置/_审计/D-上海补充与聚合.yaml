@@ -1,0 +1,187 @@
+# 信源审计 · D-上海补充与聚合
+# 审计日期：2026-11-10
+# 状态：已验证，未合并到 sources.yaml
+# 说明：
+#   - 所有 URL 均为 2026-11-10 实测可访问。
+#   - adapter 取值为 auto_html / auto_json / auto_rss / semi / manual / dead。
+#   - enabled 保持 false，待项目负责人合并后再开启。
+
+audit:
+  group: D-上海补充与聚合
+  date: "2026-11-10"
+  auto: 5
+  semi: 0
+  manual: 0
+  dead: 0
+
+sources:
+  - name: 上海市人社局·政策文件
+    level: 上海市
+    type: html
+    adapter: auto_html
+    url: https://rsj.sh.gov.cn/
+    section: 政策文件
+    list_url: https://rsj.sh.gov.cn/tgwgfx_17726/index.html
+    extra_list_urls:
+      - https://rsj.sh.gov.cn/tgwqt_17736/index.html
+      - https://rsj.sh.gov.cn/tzczj_17410/index.html
+      - https://rsj.sh.gov.cn/tgsgg_17341/index.html
+    link_pattern: '^/t[a-z]+_\d+/\d{8}/(t\d{5}_\d+|[0-9a-f]{32})\.html$'
+    date_from_url: false
+    date_selector: "table.control-table tbody tr td:nth-child(3)"
+    doc_no_selector: "table.control-table tbody tr td:nth-child(2)"
+    detail:
+      title_selector: "#ivs_title"
+      date_selector: "#ivs_date"
+      body_selector: "#ivs_content .TRS_Editor"
+      body_fallback: ".Article_content"
+    pagination: "index.html -> index_2.html ... index_29.html"
+    keywords: ["人才", "职称", "落户", "补贴", "培训", "技能", "事业单位", "博士后"]
+    frequency: daily
+    priority: P1
+    source_tier: L1
+    enabled: false
+    notes: "政策文件主入口 /tzcwj_17653/index.html 是空壳；实际抓规范性文件/其他文件/职称专家/公示公告四个列表。"
+
+  - name: 上海市财政局·政策检索
+    level: 上海市
+    type: json
+    adapter: auto_json
+    url: https://czj.sh.gov.cn/
+    section: 政策检索
+    list_url: https://czj.sh.gov.cn/zss/zfxx/zcfg/
+    api:
+      url: https://ss.shanghai.gov.cn/shczjs/searchJquerysg
+      method: GET
+      params:
+        firstGroup: 政策法规
+        contentScope: 1
+        page: 1
+        size: 10
+      response_format: jsonp
+    link_pattern: '^https://czj\.sh\.gov\.cn/zys_\d+/zcfg_\d+/zcfb_\d+/.*?/\d{8}/[0-9a-z]+\.html'
+    date_from_url: false
+    date_field: "result[].date"
+    doc_no_field: "result[].attrs.fileNum"
+    detail:
+      title_selector: "#ivs_title"
+      date_selector: "#ivs_date"
+      body_selector: "#ivs_content"
+      body_fallback: ".article_content"
+    pagination: "API page/size；HTML index_2.html ... index_N.html"
+    keywords: ["专项资金", "补贴", "政府采购", "贴息", "产业基金", "中小微"]
+    frequency: daily
+    priority: P1
+    source_tier: L1
+    enabled: false
+    notes: "JSONP 需去外层括号；pagination.total 疑似上限 10000，历史全量按日期分段或用栏目 HTML 分页补齐。政策发布根路径 /zys_8908/zcfg_8983/zcfb_8985/ 会报模板错误，勿用。"
+
+  - name: 上海市企业服务云·政策知识库
+    level: 上海市
+    type: json
+    adapter: auto_json
+    url: https://www.ssme.sh.gov.cn/
+    section: 政策知识库
+    list_url: https://shpolicy.ssme.sh.gov.cn/knowledge/#/home
+    api:
+      url: https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policyDoc
+      method: POST
+      body:
+        pageNum: 1
+        pageSize: 20
+    extra_api:
+      declaration: https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policy
+      detail: https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policyInfo
+    link_pattern: '^ZZ\d+$'
+    date_from_url: false
+    date_field: "data.respData.dataList[].publishTime"
+    doc_no_field: null
+    detail:
+      body_field: "content"
+      attachment_field: "attachments"
+      original_url_field: "originalURL"
+    pagination: "pageNum/pageSize"
+    keywords: ["人工智能", "机器人", "具身智能", "专精特新", "免申即享", "技改", "补贴", "人才"]
+    frequency: daily
+    priority: P1
+    source_tier: L1
+    enabled: false
+    notes: "覆盖国家部委+上海市+区级；列表直接返回 content HTML 和 attachments，无需再请求详情。裸域 ssme.sh.gov.cn 为 404，必须用 www。聚合内容含查策网来源，需回源 originalURL 校验。"
+
+  - name: 中国政府网·政策文件库
+    level: 国家
+    type: json
+    adapter: auto_json
+    url: https://sousuo.www.gov.cn/zcwjk/policyDocumentLibrary?q=&t=zhengcelibrary&orpro=
+    section: 国务院政策文件库
+    list_url: https://sousuo.www.gov.cn/search-gov/data
+    api:
+      url: https://sousuo.www.gov.cn/search-gov/data
+      method: GET
+      params:
+        t: zhengcelibrary
+        q: ""
+        p: 1
+        n: 10
+        sort: score
+        sortType: 1
+        searchfield: title
+    link_pattern: '^https://www\.gov\.cn/zhengce/(zhengceku/)?\d{6}/content_\d+\.htm$'
+    date_from_url: false
+    date_field: "searchVO.catMap.*.listVO[].pubtimeStr"
+    doc_no_field: "searchVO.catMap.*.listVO[].pcode"
+    detail:
+      body_selector: "#UCAP-CONTENT"
+      body_fallback: ".pages_content"
+      title_from: "title tag"
+    pagination: "p/n"
+    keywords: ["人工智能", "机器人", "具身智能", "智能制造", "数据要素", "专精特新", "标准"]
+    frequency: daily
+    priority: P1
+    source_tier: L1
+    enabled: false
+    notes: "顶层 totalCount 为 0，实际总数看 searchVO.catMap.{gongwen,bumenfile,otherfile,gongbao}.totalCount。最新政策可用 https://www.gov.cn/zhengce/zuixin/ZUIXINZHENGCE.json 兜底。"
+
+  - name: 上海市政府·政策发布
+    level: 上海市
+    type: json
+    adapter: auto_json
+    url: https://www.shanghai.gov.cn/zhengce/list
+    section: 政策发布
+    list_url: https://www.shanghai.gov.cn/gwk/policy/page
+    api:
+      list:
+        url: https://www.shanghai.gov.cn/gwk/policy/page
+        method: POST
+        body:
+          pageNo: 1
+          pageSize: 20
+      search:
+        url: https://find.shanghai.gov.cn/search
+        method: POST
+        content_type: text/plain
+        body:
+          q: "人工智能"
+          page: 1
+          size: 10
+      detail:
+        url: https://www.shanghai.gov.cn/gwk/policy/detail
+        method: POST
+        body:
+          siteId: "0020"
+          businessId: "60be152d6aa74cc7a4f91ce0504c4d82"
+    link_pattern: '^https://www\.shanghai\.gov\.cn/zhengce/detail\?siteId=\d+&businessId=[0-9a-zA-Z_-]+$'
+    date_from_url: false
+    date_field: "data.records[].publishDate"
+    doc_no_field: "data.records[].docType + docYear + docNo"
+    detail:
+      body_field: "data.txt"
+      attachment_field: "data.attaches"
+      pdf_field: "data.attrs.zwPDFUrl"
+    pagination: "pageNo/pageSize"
+    keywords: ["人工智能", "机器人", "具身智能", "专精特新", "技术改造", "专项资金", "补贴", "人才"]
+    frequency: daily
+    priority: P1
+    source_tier: L1
+    enabled: false
+    notes: "列表 siteIdList/siteType 过滤不稳定，抓回后按 siteId/attrs.agency 客户端过滤；搜索接口 Content-Type 必须 text/plain。"

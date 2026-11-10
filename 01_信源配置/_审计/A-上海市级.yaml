@@ -1,0 +1,103 @@
+# 上海市级信源 · 已验证片段（审计日期 2026-11-10）
+# 说明：
+#   1. 仅包含本次实测通过的字段；未验证的一律 TODO。
+#   2. 5 个政府站均为静态服务端渲染、UTF-8，无需 Playwright；网信办除外（正文在微信，见 notes）。
+#   3. enabled 一律 false，脚本跑通后再逐个开启。
+#   4. adapter 以注释形式标注，避免改动现有 sources.yaml 的字段约定。
+
+sources:
+  # adapter: auto_html
+  - name: 上海市经信委·最新信息公开
+    level: 上海市
+    type: html
+    url: https://sheitc.sh.gov.cn/
+    section: 通知公告/政策文件
+    list_url: 'https://sheitc.sh.gov.cn/zxgkxx/index.html'
+    link_pattern: '^/(gg|cyfz|sjxwxgwj|sjxwxgzcjd)/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    keywords: ["人工智能", "机器人", "具身智能", "智能制造", "技术改造", "专精特新", "产业"]
+    frequency: daily
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "10条/页,totalPage=66,index_N.html; 详情 .text-main; 日期 meta[name=PubDate]; 文号 .documentNum; 补充 /sjxwxgwj/index.html(11页)"
+
+  # adapter: auto_html
+  - name: 上海市科委·最新公开
+    level: 上海市
+    type: html
+    url: https://stcsm.sh.gov.cn/
+    section: 通知公告/项目申报
+    list_url: 'https://stcsm.sh.gov.cn/zwgk/zxgk/'
+    link_pattern: '^/zwgk/.+/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    keywords: ["高新技术企业", "科技计划", "重点研发", "成果转化", "创新平台", "人工智能", "机器人"]
+    frequency: daily
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "20条/页,totalPage=282; 列表 a.zxgklist + span.xxgktime + 索引号; 详情 #ivs_content; 文号在 .xxgk_content_time; 截止时间见 /zwgk/kyjhxm/xmsb/ 的 span.xxgk_jztime"
+
+  # adapter: auto_html
+  - name: 上海市数据局·公示公告
+    level: 上海市
+    type: html
+    url: https://sdb.sh.gov.cn/
+    section: 通知公告
+    list_url: 'https://sdb.sh.gov.cn/gsgg/'
+    link_pattern: '^/(gsgg|zcwj/(zcwj|gfxwj|zcjd))/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    keywords: ["数据要素", "算力", "公共数据", "语料", "智算", "数据跨境"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "列表 ul.news-list li.news-item,日期=.date-month+'-'+.date-day; 详情 #ivs_content; 文号 .article-meta .meta-item; 政策文件补 /zcwj/zcwj/; /tzgg/ 为空栏目勿用"
+
+  # adapter: semi（列表可自动，正文在微信公众号）
+  - name: 上海市委网信办·网信上海
+    level: 上海市
+    type: manual
+    url: https://www.jswx.gov.cn/csj/sh/
+    section: 通知公告
+    list_url: 'https://www.jswx.gov.cn/csj/sh/'
+    link_pattern: '^https://mp\.weixin\.qq\.com/s/[A-Za-z0-9_-]+$'
+    date_from_url: ''
+    keywords: ["生成式人工智能", "算法备案", "数据出境", "数据安全", "个人信息", "登记信息"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "无独立官网; 官方渠道=微信公众号「网信上海」; 镜像列表单页500条无分页, .box .tit a + .box .time; 正文需人工; 正式文件(带文号)走市政府政策平台(SPA)"
+
+  # adapter: auto_html
+  - name: 上海市市监局·标准化
+    level: 上海市
+    type: html
+    url: https://scjgj.sh.gov.cn/
+    section: 标准/地方标准
+    list_url: 'https://scjgj.sh.gov.cn/912/'
+    link_pattern: '^/912/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    keywords: ["标准", "标准化", "地方标准", "团体标准", "认证"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "table列表: tr内 td a[title] + td[align=center]日期; 10条/页,totalPage=131; 详情 #ivs_content; 必须下载PDF才能拿到标准名称/编号"
+
+  # adapter: auto_html
+  - name: 上海市知识产权局·通知公告
+    level: 上海市
+    type: html
+    url: https://sipa.sh.gov.cn/
+    section: 通知公告
+    list_url: 'https://sipa.sh.gov.cn/tzgg/index.html'
+    link_pattern: '^/tzgg/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: 'TODO'   # URL 日期滞后于发布日期（20261105 vs 2026-11-02）
+    keywords: ["专利", "优先审查", "知识产权", "转化", "商标"]
+    frequency: weekly
+    priority: P0
+    source_tier: L1
+    enabled: false
+    notes: "20条/页,totalPage=44; 列表 ul.uli14.list-date > li > a + span.time; 详情 #ivs_content; meta PubDate 用点分隔(2026.11.02),以详情为准"

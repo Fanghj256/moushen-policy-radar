@@ -1,0 +1,110 @@
+# E-媒体 · 6 个行业媒体信源（审计 2026-11-10）
+# 详见同目录 E-媒体.md。
+# 说明：adapter / fetch_engine / requires_js 是本次审计的建议字段；
+#       若现有脚本只认 type，可先按 type 落地，其余字段作为实现提示。
+# 未验证的字段一律 TODO，不要猜。
+
+sources:
+  # 1) 机器人大讲堂 —— 官网可抓，但站内更新滞后（最近 2026-10-21）
+  - name: 机器人大讲堂
+    level: 媒体
+    type: html
+    url: https://www.leaderobot.com/
+    section: 媒体资讯
+    list_url: https://www.leaderobot.com/news
+    link_pattern: '^/news/\d+$'
+    date_from_url: false
+    adapter: auto_html
+    keywords: ["具身智能", "人形机器人", "落地", "场景", "融资"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "官网=立德机器人平台，Next.js SSR；正文 section#content，日期取 __NEXT_DATA__ 的 publishTime；/news 单页约 31 条、无翻页。公众号更快，需人工补链接。"
+
+  # 2) 高工机器人 —— 站点级不可用
+  - name: 高工机器人
+    level: 媒体
+    type: manual
+    url: https://www.gg-robot.com/
+    section: 行业资讯
+    list_url: "TODO"
+    link_pattern: "TODO"
+    date_from_url: false
+    adapter: dead
+    keywords: ["机器人", "具身智能", "人形机器人", "工业机器人"]
+    frequency: monthly        # 仅复测，不抓取
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "2026-11-10 复测：全站 503（nginx）+ TLS 证书过期；http:80 拒绝连接；gaogong123.com 亦不可达。按月复测，日常用公众号人工。"
+
+  # 3) 量子位 —— WordPress REST，首选
+  - name: 量子位
+    level: 媒体
+    type: json
+    url: https://www.qbitai.com/
+    section: 资讯
+    list_url: "https://www.qbitai.com/wp-json/wp/v2/posts?per_page=20&page=1&_fields=id,date,link,title,excerpt"
+    link_pattern: '^https://www\.qbitai\.com/\d{4}/\d{2}/\d+\.html$'
+    date_from_url: true
+    adapter: auto_json
+    keywords: ["具身智能", "机器人", "大模型", "端侧", "世界模型"]
+    frequency: daily
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "X-WP-TotalPages 可翻页；RSS https://www.qbitai.com/feed 仅 10 条、部分 description 为空，可作兜底。"
+
+  # 4) 雷峰网 —— RSS 20 条含全文，但必须 curl_cffi
+  - name: 雷峰网
+    level: 媒体
+    type: rss
+    url: https://www.leiphone.com/
+    section: 人工智能
+    list_url: https://www.leiphone.com/feed
+    link_pattern: '^https://www\.leiphone\.com/category/[\w-]+/[\w-]+\.html$'
+    date_from_url: false
+    adapter: auto_rss
+    fetch_engine: curl_cffi    # impersonate="chrome"，否则 403
+    keywords: ["具身智能", "机器人", "大模型", "AI", "融资"]
+    frequency: daily
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "RSS 20 条、pubDate +0800、description 为全文；requests/curl 均 403 WAF，必须 curl_cffi。频道页 /category/ai，翻页 /category/ai/page/N。"
+
+  # 5) 36氪 —— 火山引擎 WAF JS 校验，人工
+  - name: 36氪
+    level: 媒体
+    type: manual
+    url: https://36kr.com/
+    section: 科技
+    list_url: "TODO"
+    link_pattern: "TODO"
+    date_from_url: false
+    adapter: manual
+    requires_js: true
+    keywords: ["具身智能", "机器人", "AI", "融资", "政策"]
+    frequency: weekly
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "首页/robots.txt/feed/api 全部返回同一 25KB WAF 校验页（__waf_verification_challenge）；不绕验证码。仅人工转发，或已有 Playwright 时升级 semi。"
+
+  # 6) 第一财经 —— 科技频道静态，详情静态
+  - name: 第一财经
+    level: 媒体
+    type: html
+    url: https://www.yicai.com/
+    section: 科技
+    list_url: https://www.yicai.com/news/kechuang/
+    link_pattern: '^/(news|brief)/\d+\.html$'
+    date_from_url: false
+    adapter: auto_html
+    keywords: ["人工智能", "机器人", "具身智能", "算力", "芯片", "政策"]
+    frequency: daily
+    priority: P0
+    source_tier: L3
+    enabled: false
+    notes: "列表 25 条静态，时间取 div.rightspan span:last-child（仅相对时间）；日期进详情 p.f-cb em.f-fl；正文 #multi-text，快讯 div.m-on。加载更多走 JS，/api 被 robots 禁，只取首屏。"

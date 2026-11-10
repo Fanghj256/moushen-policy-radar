@@ -1,0 +1,9 @@
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+PyYAML>=6.0
+
+# 可选（按需再装）：
+# curl_cffi>=0.6      # 雷峰网 RSS 需要 impersonate=chrome
+# playwright>=1.40    # JS 渲染站点兜底
+# pypdf>=4.0          # PDF 附件正文
