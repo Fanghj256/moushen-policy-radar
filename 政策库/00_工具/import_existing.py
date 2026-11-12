@@ -86,6 +86,15 @@ def first_paragraph(text: str, title: str = "") -> str:
         line = clean_text(line)
         if title_clean and line.startswith(title_clean):
             line = line[len(title_clean):].strip(" ：:。")
+        if "：" in line:
+            head, tail = line.split("：", 1)
+            tail = tail.strip()
+            if len(tail) >= 40:
+                line = tail
+            elif line.endswith(("：", ":")):
+                continue
+        if re.match(r"^(各省|各市|各区|各有关部门|各有关单位|各相关单位|国务院各)", line) and len(line) < 110:
+            continue
         if len(line) >= 40 and not line.startswith(("来源", "发布时间", "原文", "附件")):
             return line
     return clean_text(text)
@@ -167,7 +176,9 @@ def main() -> None:
         content_hash = str(meta.get("content_hash") or hashlib.sha256(content.encode("utf-8")).hexdigest())
         subtype = clean_text(str(meta.get("doc_type") or ""))
         description = meta_description(meta)
-        summary = description if description and description != title else first_paragraph(content, title)
+        if description and (description == title or description.startswith(title[:40])):
+            description = ""
+        summary = description or first_paragraph(content, title)
         if len(summary) > 220:
             summary = summary[:220].rstrip() + "…"
         theme = pick_rules(f"{title} {content[:8000]}", THEME_RULES)

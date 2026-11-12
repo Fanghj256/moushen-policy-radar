@@ -19,7 +19,7 @@
 - 一份文档一个文件夹：`content.md`（正文）、`meta.json`（元数据）、`original.html`/`original.pdf`（原件）。
 - 文件名：`YYYY-MM-DD_发文机关_标题`；稳定引用用 `doc_id`。
 - 原文不改；工作台的摘要/判断写 `annotations.json` 和 `00_索引/_工作台/<doc_id>.md`。
-- 首次导入用 `00_工具/import_existing.py`（原始采集目录在临时区）；后续采集脚本直接写库并重建索引；不要手改 `index.json`。
+- 索引由 `00_工具/import_existing.py` 或后续采集脚本生成；不要手改 `index.json`。
 
 ## 本地文件服务
 
