@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Moushen policy workbench shell for OpenChamber: right rail panel, tabs, tree/editor, search, chat handoff, and agent tools.",
+  "description": "Moushen policy workbench for OpenChamber: today, policy library, reports, horizontal filters, Markdown reader, annotations, and library tools.",
   "openchamber": {
     "apiVersion": 1,
     "engines": {
@@ -35,5 +35,8 @@
   "devDependencies": {
     "@openchamber/sdk": "^2.7.0",
     "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "markdown-it": "^15.0.3"
   }
 }

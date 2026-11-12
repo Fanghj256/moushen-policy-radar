@@ -1,0 +1,630 @@
+﻿# 政策监测工作台 · 信源配置 v0.1
+# ------------------------------------------------------------------
+# 已按 2026-11-10 审计结果启用 12 个源；其余保持 enabled: false。
+# 规则：
+#   - adapter: html / json / rss / manual / dead
+#   - enabled: false 的源脚本跳过
+#   - 公众号走 manual_urls.txt，不做全量爬取
+#   - 所有 URL / 选择器均已实测；未验证的写 TODO，不猜
+# ------------------------------------------------------------------
+
+defaults:
+  enabled: false
+  frequency: weekly
+  max_items: 10
+  fetch_detail: true
+  detail_delay: 0.5
+  signal: 政策
+
+sources:
+  # ================= 上海市（P0，已打通） =================
+  - name: 上海市经信委
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://sheitc.sh.gov.cn/zxgkxx/index.html
+    link_pattern: '^/(gg|cyfz|sjxwxgwj|sjxwxgzcjd)/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    date_meta: PubDate
+    detail_selector: .text-main
+    doc_no_selector: .documentNum
+    max_items: 10
+    keywords: ["人工智能", "机器人", "具身智能", "智能制造", "技术改造", "专精特新", "产业"]
+    notes: "10条/页，66页；详情 .text-main；meta PubDate；文号 .documentNum。"
+
+  - name: 上海市科委
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://stcsm.sh.gov.cn/zwgk/zxgk/
+    link_pattern: '^/zwgk/.+/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    date_meta: PubDate
+    detail_selector: '#ivs_content'
+    doc_no_selector: '.xxgk_content_time span:nth-child(2)'
+    max_items: 10
+    keywords: ["高新技术企业", "科技计划", "重点研发", "成果转化", "创新平台", "人工智能", "机器人"]
+    notes: "20条/页，282页；详情 #ivs_content；文号在 .xxgk_content_time 第二个 span。"
+
+  - name: 上海市数据局
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://sdb.sh.gov.cn/gsgg/
+    link_pattern: '^/(gsgg|zcwj/(zcwj|gfxwj|zcjd))/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    date_meta: PubDate
+    detail_selector: '#ivs_content'
+    max_items: 10
+    keywords: ["数据要素", "算力", "公共数据", "语料", "智算", "数据跨境"]
+    notes: "列表 /gsgg/ 仅 2 页；/tzgg/ 是空栏目，勿用。"
+
+  - name: 上海市数据局·政策文件
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://sdb.sh.gov.cn/zcwj/zcwj/
+    link_pattern: '^/zcwj/zcwj/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    date_meta: PubDate
+    detail_selector: '#ivs_content'
+    max_items: 10
+    keywords: ["数据要素", "算力", "公共数据", "语料", "智算", "数据跨境"]
+    notes: "与 /gsgg/ 分开；政策文件栏目。"
+
+  - name: 上海市知识产权局
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://sipa.sh.gov.cn/tzgg/index.html
+    link_pattern: '^/tzgg/\d{8}/[0-9a-f]{32}\.html$'
+    date_meta: PubDate
+    detail_selector: '#ivs_content'
+    max_items: 10
+    keywords: ["专利", "优先审查", "知识产权", "转化", "商标"]
+    notes: "URL 日期滞后于发布日期，日期以 meta PubDate 为准。"
+
+  - name: 上海市市监局·标准化
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://scjgj.sh.gov.cn/912/
+    link_pattern: '^/912/\d{8}/[0-9a-f]{32}\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    detail_selector: '#ivs_content'
+    max_items: 10
+    keywords: ["标准", "标准化", "地方标准", "团体标准", "认证"]
+    notes: "正文极短，标准名称/编号在 PDF 附件里；先入库，PDF 解析后续。"
+
+  # ================= 区级（P0，已打通 JSON） =================
+  - name: 徐汇区·政策文件
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 徐汇区
+    source_tier: L1
+    api_url: https://www.xuhui.gov.cn/zwgk-search-front/api/data/affair
+    api_method: POST
+    api_body: '{"channelList":["798"],"pageNo":1,"pageSize":50}'
+    items_path: data.list
+    title_field: title
+    url_field: url
+    date_field: display_date
+    date_format: epoch_ms
+    doc_no_fields: [doc_num_type, doc_num_year, doc_num_no]
+    department_field: dispatch_agency
+    detail_selector: 'div#ivs_content'
+    max_items: 20
+    filter_keywords: ["人工智能", "机器人", "具身智能", "产业", "申报", "高企", "科技", "数据", "商务", "园区", "创新", "专项", "人才", "数字化转型", "算力", "量子"]
+    keywords: ["人工智能", "机器人", "具身智能", "产业", "申报", "高企", "园区"]
+    notes: "channelList 798=区科委（41条，最相关）；18=规范性文件；678=区商务委；470=公示公告。8=区政府文件太杂，不用。"
+
+  - name: 杨浦区·政府文件
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 杨浦区
+    source_tier: L1
+    api_url: https://www.shyp.gov.cn/front/api/data/search
+    api_method: POST
+    api_body: '{"channelList":["256","2721"],"pageNo":1,"pageSize":50,"orderFields":["display_date","id"],"orderTypes":["desc","desc"]}'
+    items_path: data.list
+    title_field: title
+    url_field: url
+    date_field: display_date
+    date_format: epoch_ms
+    doc_no_fields: [doc_num_type, doc_num_year, doc_num_no]
+    department_field: dispatch_agency
+    detail_selector: 'div#ivs_content.Article_content'
+    max_items: 20
+    filter_keywords: ["人工智能", "机器人", "具身智能", "产业", "申报", "科技", "数据", "场景", "企业技术中心", "双新券", "小巨人", "创新", "专项", "人才", "算力"]
+    keywords: ["人工智能", "机器人", "具身智能", "场景", "企业技术中心", "双新券", "小巨人", "数据"]
+    notes: "256=区科经委；2721=区数据局。1899=全部政府文件太杂，降为备用。"
+
+  # ================= 国家部委（P0/P1，先接 2 个） =================
+  - name: 科技部·重点研发申报
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    list_url: https://service.most.gov.cn/kjjh_tztg/
+    link_source: onclick
+    link_pattern: '/kjjh_tztg_all/\d{8}/\d+\.html'
+    date_row_selector: '.table_gkgs_date'
+    detail_selector: '.article-body'
+    date_selector: '.news_content_box'
+    skip_doc_no_regex: true
+    max_items: 10
+    keywords: ["重点研发", "揭榜挂帅", "申报指南", "人工智能", "机器人", "专项"]
+    notes: "列表用 div[onclick=openW(...)]，不是 <a>；日期 .table_gkgs_date；详情 .article-body，日期 .news_content_box。正文里的文号常是引用文件，默认不提取。"
+
+  - name: 国家数据局·通知公告
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    list_url: https://www.nda.gov.cn/sjj/zwgk/tzgg/list/index_pc_1.html
+    link_pattern: '/\d{4}/20\d+_pc\.html'
+    detail_selector: '.detail .article'
+    date_meta: PubDate
+    max_items: 10
+    keywords: ["数据要素", "公共数据", "算力", "数据产权", "高质量数据集", "标准"]
+    notes: "18条/页；分页 index_pc_N.html；详情 meta PubDate。"
+
+  # ================= 媒体 / 同行（P0，先接 3 个） =================
+  - name: 第一财经·科技
+    enabled: true
+    adapter: html
+    signal: 舆情
+    level: 媒体
+    source_tier: L3
+    list_url: https://www.yicai.com/news/kechuang/
+    link_pattern: '^/(news|brief)/\d+\.html$'
+    detail_selector: '#multi-text'
+    date_selector: 'p.f-cb em'
+    max_items: 10
+    keywords: ["人工智能", "机器人", "具身智能", "算力", "芯片", "政策"]
+    notes: "列表 25 条静态；日期进详情 p.f-cb em；只取首屏。"
+
+  - name: 量子位
+    enabled: true
+    adapter: json
+    signal: 舆情
+    level: 媒体
+    source_tier: L3
+    api_url: https://www.qbitai.com/wp-json/wp/v2/posts?per_page=20&page=1&_fields=id,date,link,title,excerpt
+    api_method: GET
+    items_path: ''
+    title_field: title.rendered
+    url_field: link
+    date_field: date
+    summary_field: excerpt.rendered
+    max_items: 20
+    fetch_detail: false
+    keywords: ["具身智能", "机器人", "大模型", "端侧", "世界模型"]
+    notes: "WordPress REST；X-WP-TotalPages 可翻页；RSS 可兜底。"
+
+  - name: 银河通用
+    enabled: true
+    adapter: json
+    signal: 同行
+    level: 同行
+    source_tier: L3
+    api_url: https://api.galbot.com/api/v1/web/news/list
+    api_method: POST
+    api_body: '{"page":1,"page_size":50}'
+    items_path: data.list
+    title_field: content
+    url_field: url
+    date_field: publish_time
+    max_items: 20
+    fetch_detail: false
+    keywords: ["资质", "认定", "补贴", "专项", "项目", "中标", "政府", "调研", "合作", "战略", "协议", "场景", "示范", "标准", "联盟", "协会", "智库", "白皮书", "实验室", "基地", "风险", "处罚", "诉讼"]
+    notes: "字段陷阱：content=标题，title=来源；publish_time=日期；url=原文。"
+
+  # ================= 国家部委（P0，已打通第二批） =================
+  - name: 工信部·政策文件通知
+    enabled: true
+    adapter: json_html
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    url: https://www.miit.gov.cn/
+    api_url: https://www.miit.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    api_method: GET
+    api_params:
+      parseType: buildstatic
+      webId: 8d828e408d90447786ddbe128d495e9e
+      tplSetId: 209741b2109044b5b7695700b2bec37e
+      pageType: column
+      tagId: 右侧内容
+      editType: "null"
+      pageId: 3e3ad1a3bec74939890a0d3e54815141
+    param_json: '{"pageNo":1,"pageSize":24}'
+    html_path: data.html
+    link_pattern: 'art_[0-9a-f]{32}\.html'
+    list_date_selector: 'span.fr'
+    detail_selector: '#con_con'
+    date_meta: PubDate
+    skip_doc_no_regex: true
+    max_items: 10
+    filter_keywords: ["人工智能", "机器人", "具身智能", "智能体", "智能制造", "揭榜挂帅", "标准", "数据", "算力", "专精特新", "中小企业"]
+    notes: "jpaas 接口返回 JSON，列表在 data.html；API 参数从栏目页 queryData 实测。"
+
+  - name: 中央网信办·政策法规
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    api_url: https://www.cac.gov.cn/cms/JsonList
+    api_method: POST
+    api_content_type: form
+    api_body:
+      channelCode: A093703
+      perPage: 20
+      pageno: 1
+    api_headers:
+      Referer: https://www.cac.gov.cn/wxzw/zcfg/A093703index_1.htm
+      X-Requested-With: XMLHttpRequest
+    items_path: list
+    title_field: topic
+    url_field: infourl
+    date_field: pubtime
+    detail_selector: '#BodyLabel'
+    max_items: 20
+    filter_keywords: ["人工智能", "算法", "备案", "数据", "安全", "个人信息", "生成式", "深度合成", "互联网"]
+    notes: "form POST；必须带 Referer；返回 list[{topic,pubtime,infourl}]；infourl 为 // 开头。"
+
+  - name: 中央网信办·网信要闻
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    api_url: https://www.cac.gov.cn/cms/JsonList
+    api_method: POST
+    api_content_type: form
+    api_body:
+      channelCode: A093602
+      perPage: 20
+      pageno: 1
+    api_headers:
+      Referer: https://www.cac.gov.cn/yaowen/wxyw/A093602index_1.htm
+      X-Requested-With: XMLHttpRequest
+    items_path: list
+    title_field: topic
+    url_field: infourl
+    date_field: pubtime
+    detail_selector: '#BodyLabel'
+    max_items: 20
+    filter_keywords: ["人工智能", "算法", "备案", "生成式", "深度合成", "数据", "安全", "个人信息", "互联网"]
+    notes: "网信要闻日更；备案公告常在此栏目。"
+
+  - name: 市场监管总局·总局文件
+    enabled: true
+    adapter: json_html
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    url: https://www.samr.gov.cn/
+    api_url: https://www.samr.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    api_method: GET
+    api_params:
+      parseType: bulidstatic
+      webId: 29e9522dc89d4e088a953d8cede72f4c
+      tplSetId: 5c30fb89ae5e48b9aefe3cdf49853830
+      pageType: column
+      tagId: 内容区域
+      editType: "null"
+      pageId: 5a1c443ecf8c471bb9577ba1ae5d2883
+    param_json: '{"pageNo":1,"pageSize":20}'
+    html_path: data.html
+    link_pattern: 'art_[0-9a-f]{32}\.html'
+    list_date_selector: 'li.nav04Left02_contenttime'
+    detail_selector: '.Three_xilan_07'
+    date_meta: PubDate
+    skip_doc_no_regex: true
+    max_items: 10
+    filter_keywords: ["人工智能", "机器人", "标准", "认证", "计量", "检验检测", "质量", "数据", "智能"]
+    notes: "与工信部同属 jpaas 模板；queryData 见审计 C 组。"
+
+  - name: 国家标准委·通知公告
+    enabled: true
+    adapter: json_html
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    url: https://www.sac.gov.cn/
+    api_url: https://www.sac.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    api_method: GET
+    api_params:
+      parseType: bulidstatic
+      webId: f3187110e3f846379be2d3c60c38b110
+      tplSetId: 35d7bf76af174a6bab69f983d72d4912
+      pageType: column
+      tagId: ajax分页
+      editType: "null"
+      pageId: efa11ae185454136a324ab3c6039a9a5
+    param_json: '{"pageNo":1,"pageSize":20}'
+    html_path: data.html
+    link_pattern: 'art_[0-9a-f]{32}\.html'
+    list_date_selector: 'div.lr'
+    detail_selector: '#content1'
+    date_meta: PubDate
+    skip_doc_no_regex: true
+    max_items: 10
+    filter_keywords: ["人工智能", "机器人", "具身智能", "标准", "国家标准", "标准化", "数据", "智能"]
+    notes: "jpaas 模板；征求意见另抓 /xw/zqyj/。"
+
+  # ================= 政策聚合平台（P0，已打通第三批） =================
+  - name: 上海市政府·政策搜索
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    api_url: https://find.shanghai.gov.cn/search
+    api_method: POST
+    api_content_type: text
+    api_body: '{"q":"{q}","page":1,"size":20}'
+    queries: ["人工智能", "机器人", "具身智能", "数据要素", "算力", "标准", "高新技术企业", "专精特新"]
+    items_path: data.resultList
+    title_field: title
+    url_template: 'https://www.shanghai.gov.cn/zhengce/detail?siteId={siteId}&businessId={businessId}'
+    date_field: publishDate
+    doc_no_fields: [docType, docYear, docNo]
+    department_field: attrs.documentAgency
+    max_items: 30
+    fetch_detail: false
+    filter_keywords: ["人工智能", "机器人", "具身智能", "智能制造", "数据", "算力", "标准", "高企", "高新技术企业", "专精特新", "科技", "产业"]
+    notes: "搜索接口 Content-Type 必须 text/plain；多 query 合并去重；URL 由 siteId+businessId 构造。"
+
+  - name: 上海市企业服务云·政策知识库
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    api_url: https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policyDoc
+    api_method: POST
+    api_body: '{"pageNum":1,"pageSize":50}'
+    items_path: data.respData.dataList
+    title_field: name
+    url_field: originalURL
+    date_field: publishTime
+    department_field: department
+    max_items: 20
+    fetch_detail: false
+    filter_keywords: ["人工智能", "机器人", "具身智能", "智能制造", "数据", "算力", "标准", "高企", "高新技术企业", "专精特新", "科技", "产业", "技术改造"]
+    notes: "覆盖国家+上海+区级；含查策网聚合内容，需回源 originalURL；偶发未来日期，入库前人工核。"
+
+  # ================= 待接（已审计，下一批） =================
+  - name: 工信部·政策文件
+    enabled: false
+    adapter: json
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    api_url: https://www.miit.gov.cn/api-gateway/jpaas-publish-server/front/page/build/unit
+    api_method: POST
+    items_path: TODO
+    notes: "jpaas 接口，参数 pageId/tplSetId 见 _审计/C-国家部委.md；下一批接。"
+
+  - name: 中央网信办·政策法规
+    enabled: false
+    adapter: json
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    api_url: https://www.cac.gov.cn/cms/JsonList
+    api_method: POST
+    items_path: TODO
+    notes: "channelCode=A093703；需 Referer；下一批接。"
+
+  - name: 上海市企业服务云·政策知识库
+    enabled: false
+    adapter: json
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    api_url: https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policyDoc
+    api_method: POST
+    api_body: '{"pageNum":1,"pageSize":20}'
+    items_path: data.respData.dataList
+    notes: "覆盖国家+上海+区级；下一批接，需字段映射。"
+
+  - name: 上海市政府·政策发布
+    enabled: false
+    adapter: json
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    api_url: https://www.shanghai.gov.cn/gwk/policy/page
+    api_method: POST
+    api_body: '{"pageNo":1,"pageSize":20}'
+    items_path: TODO
+    notes: "列表 siteIdList 过滤不稳定；下一批接。"
+
+  - name: 宇树科技
+    enabled: true
+    adapter: html
+    signal: 同行
+    level: 同行
+    source_tier: L3
+    list_url: https://www.unitree.com/cn/news/
+    link_pattern: '^/cn/news/\d+$'
+    list_date_selector: 'p.date'
+    detail_selector: 'section#content'
+    fetch_detail: false
+    max_items: 20
+    notes: "官网列表 SSR；详情 CSR，先只入库标题+链接；API 有 WAF 567，不用。同行信息统一进参考层。"
+
+  - name: 智元机器人
+    enabled: true
+    adapter: html
+    signal: 同行
+    level: 同行
+    source_tier: L3
+    list_url: https://www.agibot.com/news
+    link_pattern: '^/article/231/detail/\d+\.html$'
+    date_from_title: '(20\d{2}-\d{2}-\d{2})\s*$'
+    detail_selector: '.newsxq-editbox'
+    fetch_detail: false
+    max_items: 20
+    notes: "英文站；标题尾部带日期，用 date_from_title 提取；下一页 /news?page=N。"
+
+  - name: 优必选
+    enabled: false
+    adapter: html
+    signal: 同行
+    level: 同行
+    source_tier: L3
+    list_url: https://www.ubtrobot.com/cn/news-list
+    link_pattern: '^(/cn/about/news/\d+|https://mp\.weixin\.qq\.com/s/[\w-]+)$'
+    notes: "列表 82 条；74 条正文在微信，只入库标题+链接；下一批接。"
+
+  - name: 机器人大讲堂
+    enabled: false
+    adapter: html
+    signal: 舆情
+    level: 媒体
+    source_tier: L3
+    list_url: https://www.leaderobot.com/news
+    link_pattern: '^/news/\d+$'
+    detail_selector: 'section#content'
+    notes: "Next.js SSR；站内 2026-10 后停更；公众号更快，需人工补。"
+
+  - name: 高工机器人
+    enabled: false
+    adapter: dead
+    signal: 舆情
+    level: 媒体
+    source_tier: L3
+    notes: "2026-11-10 复测全站 503 + TLS 过期；按月复测，日常人工。"
+
+  - name: 36氪
+    enabled: false
+    adapter: manual
+    signal: 舆情
+    level: 媒体
+    source_tier: L3
+    notes: "火山引擎 WAF JS 校验；不绕，人工转发。"
+
+  - name: 傅利叶
+    enabled: false
+    adapter: manual
+    signal: 同行
+    level: 同行
+    source_tier: L3
+    notes: "官网新闻 API 全空；靠公众号/行业媒体，人工。"
+
+  - name: 上海市委网信办
+    enabled: false
+    adapter: manual
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    notes: "无独立官网；官方渠道=公众号「网信上海」；正文人工。"
+
+  - name: 上海市人工智能行业协会
+    enabled: false
+    adapter: manual
+    signal: 政策
+    level: 协会
+    source_tier: L2
+    notes: "Vue SPA，最新 2024-07；实际走公众号，人工。"
+
+  - name: 漕河泾开发区
+    enabled: false
+    adapter: semi
+    signal: 政策
+    level: 园区
+    source_tier: L2
+    notes: "公告列表无日期、详情在微信；第一页 10 条静态可用，下一批接。"
+
+  - name: 中国机器人产业联盟
+    enabled: false
+    adapter: semi
+    signal: 政策
+    level: 协会
+    source_tier: L2
+    notes: "HTML 不规范，正文常为图片；建议正则 + 只入库标题/PDF。"
+
+  - name: 国地中心
+    enabled: false
+    adapter: manual
+    signal: 政策
+    level: 协会
+    source_tier: L2
+    notes: "官网 2024-08 后停更；实际走公众号，人工。"
+
+  - name: 上海市人社局·规范性文件
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://rsj.sh.gov.cn/tgwgfx_17726/index.html
+    link_pattern: '^/t[a-z]+_\d+/\d{8}/(t\d{5}_\d+|[0-9a-f]{32})\.html$'
+    date_from_url: '/(\d{4})(\d{2})(\d{2})/'
+    detail_selector: '#ivs_content .TRS_Editor'
+    date_selector: '#ivs_date'
+    max_items: 10
+    filter_keywords: ["人才", "职称", "落户", "补贴", "博士后", "技能", "事业单位", "培训"]
+    notes: "先接规范性文件一个列表；其他文件/职称专家/公示公告后续加。"
+
+  - name: 上海市财政局
+    enabled: false
+    adapter: json
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    api_url: https://ss.shanghai.gov.cn/shczjs/searchJquerysg
+    api_method: GET
+    notes: "JSONP；total 疑似上限 10000；下一批接。"
+
+  - name: 中国政府网·政策文件库
+    enabled: false
+    adapter: json
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    api_url: https://sousuo.www.gov.cn/search-gov/data
+    api_method: GET
+    notes: "嵌套 searchVO.catMap；最新政策 JSON 可兜底；下一批接。"
+
+  - name: 雷峰网
+    enabled: false
+    adapter: rss
+    signal: 舆情
+    level: 媒体
+    source_tier: L3
+    list_url: https://www.leiphone.com/feed
+    notes: "RSS 20 条全文；requests/curl 403，需 curl_cffi；下一批接。"
+
+  - name: 上海市数据局·政策文件
+    enabled: false
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L1
+    list_url: https://sdb.sh.gov.cn/zcwj/zcwj/
+    link_pattern: '^/zcwj/zcwj/\d{8}/[0-9a-f]{32}\.html$'
+    detail_selector: '#ivs_content'
+    notes: "与 /gsgg/ 分开；下一批接。"
+

@@ -29,3 +29,6 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 本地扩展备份（保留在本机，不进 Git）
+05_归档/extension-backup-*/
