@@ -80,6 +80,12 @@ python 02_脚本\fetch.py --no-detail
 - `04_产出/日报/YYYY-MM-DD.md`：当日核心 Top 10
 - `04_产出/舆情简报.md`：媒体/同行参考
 
+## 空壳 UI（OpenChamber 扩展）
+
+`extension/` 是一个只验证形式的 OpenChamber 扩展：右侧按钮、Tab、树/编辑器、搜索、对话框版、全屏版、发送到会话、Agent 读写。
+
+安装方法见 [extension/README.md](extension/README.md)。内容层还没接，先用 `extension/data/notes.json` 的假数据。
+
 ## 当前限制
 
 - **标签是规则初判，不是 AI 研判。** `match/action/business_line` 靠关键词，会有误判；先人工扫一遍再定。

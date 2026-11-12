@@ -1,0 +1,39 @@
+{
+  "name": "moushen-policy-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Moushen policy workbench shell for OpenChamber: right rail panel, tabs, tree/editor, search, chat handoff, and agent tools.",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.3.3"
+    },
+    "id": "moushen-policy-workbench",
+    "name": "工作台",
+    "icon": "layout-grid",
+    "contributes": {
+      "panel": {
+        "entry": "panel/index.html"
+      },
+      "page": true,
+      "attach": {
+        "mode": "dialog",
+        "entry": "dialog/index.html"
+      },
+      "capabilities": [
+        "files",
+        "prompt"
+      ],
+      "opencodePlugin": "plugin"
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/panel/main.js --bundle --format=iife --platform=browser --outfile=panel/main.js",
+    "check": "node --check panel/main.js && node --check plugin/index.js"
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "^2.7.0",
+    "esbuild": "^0.28.2"
+  }
+}
