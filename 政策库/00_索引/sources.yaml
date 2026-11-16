@@ -185,6 +185,20 @@ sources:
     keywords: ["数据要素", "公共数据", "算力", "数据产权", "高质量数据集", "标准"]
     notes: "18条/页；分页 index_pc_N.html；详情 meta PubDate。"
 
+  - name: 国家发改委
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 国家
+    source_tier: L1
+    list_url: https://www.ndrc.gov.cn/xxgk/zcfb/tz/
+    link_pattern: 't\d{8}_\d+\.html'
+    date_from_url: 't(\d{4})(\d{2})(\d{2})_'
+    detail_selector: '.article_con'
+    max_items: 10
+    keywords: ["人工智能", "机器人", "具身智能", "产业", "规划", "投资", "数据", "算力", "创新", "专项"]
+    notes: "列表链接为 ./YYYYMM/tYYYYMMDD_ID.html；详情 .article_con；正文可能较短，附件后续解析。"
+
   # ================= 媒体 / 同行（P0，先接 3 个） =================
   - name: 第一财经·科技
     enabled: true

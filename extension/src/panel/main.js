@@ -214,7 +214,7 @@ function filteredDocs(docs) {
 }
 
 function recentDocs() {
-  const docs = policyDocs().filter((doc) => daysAgo(doc.publish_date) <= 14);
+  const docs = policyDocs().filter((doc) => daysAgo(doc.first_seen || doc.imported_at || doc.publish_date) <= 14);
   return (docs.length ? docs : policyDocs().slice(0, 8)).slice().sort((a, b) => {
     return (b.priority || 0) - (a.priority || 0) || String(b.publish_date).localeCompare(String(a.publish_date));
   });
@@ -399,7 +399,7 @@ function renderToday() {
   const wrap = el('div', 'page');
   const stats = el('div', 'stats');
   stats.append(
-    statBlock('近 14 天新增', recent.length),
+    statBlock('近 14 天入库', recent.length),
     statBlock('待研判', pending.length),
     statBlock('本周截止', deadlines.length),
   );
@@ -511,7 +511,10 @@ function renderSettings() {
   copyCommand.addEventListener('click', () => void copyText('python 政策库/00_工具/import_existing.py'));
   wrap.append(settingCard('采集与索引', [
     ['信源配置', `${LIB_ROOT}/00_索引/sources.yaml`],
-    ['索引脚本', `${LIB_ROOT}/00_工具/import_existing.py`],
+    ['定时采集', `${LIB_ROOT}/00_采集/collect.py`],
+    ['采集节奏', `${LIB_ROOT}/00_采集/schedule.yaml`],
+    ['计划任务', 'MoushenPolicyCollector（每 15 分钟检查）'],
+    ['首次导入', `${LIB_ROOT}/00_工具/import_existing.py`],
     ['增量日志', `${LIB_ROOT}/00_索引/changes.csv`],
     ['编辑保存', `${LIB_ROOT}/00_索引/annotations.json · _工作台/<doc_id>.md`],
   ], [copyCommand]));

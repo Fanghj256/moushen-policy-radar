@@ -6,6 +6,7 @@
 ## 目录
 
 - `00_索引/`：`index.json`（工作台读）、`annotations.json`（摘要/判断/状态）、`changes.csv`（增量）、`sources.yaml`（信源）
+- `00_采集/`：定时采集（`collect.py`、`schedule.yaml`、`state.json`、`logs/`）
 - `01_国家宏观/`：国家宏观原文、解读
 - `02_部委产业/`：部委产业政策、申报
 - `03_上海市/`：上海市政策、申报
@@ -19,7 +20,8 @@
 - 一份文档一个文件夹：`content.md`（正文）、`meta.json`（元数据）、`original.html`/`original.pdf`（原件）。
 - 文件名：`YYYY-MM-DD_发文机关_标题`；稳定引用用 `doc_id`。
 - 原文不改；工作台的摘要/判断写 `annotations.json` 和 `00_索引/_工作台/<doc_id>.md`。
-- 索引由 `00_工具/import_existing.py` 或后续采集脚本生成；不要手改 `index.json`。
+- 索引由 `00_采集/collect.py` 定时抓取更新；首次导入用 `00_工具/import_existing.py`；不要手改 `index.json`。
+- 定时采集见 `00_采集/README.md`；Windows 计划任务 `MoushenPolicyCollector` 每 15 分钟检查一次，按 `schedule.yaml` 的间隔抓取。
 
 ## 本地文件服务
 

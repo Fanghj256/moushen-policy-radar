@@ -32,3 +32,7 @@ desktop.ini
 
 # 本地扩展备份（保留在本机，不进 Git）
 05_归档/extension-backup-*/
+
+# 采集运行状态与日志
+政策库/00_采集/state.json
+政策库/00_采集/logs/
