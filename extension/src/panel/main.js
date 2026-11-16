@@ -512,8 +512,8 @@ function renderSettings() {
   wrap.append(settingCard('采集与索引', [
     ['信源配置', `${LIB_ROOT}/00_索引/sources.yaml`],
     ['定时采集', `${LIB_ROOT}/00_采集/collect.py`],
-    ['采集节奏', `${LIB_ROOT}/00_采集/schedule.yaml`],
-    ['计划任务', 'MoushenPolicyCollector（每 15 分钟检查）'],
+    ['采集节奏', `${LIB_ROOT}/00_采集/schedule.yaml（每天 21:00）`],
+    ['计划任务', 'MoushenPolicyCollector（每天 21:00 全量跑）'],
     ['首次导入', `${LIB_ROOT}/00_工具/import_existing.py`],
     ['增量日志', `${LIB_ROOT}/00_索引/changes.csv`],
     ['编辑保存', `${LIB_ROOT}/00_索引/annotations.json · _工作台/<doc_id>.md`],

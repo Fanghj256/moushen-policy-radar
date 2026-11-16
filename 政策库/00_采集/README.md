@@ -1,6 +1,6 @@
 ﻿# 政策库定时采集
 
-> 24 个已验证信源，按不同周期抓取；写入政策库，更新索引和增量日志。
+> 24 个已验证信源，每天 21:00 跑一遍；写入政策库，更新索引和增量日志。
 > 旧工作台 `02_脚本/fetch.py` 不动；这里用的是复制版 `00_工具/fetch_core.py`。
 
 ## 一、文件
@@ -9,20 +9,18 @@
 - `schedule.yaml`：每个源多久抓一次
 - `state.json`：上次抓取时间、下次到期时间（本地生成，不进 Git）
 - `logs/collector.log`：运行日志（不进 Git）
-- `run_due.cmd`：跑一次到期源
-- `run_forever.cmd`：常驻循环（每 15 分钟检查）
+- `run_daily.cmd`：每天 21:00 的计划任务入口（跑全部源）
+- `run_due.cmd`：手动跑一次到期源
+- `run_forever.cmd`：手动常驻循环（默认 24 小时）
 - `install_task.ps1` / `uninstall_task.ps1`：Windows 计划任务
 - `pending_sources.md`：还没配置选择器的源
 
 ## 二、抓取节奏
 
-- 核心 6 源：2–3 小时
-- 国家部委 / 区级：6 小时
-- 标准 / 知识产权 / 人社 / 媒体：12–24 小时
-- 同行：24 小时
-- 计划任务每 15 分钟唤醒一次；每次最多跑 6 个到期源，避免集中请求。
-
-调整节奏只改 `schedule.yaml` 的 `intervals`，不用改代码。
+- **每天 21:00 跑一遍全部启用源**（`run_daily.cmd` → `collect.py --force`）。
+- 不再每 15 分钟跑；避免无效请求。
+- 如果以后想恢复“按源不同周期”，在 `schedule.yaml` 填 `intervals`，改用 `--due`。
+- 调整时间只改 Windows 计划任务的 21:00，或 `schedule.yaml` 的 `run_at` 备注。
 
 ## 三、常用命令
 
@@ -35,8 +33,11 @@ python 00_采集\collect.py --list
 # 只看到期源，不抓
 python 00_采集\collect.py --dry-run
 
-# 跑到期源
+# 跑到期源（手动）
 python 00_采集\collect.py --due
+
+# 跑全部源（每天 21:00 的脚本用这个）
+python 00_采集\collect.py --force --max-sources 50
 
 # 只跑一个源（测试用）
 python 00_采集\collect.py --source "上海市经信委" --limit 3 --force
@@ -53,7 +54,7 @@ powershell -ExecutionPolicy Bypass -File .\install_task.ps1
 ```
 
 - 任务名：`MoushenPolicyCollector`
-- 每 15 分钟运行 `run_due.cmd`
+- 每天 21:00 运行 `run_daily.cmd`
 - 删除：
 
 ```powershell
@@ -63,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall_task.ps1
 macOS / Linux 用 cron：
 
 ```cron
-*/15 * * * * cd /path/to/政策库 && /usr/bin/python3 00_采集/collect.py --due >> 00_采集/logs/cron.log 2>&1
+0 21 * * * cd /path/to/政策库 && /usr/bin/python3 00_采集/collect.py --force --max-sources 50 >> 00_采集/logs/cron.log 2>&1
 ```
 
 ## 五、数据流
@@ -97,5 +98,5 @@ pip install requests beautifulsoup4 lxml pyyaml
 1. `--list` 确认 24 个源和周期。
 2. `--source "上海市经信委" --limit 2 --force` 跑一个源，检查 `政策库` 里是否出现新文件夹。
 3. 打开工作台点“刷新”，确认新条目出现。
-4. 再装计划任务，让它自己跑。
+4. 再装计划任务，让它每天 21:00 自己跑。
 
