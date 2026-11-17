@@ -23,6 +23,18 @@
 - 索引由 `00_采集/collect.py` 定时抓取更新；首次导入用 `00_工具/import_existing.py`；不要手改 `index.json`。
 - 定时采集见 `00_采集/README.md`；Windows 计划任务 `MoushenPolicyCollector` 每天 21:00 跑一遍全部源。
 
+## 单篇投喂与公众号
+
+```powershell
+cd D:\moushen\政府事务\2026-11-政策监测工作台\政策库\00_采集
+python feed.py "<文章链接>" --level 区级 --dry-run   # 先看解析结果
+python feed.py "<文章链接>" --level 区级             # 正式入库
+```
+
+- 公众号走 A 路线（投喂）：`sources.yaml` 里 `公众号·徐汇新型工业化办（投喂）` 仅作登记，`enabled: false`，不参与调度。
+- B 路线：自建 wechat2rss 后启用 `公众号·RSS桥`，把 `list_url` 换成实际 feed。
+- 批量采集与投喂共用同一套 `build_doc / write_doc / save_index`，索引和变更记录不会分叉。
+
 ## 本地文件服务
 
 双击 `启动政策库服务.cmd`，或在仓库根目录运行：

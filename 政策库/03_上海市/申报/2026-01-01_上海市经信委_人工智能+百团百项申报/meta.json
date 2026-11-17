@@ -1,30 +1,41 @@
 {
+  "doc_id": "SH-2026-60fd640c",
   "title": "上海市经济信息化委关于组织开展2026年度上海市“人工智能+”及科学智能“百团百项”项目申报工作的通知",
-  "url": "https://www.shanghai.gov.cn/zhengce/detail?siteId=0020&businessId=de819b5e109141aa898ead1a55e5aa49",
-  "source": "上海市政府",
-  "source_tier": "A",
-  "doc_type": "申报通知",
-  "publish_date": "2026-01-01",
-  "language": "zh",
-  "version": "v1",
-  "status": "original",
-  "content_hash": "60fd640c3cef9a02fb8f4480bda2efc1a8823cf4ba538ff7e9bf546570a66ac1",
-  "fetched_at": "2026-11-12T04:05:39.406Z",
-  "text_length": 1750,
-  "html_length": 334239,
-  "metas": [
-    {
-      "name": "",
-      "content": "IE=edge,chrome=1"
-    },
-    {
-      "name": "renderer",
-      "content": "webkit"
-    },
-    {
-      "name": "viewport",
-      "content": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    }
+  "issuer": "上海市政府·政策搜索",
+  "doc_number": "沪经信智2026255",
+  "level": "上海",
+  "type": "申报",
+  "subtype": "申报",
+  "theme": [
+    "人工智能",
+    "网信"
   ],
-  "note": ""
+  "business_line": [],
+  "publish_date": "2026-05-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 5,
+  "summary": "",
+  "source_url": "https://www.shanghai.gov.cn/zhengce/detail?siteId=0020&businessId=de819b5e109141aa898ead1a55e5aa49",
+  "source_name": "上海市政府·政策搜索",
+  "source_tier": "L1",
+  "folder": "03_上海市/申报/2026-01-01_上海市经信委_人工智能+百团百项申报",
+  "path": "03_上海市/申报/2026-01-01_上海市经信委_人工智能+百团百项申报/content_v2.md",
+  "original_path": "03_上海市/申报/2026-01-01_上海市经信委_人工智能+百团百项申报/original.html",
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "version": "v2",
+  "first_seen": "2026-01-01",
+  "imported_at": "2026-11-12",
+  "updated_at": "2026-11-16",
+  "source_item": {
+    "source_url": "https://www.shanghai.gov.cn/zhengce/detail?siteId=0020&businessId=de819b5e109141aa898ead1a55e5aa49",
+    "source_name": "上海市政府·政策搜索",
+    "publish_date": "2026-05-08",
+    "doc_no": "沪经信智2026255",
+    "policy_type": "申报",
+    "signal": "政策",
+    "source_tier": "L1",
+    "summary": ""
+  }
 }

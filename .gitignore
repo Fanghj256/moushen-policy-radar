@@ -40,3 +40,6 @@ desktop.ini
 # 扩展运行时产物（备份与审计日志）
 extension/data/*.bak.json
 extension/data/*.changelog.jsonl
+
+# 本地配置备份（保留在本机）
+05_归档/policy-config-backup-*/

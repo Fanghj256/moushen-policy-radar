@@ -416,16 +416,86 @@ sources:
     source_tier: L1
     api_url: https://shpolicy.ssme.sh.gov.cn/governmentCloudApi/chatSNet/policyDoc
     api_method: POST
-    api_body: '{"pageNum":1,"pageSize":50}'
+    api_body: '{"pageNum":"{q}","pageSize":100}'
+    queries: [1, 2, 3]
     items_path: data.respData.dataList
     title_field: name
     url_field: originalURL
     date_field: publishTime
     department_field: department
-    max_items: 20
+    max_items: 300
     fetch_detail: false
-    filter_keywords: ["人工智能", "机器人", "具身智能", "智能制造", "数据", "算力", "标准", "高企", "高新技术企业", "专精特新", "科技", "产业", "技术改造"]
-    notes: "覆盖国家+上海+区级；含查策网聚合内容，需回源 originalURL；偶发未来日期，入库前人工核。"
+    summary_field: content
+    level_field: area
+    filter_keywords: []
+    run_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "专精特新", "小巨人", "高新技术企业", "企业技术中心", "知识产权", "专利", "标准化", "首版次", "技术改造", "标准体系"]
+    body_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
+    notes: "全市+区级+国家申报聚合（查策网数据）。用 queries 翻页、summary_field=content 让正文参与关键词判断、level_field=area 按地区归档；issuer 用 department。"
+
+  - name: 上海市产业政策服务·通知指南
+    enabled: true
+    adapter: html
+    signal: 政策
+    level: 上海市
+    source_tier: L2
+    list_url: https://www.sh-keji.cn/category/kjcx
+    link_pattern: '/kjcx/\d+\.html'
+    list_date_selector: 'span'
+    fetch_detail: true
+    detail_selector: 'div.article_txt'
+    detail_delay: 0.4
+    max_items: 15
+    filter_keywords: []
+    run_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
+    body_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
+    notes: "政策聚合站（公众号/官网二次转载），只收 AI/机器人/数据核心词召回的条目；企业服务云已覆盖同类内容，重复条目人工合并。"
+
+  # ================= 公众号（A 投喂 / B RSS） =================
+  - name: 公众号·徐汇新型工业化办（投喂）
+    enabled: false
+    adapter: manual
+    signal: 政策
+    level: 区级
+    source_tier: L1
+    notes: "A 路线：python feed.py \"<文章链接>\" --level 区级。enabled 始终为 false，投喂不走调度。"
+
+  - name: 公众号·RSS桥
+    enabled: false
+    adapter: rss
+    signal: 政策
+    level: 区级
+    source_tier: L1
+    list_url: http://127.0.0.1:8080/feed/wechat.xml
+    max_items: 20
+    filter_keywords: []
+    run_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "专精特新", "小巨人", "高新技术企业", "企业技术中心", "知识产权", "专利", "标准化", "首版次", "技术改造"]
+    body_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
+    notes: "B 路线：自建 wechat2rss（Docker）后，把核心号的 feed 地址填到 list_url 并改 enabled: true；建议 5–10 个号，每个号一条源。"
+
+  - name: 徐汇区·新型工业化办
+    enabled: true
+    adapter: json
+    signal: 政策
+    level: 区级
+    source_tier: L1
+    api_url: https://www.xuhui.gov.cn/zwgk-search-front/api/data/search
+    api_method: POST
+    api_body: '{"channelList":[656],"pageNo":"{q}","pageSize":50}'
+    queries: [1]
+    items_path: data.list
+    title_field: title
+    url_field: url
+    date_field: display_date
+    date_format: epoch_ms
+    department_field: dispatch_agency
+    max_items: 50
+    fetch_detail: true
+    detail_selector: 'div#ivs_content'
+    detail_delay: 0.4
+    filter_keywords: []
+    run_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "专精特新", "小巨人", "高新技术企业", "企业技术中心", "知识产权", "专利", "标准化", "标准体系", "首版次", "技术改造", "专项资金", "申报"]
+    body_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
+    notes: "channel 656 = 新型工业化办-部门文件（部门规章/专项资金/申报组织通知）。接口要求 channelList 用整数；公众号独发的内容仍走 feed.py 投喂。"
 
   # ================= 待接（已审计，下一批） =================
   - name: 工信部·政策文件

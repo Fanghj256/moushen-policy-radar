@@ -1,30 +1,41 @@
 {
+  "doc_id": "SH-2025-ed19107a",
   "title": "上海市人民政府办公厅关于印发《上海市具身智能产业发展实施方案》的通知",
-  "url": "https://www.shanghai.gov.cn/zhengce/detail?siteId=0001&businessId=f9cb53544505426d807055ca20bd69fc",
-  "source": "上海市政府",
-  "source_tier": "A",
-  "doc_type": "实施方案",
-  "publish_date": "2025-07-28",
-  "language": "zh",
-  "version": "v1",
-  "status": "original",
-  "content_hash": "ed19107ade0f3c63bbf176e777c48decb5940196d163fb68dd407a951fb693c2",
-  "fetched_at": "2026-11-12T04:05:26.505Z",
-  "text_length": 4079,
-  "html_length": 339891,
-  "metas": [
-    {
-      "name": "",
-      "content": "IE=edge,chrome=1"
-    },
-    {
-      "name": "renderer",
-      "content": "webkit"
-    },
-    {
-      "name": "viewport",
-      "content": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    }
+  "issuer": "上海市政府·政策搜索",
+  "doc_number": "沪府办规20256",
+  "level": "上海",
+  "type": "原文",
+  "subtype": "规划",
+  "theme": [
+    "具身智能",
+    "产业"
   ],
-  "note": ""
+  "business_line": [],
+  "publish_date": "2025-07-28",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 3,
+  "summary": "",
+  "source_url": "https://www.shanghai.gov.cn/zhengce/detail?siteId=0001&businessId=f9cb53544505426d807055ca20bd69fc",
+  "source_name": "上海市政府·政策搜索",
+  "source_tier": "L1",
+  "folder": "03_上海市/原文/2025-07-28_上海市政府_上海市具身智能产业发展实施方案",
+  "path": "03_上海市/原文/2025-07-28_上海市政府_上海市具身智能产业发展实施方案/content_v2.md",
+  "original_path": "03_上海市/原文/2025-07-28_上海市政府_上海市具身智能产业发展实施方案/original.html",
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "version": "v2",
+  "first_seen": "2025-07-28",
+  "imported_at": "2026-11-12",
+  "updated_at": "2026-11-16",
+  "source_item": {
+    "source_url": "https://www.shanghai.gov.cn/zhengce/detail?siteId=0001&businessId=f9cb53544505426d807055ca20bd69fc",
+    "source_name": "上海市政府·政策搜索",
+    "publish_date": "2025-07-28",
+    "doc_no": "沪府办规20256",
+    "policy_type": "规划",
+    "signal": "政策",
+    "source_tier": "L1",
+    "summary": ""
+  }
 }

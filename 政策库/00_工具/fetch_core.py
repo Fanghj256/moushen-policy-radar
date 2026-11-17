@@ -118,6 +118,20 @@ def extract_title(a):
     return clean_title(title)
 
 
+def level_from_area(area):
+    """按记录里的地区字段推断层级：区/县 -> 区级，上海市 -> 上海市，国家部委 -> 国家。"""
+    text = str(area or "")
+    if not text:
+        return ""
+    if any(key in text for key in ("区", "县")):
+        return "区级"
+    if "上海" in text:
+        return "上海市"
+    if any(key in text for key in ("国家", "部委", "全国")):
+        return "国家"
+    return ""
+
+
 def passes_filter(title, src):
     kws = src.get("filter_keywords") or []
     if not kws:
@@ -496,6 +510,10 @@ def fetch_json(src):
                          summary=summary, detail=detail)
         if doc_no:
             item["doc_no"] = doc_no
+        if src.get("level_field"):
+            hint = level_from_area(get_path(row, src.get("level_field", "")))
+            if hint:
+                item["level_hint"] = hint
         out.append(item)
         print(f"  [{i}/{len(rows)}] {title[:40]} | {date or '无日期'}")
     return out

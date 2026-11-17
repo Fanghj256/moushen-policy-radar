@@ -1,0 +1,792 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=1200">
+  <meta http-equiv="Expires" content="0"/>
+  <meta http-equiv="Pragma" content="no-cache"/>
+  <meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate"/>
+  <meta http-equiv="Cache" content="no-cache"/>
+  <title>国家科技管理信息系统公共服务平台</title>
+  <script src="../../ui/js/jquery.min.js"></script>
+  <script src="../../ui/js/jquery.cookie.js"></script>
+  <script src="../../ui/js/cy_tools.js?v=202402231606"></script>
+  <script src="../../ui/js/cy_userAction.js?v=202402231606"></script>
+  <script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js" async></script>
+  <script src="../../ui/js/wechat-share.js?v=202402231606"></script>
+  <link rel="stylesheet" href="../../ui/css/reset.css?v=2024051401">
+  <link rel="stylesheet" href="../../ui/css/cy_tools.css?v=2024051401">
+  <link rel="stylesheet" href="../../ui/css/public.css?v=2024051401">
+  <style>
+    body{
+      min-width: 1200px;
+    }
+    .login_user_info_row {
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .login_user_info_title {
+      display: inline-block;
+      width: 100px;
+      text-align: right;
+      vertical-align:top;
+    }
+
+    .login_user_info_label {
+      display: inline-block;
+      width: 140px;
+      text-align: left;
+      vertical-align:top;
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================= -->
+  <!-- ========================================= -->
+  <!-- =============    公共页头    ============= -->
+  <!-- ========================================= -->
+  <!-- ========================================= -->
+  <link rel="stylesheet" href="../../ui/css/layout_header.css?v=2024051401">
+  <!-- 页头工具栏 -->
+  <div class="layout_header_tools_bar">
+    <div class="layout_header_tools_bar_box">
+      <div class="today_week">
+        <span id="time_today" style="padding-left: 15px;"></span>
+        <span id="time_week" style="padding-left: 15px;"></span>
+      </div>
+      <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center; margin: 0;">
+	      <div class="header_tools_icon">
+	        <div class="header_tools_icon_box">
+	          <img src="../../ui/images/index/icon_wenhao.png">
+	          <div class="header_tools_icon_txt" onclick="window.open('../../help/index.html')">在线帮助</div>
+	        </div>
+	      </div>
+	      <div class="vx_icon_box">
+	        <img src="../../ui/images/index/icon_xiaochengxu.png">
+	        <div class="vx_code_img_box">
+	          <img src="../../ui/images/index/vx_code.png">
+	        </div>
+	      </div>
+	      <div class="header_tools_icon all_nav_btn">
+	        <div class="header_tools_icon_box">
+	          <img src="../../ui/images/index/icon_quanzhandaohang.png">
+	          <div class="header_tools_icon_txt">全站导航</div>
+	        </div>
+	      </div>
+              <!-- 登录状态 -->
+	      <div id="myLogin" style="display: none;margin: 0;" class="user_login_info_box">
+	        <div>
+	          <img src="../../ui/images/index/icon_user.png">
+	          <span id="username"></span>
+	        </div>
+	        <div class="user_login_info_box_big">
+	          <div class="user_login_box" style="white-space: nowrap">
+	            <div>
+	              <img src="../../ui/images/index/icon_user_login_info.png">
+	              <span style="padding-left: 10px; font-size: 18px; color: #0b73d5; font-weight: bold;" id="username2"></span>
+	            </div>
+	            <div class="user_login_info_item" style="margin-top: 5px;">
+	              <span>单位名称：</span>
+	              <span id="orgname"></span>
+	            </div>
+	            <div class="user_login_info_item">
+	              <span>用户角色：</span>
+	              <span id="userrole"></span>
+	            </div>
+	            <div class="user_login_info_item">
+	              <span>登录时间：</span>
+	              <span id="systemDate"></span>
+	            </div>
+	            <div class="user_login_info_item">
+	              <span>登录IP：</span>
+	              <span id="userip"></span>
+	            </div>
+	          </div>
+	          <div class="user_login_btns">
+	            <div onclick="location.href='../../zxfw?click=0421yhgl'">
+	              <img src="../../ui/images/index/icon_repass.png">
+	              <span>修改密码</span>
+	            </div>
+	            <div onclick="location.href='https://service2.most.gov.cn/page/logout.jsp'">
+	              <img src="../../ui/images/index/icon_loginout.png">
+	              <span>退出登录</span>
+	            </div>
+	          </div>
+	        </div>
+	      </div>
+	      
+	      <!-- 未登录状态 -->
+	      <div id="notLogin">
+	        <img src="../../ui/images/index/icon_user.png" title="用户">
+	        <span style="user-select: none; cursor: pointer;">
+	          <span onclick="topLogin()">登录</span>/<span onclick="register()">注册</span>
+	        </span>
+	      </div>
+	    </div>
+	 </div>
+  </div>
+  <script>
+    $(function () {
+      // 显示 全站导航
+      $('.all_nav_btn').click(function () {
+        $('body').css({ 'overflow-y': 'hidden' })
+        $('.popup_iframe_nav_box').show().stop(true).animate({ height: '100%' })
+      })
+
+      // 隐藏 全站导航
+      $('.all_nav_btn_show').click(function () {
+        $('body').css({ 'overflow-y': 'auto' })
+        $('.popup_iframe_nav_box').stop(true).animate({ height: 0 }, 500, function () {
+          $('.popup_iframe_nav_box').hide()
+        })
+      })
+      // 当前日期
+      $('#time_today').text(function () {
+        var d = new Date()
+        var yyyy = d.getFullYear()
+        var mm = (d.getMonth() + 1) < 10 ? '0' + (d.getMonth() + 1) : (d.getMonth() + 1)
+        var dd = d.getDate() < 10 ? '0' + d.getDate() : d.getDate()
+        return yyyy + '年' + mm + '月' + dd + '日'
+      })
+
+      // 当前星期
+      $('#time_week').text(function () {
+        var d = new Date()
+        var wk_txt = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六']
+        var wk = wk_txt[d.getDay()]
+        return wk
+      })
+      
+      // 滚动到页面上方
+      $('.s_top').click(function () {
+        window.scroll(0, 0)
+      })
+      
+      
+    })
+  </script>
+
+  <!-- 全站导航 -->
+  <div class="popup_iframe_nav_box">
+    <div class="popup_iframe_nav_tools_box">
+      <img src="../../ui/images/index/icon_logo.png">
+      <img src="../../ui/images/index/popup_close.png" class="all_nav_btn_show">
+    </div>
+    <div class="popup_iframe_nav_box_s">
+      <iframe id="web_all_nav_link" style="border: 0;"></iframe>
+      <script>
+        $(function () {
+          $('#web_all_nav_link').attr('src', '../../index/global_nav.html?v=' + (new Date().getTime()))
+        })
+      </script>
+    </div>
+  </div>
+
+  <!-- logo -->
+  <div class="layout_header_logo_bar">
+    <div class="layout_header_logo_bar_box">
+      <div>
+        <img src="../../ui/images/index/icon_logo_m.png">
+      </div>
+      <!-- 搜索区域 -->
+      <div class="layout_header_search_bar">
+        <div class="layout_header_search_bar_box">
+          <div style="width:190px;"><input tabindex="-1" id="searchKeyTop" placeholder="搜索" type="text"></div>
+          <div style="cursor: pointer;" id="searchBtn"><img src="../../ui/images/index/icon_search.png"> </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <div class="layout_header_nav_bar">
+    <div class="layout_header_nav_bar_box">
+      <div url="../../index/" code="100" target="_self" class="layout_header_nav_item ">
+        <div url="../../index/" code="100" target="_self" class="layout_header_nav_item_icon">
+          <img src="../../ui/images/index/icon_home.png">
+        </div>
+        	首页
+      </div>
+      <div url="../../kjjh_tztg_all/" code="200" target="_self" class="layout_header_nav_item 			layout_header_nav_item_chk">公开公示</div>
+      <div url="../../xmtj/" code="300" target="_self" class="layout_header_nav_item ">项目申报</div>
+      <div url="../../zxfw/" code="400" target="_self" class="layout_header_nav_item ">在线服务</div>
+       <div url="../../kjjr/" code="800" target="_self" class="layout_header_nav_item "">科技金融</div>
+      <div url="../../jdpg/" code="500" target="_self" class="layout_header_nav_item ">监督评估</div>
+      <div url="../../kjll/" code="600" target="_self" class="layout_header_nav_item ">伦理登记平台</div>
+    </div>
+  </div>
+  
+<script>
+  //登录信息
+  $.cookie.json = true;
+  var userInfo=$.cookie('logininfobox');
+  var ua = new userAction({ autoSend: false })
+  var login = "访客";
+  var userType = "访客";
+  var orgName = "访客";
+  var userName = "访客";
+  $(function () {
+    //浏览器兼容
+    var isCompatible = getBrowserInfo();
+    if(!isCompatible){
+   	  $('#jianrong').show()
+    }
+     
+    // 登录成功提示框
+    if (getUrlParam('login') == 'now') {
+      $('#loginOk').show()
+    }
+    //如果登录信息不为空显示登录状态
+    if(!(userInfo==null||userInfo==""||userInfo=="undefined")){
+        login = userInfo.login;
+        userType = userInfo.roles;
+        orgName = userInfo.orgname;
+        userName = userInfo.username;
+	$('#notLogin').hide();
+	$('#username').text(userInfo.username);
+	$('#username2').text(userInfo.username);
+	$('#orgname').text(userInfo.orgname);
+	$('#userip').text(userInfo.loginIp);
+	$('#systemDate').text(userInfo.loginTime);
+	$('#userrole').text(userInfo.roles);
+	$('#myLogin').show();
+    }
+    //每隔5秒更新登录信息
+    window.setInterval("getLogin()",5000);
+    // 导航栏按钮 点击事件
+    $('.layout_header_nav_bar_box div').click(function () {
+      // 记录日志
+      logs(null,$(this).attr('code'));
+      $('.layout_header_nav_bar_box div').removeClass('layout_header_nav_item_chk')
+      $(this).addClass('layout_header_nav_item_chk')
+      if ($(this).attr('target') == '_self') {
+        location.href = $(this).attr('url')
+      } else {
+        window.open($(this).attr('url'))
+      }
+    })
+   
+    // 搜索框 回车事件
+    $('#searchKeyTop').keypress(function (e) {
+      var keycode = (e.keyCode ? e.keyCode : e.which);
+      if (keycode == '13') {
+        searchTop()
+      }
+    })
+
+    // 搜索框 搜索按钮
+    $('#searchBtn').click(function () {
+      searchTop()
+    })
+  })
+  function searchTop(){
+    // 记录日志
+    logs(null,'10');
+    var searchKeyTop = $("#searchKeyTop").val();
+    var url = "https://service1.most.gov.cn/sousuonew/s.html?title="+encodeURI(searchKeyTop);
+    window.open(url,'国家科技管理信息系统公共服务平台');
+  }
+  function logs(f,t){
+	var id = "";
+	if (f == null || f == "" || f == "null"){
+		id = $(".layout_header_nav_item_chk").attr('code');
+	}else{
+		id = f;
+	}
+	
+	// 记录日志
+    var parames = {
+      loginName: login,
+      nickName: userName,
+      orgName: orgName,
+      menuId: id,
+      outPageTime: ua.getCurTime('YYYY-MM-DD HH:NN:SS'),
+      pageFrom: id,
+      pageTo: t
+    }
+    ua.send(parames)
+  }
+ 
+  // 打开通知内容
+  function openW(url){
+    window.open(url);
+  }
+  window.addEventListener('message', function (e) {
+    // 监听Iframe高度
+    if (e.data.height) {
+      $('.contentR').height(e.data.height)
+    }
+    // 监听Iframe调用登录弹框
+    if (e.data.powerPopup){
+      $('#powerPopup').show()
+    }
+    adjustFooter();
+  }, false)
+  //区域打印
+	function printRegion() {
+	  var body = $('body').html()
+	  $('.article-nav__tools').hide()
+	  $('.layout_header_tools_bar').remove()
+	  $('.layout_header_logo_bar').remove()
+	  $('.layout_header_nav_bar').remove()
+	  $('.layout_footer_bra').remove()
+	  $('#copyright').remove()
+	  $('.news_content_box').addClass('news_content_box2').removeClass('news_content_box')
+	  window.print();
+	  $('body').html(body);
+	  $('.article-nav__tools').show()
+	}
+// 获取用户信息 
+function getLogin(){
+    $.cookie.json = true;
+    var userInfo2=$.cookie('logininfobox');
+    // 如果首次获取的登录信息为空，并且再次获取的信息也为空，不做处理
+    if((userInfo == null || userInfo == undefined) && (userInfo2 == null || userInfo2 == undefined)){
+      return false;
+    }
+    //如果首次获取的登录信息为空，再次获取的信息不为空，重新加载页面
+    if((userInfo == null || userInfo == undefined) && (userInfo2 != null && userInfo2 != "null" && userInfo2 != undefined)){
+      location.reload();return false;
+    }
+    // 如果首次获取信息不为空
+    if(userInfo!=null && userInfo!="null" && userInfo != undefined){
+        //如果再次获取的信息为空，则重新加载页面
+        if(userInfo2==null || userInfo2=="null" || userInfo2==undefined){
+           location.reload();return false;
+        }
+        // 如果 再次获取的信息与首次的不一致，则重新加载页面
+        if (userInfo2.login != userInfo.login){
+	  location.reload();return false;
+       }
+    }
+}
+</script>
+<style>
+.top_menu_box div{
+	top: 0
+}
+.news_content_box {
+    width: 1200px;
+     /*margin: 0 auto;*/
+    background: #FFF;
+    padding: 20px 80px 40px;
+    border-top: #005fba 4px solid;
+    box-shadow: rgba(0,0,0,0.4) 0px 6px 10px;
+}
+
+.news_content_box2 {
+    width: 1040px;
+    /*margin: 0 auto;*/
+    background: #FFF;
+    /*padding: 20px 80px 40px;*/
+}
+
+.news_content_Big_box{
+    padding: 40px 0;
+    width: 1200px;
+    margin: 0 auto;
+}
+
+.article__title {
+    width: 85%;
+    text-align: center;
+    margin: 0 auto;
+    font-size: 22px;
+    line-height: 38px;
+    font-family: 微软雅黑;
+}
+
+.article__subTitle{
+    padding: 20px 0;
+    text-align: center;
+    border-top: #e2e2e2 1px solid;
+    margin-top: 20px;
+    color: #999;
+}
+
+.icon-tool{
+	user-select: none;
+}
+strong{
+    font-size: 13pt;
+    font-weight: bold;
+    font-family: 微软雅黑;
+}
+</style>
+<div id="dlORwh" style="display: none;">
+</div>
+<div id="xtwh" class="cy_popup_bg" style="display: none">
+	<div class="cy_popup_box"
+		style="width: 600px; height: 340px; margin-left: -231.5px; margin-top: -146.5px;">
+		<div class="cy_popup_content">
+			<div class="cy_popup_title_box">
+				<img class="cy_popup_title_icon"
+					src="../../ui/images/cy_tools/popup/popup_warning.png">系统维护提示
+				<div class="cy_popup_box_titleBox_closeIcon" code="xtwh">
+					<img src="../../ui/images/cy_tools/popup/cy_popup_close.png">
+				</div>
+			</div>
+			<div class="cy_popup_content_box">
+				<div id="xtwh_content" style="font-size: 18px; line-height: 36px; text-indent: 36px;">
+					
+				</div>
+			</div>
+			<div class="cy_popup_box_BtnsBox">
+				<popup-btn onclick="cy_pupup_close()" background="#5387eb"
+					color="#FFF" class="cy_popup_box_btn_item"
+					style="background: rgb(83, 135, 235); color: rgb(255, 255, 255);">确定</popup-btn>
+			</div>
+		</div>
+	</div>
+</div><script type="text/javascript">
+	//头部用户登录
+	function topLogin() {
+		var url = window.location.pathname;
+		moduleLogin('xmsb', url)
+	}
+	//左侧菜单点击登录
+	function leftMenuLogin(curType, leftMenuId) {
+		var url = window.location.pathname + "?click=" + leftMenuId;
+		moduleLogin(curType, url)
+	}
+	// 登录
+	function moduleLogin(curType, url) {
+		getWHXX();
+		setTimeout(function() {
+			if ($('#dlORwh #model').text() == "运维") {
+				$('#xtwh_content').text($('#dlORwh #content').text());
+				$('#xtwh').show();
+			} else if ($('#dlORwh #model').text() == "登录") {
+				var params = "?type=sb&curType=" + curType + "&url=" + url;
+				window.location.href = "https://service2.most.gov.cn/page/login.jsp" + params
+			} else {
+                                var params = "?type=sb&curType=" + curType + "&url=" + url;
+				window.location.href = "https://service2.most.gov.cn/page/login.jsp" + params
+                        }
+		}, 100)
+	}
+	//首页维护提示
+	function indexWHTS() {
+		getWHXX();
+		setTimeout(function() {
+			if ($('#dlORwh #isOpen').text() == "是") {
+				$('#xtwh_content').text($('#dlORwh #content').text());
+				$('#xtwh').show();
+			} else {
+				return false;
+			}
+		}, 100)
+	}
+	//获取维护信息
+	function getWHXX() {
+		var v = new Date();
+		$.ajax({
+			url : 'https://service.most.gov.cn/dlORwh/?v='+(new Date().getTime()),
+			success : function(data) {
+				$('#dlORwh').html(data)
+			}
+		});
+	}
+	//注册
+	function register() {
+                getWHXX();
+		setTimeout(function() {
+			if ($('#dlORwh #model').text() == "运维") {
+				$('#xtwh_content').text($('#dlORwh #content').text());
+				$('#xtwh').show();
+			} else if ($('#dlORwh #model').text() == "登录") {
+				window.open('https://service1.most.gov.cn')
+			}
+		}, 100)
+	}
+	function dxResetPassword(){
+		 getWHXX();
+		 setTimeout(function() {
+			if ($('#dlORwh #model').text() == "运维") {
+				$('#xtwh_content').text($('#dlORwh #content').text());
+				$('#xtwh').show();
+			} else if ($('#dlORwh #model').text() == "登录") {
+				window.open('https://service1.most.gov.cn/page/reg/reg_DXResetPassword_step1.jsp')
+			}
+		}, 100)
+	}
+</script>    <link rel="stylesheet" href="../../ui/css/lmmb_tztg.css">
+    <script type="text/javascript">
+        var textFontSize = 17;
+        var textLineHeight = 30;
+        $(function () {
+            $(".section1 p").css("font-size", "13pt");
+            $(".section1 font").css("font-size", "13pt");
+            $(".section1 div").css("font-size", "13pt");
+            $(".section1 td").css("font-size", "13pt");
+            $(".section1 p").css("font-family", "宋体");
+            $(".section1 span").css("font-family", "宋体");
+            $(".section1 font").css("font-family", "宋体");
+            $(".section1 div").css("font-family", "宋体");
+            $(".section1 td").css("font-family", "宋体");
+            $(".section1 p").css("line-height", "26px");
+            $(".section1 span").css("line-height", "30px");
+            $(".section1 font").css("line-height", "30px");
+            $(".section1 div").css("line-height", "30px");
+            $(".section1 div").css("text-indent", "2em");
+            $(".section1 div").css("word-break", "break-all");
+            $(".section1 div").css("text-align", "justify");
+            $(".section1 table").attr("align", "center");
+            $(".section1 table").attr("border", "1px");
+            $(".section1 table").css("width", "80%");
+            $(".section1 table").css("margin", "auto");
+            $(".section1 td div").css("text-indent", "0em");
+            $(".section1 td div").css("text-align", "center");
+            $(".section1 td").css("text-align", "center");
+            $("span").click(function(){
+    		    var thisEle = $(".section1").css("font-size");
+    		    var unit = thisEle.slice(-2);
+    		    if($(this).hasClass('bigger')){
+    		        $(".section1").children().css("font-size","inherit");
+    		        $(".section1").children().children().css("font-size","inherit");
+    		        $(".section1").children().children().children().css("font-size","inherit");
+    		        if(textFontSize <=30){
+    			    textFontSize += 2;
+    			    textLineHeight += 4;
+    		        }
+
+    		    }else if($(this).hasClass('smaller')){
+    			$(".section1").children().css("font-size","inherit");
+    			$(".section1").children().children().css("font-size","inherit");
+    			$(".section1").children().children().children().css("font-size","inherit");
+    			if(textFontSize >=10){
+    			textFontSize -=2;
+    			textLineHeight -=4;
+    			}
+
+    		    }else if($(this).hasClass('reset')){
+    			location.reload();
+    		    }
+    		    $(".section1").css("font-size",textFontSize + unit);
+    		    $(".section1").css("line-height",textLineHeight + 'px');
+    		    $(".section1 p").css("line-height",textLineHeight + 'px');
+    		    $(".section1 span").css("line-height",textLineHeight + 'px');
+    		    $(".section1 font").css("line-height",textLineHeight + 'px');
+    		    $(".section1 div").css("line-height",textLineHeight + 'px');
+    	        })
+                adjustFooter();
+                $(".article-header__right h1:contains(关于发布国家自然科学基金委员会医学科学部2023年度专项项目指南)").css('width','90%')
+        });
+
+        var _hmt = _hmt || [];
+        $(function () {
+            var hm = document.createElement("script");
+            hm.src = "https://service1.most.gov.cn/vc/viewcounts/count.action?site=65DE653CD3AA400083E5C5B213B66486&url="
+                + encodeURI(location.href);
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        });
+    </script>
+<div class="news_content_Big_box">
+<div class="news_content_box">
+<div class="article-nav">
+    <!-- 内容 -->
+    <div class="article-nav__tools" style="text-align: right; margin-bottom: 20px;">
+        <span class="icon-tool icon-zoom-larger zoom-larger-btn bigger" style="cursor: pointer;">[放大]</span>
+        <span class="icon-tool icon-zoom-reset zoom-larger-btn reset" style="cursor: pointer;">[还原]</span>
+        <span class="icon-tool icon-zoom-smaller zoom-smaller-btn smaller" style="cursor: pointer;">[缩小]</span>
+        <span class="icon-tool icon-print print-btn" onclick="printRegion();" style="cursor: pointer;">[打印]</span>
+    </div>
+</div>
+<!-- 标题 -->
+<div class="article-header">
+    <div class="article-header__right">
+        <h1 class="article__title">国家重点研发计划颠覆性技术创新重点专项2026年度项目申报指引</h1>
+        <p class="article__subTitle" style="padding: 20px 0; text-align: center;">
+            发布时间：<span>2026年10月30日</span> 来源：<span>京津冀国家技术创新中心</span>
+        </p>
+    </div>
+</div>
+<!-- 内容 -->
+<div class="article-body section1" style='layout-grid: 15.6pt; line-height: 30px; font-size: 13pt; '>
+    <div>国家重点研发计划颠覆性技术创新重点专项（简称&ldquo;专项&rdquo;）由京津冀国家技术创新中心（简称&ldquo;中心&rdquo;）作为承接专项具体管理的机构，发挥国家科技创新&ldquo;特种兵&rdquo;作用，体系化培育颠覆性&ldquo;新物种&rdquo;&ldquo;新路线&rdquo;&ldquo;新业态&rdquo;，抢占科技战略制高点，掌握全球科技竞争战略主动。根据本专项相关部署，现发布2026年度项目申报指引。</div>
+<div><strong>一、总体目标</strong></div>
+<div>坚持面向经济主战场、面向国家重大需求、面向人民生命健康找方向、找问题，面向世界科技前沿找方法、找答案，构建自由式探索与有组织创新深度融合创新范式，开放式选拔、体系化培育战略价值突出、技术突破显著的颠覆性技术，对主流技术进行跨越式革新，对&ldquo;无人区&rdquo;进行开创性探索，抢先机、开赛道、占高地，催生新产业、新模式、新动能。</div>
+<div><strong>二、项目要求与布局</strong></div>
+<div>专项定位于探索型、培育型专项，不设项目或课题指南。</div>
+<div><strong>（一）基本要求</strong></div>
+<div><strong>1.场景强。</strong>应用领域为引领未来的前瞻场景或经济社会的战略场景，是场景技术体系&ldquo;牵一发而动全身&rdquo;的&ldquo;核爆点&rdquo;，有力支撑前瞻场景开创性实现或战略场景跨越式变革。</div>
+<div><strong>2.需求刚。</strong>拟服务的需求具有较大现实或潜在规模，且已有技术不能很好满足场景当前或未来发展的某些重要要求，甚至基本处于空白，即存在重要需求痛点。</div>
+<div><strong>3.路线深。</strong>属于理论突破的重要前沿技术或者深度集成的交叉技术，解决需求痛点潜力极大，瓦解已有技术核心功能的非对称优势极强，反颠覆门槛极高。</div>
+<div><strong>4.功能独。</strong>技术功能相对完整且基本可自主发挥作用，不需要依附其他关键技术就能独立工作，或不需要进行复杂工程再造或对系统进行改造就能独立运行和使用。</div>
+<div><strong>（二）项目布局</strong></div>
+<div><strong>1.重点领域。</strong>专项围绕集成电路与微纳系统、人工智能与信息系统、科学仪器与新型实验系统、生命健康、能源资源与环境、先进制造与运载系统等重要领域广泛布局，并聚焦若干战略性、前瞻性关键细分赛道进行链条式、场景式集中布局，打造点线面体技术体系。相关细分赛道项目申报指引另行发布。</div>
+<div><strong>2.梯度布局。</strong>专项采取&ldquo;探索&rdquo;&ldquo;前沿&rdquo;&ldquo;工程&rdquo;&ldquo;产业&rdquo;梯度布局、持续提升。</div>
+<div><strong>（1）</strong><strong>&ldquo;探索</strong><strong>&rdquo;</strong><strong>技术。</strong>战略性极大、开创性极强，基础研究和技术原理探索取得重要进展的极早期项目，重点验证技术有效性、可行性，提出需解决的关键科学技术难题及总体研究方案。</div>
+<div><strong>（2）</strong><strong>&ldquo;</strong><strong>前沿</strong><strong>&rdquo;</strong><strong>技术。</strong>战略性极大、开创性很强，基础研究基本完成，但技术实现方式或实现条件尚需优化的早期项目，重点通过小试和在实验室稳定重现，形成技术路线及技术生死点（决定技术成败的决定性难题）攻关方案。</div>
+<div><strong>（3）&ldquo;工程&rdquo;技术。</strong>战略性很大、原创性极强，技术路线基本确定，技术在实验室可稳定重现，但尚有技术生死点需要进一步攻关的中期项目，重点通过中试和优化实现条件，有效突破技术生死点及关键技术难点，提升核心技术功能。</div>
+<div><strong>（4）&ldquo;产业&rdquo;技术。</strong>战略性很大、原创性很强，技术已初步完成中试放大，且关键技术难点基本攻克的近期项目，重点通过结合真实应用场景进行技术验证、优化，基本达到可大规模生产及大范围应用要求。</div>
+<div>探索、前沿项目每期一般不超过1年，工程、产业项目每期一般不超过2年。</div>
+<div><strong>三、申报资格要求</strong></div>
+<div><strong>1.申报单位条件。</strong>项目牵头申报单位、参与单位应为中国大陆境内注册的科研院所、高等学校和企业等（以下简称内地单位），或由内地与香港、内地与澳门科技合作委员会协商确定的港澳科研单位，应具有独立法人资格；有较强的科研能力和条件，运行管理规范；诚信状况良好，无在惩戒执行期内的科研严重失信行为记录和相关社会领域信用&ldquo;黑名单&rdquo;记录。工程、产业项目牵头申报单位一般为企业。</div>
+<div><strong>2.项目负责人条件。</strong>项目负责人无学历、职称、年龄限制，但应具有与项目任务要求相匹配的能力与精力。项目负责人应为该项目主体研究思路的提出者和实际主持研究的科技人员。受聘于内地单位的外籍科学家及港澳台地区科学家可作为项目负责人。港澳地区申报人员应爱国爱港、爱国爱澳。</div>
+<div><strong>3.限项要求。</strong>项目及课题负责人在其他国家科技计划达到限项数量后仍可承担本专项项目，但同时承担本专项项目一般不超过一项。</div>
+<div><strong>四、申报与管理流程</strong></div>
+<div>中心组建全球创新网络，采取开放发现、常态选拔、及时立项、动态优化、滚动支持等机制实施专项。</div>
+<div><strong>1.申报渠道。</strong>中心与上海颠覆性技术创新中心、广州颠覆性技术创新中心等网络核心，常年多触角、多渠道发现项目，包括但不限于以下方式。</div>
+<div><strong>（1）主动发掘。</strong>从文献分析、国家自然科学基金委员会基金项目等国家和地方科技计划基础研究成果、重大科技进展榜单、学术会议、成果报道信息等途径主动寻找有颠覆性潜力项目。</div>
+<div><strong>（2）公开征集。</strong>通过发布申报指引等方式常态化广泛公开征集项目建议。</div>
+<div><strong>（3）大赛选拔。</strong>通过全国颠覆性技术创新大赛和其他高水平大赛选拔高价值项目。</div>
+<div><strong>（4）节点推荐。</strong>创新型城市颠覆性技术创新中心、全国重点实验室、国家技术创新中心、顶尖科学家、知名风险投资基金及其他优秀项目组织单位等网络节点推荐高水平成果。</div>
+<div><strong>（5）部门推荐。</strong>国务院有关部门科技主管司局，各省、自治区、直辖市、计划单列市及新疆生产建设兵团科技厅（委、局）等科技管理部门推荐优质项目。</div>
+<div><strong>2.征集建议。</strong>中心常年接受各渠道提交项目建议，项目建议单位通过中心网站公开征集窗口（https://project.dipa.cn）或项目征集专属邮箱（dipa@jingjinji.cn）提交单位基本信息、项目基本信息，中心进行初筛，对初筛排名较前的项目进行迭代优化式论证，项目团队根据论证进度提交相关材料，中心与项目团队共同对颠覆性潜力大的项目形成项目建议书，经综合评议后形成候选项目，建立候选项目库。</div>
+<div><strong>3.项目辅导。</strong>中心及网络核心对入库项目进行深度辅导，与项目团队商议实施方案，并与地方、大学及科研机构、创业投资基金及企业、社会等对接，引入资金、学术、市场、人才等资源，条件具备时作为专项培育项目随时启动实施。</div>
+<div><strong>4.项目立项。</strong>中心结合国家战略部署、经济社会发展需求、对未来引领作用等因素，从入库项目中进一步遴选专项拟立项项目，组织项目单位通过国家科技管理信息系统公共服务平台（简称&ldquo;国科管系统&rdquo;）提交正式项目申报材料，经查重等审查后确定正式立项项目。一般每季度立项一批项目，重大项目随时立项。中心下达立项通知，组织立项项目承担单位通过国科管系统填报任务书，并在签署后按照节点拨付项目经费。</div>
+<div><strong>5.过程管理。</strong>项目实行节点检查、动态优化&ldquo;里程碑&rdquo;式管理。中心及网络核心安排技术经理深度参与项目执行，全面了解项目研究进展情况，协调解决实施中问题，对接项目发展所需资源。在每一节点进行检查，并研讨和持续优化实施方案，对无法继续推进或战略价值降低项目及时终止。</div>
+<div><strong>6.项目验收。</strong>项目执行期满后或提前完成任务时，中心根据确定的目标和任务，采用直接验证、同行评议、第三方评估和测试、用户评价等方式进行验收，形成综合绩效评价意见。</div>
+<div><strong>7.成果转化。</strong>以京津冀区域为重点，探索推动北京（京津冀）、上海（长三角）、粤港澳大湾区国际科技创新中心等跨区域协作，加强专项成果转化，推动科技创新和产业创新深度融合，因地制宜发展新质生产力。</div>
+<div><strong>8.免责机制。</strong>建立以鼓励创新、宽容失败、最大限度管控风险为主导的免责机制。在推进颠覆性技术创新工作过程中，在没有违反法律法规和国家政策等禁止性规定、没有谋取私利、勤勉尽责的前提下，如项目终止，相关责任主体可予以免责。</div>
+<div><strong>五、联系方式</strong></div>
+<div>1.京津冀国家技术创新中心</div>
+<div>地 址：北京市海淀区东升科技园北街6号院9号楼</div>
+<div>联系人：刘希言、李锋铭</div>
+<div>邮 箱：dipa@jingjinji.cn</div>
+<div>电 话：010-60976516/60976526</div>
+<div>2.上海颠覆性技术创新中心</div>
+<div>地 址：上海市闵行区田林路888号上海科技绿洲6期42号楼4楼</div>
+<div>联系人：程艺艺、金安</div>
+<div>邮 箱：dipa.sh@jingjinji.cn</div>
+<div>电 话：021-52270905（分机号：815）</div>
+<div>3.广州颠覆性技术创新中心</div>
+<div>地 址：广州市黄埔区中新知识城粤港澳大湾区纳米创新产业集聚区纳米谷一期2号楼3楼</div>
+<div>联系人：成钦淑、刘玉峰</div>
+<div>邮 箱：dipa.gz@jingjinji.cn</div>
+<div>电 话：020-82160888</div>
+<div>4.监督办公室</div>
+<div>地 址：北京市海淀区东升科技园北街6号院9号楼</div>
+<div>联系人：戴军</div>
+<div>邮 箱：dipa.so@jingjinji.cn</div>
+<div>电 话：010-60976575</div>
+<p style="text-align: right;">京津冀国家技术创新中心</p>
+<p style="text-align: right;">2026年10月29日</p>
+<p style="text-align: right;"></p>
+<div>附件：<a href="/u/cms/static/202610/项目建议_20261030135121.docx">项目建议</a></div>
+
+</div>
+</div>
+</div>
+<style>
+    .browserItems {
+      text-align: center;
+    }
+
+    .browserItem {
+      display: inline-block;
+      width: 30%;
+      user-select: none;
+      cursor: pointer;
+    }
+    .cy_popup_title_box{
+      background: url(../../ui/images/cy_tools/popup/popup_title_bg.png);
+    }
+  </style>
+  <div id="jianrong" class="cy_popup_bg" style="display: none;">
+    <div class="cy_popup_box" style="width: 600px; height: 360px; margin-left: -300px; margin-top: -170px;">
+      <div class="cy_popup_content">
+        <div class="cy_popup_title_box">
+          <img class="cy_popup_title_icon" src="../../ui/images/cy_tools/popup/popup_warning.png">浏览器兼容
+          <div class="cy_popup_box_titleBox_closeIcon" code="jianrong">
+          <img src="../../ui/images/cy_tools/popup/cy_popup_close.png">
+          </div>
+        </div>
+        <div class="cy_popup_content_box">
+	      <div class="browserItems">
+	        <div class="browserItem" onclick="">
+	          <div><img src="../../ui/images/browser/360.png"></div>
+	          <div>
+	            <p>360</p>
+	            <p>9.0及以上版本</p>
+	          </div>
+	        </div>
+	        <div class="browserItem" onclick="">
+	          <div><img src="../../ui/images/browser/chrome.png"></div>
+	          <div>
+	            <p>Chrome</p>
+	            <p>52.0及以上版本</p>
+	          </div>
+	        </div>
+	        <div class="browserItem" onclick="">
+	          <div><img src="../../ui/images/browser/ie.png"></div>
+	          <div>
+	            <p>IE</p>
+	            <p>10.0及以上版本</p>
+	          </div>
+	        </div>
+	      </div>
+          <div style="text-align: center; margin-top: 15px;"><span id="lbBrowser"></span><span style="color: red;">建议使用以上浏览器的最新版本</span></div>
+        </div>
+        <div class="cy_popup_box_BtnsBox">
+          <div onclick="cy_pupup_close()" background="#5387eb" color="#FFF" class="cy_popup_box_btn_item" style="background: rgb(83, 135, 235); color: rgb(255, 255, 255);">确定</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ========================================= -->
+  <!-- ========================================= -->
+  <!-- =============    公共页脚    ============= -->
+  <!-- ========================================= -->
+  <!-- ========================================= -->
+  <style>
+    @import url(../../ui/css/layout_footer.css);
+  </style>
+  <div class="layout_footer_bra">
+    <div class="footer_left_img"></div>
+    <div class="footer_right_img"></div>
+    <div class="layout_footer_bra_box">
+      <div class="layout_footer_box">
+        <div class="layout_footer_item" style="margin-right: 12px;">
+          <div style="width: 90px; text-align: center;"><img src="../../ui/images/index/icon_footer_phone.png"></div>
+          <div style="font-size: 12px; color: #FFF; line-height: 22px;">
+            为使您的咨询问题及时得到答复，请您务必<br>拨打以下技术支持电话，请勿拨打其它电话：<br>010-58882999（中继线）
+          </div>
+        </div>
+        <div class="layout_footer_item" style="margin-right: 12px;">
+          <div style="width: 90px; text-align: center;"><img src="../../ui/images/index/icon_footer_mail.png"></div>
+          <div style="font-size: 12px; color: #FFF; line-height: 22px;">
+            如电话繁忙请通过以下邮箱进行咨询：<br><a href="mailto:program@istic.ac.cn" style="color: #FFF;">program@istic.ac.cn</a>
+          </div>
+        </div>
+        <div class="layout_footer_item">
+          <div style="width: 90px; text-align: center;"><img src="../../ui/images/index/icon_footer_fax.png"></div>
+          <div style="font-size: 12px; color: #FFF; line-height: 22px;">
+            传真请发送至：010-58882370
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="../../ui/images/index/vx_code.png">
+      </div>
+    </div>
+  </div>
+
+  <div id="copyright" style="display: flex; justify-content: center; padding: 20px 0;">
+    <div style="margin-right: 50px;">中华人民共和国科学技术部 &copy; 2015
+        <div onclick="window.open('https://beian.miit.gov.cn','_blank');" style=" display: inline-block; cursor: pointer; margin-left: 50px;">
+           京ICP备05022684号
+        </div>
+    </div>
+    <div id="look" style="cursor: pointer; user-select: none;">查看浏览器兼容版本</div>
+  </div>
+</body>
+  <script>
+  $('#look').click(function(){
+	  $('#jianrong').show()
+  })
+  $(function(){
+      var vw = window.screen.width;
+      var cw = document.body.clientWidth;
+      if(cw <=1520 || vw<=1520 ){
+        $('.footer_left_img, .footer_right_img').hide();
+      }
+  })
+  </script>
+</html>

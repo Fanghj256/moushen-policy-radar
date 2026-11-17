@@ -1,0 +1,43 @@
+{
+  "doc_id": "RES-2026-2826e514",
+  "title": "AI进化速递 | OpenAI转向通用AI模型直接控制机器人",
+  "issuer": "第一财经·科技",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体",
+    "场景"
+  ],
+  "publish_date": "2026-11-14",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "①OpenAI转向通用AI模型直接控制机器人，不再单独开发专用模型的信源； ②DeepSeek发布全家桶应用API； ③Marvell将展示AI基础设施互联及内存技术，聚焦跨机架扩展。",
+  "source_url": "https://www.yicai.com/news/103440842.html",
+  "source_name": "第一财经·科技",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-14_第一财经·科技_AI进化速递_OpenAI转向通用AI模型直接控制机器人",
+  "path": "05_研究支持/行业/2026-11-14_第一财经·科技_AI进化速递_OpenAI转向通用AI模型直接控制机器人/content.md",
+  "original_path": "05_研究支持/行业/2026-11-14_第一财经·科技_AI进化速递_OpenAI转向通用AI模型直接控制机器人/original.html",
+  "hash": "2826e514f963fa2533baf8c2fb6fd1bce2e0305c04c42f36a15ba24f6e76e930",
+  "version": "v1",
+  "first_seen": "2026-11-16",
+  "imported_at": "2026-11-16",
+  "updated_at": "2026-11-16",
+  "source_item": {
+    "source_url": "https://www.yicai.com/news/103440842.html",
+    "source_name": "第一财经·科技",
+    "publish_date": "2026-11-14",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "①OpenAI转向通用AI模型直接控制机器人，不再单独开发专用模型的信源； ②DeepSeek发布全家桶应用API； ③Marvell将展示AI基础设施互联及内存技术，聚焦跨机架扩展。"
+  }
+}

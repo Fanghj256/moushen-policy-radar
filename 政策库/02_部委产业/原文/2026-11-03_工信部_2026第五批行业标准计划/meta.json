@@ -1,15 +1,43 @@
 {
+  "doc_id": "MIN-2026-e93f1336",
   "title": "工业和信息化部办公厅关于印发2026年第五批行业标准制修订项目计划的通知",
-  "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e076dfcb9854ee2be816c49b053184e.html",
-  "source": "工信部",
-  "source_tier": "A",
-  "doc_type": "通知",
+  "issuer": "工信部·政策文件通知",
+  "doc_number": "工信厅科函〔2026〕520号",
+  "level": "部委",
+  "type": "原文",
+  "subtype": "标准",
+  "theme": [
+    "标准",
+    "网信"
+  ],
+  "business_line": [
+    "场景"
+  ],
   "publish_date": "2026-11-03",
-  "language": "zh",
-  "version": "v1",
-  "status": "original",
-  "content_hash": "e93f133696a11392774afc5142c94d02e94bf43b2844576b09d3fb49950307a3",
-  "fetched_at": "2026-11-12T06:11:00.107Z",
-  "text_length": 308,
-  "html_length": 67389
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 4,
+  "summary": "工信厅科函〔2026〕520号 各有关单位： 按照工作部署，我部编制完成2026年第五批行业标准制修订项目计划，现印发给你们。 请标准起草单位做好标准制定与技术创新、试验验证、知识产权处置、产业化推进、应用推广的统筹协调。请有关行业协会（联合会）、标准化技术组织、标准化专业机构等单位做好标准组织起草、征求意见和技术审查等工作，把好技术审查关。请部相关司局做好行业标准制修订过程管理工作，确保标准的质量和水平。计划执行过程中，如须对标准项目…",
+  "source_url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e076dfcb9854ee2be816c49b053184e.html",
+  "source_name": "工信部·政策文件通知",
+  "source_tier": "L1",
+  "folder": "02_部委产业/原文/2026-11-03_工信部_2026第五批行业标准计划",
+  "path": "02_部委产业/原文/2026-11-03_工信部_2026第五批行业标准计划/content_v4.md",
+  "original_path": "02_部委产业/原文/2026-11-03_工信部_2026第五批行业标准计划/original_v4.html",
+  "hash": "2e040e2f1473e14a69b873ab6a05399318078e0898a2a731102537b4761faa3b",
+  "version": "v4",
+  "first_seen": "2026-11-03",
+  "imported_at": "2026-11-12",
+  "updated_at": "2026-11-17",
+  "source_item": {
+    "source_url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_0e076dfcb9854ee2be816c49b053184e.html",
+    "source_name": "工信部·政策文件通知",
+    "publish_date": "2026-11-03",
+    "doc_no": "",
+    "policy_type": "标准",
+    "signal": "政策",
+    "source_tier": "L1",
+    "summary": "工信厅科函〔2026〕520号 各有关单位： 按照工作部署，我部编制完成2026年第五批行业标准制修订项目计划，现印发给你们。 请标准起草单位做好标准制定与技术创新、试验验证、知识产权处置、产业化推进、应用推广的统筹协调。请有关行业协会（联合会）、标准化技术组织、标准化专业机构等单位做好标准组织起草、征求意见和技术审查等工作，把好技术审查关。请部相关司局做好行业标准制修订过程管理工作，确保标准的质量和水平。计划执行过程中，如须对标准项目进行调整，请按有关规定办理。 特此通知。 工业和信息化部办公厅 2026年10月28日 （联系电话：010‒68205241）"
+  }
 }

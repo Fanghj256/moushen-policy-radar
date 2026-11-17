@@ -210,6 +210,8 @@ def fetch_items(src, limit=None):
     if limit:
         source["max_items"] = int(limit)
     adapter = source.get("adapter")
+    if adapter == "manual":
+        return list(source.get("_manual_items") or [])
     if adapter == "html":
         return fetch_core.fetch_html(source)
     if adapter == "json":
@@ -298,9 +300,14 @@ def build_doc(item, src, existing=None):
     if len(summary) > 220:
         summary = summary[:220].rstrip() + "…"
     publish_date = str(item.get("publish_date") or today())
-    level = map_level(src)
+    hint = str(item.get("level_hint") or "")
+    level_map = {"区级": "区级园区", "上海市": "上海", "国家": "国家"}
+    level = level_map.get(hint) or map_level(src)
     doc_type = map_type(src, item)
-    issuer = str(item.get("source_name") or src.get("name") or "")
+    department = str(item.get("department") or "").strip()
+    if department in ("历史数据", "其他", "未知", "?"):
+        department = ""
+    issuer = department or str(item.get("source_name") or src.get("name") or "")
     doc_no = str(item.get("doc_no") or extract_doc_no(f"{title}\n{content[:4000]}"))
     theme = pick_rules(f"{title} {content[:8000]}", THEME_RULES) or ["综合"]
     business = pick_rules(f"{title} {content[:8000]}", BUSINESS_RULES)
@@ -421,14 +428,37 @@ def run_source(src, args, schedule) -> dict:
     interval = interval_hours(src, schedule)
     log(f"[source] {name} · interval={interval:g}h · adapter={src.get('adapter')}")
     items = fetch_items(src, args.limit)
-    keywords = src.get("filter_keywords") or src.get("keywords") or []
-    if keywords:
-        items = [item for item in items if any(keyword in str(item.get("title") or "") for keyword in keywords)]
+    keywords = src.get("run_keywords") or src.get("filter_keywords") or src.get("keywords") or []
+    body_keywords = src.get("body_keywords") or []
+    if keywords or body_keywords:
+        def _title_text(item):
+            return str(item.get("title") or "")
+
+        def _body_text(item):
+            return "\n".join((
+                str(item.get("summary") or ""),
+                str(item.get("content") or "")[:3000],
+            ))
+
+        def _keep(item):
+            if keywords and any(keyword in _title_text(item) for keyword in keywords):
+                return True
+            return bool(body_keywords) and any(keyword in _body_text(item) for keyword in body_keywords)
+
+        items = [item for item in items if _keep(item)]
     log(f"  fetched {len(items)} items")
     index = load_json(INDEX_PATH, {"documents": []})
     documents = index.get("documents", []) or []
     by_url = {doc.get("source_url"): doc for doc in documents if doc.get("source_url")}
     by_hash = {doc.get("hash"): doc for doc in documents if doc.get("hash")}
+
+    def _norm_title(value):
+        return re.sub(r"[\s\u3000“”‘’\"'《》()（）·—\-]+", "", str(value or ""))
+
+    by_title = {}
+    for doc in documents:
+        key = (_norm_title(doc.get("title")), str(doc.get("publish_date") or "")[:10])
+        by_title.setdefault(key, doc)
     changes = []
     new_count = updated_count = skipped = 0
 
@@ -453,7 +483,8 @@ def run_source(src, args, schedule) -> dict:
             changes.append((doc["doc_id"], "updated", doc["summary"], existing.get("hash", ""), doc["hash"]))
             updated_count += 1
         else:
-            if doc["hash"] in by_hash:
+            title_key = (_norm_title(doc["title"]), str(doc["publish_date"])[:10])
+            if doc["hash"] in by_hash or title_key in by_title:
                 skipped += 1
                 continue
             write_doc(doc, 1)
