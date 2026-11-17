@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { validateQualData as validateQualRegistry } from '../scripts/qualification-schema.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dataPath = join(here, '..', 'data', 'notes.json');
@@ -74,6 +75,45 @@ function libraryRow(doc, annotation = {}) {
     summary: annotation.summary || doc.summary,
     path: doc.path,
   };
+}
+
+// ---- qualification registry ----
+const qualPath = join(here, '..', 'data', 'qualifications.json');
+const qualBackupPath = join(here, '..', 'data', 'qualifications.bak.json');
+const qualChangelogPath = join(here, '..', 'data', 'qualifications.changelog.jsonl');
+const QUAL_SCHEMA = 'qualification-registry/v1';
+const QUAL_LEVELS = ['区级', '市级', '国家级'];
+const QUAL_KINDS = ['认定', '入库', '资金', '待核'];
+const QUAL_STATUSES = ['已完成', '复核中', '申报中', '筹备', '未启动', '待核实', '已失效'];
+const QUAL_TAGS = ['年限', '人员', '费用', '知识产权', '收入', '规模', '材料', '程序', '其他'];
+const QUAL_BANNED = ['缺', '差距', '不足', '不够', '建议', '应补', '待补', '短板', '未达标', '需补', '补足', '争取', '尽快', '下一步'];
+const RE_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const RE_ID = /^Q-[A-Z0-9-]{2,24}$/;
+const RE_SOURCE_ID = /^s[0-9]{1,2}$/;
+
+async function loadQual() {
+  try {
+    const parsed = JSON.parse(await readFile(qualPath, 'utf8'));
+    if (parsed?.schema !== QUAL_SCHEMA || !Array.isArray(parsed.items)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+// 与 scripts/check-qualifications.mjs 共用同一套规则，避免 dry_run 漏过非法数据
+function validateQualData(data) {
+  return validateQualRegistry(data);
+}
+
+async function appendQualChangelog(entry) {
+  try {
+    await mkdir(dirname(qualChangelogPath), { recursive: true });
+    const { appendFile } = await import('node:fs/promises');
+    await appendFile(qualChangelogPath, `${JSON.stringify(entry)}\n`, 'utf8');
+  } catch {
+    // audit is best-effort; do not fail a successful write
+  }
 }
 
 export default {
@@ -266,6 +306,146 @@ export default {
             };
           } catch (error) {
             return { content: `Failed to read ${doc.path}: ${error?.message || error}` };
+          }
+        },
+      });
+
+      editor.add({
+        name: 'qualification_list',
+        description: 'List qualifications in the registry (held and target). Returns compact rows: id, name, bucket, level, status, earliest window, condition/source counts.',
+        input: {
+          type: 'object',
+          properties: {
+            bucket: { type: 'string', enum: ['held', 'target', 'all'], description: 'Default all.' },
+            level: { type: 'string', enum: QUAL_LEVELS, description: 'Optional level filter.' },
+            status: { type: 'string', enum: QUAL_STATUSES, description: 'Optional status filter.' },
+            query: { type: 'string', description: 'Match name, id, doc number, condition text or source label.' },
+            limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Default 50.' },
+          },
+          additionalProperties: false,
+        },
+        execute: async (input) => {
+          const data = await loadQual();
+          if (!data) return { content: '资质数据缺失或 schema 不符。' };
+          const query = String(input?.query || '').trim().toLowerCase();
+          let items = data.items.slice();
+          if (input?.bucket && input.bucket !== 'all') items = items.filter((i) => i.bucket === input.bucket);
+          if (input?.level) items = items.filter((i) => i.level === input.level);
+          if (input?.status) items = items.filter((i) => i.status === input.status);
+          if (query) {
+            items = items.filter((i) => [
+              i.id, i.name, i.short_name,
+              ...(i.conditions || []).map((c) => c.text),
+              ...(i.sources || []).map((s) => `${s.label} ${s.doc_number || ''}`),
+            ].join(' ').toLowerCase().includes(query));
+          }
+          const limit = Math.min(Math.max(Number(input?.limit) || 50, 1), 200);
+          const rows = items.slice(0, limit).map((i) => ({
+            id: i.id,
+            name: i.name,
+            bucket: i.bucket,
+            level: i.level,
+            status: i.status,
+            earliest: i.earliest?.text || '—',
+            conditions: (i.conditions || []).length,
+            sources: (i.sources || []).length,
+            updated_at: i.updated_at,
+          }));
+          return {
+            content: JSON.stringify({
+              total: items.length,
+              returned: rows.length,
+              revision: data.revision,
+              updated_at: data.updated_at,
+              items: rows,
+            }, null, 2),
+          };
+        },
+      });
+
+      editor.add({
+        name: 'qualification_read',
+        description: 'Read one qualification by id or name (exact then partial). Returns the full record plus revision.',
+        input: {
+          type: 'object',
+          properties: {
+            id: { type: 'string', description: 'Qualification id, for example Q-HITECH.' },
+            name: { type: 'string', description: 'Qualification name, exact or partial.' },
+          },
+          additionalProperties: false,
+        },
+        execute: async (input) => {
+          const data = await loadQual();
+          if (!data) return { content: '资质数据缺失或 schema 不符。' };
+          const id = String(input?.id || '').trim();
+          const name = String(input?.name || '').trim();
+          const item = (id && data.items.find((i) => i.id === id))
+            || (name && (data.items.find((i) => i.name === name) || data.items.find((i) => i.name.includes(name))));
+          if (!item) return { content: '没有匹配的资质。先调用 qualification_list。' };
+          return { content: JSON.stringify({ ...item, revision: data.revision }, null, 2) };
+        },
+      });
+
+      editor.add({
+        name: 'qualification_write',
+        description: 'Create or update a qualification. Validates conditions/sources/paths/banned words, supports expected_revision optimistic concurrency and dry_run. Writes a backup and audit log.',
+        input: {
+          type: 'object',
+          required: ['item'],
+          properties: {
+            item: { type: 'object', description: 'Full record, or just the fields to change (id or name required for matching).' },
+            expected_revision: { type: 'integer', minimum: 1, description: 'Optimistic concurrency; mismatch rejects the write.' },
+            dry_run: { type: 'boolean', description: 'Validate and return the diff without writing.' },
+          },
+          additionalProperties: false,
+        },
+        execute: async (input) => {
+          const data = await loadQual();
+          if (!data) return { content: '资质数据缺失或 schema 不符，拒绝写入。' };
+          const patch = input?.item;
+          if (!patch || typeof patch !== 'object') return { content: '写入被拒绝：\n- item 必须是对象。' };
+
+          const idx = data.items.findIndex((i) => (patch.id && i.id === patch.id) || (patch.name && i.name === patch.name));
+          const existing = idx >= 0 ? data.items[idx] : null;
+          const merged = existing ? { ...existing, ...patch } : { ...patch };
+          merged.updated_at = today();
+          if (!merged.updated_by) merged.updated_by = 'agent';
+          const nextItems = data.items.slice();
+          if (existing) nextItems[idx] = merged;
+          else nextItems.push(merged);
+          const next = { ...data, items: nextItems };
+
+          if (input?.expected_revision != null && Number(input.expected_revision) !== data.revision) {
+            return { content: `REVISION_CONFLICT：expected_revision=${input.expected_revision}，当前 revision=${data.revision}。请重新读取后再写。` };
+          }
+
+          const errs = validateQualData(next);
+          if (errs.length) return { content: `写入被拒绝：\n${errs.map((e) => `- ${e}`).join('\n')}` };
+
+          const changed = existing
+            ? Object.keys(patch).filter((k) => JSON.stringify(existing[k]) !== JSON.stringify(patch[k]))
+            : Object.keys(patch);
+          const action = existing ? 'updated' : 'created';
+          const newRevision = data.revision + 1;
+
+          if (input?.dry_run) {
+            return { content: JSON.stringify({ ok: true, dry_run: true, action, id: merged.id, revision: newRevision, changed, warnings: [] }, null, 2) };
+          }
+
+          try {
+            await writeFile(qualBackupPath, JSON.stringify(data, null, 2), 'utf8');
+            const written = { ...next, revision: newRevision, updated_at: today() };
+            await writeFile(qualPath, JSON.stringify(written, null, 2), 'utf8');
+            const reread = await loadQual();
+            const rereadErrs = reread ? validateQualData(reread) : ['写后重新读取失败'];
+            if (rereadErrs.length) {
+              await writeFile(qualPath, JSON.stringify(data, null, 2), 'utf8');
+              return { content: `写入后校验失败，已回滚：\n${rereadErrs.map((e) => `- ${e}`).join('\n')}` };
+            }
+            await appendQualChangelog({ ts: new Date().toISOString(), tool: 'qualification_write', action, id: merged.id, changed, revision: newRevision });
+            return { content: JSON.stringify({ ok: true, action, id: merged.id, revision: newRevision, changed, warnings: [] }, null, 2) };
+          } catch (error) {
+            return { content: `写入失败：${error?.message || error}` };
           }
         },
       });

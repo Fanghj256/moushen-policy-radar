@@ -1,17 +1,20 @@
 ﻿import { connectHost } from '@openchamber/sdk';
 import MarkdownIt from 'markdown-it';
+import { renderQualificationMap } from './qualification-map.js';
 import FALLBACK_INDEX from '../../../政策库/00_索引/index.json';
 
 const LIB_ROOT = '政府事务/2026-11-政策监测工作台/政策库';
 const INDEX_PATH = `${LIB_ROOT}/00_索引/index.json`;
 const ANNOTATIONS_PATH = `${LIB_ROOT}/00_索引/annotations.json`;
 const NOTES_PATH = '政府事务/2026-11-政策监测工作台/extension/data/notes.json';
+const QUAL_PATH = '政府事务/2026-11-政策监测工作台/extension/data/qualifications.json';
 const LOCAL_BASE = 'http://127.0.0.1:17865/';
 
 // 静态预览时，从扩展页面相对路径读取同一份文件
 const PREVIEW_INDEX = '../../政策库/00_索引/index.json';
 const PREVIEW_ANNOTATIONS = '../../政策库/00_索引/annotations.json';
 const PREVIEW_NOTES = '../data/notes.json';
+const PREVIEW_QUAL = '../data/qualifications.json';
 
 const host = connectHost();
 const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
@@ -19,9 +22,18 @@ const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
 const TABS = [
   { id: 'today', label: '今日' },
   { id: 'library', label: '政策库' },
+  { id: 'apply', label: '申报' },
   { id: 'reports', label: '报告' },
   { id: 'settings', label: '设置' },
 ];
+
+const QUAL_LEVELS = [
+  { id: 'all', label: '全部' },
+  { id: '区级', label: '区级' },
+  { id: '市级', label: '市级' },
+  { id: '国家级', label: '国家级' },
+];
+const QUAL_STATUSES = ['全部', '已完成', '复核中', '申报中', '筹备', '未启动', '待核实', '已失效'];
 
 const LEVELS = [
   { id: 'all', label: '全部' },
@@ -82,6 +94,16 @@ const state = {
   directory: '',
   session: null,
   surface: 'panel',
+  qualifications: [],
+  qualRevision: 0,
+  qualUpdatedAt: '',
+  qualXmind: null,
+  qualError: '',
+  qualId: '',
+  qualScroll: 0,
+  qualMap: '',
+  qualLevel: 'all',
+  qualStatus: '全部',
 };
 
 const root = document.querySelector('#root');
@@ -95,17 +117,17 @@ root.innerHTML = `
       </div>
       <input id="search" class="search" type="search" placeholder="搜索标题、文号、发文机关、关键词…" aria-label="搜索政策库" title="搜索（按 /）" />
       <button id="refresh" class="btn ghost" type="button" title="重新读取政策库索引">刷新</button>
-      <button id="close" class="btn ghost close" type="button" title="关闭">✕</button>
+      <button id="close" class="btn ghost close" type="button" aria-label="关闭" title="关闭">✕</button>
     </header>
     <nav id="tabs" class="tabs" role="tablist" aria-label="工作台视图"></nav>
     <div id="filters" class="filters"></div>
-    <main id="main" class="main"></main>
+    <main id="main" class="main" role="tabpanel" aria-labelledby="tab-today"></main>
     <footer class="foot">
       <span id="status"></span>
       <span id="meta"></span>
     </footer>
   </div>
-  <div id="toast" class="toast" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 `;
 
 const els = {
@@ -181,6 +203,43 @@ function statusTone(status) {
   return 'muted';
 }
 
+function qualTone(status) {
+  if (status === '已完成') return 'ok';
+  if (status === '复核中' || status === '申报中') return 'info';
+  if (status === '筹备' || status === '待核实') return 'warn';
+  return 'muted';
+}
+
+function sourceHref(s) {
+  if (s?.url) return s.url;
+  if (s?.path) return LOCAL_BASE + encodeURI(s.path.replaceAll('\\', '/'));
+  return '#';
+}
+
+function qualMatches(q) {
+  if (state.qualLevel !== 'all' && q.level !== state.qualLevel) return false;
+  if (state.qualStatus !== '全部' && q.status !== state.qualStatus) return false;
+  const query = state.search.trim().toLowerCase();
+  if (!query) return true;
+  return [
+    q.id, q.name, q.short_name, q.issuer, q.authority,
+    ...(q.conditions || []).map((c) => c.text),
+    ...(q.sources || []).map((s) => `${s.label} ${s.doc_number || ''}`),
+  ].join(' ').toLowerCase().includes(query);
+}
+
+function sortQuals(items, bucket) {
+  return items.slice().sort((a, b) => {
+    if (bucket === 'held') {
+      return String(a.review?.due || '9999').localeCompare(String(b.review?.due || '9999'))
+        || a.name.localeCompare(b.name, 'zh-CN');
+    }
+    return String(a.earliest?.from || '9999').localeCompare(String(b.earliest?.from || '9999'))
+      || (a.order ?? 0) - (b.order ?? 0)
+      || a.name.localeCompare(b.name, 'zh-CN');
+  });
+}
+
 function policyDocs() {
   return state.docs.filter((doc) => doc.type !== '报告');
 }
@@ -247,18 +306,27 @@ function renderTabs() {
   const counts = {
     today: recentDocs().length,
     library: policyDocs().length,
+    apply: state.qualifications.length,
   };
   for (const tab of TABS) {
     const button = el('button', `tab${state.tab === tab.id ? ' active' : ''}`);
     button.type = 'button';
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-selected', state.tab === tab.id ? 'true' : 'false');
+    button.id = `tab-${tab.id}`;
+    button.setAttribute('aria-controls', 'main');
     button.append(el('span', 'tab-label', tab.label));
     if (counts[tab.id]) button.append(el('span', 'tab-count', counts[tab.id]));
     button.addEventListener('click', () => {
       state.tab = tab.id;
+      els.main.setAttribute('aria-labelledby', `tab-${tab.id}`);
       state.selectedId = '';
       state.editing = false;
+      state.qualId = '';
+      state.qualMap = '';
+      state.search = '';
+      els.search.value = '';
+      syncSearchPlaceholder();
       render();
     });
     els.tabs.append(button);
@@ -281,13 +349,43 @@ function selectControl(label, options, value, onChange) {
   return wrap;
 }
 
+function syncSearchPlaceholder() {
+  const apply = state.tab === 'apply';
+  els.search.placeholder = apply ? '搜索资质、条件、文号…' : '搜索标题、文号、发文机关、关键词…';
+  els.search.setAttribute('aria-label', apply ? '搜索资质' : '搜索政策库');
+}
+
 function renderFilters() {
   els.filters.replaceChildren();
-  if (state.tab === 'settings' || state.selectedId) {
+  if (state.tab === 'settings' || state.selectedId || state.qualId || state.qualMap) {
     els.filters.hidden = true;
     return;
   }
   els.filters.hidden = false;
+
+  if (state.tab === 'apply') {
+    const row = el('div', 'filter-row');
+    row.append(el('span', 'filter-label', '级别'));
+    for (const level of QUAL_LEVELS) {
+      row.append(chip(level.label, state.qualLevel === level.id, () => {
+        state.qualLevel = level.id;
+        renderFilters();
+        renderMain();
+      }));
+    }
+    const right = el('div', 'filter-right');
+    right.append(
+      selectControl('状态', QUAL_STATUSES, state.qualStatus, (value) => {
+        state.qualStatus = value;
+        renderFilters();
+        renderMain();
+      }),
+      el('span', 'filter-count', `共 ${state.qualifications.filter(qualMatches).length} 项`),
+    );
+    row.append(right);
+    els.filters.append(row);
+    return;
+  }
 
   if (state.tab === 'reports') {
     const row = el('div', 'filter-row');
@@ -528,13 +626,372 @@ function renderSettings() {
   wrap.append(settingCard('开发者', [
     ['工作台工具', 'workbench_list / read / write'],
     ['政策库工具', 'library_search / library_read（OpenCode 插件）'],
+    ['资质工具', 'qualification_list / read / write（OpenCode 插件）'],
+    ['资质数据', 'data/qualifications.json · qualification-registry/v1'],
     ['索引 schema', 'policy-library-index/v1'],
   ]));
   return wrap;
 }
 
+const QUAL_XMIND_SVG = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="6.5" width="3.5" height="3" rx="1"/><rect x="11" y="1.5" width="3.5" height="3" rx="1"/><rect x="11" y="6.5" width="3.5" height="3" rx="1"/><rect x="11" y="11.5" width="3.5" height="3" rx="1"/><path d="M4.5 8h2.2V3h4.3M6.7 8h4.3M6.7 8v5h4.3"/></svg>';
+
+function xmindIcon() {
+  const holder = el('span');
+  holder.innerHTML = QUAL_XMIND_SVG;
+  return holder.firstElementChild;
+}
+
+function absXmindPath() {
+  const x = state.qualXmind;
+  if (!x?.path) return '';
+  const base = state.directory || 'D:\\moushen';
+  return `${base}\\${x.path.replaceAll('/', '\\')}`;
+}
+
+const MAP_HTML_REL = '政府事务/2026-11-政策监测工作台/out/qualification-map.html';
+
+function openMapHtml(id = '') {
+  const base = state.directory || 'D:\\moushen';
+  const abs = `${base}\\${MAP_HTML_REL.replaceAll('/', '\\')}`;
+  const url = `file:///${abs.replaceAll('\\', '/')}${id ? `#${encodeURIComponent(id)}` : ''}`;
+  host.openUrl(url).catch(() => copyText(abs).then(() => toast('HTML 路径已复制，用浏览器打开')));
+}
+
+function openXmind() {
+  const x = state.qualXmind;
+  if (!x?.path) { toast('还没有生成 Xmind'); return; }
+  const abs = absXmindPath();
+  const url = `file:///${abs.replaceAll('\\', '/')}`;
+  host.openUrl(url).catch(() => copyText(abs).then(() => toast('路径已复制，用 XMind 打开')));
+}
+
+function updateXmindViaAgent() {
+  const prompt = [
+    '在 政府事务/2026-11-政策监测工作台/extension 下执行 npm run build:xmind，从 data/qualifications.json 重新生成 out/qualification-map.xmind。',
+    '脚本按 6 条线重建：优质中小企业线、高企线、科技小巨人线、企业技术中心线、知识产权线、待核实与专项。',
+    '17 项资质必须全部保留，条件节点与 https 依据 href 全部挂上，根标题固定「资质路线图 · 2026-11」。',
+    '生成后核对节点数 = 1 + 6 + 17 + 条件总数，并确保 xmind validate 为 0 error。',
+    '只写客观条件与阈值，不写差距、建议、负责人、下一步。',
+    '把 xmind.generated_at 与 xmind.source_revision 回写到 qualifications.json。',
+  ].join('\n');
+  host.prompt({ text: prompt, send: true })
+    .then(() => toast('已交给 Agent 重建路线图'))
+    .catch((e) => toast(`发送失败：${e?.message || e}`));
+}
+function entryButton(label, onClick, disabled = false) {
+  if (state.preview) {
+    const button = el('button', 'btn small preview-off', label);
+    button.type = 'button';
+    button.addEventListener('click', () => toast('预览模式：不写盘'));
+    return button;
+  }
+  return actionButton(label, 'btn small', onClick, disabled);
+}
+
+function xmindEntry() {
+  const x = state.qualXmind;
+  const generated = !!(x && x.generated_at);
+  const bar = el('div', 'qual-entry');
+  bar.append(xmindIcon());
+
+  const main = el('div', 'qual-entry-main');
+  main.append(el('div', 'qual-entry-name', x?.title || '资质路线图'));
+  const meta = generated
+    ? `生成 ${x.generated_at.slice(5)} · 基于 r${x.source_revision ?? '—'} · 当前 r${state.qualRevision || '—'}`
+    : '尚未生成';
+  main.append(el('div', 'qual-entry-meta', meta));
+  bar.append(main);
+
+  const actions = el('div', 'qual-entry-actions');
+  actions.append(actionButton('关系图', 'btn small', () => { state.qualMap = 'all'; render(); }));
+  if (state.preview) actions.append(el('span', 'badge badge-muted', '预览'));
+  if (!generated) {
+    actions.append(entryButton('生成', () => updateXmindViaAgent()));
+    actions.append(entryButton('复制路径', () => void copyText(absXmindPath()), true));
+  } else {
+    actions.append(entryButton('打开', () => void openXmind()));
+    actions.append(entryButton('复制路径', () => void copyText(absXmindPath())));
+    actions.append(entryButton('让 Agent 更新', () => updateXmindViaAgent()));
+  }
+  bar.append(actions);
+  return bar;
+}
+
+function qualRow(q, bucket) {
+  const row = el('div', 'qual-row');
+  const main = el('div', 'qual-main');
+
+  const name = el('button', 'doc-title qual-name', q.name);
+  name.type = 'button';
+  name.addEventListener('click', () => { state.qualScroll = els.main.scrollTop; state.qualId = q.id; render(); });
+  main.append(name);
+
+  const condText = (q.conditions || []).map((c) => c.text).join('；');
+  main.append(el('span', 'doc-summary qual-cond', condText || '条件未取到原文'));
+
+  const when = bucket === 'held' ? q.validity?.text || '—' : q.earliest?.text || '—';
+  const meta = el('span', 'qual-mobile-meta');
+  meta.append(
+    badge(q.status, qualTone(q.status)),
+    el('span', '', `${q.level} · ${when}`),
+  );
+  main.append(meta);
+
+  const badgeCell = el('span', 'qual-badge');
+  badgeCell.append(badge(q.status, qualTone(q.status)));
+
+  const src = el('span', 'qual-src');
+  if (q.sources?.length) {
+    const a = el('a', '', `依据 ${q.sources.length}`);
+    a.href = sourceHref(q.sources[0]);
+    src.append(a);
+  } else {
+    src.textContent = '—';
+  }
+
+  row.append(main, el('span', 'doc-level', q.level), badgeCell, el('span', 'doc-date', when), src);
+  row.setAttribute('role', 'listitem');
+  row.setAttribute('aria-label', `${q.name}，${q.level}，${q.status}，${when}`);
+  return row;
+}
+
+function clearQualFilters() {
+  state.qualLevel = 'all';
+  state.qualStatus = '全部';
+  state.search = '';
+  els.search.value = '';
+  syncSearchPlaceholder();
+  renderFilters();
+  renderMain();
+}
+
+function qualBlock(title, items, bucket) {
+  const columns = bucket === 'held'
+    ? ['资质与条件', '级别', '状态', '有效期至', '依据']
+    : ['资质与条件', '级别', '状态', '最早可报', '依据'];
+  const section = el('section', 'section qual-block');
+  const head = el('div', 'qual-block-head');
+  head.append(el('h2', 'section-title', title), el('span', 'qual-block-note', `${items.length} 项`));
+  section.append(head);
+
+  if (!items.length) {
+    const empty = el('div', 'empty');
+    empty.append(
+      el('div', 'empty-title', bucket === 'held' ? '还没有已认定资质' : '没有匹配的待申报资质'),
+      el('div', 'empty-sub', bucket === 'held'
+        ? '认定后长期有效、作为其他申报门槛的资质放在这里。'
+        : '调整级别、状态，或清空搜索。'),
+    );
+    const button = el('button', 'btn small', '清空筛选');
+    button.type = 'button';
+    button.addEventListener('click', clearQualFilters);
+    empty.append(button);
+    section.append(empty);
+    return section;
+  }
+
+  const list = el('div', 'doc-list');
+  list.setAttribute('role', 'list');
+  const h = el('div', 'doc-head qual-head');
+  for (const label of columns) h.append(el('span', '', label));
+  list.append(h);
+  for (const q of items) list.append(qualRow(q, bucket));
+  section.append(list);
+  return section;
+}
+
+function renderApply() {
+  const wrap = el('div', 'page');
+  const head = el('div', 'page-head');
+  head.append(
+    el('h1', 'page-title', '资质申报'),
+    el('span', 'page-note', `只列条件原文与依据 · r${state.qualRevision || '—'} · ${state.qualUpdatedAt || '—'}`),
+  );
+  wrap.append(head, xmindEntry());
+
+  if (state.qualError) {
+    const notice = el('div', 'notice');
+    notice.append(el('span', 'notice-text', state.qualError));
+    notice.append(actionButton('重试', 'btn small', () => void loadData()));
+    wrap.append(notice);
+    return wrap;
+  }
+
+  const all = state.qualifications.filter(qualMatches);
+  wrap.append(
+    qualBlock('已有资质', sortQuals(all.filter((q) => q.bucket === 'held'), 'held'), 'held'),
+    qualBlock('待申报资质', sortQuals(all.filter((q) => q.bucket === 'target'), 'target'), 'target'),
+  );
+  return wrap;
+}
+
+async function sendQual(q, send, prefix = '') {
+  const parts = [
+    `【资质申报】${q.name}`,
+    `id：${q.id}`,
+    `${q.level} · ${q.kind} · ${q.status} · ${q.earliest?.text || q.validity?.text || '—'}`,
+    `依据：${(q.sources || []).map((s) => s.label).join('；') || '—'}`,
+    `条件：${(q.conditions || []).map((c) => c.text).join('；') || '条件未取到原文'}`,
+  ];
+  const text = prefix ? `${prefix}\n\n${parts.join('\n')}` : parts.join('\n');
+  try {
+    await host.prompt({ text, send });
+    toast(send ? '已发送到当前会话' : '已放入输入框');
+  } catch (error) {
+    toast(`发送失败：${error?.message || error}`);
+  }
+}
+
+function renderQualDetail(q) {
+  const wrap = el('div', 'detail-wrap');
+  const detail = el('div', 'detail');
+
+  const back = el('button', 'back-link', '← 返回');
+  back.type = 'button';
+  back.addEventListener('click', () => {
+    state.qualId = '';
+    render();
+    els.main.scrollTop = state.qualScroll;
+  });
+  detail.append(back, el('h1', 'detail-title', q.name));
+
+  const meta = el('div', 'meta');
+  meta.append(metaChip(q.level || '—'));
+  if (q.level_note) meta.append(metaChip(q.level_note));
+  meta.append(metaChip(q.kind || '—'));
+  if (q.issuer) meta.append(metaChip(q.issuer));
+  const primarySource = (q.sources || [])[0];
+  if (primarySource?.doc_number) meta.append(metaChip(primarySource.doc_number, true));
+  meta.append(badge(q.status, qualTone(q.status)));
+  detail.append(meta);
+
+  const links = el('div', 'detail-links');
+  for (const s of q.sources || []) {
+    links.append(actionButton(s.label, 'link-btn', () => void openUrl(sourceHref(s))));
+  }
+  links.append(actionButton('依据原文 · 复制 id', 'link-btn', () => void copyText(q.id)));
+  detail.append(links);
+
+  const condBlock = el('section', 'note-block');
+  const condHead = el('div', 'note-head');
+  condHead.append(el('h2', 'note-title', '条件 / 依据'));
+  condHead.append(el('span', 'note-sub', `${(q.conditions || []).length} 条 · 核对 ${q.updated_at || '—'}`));
+  condBlock.append(condHead);
+  if (!(q.conditions || []).length) {
+    condBlock.append(el('div', 'note-empty', '条件未取到原文。'));
+  } else {
+    const list = el('ol', 'qual-cond-list');
+    (q.conditions || []).forEach((c, i) => {
+      const item = el('li', 'qual-cond-item');
+      item.append(el('span', 'qual-cond-idx', String(i + 1).padStart(2, '0')));
+      const body = el('div', 'qual-cond-body');
+      body.append(el('div', 'qual-cond-text', c.text));
+      const cmeta = el('div', 'qual-cond-meta');
+      cmeta.append(el('span', '', c.tag || '其他'));
+      const source = (q.sources || []).find((s) => s.id === c.source_id);
+      if (source) {
+        cmeta.append(el('span', '', '·'));
+        cmeta.append(el('a', '', source.doc_number || source.label));
+        cmeta.lastChild.href = sourceHref(source);
+      }
+      body.append(cmeta);
+      item.append(body);
+      list.append(item);
+    });
+    condBlock.append(list);
+  }
+  detail.append(condBlock);
+
+  const rows = [
+    ['最早可报', q.earliest?.text || '—'],
+    ['有效期', q.validity?.text || '—'],
+    ['取得批次', q.obtained?.text || '—'],
+    ['复核', q.review?.text || '—'],
+  ];
+  detail.append(settingCard('窗口 / 持有信息', rows));
+
+  if ((q.sources || []).length) {
+    const srcSection = el('section', 'section');
+    const srcHead = el('div', 'section-head');
+    srcHead.append(el('h2', 'section-title', '依据'), el('span', 'section-note', `${q.sources.length} 项`));
+    srcSection.append(srcHead);
+    const list = el('ul', 'qual-src-list');
+    for (const s of q.sources) {
+      const item = el('li', 'qual-src-item');
+      item.append(el('span', 'qual-src-id', s.id || '—'));
+      const a = el('a', '', `${s.label}${s.doc_number ? ` · ${s.doc_number}` : ''} ↗`);
+      a.href = sourceHref(s);
+      item.append(a);
+      list.append(item);
+    }
+    srcSection.append(list);
+    detail.append(srcSection);
+  }
+  wrap.append(detail);
+
+  const bar = el('div', 'action-bar');
+  bar.append(
+    actionButton('放入对话', 'btn ghost', () => void sendQual(q, false)),
+    actionButton('让 Agent 核对', 'btn', () => void sendQual(q, true, '请核对这条资质的条件原文与依据是否仍然有效，只核对、不写建议。')),
+    actionButton('复制 id', 'btn ghost', () => void copyText(q.id)),
+    actionButton('条件图', 'btn', () => { state.qualMap = q.id; render(); }),
+  );
+  wrap.append(bar);
+  return wrap;
+}
+
 function renderMain() {
   els.main.replaceChildren();
+  if (state.tab === 'apply') {
+    if (state.qualMap) {
+      const focusId = state.qualMap === 'all' ? '' : state.qualMap;
+      const view = renderQualificationMap(state.qualifications, focusId, state.qualRevision);
+      view.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-back],[data-open-item],[data-open-xmind],[data-copy-xmind],[data-open-html],[data-open-total]');
+        if (!target) return;
+        if (target.dataset.back) {
+          state.qualMap = '';
+          state.qualId = focusId;
+          render();
+          return;
+        }
+        if (target.dataset.openItem) {
+          state.qualMap = '';
+          state.qualId = target.dataset.openItem;
+          render();
+          return;
+        }
+        if (target.dataset.openXmind !== undefined) {
+          void openXmind();
+          return;
+        }
+        if (target.dataset.copyXmind !== undefined) {
+          void copyText(absXmindPath());
+          return;
+        }
+        if (target.dataset.openTotal !== undefined) {
+          state.qualMap = 'all';
+          render();
+          return;
+        }
+        if (target.dataset.openHtml !== undefined) {
+          void openMapHtml(focusId);
+        }
+      });
+      els.main.append(view);
+      return;
+    }
+    if (state.qualId) {
+      const q = state.qualifications.find((item) => item.id === state.qualId);
+      if (q) {
+        els.main.append(renderQualDetail(q));
+        return;
+      }
+      state.qualId = '';
+    }
+    els.main.append(renderApply());
+    return;
+  }
   if (state.selectedId) {
     const doc = state.docs.find((item) => item.doc_id === state.selectedId);
     if (doc) {
@@ -849,12 +1306,13 @@ function renderStatus() {
   els.status.textContent = state.statusMessage;
   const policyCount = policyDocs().length;
   const reportCount = reportDocs().length;
-  els.meta.textContent = `${policyCount} 条政策 / 资料 · ${reportCount} 份报告 · ${state.generatedAt || '索引未生成'}`;
+  els.meta.textContent = `${policyCount} 条政策 / 资料 · ${reportCount} 份报告 · 资质 ${state.qualifications.length} 项 · ${state.generatedAt || '索引未生成'}`;
   els.previewBadge.hidden = !state.preview;
   els.close.hidden = state.surface !== 'dialog';
 }
 
 function render() {
+  syncSearchPlaceholder();
   renderTabs();
   renderFilters();
   renderMain();
@@ -874,10 +1332,11 @@ function toast(message) {
 async function loadData() {
   state.statusMessage = '正在读取政策库…';
   renderStatus();
-  const [indexResult, annotationResult, notesResult] = await Promise.allSettled([
+  const [indexResult, annotationResult, notesResult, qualResult] = await Promise.allSettled([
     loadJson(INDEX_PATH, PREVIEW_INDEX),
     loadJson(ANNOTATIONS_PATH, PREVIEW_ANNOTATIONS),
     loadJson(NOTES_PATH, PREVIEW_NOTES),
+    loadJson(QUAL_PATH, PREVIEW_QUAL),
   ]);
 
   let indexOk = false;
@@ -898,6 +1357,23 @@ async function loadData() {
   state.notes = notesResult.status === 'fulfilled' && Array.isArray(notesResult.value?.value?.notes)
     ? notesResult.value.value.notes
     : [];
+
+  if (qualResult.status === 'fulfilled' && qualResult.value?.value?.schema === 'qualification-registry/v1') {
+    const data = qualResult.value.value;
+    state.qualifications = Array.isArray(data.items) ? data.items : [];
+    state.qualRevision = data.revision || 0;
+    state.qualUpdatedAt = data.updated_at || '';
+    state.qualXmind = data.xmind || null;
+    state.qualError = '';
+  } else {
+    state.qualifications = [];
+    state.qualXmind = null;
+    state.qualError = `资质数据读取失败：${
+      qualResult.status === 'rejected'
+        ? qualResult.reason?.message || qualResult.reason
+        : `schema 不匹配（${qualResult.value?.value?.schema || '缺失'}）`}`;
+  }
+
   state.preview = !viaHost;
   state.loaded = true;
   state.statusMessage = indexOk
@@ -924,6 +1400,7 @@ els.close.addEventListener('click', () => {
 
 document.addEventListener('keydown', (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+    if (state.tab === 'apply') return;
     event.preventDefault();
     if (state.editing) void saveAnnotation();
     return;
@@ -940,6 +1417,19 @@ document.addEventListener('keydown', (event) => {
     }
     if (state.editing) {
       cancelEdit();
+      return;
+    }
+    if (state.qualMap) {
+      const focusId = state.qualMap === 'all' ? '' : state.qualMap;
+      state.qualMap = '';
+      state.qualId = focusId;
+      render();
+      return;
+    }
+    if (state.qualId) {
+      state.qualId = '';
+      render();
+      els.main.scrollTop = state.qualScroll;
       return;
     }
     if (state.selectedId) {
