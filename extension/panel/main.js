@@ -6898,37 +6898,6 @@
     library_root: "\u653F\u7B56\u5E93",
     documents: [
       {
-        doc_id: "SH-2026-e3b0c442",
-        title: "\u5173\u4E8E2026\u5E74\u5EA6\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u9A8C\u6536\uFF08\u7B2C\u4E8C\u6279\uFF09\u7684\u901A\u77E5",
-        issuer: "\u5949\u8D24\u533A\u7ECF\u6D4E\u59D4\u5458\u4F1A",
-        doc_number: "",
-        level: "\u533A\u7EA7\u56ED\u533A",
-        type: "\u539F\u6587",
-        subtype: "\u5176\u4ED6",
-        theme: [
-          "\u8D22\u653F\u91D1\u878D",
-          "\u79D1\u6280\u521B\u65B0"
-        ],
-        business_line: [],
-        publish_date: "2026-11-22",
-        effective_date: "",
-        deadline: "",
-        status: "\u5F85\u7814\u5224",
-        priority: 1,
-        summary: "\u5404\u76F8\u5173\u4F01\u4E1A\uFF1A \u6839\u636E\u300A\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u652F\u6301\u529E\u6CD5\u300B\u8981\u6C42\uFF0C\u533A\u7ECF\u59D4\u3001\u533A\u8D22\u653F\u5C40\u5BF9\u5DF2\u5B8C\u6210\u6295\u8D44\u7684\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u8FDB\u884C\u9A8C\u6536\uFF0C\u8BF7\u76F8\u5173\u4F01\u4E1A\u6293\u7D27\u843D\u5B9E\u9A8C\u6536\u5DE5\u4F5C\uFF0C\u6709\u5173\u8981\u6C42\u5982\u4E0B\uFF1A \u4E00\u3001\u9A8C\u6536\u7533\u62A5\u65F6\u95F4 1\u3001\u7F51\u4E0A\u586B\u62A5\u65F6\u95F4\uFF1A2026\u5E7410 \u6708 22 \u65E58 \uFF1A30\u20142026\u5E7411\u67085 \u65E5 17\uFF1A00\u3002 2\u3001\u7EBF\u4E0B\u53D7\u7406\u65F6\u95F4\uFF1A\u5168\u5E74\u53D7\u7406\u3002 \u4E8C\u3001\u9A8C\u6536\u7533\u62A5\u65B9\u5F0F 1\u3001\u9879\u76EE\u9A8C\u6536\u91C7\u53D6\u7F51\u4E0A\u7533\u62A5\u4E0E\u7EBF\u4E0B\u53D7\u7406\u76F8\u7ED3\u5408\u7684\u65B9\u5F0F\u3002 2\u3001\u7F51\u4E0A\u7533\u62A5\uFF1A\u7533\u62A5\u5355\u4F4D\u9700\u767B\u5F55\u201C\u5949\u8D24\u533A\u4EA7\u4E1A\u53D1\u5C55\u6276\u6301\u653F\u7B56\u7533\u62A5\u670D\u52A1\u5E73\u53F0\u2026",
-        source_url: "https://fxcy.67156715.com/index/sbdetail/id/1318.html",
-        source_name: "\u4E0A\u6D77\u5E02\u4F01\u4E1A\u670D\u52A1\u4E91\xB7\u653F\u7B56\u77E5\u8BC6\u5E93",
-        source_tier: "L1",
-        folder: "03_\u4E0A\u6D77\u5E02/\u539F\u6587/2026-11-22_\u4E0A\u6D77\u5E02\u4F01\u4E1A\u670D\u52A1\u4E91\xB7\u653F\u7B56\u77E5\u8BC6\u5E93_\u5173\u4E8E2026\u5E74\u5EA6\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u9A8C\u6536\uFF08\u7B2C\u4E8C\u6279\uFF09\u7684\u901A\u77E5",
-        path: "03_\u4E0A\u6D77\u5E02/\u539F\u6587/2026-11-22_\u4E0A\u6D77\u5E02\u4F01\u4E1A\u670D\u52A1\u4E91\xB7\u653F\u7B56\u77E5\u8BC6\u5E93_\u5173\u4E8E2026\u5E74\u5EA6\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u9A8C\u6536\uFF08\u7B2C\u4E8C\u6279\uFF09\u7684\u901A\u77E5/content_v2.md",
-        original_path: "",
-        hash: "d873cc8a998a4e70935243c5ab63aa6a8545a4f0085badf165d1c9e1c396f29f",
-        version: "v2",
-        first_seen: "2026-11-16",
-        imported_at: "2026-11-16",
-        updated_at: "2026-11-18"
-      },
-      {
         doc_id: "MIN-2026-4a33fff8",
         title: "\u519C\u4E1A\u519C\u6751\u90E8\u5173\u4E8E\u53D1\u5E03\u56FD\u5BB6\u91CD\u70B9\u7814\u53D1\u8BA1\u5212\u201C\u4E3B\u8981\u7CAE\u98DF\u4E0E\u7ECF\u6D4E\u4F5C\u7269\u5927\u9762\u79EF\u5355\u4EA7\u63D0\u5347\u6280\u672F\u201D\u7B495\u4E2A\u91CD\u70B9\u4E13\u98792026\u5E74\u5EA6\u9879\u76EE\u7533\u62A5\u6307\u5357\u7684\u901A\u77E5",
         issuer: "\u79D1\u6280\u90E8\xB7\u91CD\u70B9\u7814\u53D1\u7533\u62A5",
@@ -7224,6 +7193,36 @@
         first_seen: "2026-11-18",
         imported_at: "2026-11-18",
         updated_at: "2026-11-18"
+      },
+      {
+        doc_id: "RPT-2026-11-18",
+        title: "\u6BCF\u65E5\u653F\u7B56\u770B\u70B9\uFF082026-11-18\uFF09",
+        issuer: "\u5185\u90E8",
+        doc_number: "",
+        level: "\u62A5\u544A",
+        type: "\u62A5\u544A",
+        subtype: "\u65E5\u62A5",
+        theme: [
+          "\u653F\u7B56\u76D1\u6D4B"
+        ],
+        business_line: [],
+        publish_date: "2026-11-18",
+        effective_date: "",
+        deadline: "",
+        status: "\u5DF2\u5B8C\u6210",
+        priority: 5,
+        summary: "\u4ECA\u5929\u65B0\u589E 13 \u6761\uFF0C\u53BB\u91CD\u540E 12 \u6761\uFF1B\u5176\u4E2D 3 \u6761\u5FC5\u770B\u30014 \u6761\u53EF\u5173\u6CE8\uFF0C2 \u6761\u5E26\u672A\u6765\u622A\u6B62\u3002\u91CD\u70B9\uFF1A\u5173\u4E8E\u5F81\u6C42\u300A\u4EBA\u5F62\u673A\u5668\u4EBA \u4FE1\u606F\u5B89\u5168\u8981\u6C42\u300B\u7B492\u9879\u62DF\u7ACB\u9879\u5F3A\u5236\u6027\u56FD\u5BB6\u6807\u51C6\u9879\u76EE\u610F\u89C1\u7684\u3002",
+        source_url: "",
+        source_name: "\u5185\u90E8",
+        source_tier: "",
+        folder: "06_\u62A5\u544A\u8F93\u51FA/\u65E5\u62A5",
+        path: "06_\u62A5\u544A\u8F93\u51FA/\u65E5\u62A5/2026-11-18.md",
+        original_path: "",
+        hash: "",
+        version: "v1",
+        first_seen: "2026-11-18",
+        imported_at: "2026-11-19",
+        updated_at: "2026-11-19"
       },
       {
         doc_id: "SH-2026-290a9e9f",
@@ -11321,6 +11320,37 @@
         first_seen: "2026-11-17",
         imported_at: "2026-11-17",
         updated_at: "2026-11-18"
+      },
+      {
+        doc_id: "SH-2026-e3b0c442",
+        title: "\u5173\u4E8E2026\u5E74\u5EA6\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u9A8C\u6536\uFF08\u7B2C\u4E8C\u6279\uFF09\u7684\u901A\u77E5",
+        issuer: "\u5949\u8D24\u533A\u7ECF\u6D4E\u59D4\u5458\u4F1A",
+        doc_number: "",
+        level: "\u533A\u7EA7\u56ED\u533A",
+        type: "\u539F\u6587",
+        subtype: "\u5176\u4ED6",
+        theme: [
+          "\u8D22\u653F\u91D1\u878D",
+          "\u79D1\u6280\u521B\u65B0"
+        ],
+        business_line: [],
+        publish_date: "2026-10-22",
+        effective_date: "",
+        deadline: "",
+        status: "\u5F85\u7814\u5224",
+        priority: 1,
+        summary: "\u5404\u76F8\u5173\u4F01\u4E1A\uFF1A \u6839\u636E\u300A\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u652F\u6301\u529E\u6CD5\u300B\u8981\u6C42\uFF0C\u533A\u7ECF\u59D4\u3001\u533A\u8D22\u653F\u5C40\u5BF9\u5DF2\u5B8C\u6210\u6295\u8D44\u7684\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u8FDB\u884C\u9A8C\u6536\uFF0C\u8BF7\u76F8\u5173\u4F01\u4E1A\u6293\u7D27\u843D\u5B9E\u9A8C\u6536\u5DE5\u4F5C\uFF0C\u6709\u5173\u8981\u6C42\u5982\u4E0B\uFF1A \u4E00\u3001\u9A8C\u6536\u7533\u62A5\u65F6\u95F4 1\u3001\u7F51\u4E0A\u586B\u62A5\u65F6\u95F4\uFF1A2026\u5E7410 \u6708 22 \u65E58 \uFF1A30\u20142026\u5E7411\u67085 \u65E5 17\uFF1A00\u3002 2\u3001\u7EBF\u4E0B\u53D7\u7406\u65F6\u95F4\uFF1A\u5168\u5E74\u53D7\u7406\u3002 \u4E8C\u3001\u9A8C\u6536\u7533\u62A5\u65B9\u5F0F 1\u3001\u9879\u76EE\u9A8C\u6536\u91C7\u53D6\u7F51\u4E0A\u7533\u62A5\u4E0E\u7EBF\u4E0B\u53D7\u7406\u76F8\u7ED3\u5408\u7684\u65B9\u5F0F\u3002 2\u3001\u7F51\u4E0A\u7533\u62A5\uFF1A\u7533\u62A5\u5355\u4F4D\u9700\u767B\u5F55\u201C\u5949\u8D24\u533A\u4EA7\u4E1A\u53D1\u5C55\u6276\u6301\u653F\u7B56\u7533\u62A5\u670D\u52A1\u5E73\u53F0\u2026",
+        source_url: "https://fxcy.67156715.com/index/sbdetail/id/1318.html",
+        source_name: "\u4E0A\u6D77\u5E02\u4F01\u4E1A\u670D\u52A1\u4E91\xB7\u653F\u7B56\u77E5\u8BC6\u5E93",
+        source_tier: "L1",
+        folder: "04_\u533A\u7EA7\u56ED\u533A/\u539F\u6587/2026-10-22_\u5949\u8D24\u533A\u7ECF\u6D4E\u59D4\u5458\u4F1A_\u5173\u4E8E2026\u5E74\u5EA6\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u9A8C\u6536\uFF08\u7B2C\u4E8C\u6279\uFF09\u7684\u901A\u77E5",
+        path: "04_\u533A\u7EA7\u56ED\u533A/\u539F\u6587/2026-10-22_\u5949\u8D24\u533A\u7ECF\u6D4E\u59D4\u5458\u4F1A_\u5173\u4E8E2026\u5E74\u5EA6\u5949\u8D24\u533A\u4F01\u4E1A\u6280\u672F\u6539\u9020\u4E13\u9879\u9A8C\u6536\uFF08\u7B2C\u4E8C\u6279\uFF09\u7684\u901A\u77E5/content_v2.md",
+        original_path: "",
+        hash: "d873cc8a998a4e70935243c5ab63aa6a8545a4f0085badf165d1c9e1c396f29f",
+        version: "v2",
+        first_seen: "2026-11-16",
+        imported_at: "2026-11-16",
+        updated_at: "2026-11-19"
       },
       {
         doc_id: "CN-2026-50b59261",
@@ -15861,36 +15891,6 @@
         first_seen: "2026-11-16",
         imported_at: "2026-11-16",
         updated_at: "2026-11-18"
-      },
-      {
-        doc_id: "RPT-2026-11-18",
-        title: "\u6BCF\u65E5\u653F\u7B56\u770B\u70B9\uFF082026-11-18\uFF09",
-        issuer: "\u5185\u90E8",
-        doc_number: "",
-        level: "\u62A5\u544A",
-        type: "\u62A5\u544A",
-        subtype: "\u65E5\u62A5",
-        theme: [
-          "\u653F\u7B56\u76D1\u6D4B"
-        ],
-        business_line: [],
-        publish_date: "2026-11-18",
-        effective_date: "",
-        deadline: "",
-        status: "\u5DF2\u5B8C\u6210",
-        priority: 5,
-        summary: "\u4ECA\u5929\u65B0\u589E 13 \u6761\uFF0C\u53BB\u91CD\u540E 12 \u6761\uFF1B\u5176\u4E2D 3 \u6761\u5FC5\u770B\u30014 \u6761\u53EF\u5173\u6CE8\uFF0C2 \u6761\u5E26\u672A\u6765\u622A\u6B62\u3002\u91CD\u70B9\uFF1A\u5173\u4E8E\u5F81\u6C42\u300A\u4EBA\u5F62\u673A\u5668\u4EBA \u4FE1\u606F\u5B89\u5168\u8981\u6C42\u300B\u7B492\u9879\u62DF\u7ACB\u9879\u5F3A\u5236\u6027\u56FD\u5BB6\u6807\u51C6\u9879\u76EE\u610F\u89C1\u7684\u3002",
-        source_url: "",
-        source_name: "\u5185\u90E8",
-        source_tier: "",
-        folder: "06_\u62A5\u544A\u8F93\u51FA/\u65E5\u62A5",
-        path: "06_\u62A5\u544A\u8F93\u51FA/\u65E5\u62A5/2026-11-18.md",
-        original_path: "",
-        hash: "",
-        version: "v1",
-        first_seen: "2026-11-18",
-        imported_at: "2026-11-19",
-        updated_at: "2026-11-19"
       }
     ]
   };
@@ -16166,7 +16166,7 @@
   function renderTabs() {
     els.tabs.replaceChildren();
     const counts = {
-      today: recentDocs().length,
+      today: policyDocs().filter((doc) => daysAgo(doc.first_seen || doc.imported_at || doc.publish_date) === 0).length,
       library: policyDocs().length,
       apply: state.qualifications.length
     };
@@ -16353,7 +16353,7 @@
     if (highlights.length) {
       const section = el("section", "section");
       const head = el("div", "section-head");
-      head.append(el("h2", "section-title", "\u4ECA\u65E5\u91CD\u70B9"), el("span", "section-note", "\u6309\u5C42\u7EA7\u3001\u7C7B\u578B\u548C\u65E5\u671F\u81EA\u52A8\u6311\u9009\uFF0C\u53EF\u70B9\u5F00\u7F16\u8F91\u6458\u8981"));
+      head.append(el("h2", "section-title", "\u8FD1\u671F\u91CD\u70B9"), el("span", "section-note", "\u6309\u5C42\u7EA7\u3001\u7C7B\u578B\u548C\u65E5\u671F\u81EA\u52A8\u6311\u9009\uFF0C\u53EF\u70B9\u5F00\u7F16\u8F91\u6458\u8981"));
       section.append(head);
       const grid = el("div", "highlights");
       for (const doc of highlights) {

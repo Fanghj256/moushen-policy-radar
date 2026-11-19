@@ -306,7 +306,7 @@ function badge(label, tone = 'muted') {
 function renderTabs() {
   els.tabs.replaceChildren();
   const counts = {
-    today: recentDocs().length,
+    today: policyDocs().filter((doc) => daysAgo(doc.first_seen || doc.imported_at || doc.publish_date) === 0).length,
     library: policyDocs().length,
     apply: state.qualifications.length,
   };
@@ -508,7 +508,7 @@ function renderToday() {
   if (highlights.length) {
     const section = el('section', 'section');
     const head = el('div', 'section-head');
-    head.append(el('h2', 'section-title', '今日重点'), el('span', 'section-note', '按层级、类型和日期自动挑选，可点开编辑摘要'));
+    head.append(el('h2', 'section-title', '近期重点'), el('span', 'section-note', '按层级、类型和日期自动挑选，可点开编辑摘要'));
     section.append(head);
     const grid = el('div', 'highlights');
     for (const doc of highlights) {
