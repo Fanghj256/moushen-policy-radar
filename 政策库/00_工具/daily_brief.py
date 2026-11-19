@@ -1,0 +1,370 @@
+﻿# -*- coding: utf-8 -*-
+"""
+每日政策看点生成器（面向带教，飞书优先）。
+
+用法：
+    python 政策库/00_工具/daily_brief.py                  # 默认生成“昨天”的日报
+    python 政策库/00_工具/daily_brief.py --date 2026-11-18
+    python 政策库/00_工具/daily_brief.py --force          # 强制写今天（仅调试）
+    python 政策库/00_工具/daily_brief.py --commit         # 生成后 git add/commit/push
+
+输出：
+    政策库/06_报告输出/日报/YYYY-MM-DD.md          本地完整版（含 doc_id 与数据口径）
+    政策库/06_报告输出/日报/YYYY-MM-DD_飞书.md     飞书导入版（干净、可直接粘贴）
+
+判断来源：
+    优先读 notes/YYYY-MM-DD.json（doc_id -> why/next/promote/drop），由 Agent 自动写。
+
+判断来源：
+    优先读 06_报告输出/日报/notes/YYYY-MM-DD.json（doc_id -> {why, next}）；
+    没有则写“待补充判断”，由 Agent 或人工补。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import difflib
+import json
+import re
+import subprocess
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+LIB = Path(__file__).resolve().parents[1]
+INDEX_PATH = LIB / "00_索引" / "index.json"
+ANN_PATH = LIB / "00_索引" / "annotations.json"
+CHANGES_PATH = LIB / "00_索引" / "changes.csv"
+OUT_DIR = LIB / "06_报告输出" / "日报"
+NOTES_DIR = OUT_DIR / "notes"
+
+BIZ_WORDS = [
+    "具身智能", "人形机器人", "智能体", "端侧", "世界模型", "VLA",
+    "大脑", "本体", "机器人", "数据要素", "人工智能", "算力",
+    "大模型", "智能制造", "服务商", "专精特新",
+]
+LEVEL_SCORE = {"国家": 5, "部委": 4, "上海": 3, "区级园区": 2, "研究": 1, "报告": 0}
+
+
+def clean(value) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip()
+
+
+def norm_title(title: str) -> str:
+    return re.sub(r"[\s\W_]+", "", clean(title)).lower()[:40]
+
+
+def days_between(a: str, b: str) -> int:
+    try:
+        return (datetime.strptime(b, "%Y-%m-%d") - datetime.strptime(a, "%Y-%m-%d")).days
+    except ValueError:
+        return 999
+
+
+def score_doc(doc: dict, target: str) -> int:
+    text = f"{doc.get('title','')} {doc.get('summary','')}"
+    value = 0
+    if any(word in text for word in BIZ_WORDS):
+        value += 5
+    if doc.get("type") == "申报":
+        value += 4
+    deadline = doc.get("deadline") or ""
+    if deadline and deadline > target:
+        value += 4
+    value += LEVEL_SCORE.get(doc.get("level"), 0)
+    if "征求意见" in text:
+        value += 2
+    if "公示" in text:
+        value -= 1
+    if "废止" in text:
+        value -= 5
+    if doc.get("publish_date", "") > target:
+        value -= 3
+    if not doc.get("summary"):
+        value -= 2
+    return value
+
+
+def grade_doc(doc: dict, value: int, target: str) -> str:
+    title = doc.get("title", "")
+    if value >= 10 and (
+        doc.get("type") == "申报"
+        or any(word in title for word in BIZ_WORDS)
+        or (doc.get("deadline") and doc["deadline"] > target)
+    ):
+        return "A"
+    if value >= 6:
+        return "B"
+    return "C"
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def source_rank(doc: dict) -> int:
+    name = doc.get("source_name") or ""
+    authoritative = ("经信委", "人民政府", "政府", "工信部", "科技部", "国家标准委", "市场监管总局", "网信办", "发改委")
+    return 2 if any(word in name for word in authoritative) else 1
+
+
+def dedupe(docs: list) -> tuple[list, int]:
+    docs = sorted(
+        docs,
+        key=lambda doc: (
+            source_rank(doc),
+            str(doc.get("publish_date") or ""),
+            int(doc.get("priority") or 0),
+        ),
+        reverse=True,
+    )
+    kept = []
+    keys = []
+    for doc in docs:
+        key = norm_title(doc.get("title"))
+        if not key:
+            continue
+        duplicate = False
+        for known in keys:
+            if key in known or known in key:
+                duplicate = True
+                break
+            match = difflib.SequenceMatcher(None, key, known).find_longest_match(0, len(key), 0, len(known))
+            if match.size >= 12:
+                duplicate = True
+                break
+        if duplicate:
+            continue
+        kept.append(doc)
+        keys.append(key)
+    return kept, len(docs) - len(kept)
+
+
+def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
+    why = clean(note.get("why")) or "（待补充判断：为什么跟眸深有关）"
+    next_step = clean(note.get("next")) or "（待补充判断：下一步动作）"
+    title = clean(doc.get("title"))
+    meta = " · ".join(
+        part for part in [
+            doc.get("level", ""),
+            doc.get("type", ""),
+            doc.get("issuer") or doc.get("source_name", ""),
+            doc.get("publish_date", ""),
+        ] if part
+    )
+    deadline = doc.get("deadline") or ""
+    lines = [
+        f"{index}. **[{grade} · {doc.get('type','')}] {title}**",
+        f"   - 元数据：{meta}",
+        f"   - 为什么相关：{why}",
+        f"   - 下一步：{next_step}",
+    ]
+    if deadline:
+        lines.append(f"   - 截止：{deadline}")
+    if doc.get("source_url"):
+        lines.append(f"   - 原文：{doc['source_url']}")
+    lines.append(f"   - doc_id：`{doc.get('doc_id','')}`")
+    return lines
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="生成每日政策看点（本地 MD + 飞书 MD）")
+    parser.add_argument("--date", help="报告日期，默认昨天")
+    parser.add_argument("--force", action="store_true", help="允许在 20:00 前写今天")
+    parser.add_argument("--commit", action="store_true", help="生成后提交并推送 Git")
+    args = parser.parse_args()
+
+    today = date.today().isoformat()
+    report_date = args.date or (date.today() - timedelta(days=1)).isoformat()
+    if report_date == today and not args.force and datetime.now().hour < 20:
+        print("日报须在 20:00 后写当天；默认生成昨天，或 --force（仅调试）")
+        return 2
+
+    index = load_json(INDEX_PATH, {"documents": []})
+    documents = index.get("documents", []) or []
+    annotations = load_json(ANN_PATH, {"items": {}}).get("items", {}) or {}
+    notes = load_json(NOTES_DIR / f"{report_date}.json", {})
+
+    raw = [doc for doc in documents if doc.get("first_seen") == report_date]
+    deduped, duplicate_count = dedupe(raw)
+
+    scored = []
+    for doc in deduped:
+        note = notes.get(doc.get("doc_id"), {})
+        if note.get("drop"):
+            continue
+        value = score_doc(doc, report_date) + int(note.get("promote") or 0)
+        scored.append((value, grade_doc(doc, value, report_date), doc))
+    scored.sort(key=lambda row: (-row[0], -int(row[2].get("priority") or 0)))
+
+    highlights = scored[:5]
+    deadlines = sorted(
+        [doc for doc in deduped if (doc.get("deadline") or "") > report_date],
+        key=lambda doc: doc["deadline"],
+    )
+
+    change_rows = []
+    if CHANGES_PATH.exists():
+        with CHANGES_PATH.open(encoding="utf-8-sig", newline="") as handle:
+            change_rows = [row for row in csv.DictReader(handle) if str(row.get("changed_at", "")).startswith(report_date)]
+    new_count = sum(1 for row in change_rows if row.get("change_type") == "new")
+    updated_count = sum(1 for row in change_rows if row.get("change_type") == "updated")
+
+    pending_count = sum(1 for doc in documents if (annotations.get(doc.get("doc_id"), {}).get("status") or doc.get("status")) == "待研判")
+    a_count = sum(1 for _, grade, _ in scored if grade == "A")
+    b_count = sum(1 for _, grade, _ in scored if grade == "B")
+
+    if a_count:
+        conclusion = (
+            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；"
+            f"其中 {a_count} 条必看、{b_count} 条可关注，"
+            f"{len(deadlines)} 条带未来截止。重点：{clean(highlights[0][2].get('title'))[:36]}。"
+        )
+    else:
+        conclusion = f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；没有达到 A 级的必看项，建议只做常规浏览。"
+
+    lines = [
+        f"# 每日政策看点 · {report_date}",
+        "",
+        f"> {conclusion}",
+        "",
+        "## 今日数据",
+        "",
+        f"- 新增：{len(raw)} 条",
+        f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
+        f"- 库中待研判：{pending_count} 条",
+        f"- 未来截止：{len(deadlines)} 条",
+        f"- 今日变更：新增 {new_count} / 更新 {updated_count}",
+        "",
+        "## 今日重点",
+        "",
+    ]
+
+    if highlights:
+        for position, (value, grade, doc) in enumerate(highlights, 1):
+            lines += render_item(doc, grade, notes.get(doc.get("doc_id"), {}), position)
+            lines.append("")
+    else:
+        lines += ["今天没有可进入重点的条目。", ""]
+
+    lines += ["## 申报与截止雷达", ""]
+    if deadlines:
+        for doc in deadlines:
+            left = days_between(report_date, doc["deadline"])
+            title = clean(doc.get("title"))[:52]
+            link = doc.get("source_url") or ""
+            lines.append(f"- **{doc['deadline']}**（剩 {left} 天）· {doc.get('level','')} · [{title}]({link}) · `{doc.get('doc_id','')}`")
+    else:
+        lines.append("- 今天没有未来截止事项。")
+    lines.append("")
+
+    lines += ["## 增量变化", ""]
+    lines.append(f"- 今日新增 {new_count} 条，更新 {updated_count} 条，重复合并 {duplicate_count} 条。")
+    lines.append("- 增量明细见 `政策库/00_索引/changes.csv`。")
+    lines.append("")
+
+    lines += ["## 明日关注", ""]
+    future_dates = [doc for doc in deduped if (doc.get("publish_date") or "") > report_date]
+    empty_body = [doc for doc in deduped if not doc.get("summary")]
+    if future_dates:
+        lines.append(f"- 未来日期 {len(future_dates)} 条，需核实源站日期：{clean(future_dates[0].get('title'))[:36]}")
+    if empty_body:
+        lines.append(f"- 无摘要 {len(empty_body)} 条，正文需回源确认。")
+    lines.append("- 重复标题按规范化标题合并；跨源同事项请人工确认是否保留多条。")
+    lines.append("")
+
+    lines += [
+        "## 附录：数据口径",
+        "",
+        f"- 统计范围：`first_seen = {report_date}`，不是政策发布日期。",
+        "- 排序：业务线命中、申报/截止、层级、征求意见加权；废止/未来日期/空摘要降权。",
+        "- 判断字段优先读日报 notes，未标注的为待补充初稿。",
+        "- 原文链接为外部 URL；doc_id 供内部追溯，不带本地路径。",
+        "",
+    ]
+
+    # 本地完整版：保留 doc_id 与数据口径
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    report_path = OUT_DIR / f"{report_date}.md"
+    report_path.write_text("\n".join(lines), encoding="utf-8")
+
+    # 飞书导入版：去掉 doc_id 与本地路径口径，保留原文链接
+    feishu = []
+    for line in lines:
+        if line.startswith("   - doc_id："):
+            continue
+        if line == "## 附录：数据口径":
+            break
+        if line.startswith("- 增量明细见"):
+            line = "- 增量明细记录在工作台的内部增量日志中。"
+        feishu.append(line)
+    feishu += ["", "> 本简报由政策库自动采集与 Agent 判断生成；判断为初稿，请结合原文参考。", ""]
+    feishu_path = OUT_DIR / f"{report_date}_飞书.md"
+    feishu_path.write_text("\n".join(feishu), encoding="utf-8")
+
+    # 把这份日报写进索引，工作台“报告 → 日报”能看到
+    report_doc = {
+        "doc_id": f"RPT-{report_date}",
+        "title": f"每日政策看点（{report_date}）",
+        "issuer": "内部",
+        "doc_number": "",
+        "level": "报告",
+        "type": "报告",
+        "subtype": "日报",
+        "theme": ["政策监测"],
+        "business_line": [],
+        "publish_date": report_date,
+        "effective_date": "",
+        "deadline": "",
+        "status": "已完成",
+        "priority": 5,
+        "summary": conclusion,
+        "source_url": "",
+        "source_name": "内部",
+        "source_tier": "",
+        "folder": "06_报告输出/日报",
+        "path": f"06_报告输出/日报/{report_date}.md",
+        "original_path": "",
+        "hash": "",
+        "version": "v1",
+        "first_seen": report_date,
+        "imported_at": today,
+        "updated_at": today,
+    }
+    docs = [doc for doc in documents if doc.get("doc_id") != report_doc["doc_id"]]
+    docs.append(report_doc)
+    index["documents"] = docs
+    index["generated_at"] = today
+    INDEX_PATH.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
+    print(f"【每日政策看点 · {report_date[5:]}】")
+    print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，必看 {a_count} 条。")
+    for value, grade, doc in highlights[:4]:
+        note = notes.get(doc.get("doc_id"), {})
+        title = clean(doc.get("title"))[:34]
+        why = clean(note.get("why"))[:30] or "待补充判断"
+        link = doc.get("source_url") or ""
+        print(f"· [{grade}] {title}｜{why}｜{link}")
+
+    if args.commit:
+        repo_root = LIB.parent
+        subprocess.run(["git", "add", "政策库/", "extension/"], cwd=repo_root, check=True)
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo_root).returncode != 0:
+            subprocess.run(["git", "commit", "-m", f"chore: daily brief {report_date}"], cwd=repo_root, check=True)
+            subprocess.run(["git", "push", "origin", "main"], cwd=repo_root, check=True)
+            print(f"git: committed and pushed {report_date}")
+        else:
+            print("git: nothing to commit")
+
+    print(f"local:  {report_path}")
+    print(f"feishu: {feishu_path}")
+    print(f"highlights: {len(highlights)} (A={a_count}, B={b_count}), deadlines: {len(deadlines)}, duplicates: {duplicate_count}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

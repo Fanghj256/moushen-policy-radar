@@ -111,7 +111,7 @@ node scripts/test-plugin.mjs   # 原有插件笔记工具回归
 - 原文只读，编辑的是摘要/判断；不会覆盖采集原件。
 - 本地服务需要保持运行；如果换成扩展 service 自动启动，后续再加。
 - 索引是 JSON，适合当前几百条；上千条前迁移 SQLite。
-- 改完 `panel/style.css` 或 `src/panel/main.js` 后要 `npm run build`；`index.html` 带 `?v=20261117b` 破缓存。
+- 改完 `panel/style.css` 或 `src/panel/main.js` 后要 `npm run build`；`index.html` 带 `?v=20261119a` 破缓存。
 
 ## 资质关系图与单项目条件图
 

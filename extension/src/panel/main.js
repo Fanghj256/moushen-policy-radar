@@ -63,8 +63,10 @@ const TIMES = [
 ];
 const REPORT_TYPES = [
   { id: 'all', label: '全部报告' },
+  { id: '日报', label: '日报' },
   { id: '周报', label: '周报' },
   { id: '月报', label: '月报' },
+  { id: '季报', label: '季报' },
   { id: '专题', label: '专题' },
   { id: '向上简报', label: '向上简报' },
 ];
@@ -547,7 +549,7 @@ function renderReports() {
   wrap.append(head);
   if (!docs.length) {
     const empty = el('div', 'empty');
-    empty.append(el('div', 'empty-title', '还没有报告'), el('div', 'empty-sub', '周报、月报、专题和向上简报放在政策库的 06_报告输出 里，生成后会自动进入索引。'));
+    empty.append(el('div', 'empty-title', '还没有报告'), el('div', 'empty-sub', '日报、周报、月报、季报、专题和向上简报放在政策库的 06_报告输出 里，生成后会自动进入索引。'));
     wrap.append(empty);
   } else {
     wrap.append(docList(docs, '还没有报告'));
