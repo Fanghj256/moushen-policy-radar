@@ -43,3 +43,6 @@ extension/data/*.changelog.jsonl
 
 # 本地配置备份（保留在本机）
 05_归档/policy-config-backup-*/
+
+# 飞书 API 凭证（本地保留，不进 Git）
+政策库/00_采集/feishu_config.local.json

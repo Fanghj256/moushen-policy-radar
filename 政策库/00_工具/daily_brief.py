@@ -174,6 +174,7 @@ def main() -> int:
     parser.add_argument("--date", help="报告日期，默认昨天")
     parser.add_argument("--force", action="store_true", help="允许在 20:00 前写今天")
     parser.add_argument("--commit", action="store_true", help="生成后提交并推送 Git")
+    parser.add_argument("--push", action="store_true", help="生成后用 lark-cli 推送到飞书自己的号")
     args = parser.parse_args()
 
     today = date.today().isoformat()
@@ -358,6 +359,18 @@ def main() -> int:
             print(f"git: committed and pushed {report_date}")
         else:
             print("git: nothing to commit")
+
+    if args.push:
+        push_script = LIB / "00_工具" / "push_feishu.ps1"
+        result = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(push_script), "-Date", report_date],
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode != 0:
+            print(f"feishu push failed: {result.stderr.strip()}")
+        else:
+            print("feishu: " + result.stdout.strip().replace("\n", " | "))
 
     print(f"local:  {report_path}")
     print(f"feishu: {feishu_path}")

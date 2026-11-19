@@ -28,7 +28,17 @@ python 政策库/00_工具/daily_brief.py --date 2026-11-18 --commit   # 生成�
 
 OpenChamber 定时任务：`每日政策看点（昨天）`，每天 09:00（Asia/Shanghai），模型 `opencode-go/hy4-flash-free`。
 
-流程：脚本先生成候选 → Agent 写 `notes` 判断 → 脚本重跑并 `--commit` → 只回复极简摘要。
+流程：脚本先生成候选 → Agent 写 `notes` 判断 → 脚本重跑并 `--commit --push` → 只回复极简摘要。
+
+## 飞书推送
+
+用已登录的 `lark-cli`（用户身份付浩杰）：
+
+- `政策库/00_工具/push_feishu.ps1 -Date YYYY-MM-DD`
+- 把 `YYYY-MM-DD_飞书.md` 上传为 Drive 原生 Markdown 文件
+- 以**机器人身份**发消息给当前用户自己（用户身份缺 `im:message.send_as_user` 权限）
+
+`daily_brief.py --push` 会自动调用该脚本。飞书文件链接会在消息里给出。
 
 ## 规则
 
