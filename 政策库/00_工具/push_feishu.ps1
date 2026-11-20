@@ -3,7 +3,8 @@
   [string]$Date
 )
 
-$ErrorActionPreference = "Stop"
+# 不要用 $ErrorActionPreference = "Stop"：lark-cli 的普通 stderr 会被 PowerShell 当成终止错误
+$ErrorActionPreference = "Continue"
 
 $root = Split-Path -Parent $PSScriptRoot
 $feishuFile = Join-Path $root "06_报告输出\日报\${Date}_飞书.md"
@@ -13,7 +14,7 @@ if (-not (Test-Path $feishuFile)) {
 }
 
 # 当前用户 open_id：发到自己的飞书号
-$who = lark-cli whoami --format json 2>$null | Out-String | ConvertFrom-Json
+$who = lark-cli whoami 2>$null | Out-String | ConvertFrom-Json
 $openId = $who.onBehalfOf.openId
 if (-not $openId) {
   throw "无法解析当前用户 open_id"
