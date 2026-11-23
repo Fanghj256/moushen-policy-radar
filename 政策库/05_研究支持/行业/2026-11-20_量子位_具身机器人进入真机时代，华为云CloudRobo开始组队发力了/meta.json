@@ -1,0 +1,43 @@
+{
+  "doc_id": "RES-2026-51fe3583",
+  "title": "具身机器人进入真机时代，华为云CloudRobo开始组队发力了",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "具身智能",
+    "算力/端侧"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-11-20",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "一批卡可以轮流服务多家公司，一次适配也能让更多团队受益。算力不必家家从头买，工程上的坑也不用家家重新踩。",
+  "source_url": "https://www.qbitai.com/2026/11/511426.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-20_量子位_具身机器人进入真机时代，华为云CloudRobo开始组队发力了",
+  "path": "05_研究支持/行业/2026-11-20_量子位_具身机器人进入真机时代，华为云CloudRobo开始组队发力了/content.md",
+  "original_path": "",
+  "hash": "51fe3583088f0eacfa60a86a4eb2990214ad700f8529fc0cb85698206ebea125",
+  "version": "v1",
+  "first_seen": "2026-11-23",
+  "imported_at": "2026-11-23",
+  "updated_at": "2026-11-23",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/11/511426.html",
+    "source_name": "量子位",
+    "publish_date": "2026-11-20",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "一批卡可以轮流服务多家公司，一次适配也能让更多团队受益。算力不必家家从头买，工程上的坑也不用家家重新踩。"
+  }
+}

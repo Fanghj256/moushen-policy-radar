@@ -1,0 +1,44 @@
+{
+  "doc_id": "RES-2026-e770ca64",
+  "title": "昇腾算力训出了双榜SOTA的具身世界模型，华为云这次想把整套底座开放出来",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "人工智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "端侧"
+  ],
+  "publish_date": "2026-11-20",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "国产算力的成熟，把具身竞争维度从「芯片有多强」，拉入了一个比拼训练效率、数据规模、部署成本和场景落地速度的多维战场。",
+  "source_url": "https://www.qbitai.com/2026/11/511610.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-20_量子位_昇腾算力训出了双榜SOTA的具身世界模型，华为云这次想把整套底座开放出来",
+  "path": "05_研究支持/行业/2026-11-20_量子位_昇腾算力训出了双榜SOTA的具身世界模型，华为云这次想把整套底座开放出来/content.md",
+  "original_path": "",
+  "hash": "e770ca6420310925e39f6696aedfcfeeac1a4bb72f8115def44c6cd020bc8615",
+  "version": "v1",
+  "first_seen": "2026-11-23",
+  "imported_at": "2026-11-23",
+  "updated_at": "2026-11-23",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/11/511610.html",
+    "source_name": "量子位",
+    "publish_date": "2026-11-20",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "国产算力的成熟，把具身竞争维度从「芯片有多强」，拉入了一个比拼训练效率、数据规模、部署成本和场景落地速度的多维战场。"
+  }
+}

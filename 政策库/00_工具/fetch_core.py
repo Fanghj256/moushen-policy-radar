@@ -46,6 +46,11 @@ UA = {
     "Accept-Language": "zh-CN,zh;q=0.9",
 }
 
+# 国内政策源均直连可达；显式忽略系统/环境代理（含 Windows 注册表代理），
+# 避免本地代理未启动时全量采集失败（2026-11-20~22 连续 3 天 0 条事故根因）。
+SESSION = requests.Session()
+SESSION.trust_env = False
+
 FIELDS = [
     "policy_id", "signal", "title", "level", "department", "doc_no",
     "publish_date", "deadline", "policy_type", "business_lines", "match",
@@ -190,7 +195,7 @@ def http_get(url, referer=None):
     headers = dict(UA)
     if referer:
         headers["Referer"] = referer
-    r = requests.get(url, headers=headers, timeout=30, verify=False)
+    r = SESSION.get(url, headers=headers, timeout=30, verify=False)
     r.encoding = r.apparent_encoding or "utf-8"
     return r
 
@@ -427,7 +432,7 @@ def fetch_json(src):
             body = body.replace("{q}", str(q))
         if method == "POST":
             if ctype == "text":
-                r = requests.post(url, headers={**headers, "Content-Type": "text/plain"},
+                r = SESSION.post(url, headers={**headers, "Content-Type": "text/plain"},
                                   data=body.encode("utf-8") if isinstance(body, str) else body,
                                   timeout=30, verify=False)
             elif ctype == "form":
@@ -436,18 +441,18 @@ def fetch_json(src):
                         body = json.loads(body)
                     except Exception:
                         pass
-                r = requests.post(url, headers={**headers, "Content-Type": "application/x-www-form-urlencoded"},
+                r = SESSION.post(url, headers={**headers, "Content-Type": "application/x-www-form-urlencoded"},
                                   data=body, timeout=30, verify=False)
             else:
                 if isinstance(body, str):
                     body = json.loads(body)
-                r = requests.post(url, headers={**headers, "Content-Type": "application/json"},
+                r = SESSION.post(url, headers={**headers, "Content-Type": "application/json"},
                                   json=body, timeout=30, verify=False)
         else:
             params = None
             if isinstance(body, str) and body.strip().startswith("{"):
                 params = json.loads(body)
-            r = requests.get(url, headers=headers, params=params, timeout=30, verify=False)
+            r = SESSION.get(url, headers=headers, params=params, timeout=30, verify=False)
         if r.status_code != 200:
             raise RuntimeError(f"HTTP {r.status_code} (q={q})")
         data = r.json()
@@ -526,7 +531,7 @@ def fetch_json_html(src):
         params["paramJson"] = src["param_json"]
     headers = dict(UA)
     headers.update(src.get("api_headers") or {})
-    r = requests.get(src["api_url"], headers=headers, params=params, timeout=30, verify=False)
+    r = SESSION.get(src["api_url"], headers=headers, params=params, timeout=30, verify=False)
     if r.status_code != 200:
         raise RuntimeError(f"HTTP {r.status_code}")
     data = r.json()
