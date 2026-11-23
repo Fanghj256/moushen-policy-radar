@@ -188,7 +188,12 @@ def main() -> int:
     annotations = load_json(ANN_PATH, {"items": {}}).get("items", {}) or {}
     notes = load_json(NOTES_DIR / f"{report_date}.json", {})
 
-    raw = [doc for doc in documents if doc.get("first_seen") == report_date]
+    # 排除脚本自己写入索引的日报条目（RPT-*），否则重跑时会把上一版日报当成候选。
+    raw = [
+        doc for doc in documents
+        if doc.get("first_seen") == report_date
+        and not str(doc.get("doc_id", "")).startswith("RPT-")
+    ]
     deduped, duplicate_count = dedupe(raw)
 
     scored = []
