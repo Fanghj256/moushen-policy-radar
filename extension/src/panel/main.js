@@ -4,17 +4,30 @@ import { renderQualificationMap } from './qualification-map.js';
 import FALLBACK_INDEX from '../../../政策库/00_索引/index.json';
 
 const LIB_ROOT = '政府事务/2026-11-政策监测工作台/政策库';
+const PROJECT_ROOT = '政府事务/2026-11-政策监测工作台';
 const INDEX_PATH = `${LIB_ROOT}/00_索引/index.json`;
 const ANNOTATIONS_PATH = `${LIB_ROOT}/00_索引/annotations.json`;
 const NOTES_PATH = '政府事务/2026-11-政策监测工作台/extension/data/notes.json';
 const QUAL_PATH = '政府事务/2026-11-政策监测工作台/extension/data/qualifications.json';
 const LOCAL_BASE = 'http://127.0.0.1:17865/';
 
-// 静态预览时，从扩展页面相对路径读取同一份文件
-const PREVIEW_INDEX = '../../政策库/00_索引/index.json';
-const PREVIEW_ANNOTATIONS = '../../政策库/00_索引/annotations.json';
-const PREVIEW_NOTES = '../data/notes.json';
-const PREVIEW_QUAL = '../data/qualifications.json';
+// 静态预览时，从项目根或扩展页面相对路径读取同一份文件
+const PREVIEW_INDEX = [
+  `/${LIB_ROOT}/00_索引/index.json`,
+  '../../政策库/00_索引/index.json',
+];
+const PREVIEW_ANNOTATIONS = [
+  `/${LIB_ROOT}/00_索引/annotations.json`,
+  '../../政策库/00_索引/annotations.json',
+];
+const PREVIEW_NOTES = [
+  `/${PROJECT_ROOT}/extension/data/notes.json`,
+  '../data/notes.json',
+];
+const PREVIEW_QUAL = [
+  `/${PROJECT_ROOT}/extension/data/qualifications.json`,
+  '../data/qualifications.json',
+];
 
 const host = connectHost();
 const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
@@ -1129,14 +1142,20 @@ function renderDetail(doc) {
   return wrap;
 }
 
-async function readProjectFile(path, previewPath) {
+async function readProjectFile(path, previewPaths) {
   try {
     const result = await host.readFile(path);
     return { content: result.content, viaHost: true };
   } catch (error) {
-    if (previewPath) {
-      const response = await fetch(previewPath, { cache: 'no-store' });
-      if (response.ok) return { content: await response.text(), viaHost: false };
+    const candidates = Array.isArray(previewPaths) ? previewPaths : [previewPaths];
+    for (const previewPath of candidates) {
+      if (!previewPath) continue;
+      try {
+        const response = await fetch(previewPath, { cache: 'no-store' });
+        if (response.ok) return { content: await response.text(), viaHost: false };
+      } catch {
+        // 试下一个候选路径
+      }
     }
     throw error;
   }
@@ -1175,7 +1194,10 @@ async function loadDocContent(doc) {
     return;
   }
   try {
-    const result = await readProjectFile(`${LIB_ROOT}/${doc.path}`, `../../政策库/${doc.path}`);
+    const result = await readProjectFile(
+      `${LIB_ROOT}/${doc.path}`,
+      [`/${LIB_ROOT}/${doc.path}`, `../../政策库/${doc.path}`],
+    );
     state.contentCache.set(doc.doc_id, result.content);
     state.currentContent = result.content;
     state.contentError = '';
