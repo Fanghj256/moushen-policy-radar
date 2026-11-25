@@ -310,6 +310,26 @@ def main() -> int:
     feishu_path = OUT_DIR / f"{report_date}_飞书.md"
     feishu_path.write_text("\n".join(feishu), encoding="utf-8")
 
+    # 微信版：纯文本单条消息，不带统计头和文末说明，直接转发即可读
+    wx = [f"【每日政策看点 · {report_date[5:]}】必看 {a_count} · 关注 {len(highlights) - a_count}", ""]
+    for position, (value, grade, doc) in enumerate(highlights, 1):
+        note = notes.get(doc.get("doc_id"), {})
+        tag = "必看" if grade == "A" else "关注"
+        title = clean(note.get("wx_title")) or clean(doc.get("title"))[:40]
+        why = clean(note.get("wx_why")) or clean(note.get("why"))
+        next_step = clean(note.get("wx_next")) or clean(note.get("next"))
+        deadline = f"（截止 {doc['deadline'][5:]}）" if doc.get("deadline") else ""
+        wx.append(f"{position}.【{tag}】{title}{deadline}".rstrip())
+        if why:
+            wx.append(f"为什么：{why}")
+        if next_step:
+            wx.append(f"动作：{next_step}")
+        if doc.get("source_url"):
+            wx.append(doc["source_url"])
+        wx.append("")
+    wx_path = OUT_DIR / f"{report_date}_微信.txt"
+    wx_path.write_text("\n".join(wx).rstrip() + "\n", encoding="utf-8")
+
     # 把这份日报写进索引，工作台“报告 → 日报”能看到
     report_doc = {
         "doc_id": f"RPT-{report_date}",
@@ -379,6 +399,7 @@ def main() -> int:
 
     print(f"local:  {report_path}")
     print(f"feishu: {feishu_path}")
+    print(f"wechat: {wx_path}")
     print(f"highlights: {len(highlights)} (A={a_count}, B={b_count}), deadlines: {len(deadlines)}, duplicates: {duplicate_count}")
     return 0
 
