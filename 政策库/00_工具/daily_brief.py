@@ -318,7 +318,7 @@ def main() -> int:
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:40]
         why = clean(note.get("wx_why")) or clean(note.get("why"))
         next_step = clean(note.get("wx_next")) or clean(note.get("next"))
-        deadline = f"（截止 {doc['deadline'][5:]}）" if doc.get("deadline") else ""
+        deadline = f"（截止 {doc['deadline']}）" if doc.get("deadline") else ""
         wx.append(f"{position}.【{tag}】{title}{deadline}".rstrip())
         if why:
             wx.append(f"为什么：{why}")
