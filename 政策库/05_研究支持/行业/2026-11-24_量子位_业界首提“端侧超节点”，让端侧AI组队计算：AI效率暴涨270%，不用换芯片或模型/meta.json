@@ -1,0 +1,42 @@
+{
+  "doc_id": "RES-2026-3ec12dfc",
+  "title": "业界首提“端侧超节点”，让端侧AI组队计算：AI效率暴涨270%，不用换芯片或模型",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "算力/端侧"
+  ],
+  "business_line": [
+    "端侧"
+  ],
+  "publish_date": "2026-11-24",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "端侧老炮辛米尔，打通物理AI规模化落地之路",
+  "source_url": "https://www.qbitai.com/2026/11/512362.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-24_量子位_业界首提“端侧超节点”，让端侧AI组队计算：AI效率暴涨270%，不用换芯片或模型",
+  "path": "05_研究支持/行业/2026-11-24_量子位_业界首提“端侧超节点”，让端侧AI组队计算：AI效率暴涨270%，不用换芯片或模型/content.md",
+  "original_path": "",
+  "hash": "3ec12dfc61bff35c0dec9190f02226e14249c199d892b431cf33189c2fe539eb",
+  "version": "v1",
+  "first_seen": "2026-11-24",
+  "imported_at": "2026-11-24",
+  "updated_at": "2026-11-24",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/11/512362.html",
+    "source_name": "量子位",
+    "publish_date": "2026-11-24",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "端侧老炮辛米尔，打通物理AI规模化落地之路"
+  }
+}

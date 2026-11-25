@@ -1,0 +1,44 @@
+{
+  "doc_id": "RES-2026-390e85b9",
+  "title": "亚马逊收购Decart DOS优化栈，自研芯片软件生态补位战提速",
+  "issuer": "第一财经·科技",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "人工智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "端侧"
+  ],
+  "publish_date": "2026-11-24",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "当地时间11月23日，亚马逊宣布收购AI初创公司Decart的专有技术，并聘用这家公司的3位联合创始人和人工智能研究人员以及工程师团队。有消息称，这笔交易价值75亿美元。 对于收购原因，亚马逊表示Decart的技术将帮助亚马逊进一步优化其推理和定制芯片的性能，从而使更多客户能够以更低的成本更快地训练和运行AI模型。 Decart成立于2023年，推出的产品包括DOS优化栈和各类模型，据介绍DOS可以降低AI运行所需的算力，让模型跑得更快…",
+  "source_url": "https://www.yicai.com/news/103451931.html",
+  "source_name": "第一财经·科技",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-24_第一财经·科技_亚马逊收购Decart_DOS优化栈，自研芯片软件生态补位战提速",
+  "path": "05_研究支持/行业/2026-11-24_第一财经·科技_亚马逊收购Decart_DOS优化栈，自研芯片软件生态补位战提速/content.md",
+  "original_path": "05_研究支持/行业/2026-11-24_第一财经·科技_亚马逊收购Decart_DOS优化栈，自研芯片软件生态补位战提速/original.html",
+  "hash": "390e85b9a374ffcef5bd68e323dae7f320c4437ec5626c89cd9f1ef174201fed",
+  "version": "v1",
+  "first_seen": "2026-11-24",
+  "imported_at": "2026-11-24",
+  "updated_at": "2026-11-24",
+  "source_item": {
+    "source_url": "https://www.yicai.com/news/103451931.html",
+    "source_name": "第一财经·科技",
+    "publish_date": "2026-11-24",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "当地时间11月23日，亚马逊宣布收购AI初创公司Decart的专有技术，并聘用这家公司的3位联合创始人和人工智能研究人员以及工程师团队。有消息称，这笔交易价值75亿美元。 对于收购原因，亚马逊表示Decart的技术将帮助亚马逊进一步优化其推理和定制芯片的性能，从而使更多客户能够以更低的成本更快地训练和运行AI模型。 Decart成立于2023年，推出的产品包括DOS优化栈和各类模型，据介绍DOS可以降低AI运行所需的算力，让模型跑得更快、成本更低。2025年亚马逊与Decart开始合作，以提升Trainium芯片的性能。 天使投资人、资深人工智能专家郭涛对第一财经记者表示，亚马逊收购Decar"
+  }
+}

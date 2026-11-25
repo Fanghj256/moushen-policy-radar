@@ -1,0 +1,42 @@
+{
+  "doc_id": "RES-2026-6c128ab1",
+  "title": "高德发布世界模型ABot-World 0.5，支持构建音画同步、可实时重塑的AI物理世界",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-11-24",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "近日，阿里巴巴集团旗下高德正式发布新一代通用交互式世界模型 ABot-World 0.5。",
+  "source_url": "https://www.qbitai.com/2026/11/512454.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-24_量子位_高德发布世界模型ABot-World_0.5，支持构建音画同步、可实时重塑的AI物理世界",
+  "path": "05_研究支持/行业/2026-11-24_量子位_高德发布世界模型ABot-World_0.5，支持构建音画同步、可实时重塑的AI物理世界/content.md",
+  "original_path": "",
+  "hash": "6c128ab1769acf8c1666e41859d1bb11d1c01e0e408ee3f50766cd820077ef61",
+  "version": "v1",
+  "first_seen": "2026-11-24",
+  "imported_at": "2026-11-24",
+  "updated_at": "2026-11-24",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/11/512454.html",
+    "source_name": "量子位",
+    "publish_date": "2026-11-24",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "近日，阿里巴巴集团旗下高德正式发布新一代通用交互式世界模型 ABot-World 0.5。"
+  }
+}

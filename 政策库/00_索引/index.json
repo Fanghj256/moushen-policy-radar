@@ -1,8 +1,339 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-23",
+  "generated_at": "2026-11-25",
   "library_root": "政策库",
   "documents": [
+    {
+      "doc_id": "MIN-2026-ef52bba3",
+      "title": "中国工程院关于发布国家重点研发计划“工程科学与复杂系统”重点专项2026年度项目申报指南的通知",
+      "issuer": "科技部·重点研发申报",
+      "doc_number": "国科发资〔2024〕28号",
+      "level": "部委",
+      "type": "申报",
+      "subtype": "申报",
+      "theme": [
+        "数据要素",
+        "财政金融"
+      ],
+      "business_line": [
+        "数据"
+      ],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "2027-01-08",
+      "status": "待研判",
+      "priority": 5,
+      "summary": "各省、自治区、直辖市及计划单列市科技厅（委、局），新疆生产建设兵团科技局，国务院各有关部门，各有关单位： 根据《国家重点研发计划管理暂行办法》（国科发资〔2024〕28号）相关要求，现将中国工程院作为主责单位的国家重点研发计划“工程科学与复杂系统”重点专项2026年度项目申报指南予以公布，请根据指南要求组织项目申报工作。有关事项通知如下。 一、申报条件 申报单位应根据指南方向的研究内容以项目形式组织申报，项目可下设课题，项目下设课题数不…",
+      "source_url": "https://service.most.gov.cn/kjjh_tztg_all/20261124/5938.html",
+      "source_name": "科技部·重点研发申报",
+      "source_tier": "L1",
+      "folder": "02_部委产业/申报/2026-11-24_科技部·重点研发申报_中国工程院关于发布国家重点研发计划“工程科学与复杂系统”重点专项2026年度项目申报指南的通知",
+      "path": "02_部委产业/申报/2026-11-24_科技部·重点研发申报_中国工程院关于发布国家重点研发计划“工程科学与复杂系统”重点专项2026年度项目申报指南的通知/content.md",
+      "original_path": "02_部委产业/申报/2026-11-24_科技部·重点研发申报_中国工程院关于发布国家重点研发计划“工程科学与复杂系统”重点专项2026年度项目申报指南的通知/original.html",
+      "hash": "ef52bba3fdf396184749b2f92c79c288699b4a508c5f64e44ae74b7eaffabdc9",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-23bb8655",
+      "title": "最高45%！AI服务器签约后还要涨价，算力争夺战正在改写采购规则",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "数据要素",
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧",
+        "数据"
+      ],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "一份价值5.49亿美元的服务器采购合同，签约后还要追加最高7000万美元。即使客户已经额外支付500万美元，希望锁定采购价格，也未能避免这场争议。 发生在戴尔与英国量化交易公司XTX Markets之间的纠纷，正在成为全球AI服务器市场价格剧烈波动的一个缩影。 随着内存等关键零部件价格大幅上涨，全球AI服务器供应链正在经历新一轮成本冲击。有消息称，包括戴尔、慧与（HPE）、联想集团和超微电脑在内的主要服务器供应商，被曝要求部分客户为数月…",
+      "source_url": "https://www.yicai.com/news/103452320.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-24_第一财经·科技_最高45%！AI服务器签约后还要涨价，算力争夺战正在改写采购规则",
+      "path": "05_研究支持/行业/2026-11-24_第一财经·科技_最高45%！AI服务器签约后还要涨价，算力争夺战正在改写采购规则/content.md",
+      "original_path": "05_研究支持/行业/2026-11-24_第一财经·科技_最高45%！AI服务器签约后还要涨价，算力争夺战正在改写采购规则/original.html",
+      "hash": "23bb8655938c5aed532f66b2f3c090a13354279bb45946787daeddf5d754dbd2",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-390e85b9",
+      "title": "亚马逊收购Decart DOS优化栈，自研芯片软件生态补位战提速",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "人工智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "端侧"
+      ],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "当地时间11月23日，亚马逊宣布收购AI初创公司Decart的专有技术，并聘用这家公司的3位联合创始人和人工智能研究人员以及工程师团队。有消息称，这笔交易价值75亿美元。 对于收购原因，亚马逊表示Decart的技术将帮助亚马逊进一步优化其推理和定制芯片的性能，从而使更多客户能够以更低的成本更快地训练和运行AI模型。 Decart成立于2023年，推出的产品包括DOS优化栈和各类模型，据介绍DOS可以降低AI运行所需的算力，让模型跑得更快…",
+      "source_url": "https://www.yicai.com/news/103451931.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-24_第一财经·科技_亚马逊收购Decart_DOS优化栈，自研芯片软件生态补位战提速",
+      "path": "05_研究支持/行业/2026-11-24_第一财经·科技_亚马逊收购Decart_DOS优化栈，自研芯片软件生态补位战提速/content.md",
+      "original_path": "05_研究支持/行业/2026-11-24_第一财经·科技_亚马逊收购Decart_DOS优化栈，自研芯片软件生态补位战提速/original.html",
+      "hash": "390e85b9a374ffcef5bd68e323dae7f320c4437ec5626c89cd9f1ef174201fed",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-f5b289bd",
+      "title": "英伟达盘中市值涨超万亿！机器人主管称“黄仁勋2.0！”",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "具身智能",
+        "科技创新"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "11月23日，英伟达（NVDA.O）宣布即日起黄仁勋恢复担任公司总裁兼CEO及董事会成员职务。随后一些科技界人士在社交媒体上祝贺。 OpenAI CEO Sam Altman（山姆·奥尔特曼）发了一条动态“黄仁勋！”特斯拉CEO马斯克称“错误已得到修正”。 此外，英伟达杰出科学家和机器人主管Jim Fan发动态称“黄仁勋2.0！”英伟达研究院高级研究科学家Zhiding Yu转发了一条黄仁勋登台的AI视频，配文“欢迎黄仁勋回来！” 美国…",
+      "source_url": "https://www.yicai.com/news/103451096.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-24_第一财经·科技_英伟达盘中市值涨超万亿！机器人主管称“黄仁勋2.0！”",
+      "path": "05_研究支持/行业/2026-11-24_第一财经·科技_英伟达盘中市值涨超万亿！机器人主管称“黄仁勋2.0！”/content.md",
+      "original_path": "05_研究支持/行业/2026-11-24_第一财经·科技_英伟达盘中市值涨超万亿！机器人主管称“黄仁勋2.0！”/original.html",
+      "hash": "f5b289bd2f62412441319c7e943b01925180c87d965b881be8eeb799b1d9f88f",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-6c128ab1",
+      "title": "高德发布世界模型ABot-World 0.5，支持构建音画同步、可实时重塑的AI物理世界",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "近日，阿里巴巴集团旗下高德正式发布新一代通用交互式世界模型 ABot-World 0.5。",
+      "source_url": "https://www.qbitai.com/2026/11/512454.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-24_量子位_高德发布世界模型ABot-World_0.5，支持构建音画同步、可实时重塑的AI物理世界",
+      "path": "05_研究支持/行业/2026-11-24_量子位_高德发布世界模型ABot-World_0.5，支持构建音画同步、可实时重塑的AI物理世界/content.md",
+      "original_path": "",
+      "hash": "6c128ab1769acf8c1666e41859d1bb11d1c01e0e408ee3f50766cd820077ef61",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-3ec12dfc",
+      "title": "业界首提“端侧超节点”，让端侧AI组队计算：AI效率暴涨270%，不用换芯片或模型",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧"
+      ],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "端侧老炮辛米尔，打通物理AI规模化落地之路",
+      "source_url": "https://www.qbitai.com/2026/11/512362.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-24_量子位_业界首提“端侧超节点”，让端侧AI组队计算：AI效率暴涨270%，不用换芯片或模型",
+      "path": "05_研究支持/行业/2026-11-24_量子位_业界首提“端侧超节点”，让端侧AI组队计算：AI效率暴涨270%，不用换芯片或模型/content.md",
+      "original_path": "",
+      "hash": "3ec12dfc61bff35c0dec9190f02226e14249c199d892b431cf33189c2fe539eb",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-f9c22b36",
+      "title": "黄仁勋重返英伟达，芯片股集体暴涨",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "数据要素",
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧",
+        "数据"
+      ],
+      "publish_date": "2026-11-23",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "11月23日，英伟达董事会的一纸公告“点燃”AI芯片股。据英伟达官网，董事会一致投票决定，即日起恢复黄仁勋的总裁、首席执行官及董事职务。消息发出后，英伟达美股直线拉升，涨幅一度扩大至超过30%，报164美元附近，市值回升至约4万亿美元。 三大股指期货同步走高。截至北京时间22：40分，纳斯达克100指数期货在上涨7%后，因波动过大而短暂暂停交易，道指期货与标普500期货亦全线走高。费城半导体指数涨近14%。 复职消息落地后，存储芯片作为…",
+      "source_url": "https://www.yicai.com/news/103451095.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-23_第一财经·科技_黄仁勋重返英伟达，芯片股集体暴涨",
+      "path": "05_研究支持/行业/2026-11-23_第一财经·科技_黄仁勋重返英伟达，芯片股集体暴涨/content.md",
+      "original_path": "05_研究支持/行业/2026-11-23_第一财经·科技_黄仁勋重返英伟达，芯片股集体暴涨/original.html",
+      "hash": "f9c22b36fadd3e81fc92762affdcfe353a6d98bba56883a8b62241499bdd7bb8",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-97e72c02",
+      "title": "多重利好催化，宇树股价重回700元、人形机器人板块掀起涨停潮",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-11-23",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "11月23日午后，A股人形机器人板块持续走高，涨幅超5%。宇树科技20cm涨停，股价继四个交易日连跌后再次重回700元上方。捷众科技、汉威科技、维宏股份、肇民科技、华是科技、恒工精密、安培龙、艾芬达、上纬新材、杭州柯林、敏芯股份等十余只个股盘中涨停。 近日，机器人行业接连迎来利好消息。 模型层面，GPT-6.2 Astra展现了更强的操作能力。据XDOF的最新实测数据，GPT-6.2 Astra操控双臂机器人完成16项操作任务的综合成功…",
+      "source_url": "https://www.yicai.com/news/103450358.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-23_第一财经·科技_多重利好催化，宇树股价重回700元、人形机器人板块掀起涨停潮",
+      "path": "05_研究支持/行业/2026-11-23_第一财经·科技_多重利好催化，宇树股价重回700元、人形机器人板块掀起涨停潮/content.md",
+      "original_path": "05_研究支持/行业/2026-11-23_第一财经·科技_多重利好催化，宇树股价重回700元、人形机器人板块掀起涨停潮/original.html",
+      "hash": "97e72c024861907c2eb9c11851f28e0e428b93aa660d306d8fbd2bb39a7179bf",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-455125e1",
+      "title": "实测：1450亿参数塞进笔记本，每秒狂飙80+Token！国产端侧大模型杀疯了",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "人工智能",
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧"
+      ],
+      "publish_date": "2026-11-23",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "零Token成本，断网也能自由Vibe Coding",
+      "source_url": "https://www.qbitai.com/2026/11/512195.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-23_量子位_实测：1450亿参数塞进笔记本，每秒狂飙80+Token！国产端侧大模型杀疯了",
+      "path": "05_研究支持/行业/2026-11-23_量子位_实测：1450亿参数塞进笔记本，每秒狂飙80+Token！国产端侧大模型杀疯了/content.md",
+      "original_path": "",
+      "hash": "455125e1d0c918115b8665215fc3b094b1dd1af76365e655e8bf5fff21e46d78",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
+    {
+      "doc_id": "RES-2026-4c2912c1",
+      "title": "XROGO郑随兵：机器人不能只在视频里，终究要进入工厂“真干活”",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-11-23",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "企业核心需求不是交付设备，而是能持续上岗的劳动力",
+      "source_url": "https://www.qbitai.com/2026/11/512179.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-11-23_量子位_XROGO郑随兵：机器人不能只在视频里，终究要进入工厂“真干活”",
+      "path": "05_研究支持/行业/2026-11-23_量子位_XROGO郑随兵：机器人不能只在视频里，终究要进入工厂“真干活”/content.md",
+      "original_path": "",
+      "hash": "4c2912c1206974c6299cf5720d66eeef9550ca972f651a4f9ea68d9258776eac",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-24",
+      "updated_at": "2026-11-24"
+    },
     {
       "doc_id": "RES-2026-92f4afee",
       "title": "科技周报|微软推自研芯片、三星任命新管理层、美的集团市值创新高",
@@ -35,7 +366,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-054d4e54",
@@ -99,7 +430,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-43d7a061",
@@ -130,7 +461,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-73218480",
@@ -161,7 +492,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-1fea86a0",
@@ -192,7 +523,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-66649989",
@@ -223,7 +554,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-a2a91249",
@@ -257,7 +588,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-7dbeee51",
@@ -291,7 +622,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-efb9cb66",
@@ -324,7 +655,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-e770ca64",
@@ -422,7 +753,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RPT-2026-11-19",
@@ -486,7 +817,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-2901b39b",
@@ -520,7 +851,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-48dcbbc5",
@@ -551,7 +882,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-f76f6db6",
@@ -581,7 +912,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-cc47c84a",
@@ -649,7 +980,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-82de8b7a",
@@ -683,7 +1014,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RPT-2026-11-18",
@@ -744,7 +1075,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-1f60cc8e",
@@ -778,7 +1109,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-237237dd",
@@ -808,7 +1139,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-675610bb",
@@ -841,7 +1172,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-3d7ef50e",
@@ -874,7 +1205,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-99b54b17",
@@ -908,7 +1239,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-b50856b6",
@@ -1043,7 +1374,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-c321f562",
@@ -1076,7 +1407,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-507fe709",
@@ -1109,7 +1440,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-d4b74961",
@@ -1139,7 +1470,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-67d6938c",
@@ -1204,7 +1535,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-3ddba2ed",
@@ -1235,7 +1566,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-e76bfee3",
@@ -1268,7 +1599,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-996d2fa5",
@@ -1302,7 +1633,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-f831623b",
@@ -1333,7 +1664,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-1838217b",
@@ -1363,7 +1694,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-441bc2d6",
@@ -1397,7 +1728,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-ba210841",
@@ -1428,7 +1759,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-2e05c829",
@@ -1462,7 +1793,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-37e8be51",
@@ -1562,7 +1893,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-2603c2be",
@@ -1660,7 +1991,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-5a9464ef",
@@ -1693,7 +2024,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-df0837e1",
@@ -1718,13 +2049,13 @@
       "source_name": "上海市企业服务云·政策知识库",
       "source_tier": "L1",
       "folder": "03_上海市/申报/2026-11-13_上海市科委_关于组织申报国家重点研发计划颠覆性技术创新重点专项2026年度项目的通知",
-      "path": "03_上海市/申报/2026-11-13_上海市科委_关于组织申报国家重点研发计划颠覆性技术创新重点专项2026年度项目的通知/content_v10.md",
-      "original_path": "03_上海市/申报/2026-11-13_上海市科委_关于组织申报国家重点研发计划颠覆性技术创新重点专项2026年度项目的通知/original_v9.html",
+      "path": "03_上海市/申报/2026-11-13_上海市科委_关于组织申报国家重点研发计划颠覆性技术创新重点专项2026年度项目的通知/content_v12.md",
+      "original_path": "03_上海市/申报/2026-11-13_上海市科委_关于组织申报国家重点研发计划颠覆性技术创新重点专项2026年度项目的通知/original_v11.html",
       "hash": "771b58f24b5ded8e8f59d7d2d5b39017f9d912bb6649512eaaadfcfec6a2228b",
-      "version": "v10",
+      "version": "v12",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-3bfd0920",
@@ -1758,7 +2089,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-af20e6f7",
@@ -1792,7 +2123,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-165232f7",
@@ -1826,7 +2157,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-7dee535e",
@@ -1887,7 +2218,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-3c52ecd7",
@@ -1921,7 +2252,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-58d78ebc",
@@ -1955,7 +2286,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-5fbca4a7",
@@ -1989,7 +2320,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "RES-2026-03e7452d",
@@ -2148,7 +2479,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-6318f9d7",
@@ -2182,7 +2513,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-809b7a22",
@@ -2212,7 +2543,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-7aadb8ef",
@@ -2242,7 +2573,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-b821ef26",
@@ -2275,7 +2606,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-17319886",
@@ -2303,13 +2634,13 @@
       "source_name": "市场监管总局·总局文件",
       "source_tier": "L1",
       "folder": "02_部委产业/原文/2026-11-11_市场监管总局·总局文件_市场监管总局关于下达2026年度市场监管行业标准制修订项目计划的通知",
-      "path": "02_部委产业/原文/2026-11-11_市场监管总局·总局文件_市场监管总局关于下达2026年度市场监管行业标准制修订项目计划的通知/content_v11.md",
-      "original_path": "02_部委产业/原文/2026-11-11_市场监管总局·总局文件_市场监管总局关于下达2026年度市场监管行业标准制修订项目计划的通知/original_v11.html",
+      "path": "02_部委产业/原文/2026-11-11_市场监管总局·总局文件_市场监管总局关于下达2026年度市场监管行业标准制修订项目计划的通知/content_v13.md",
+      "original_path": "02_部委产业/原文/2026-11-11_市场监管总局·总局文件_市场监管总局关于下达2026年度市场监管行业标准制修订项目计划的通知/original_v13.html",
       "hash": "17319886e155b0db7e8e8dd2531e9353e22b00d7dcced75fc603bdb373974924",
-      "version": "v11",
+      "version": "v13",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-56828f30",
@@ -2343,7 +2674,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-b9cb850c",
@@ -2373,7 +2704,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-7dd12cac",
@@ -2407,7 +2738,7 @@
       "version": "v2",
       "first_seen": "2026-11-10",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-801e3d67",
@@ -2438,7 +2769,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-09e7e86b",
@@ -2469,7 +2800,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-68d553a6",
@@ -2502,7 +2833,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-4d67bbcb",
@@ -2533,7 +2864,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-2fa8fe6f",
@@ -2564,7 +2895,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-1fdb2be8",
@@ -2597,7 +2928,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-b66e388e",
@@ -2628,7 +2959,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-931875c9",
@@ -2659,7 +2990,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-234e0209",
@@ -2692,7 +3023,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-58d50a31",
@@ -2723,7 +3054,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-5a927097",
@@ -2754,7 +3085,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-19"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-32e930d1",
@@ -2786,7 +3117,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-a1142258",
@@ -2811,13 +3142,13 @@
       "source_name": "上海市企业服务云·政策知识库",
       "source_tier": "L1",
       "folder": "03_上海市/原文/2026-11-10_上海市科委_关于公示上海市2026年第四批拟更名高新技术企业名单的通知",
-      "path": "03_上海市/原文/2026-11-10_上海市科委_关于公示上海市2026年第四批拟更名高新技术企业名单的通知/content_v10.md",
-      "original_path": "03_上海市/原文/2026-11-10_上海市科委_关于公示上海市2026年第四批拟更名高新技术企业名单的通知/original_v9.html",
+      "path": "03_上海市/原文/2026-11-10_上海市科委_关于公示上海市2026年第四批拟更名高新技术企业名单的通知/content_v12.md",
+      "original_path": "03_上海市/原文/2026-11-10_上海市科委_关于公示上海市2026年第四批拟更名高新技术企业名单的通知/original_v11.html",
       "hash": "a18a9878b769e9bebe47a837f9c4b004371c63c9cadb145eccbdb3b239fea97c",
-      "version": "v10",
+      "version": "v12",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-e80ae13a",
@@ -2848,7 +3179,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-0408850c",
@@ -2912,7 +3243,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-bf7ce6dd",
@@ -2936,13 +3267,13 @@
       "source_name": "上海市科委",
       "source_tier": "L1",
       "folder": "03_上海市/申报/2026-11-06_上海市科委_尖刀技术攻关专项申报",
-      "path": "03_上海市/申报/2026-11-06_上海市科委_尖刀技术攻关专项申报/content_v2.md",
-      "original_path": "03_上海市/申报/2026-11-06_上海市科委_尖刀技术攻关专项申报/original_v2.html",
+      "path": "03_上海市/申报/2026-11-06_上海市科委_尖刀技术攻关专项申报/content_v4.md",
+      "original_path": "03_上海市/申报/2026-11-06_上海市科委_尖刀技术攻关专项申报/original_v4.html",
       "hash": "7931f4ca7bdc97985ffce081e491ca43aeb669d43e46183e3fee70b1c8573757",
-      "version": "v2",
+      "version": "v4",
       "first_seen": "2026-11-06",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-348ffc10",
@@ -2973,7 +3304,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-494ac751",
@@ -3001,13 +3332,13 @@
       "source_name": "上海市企业服务云·政策知识库",
       "source_tier": "L1",
       "folder": "02_部委产业/原文/2026-11-06_工信部_智能体终端设备进网管理通知",
-      "path": "02_部委产业/原文/2026-11-06_工信部_智能体终端设备进网管理通知/content_v11.md",
-      "original_path": "02_部委产业/原文/2026-11-06_工信部_智能体终端设备进网管理通知/original_v10.html",
+      "path": "02_部委产业/原文/2026-11-06_工信部_智能体终端设备进网管理通知/content_v13.md",
+      "original_path": "02_部委产业/原文/2026-11-06_工信部_智能体终端设备进网管理通知/original_v12.html",
       "hash": "b71c20b93702cd845c682ee165806ce86f243c9aff19cf8a7be810e26a933df6",
-      "version": "v11",
+      "version": "v13",
       "first_seen": "2026-11-06",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-78bab99a",
@@ -3041,7 +3372,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-8a56751c",
@@ -3075,7 +3406,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-73a817d3",
@@ -3099,13 +3430,13 @@
       "source_name": "上海市科委",
       "source_tier": "L1",
       "folder": "03_上海市/申报/2026-11-05_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批联合研发项目的通知",
-      "path": "03_上海市/申报/2026-11-05_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批联合研发项目的通知/content.md",
-      "original_path": "03_上海市/申报/2026-11-05_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批联合研发项目的通知/original.html",
+      "path": "03_上海市/申报/2026-11-05_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批联合研发项目的通知/content_v3.md",
+      "original_path": "03_上海市/申报/2026-11-05_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批联合研发项目的通知/original_v3.html",
       "hash": "73a817d31bffb8192c14734772d9aaef9d71a0caa0cd8dd5f00b25a584bff0d4",
-      "version": "v1",
+      "version": "v3",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-929000a6",
@@ -3136,7 +3467,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-11df2eaa",
@@ -3170,7 +3501,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-f0ec0df7",
@@ -3194,13 +3525,13 @@
       "source_name": "上海市科委",
       "source_tier": "L1",
       "folder": "03_上海市/申报/2026-11-04_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批人员交流计划项目的通知",
-      "path": "03_上海市/申报/2026-11-04_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批人员交流计划项目的通知/content.md",
-      "original_path": "03_上海市/申报/2026-11-04_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批人员交流计划项目的通知/original.html",
+      "path": "03_上海市/申报/2026-11-04_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批人员交流计划项目的通知/content_v3.md",
+      "original_path": "03_上海市/申报/2026-11-04_上海市科委_关于组织申报国家重点研发计划“政府间国际科技创新合作”重点专项2027年度第一批人员交流计划项目的通知/original_v3.html",
       "hash": "f0ec0df703c7a8010dad7b76a99fbd0b4661e27b892da334eea6d6d4d320d44a",
-      "version": "v1",
+      "version": "v3",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-b86e59a4",
@@ -3231,7 +3562,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-76155c36",
@@ -3298,7 +3629,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-0bad8341",
@@ -3332,7 +3663,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-e12d40ff",
@@ -3366,7 +3697,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-24c0bf3d",
@@ -3400,7 +3731,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-150f20e7",
@@ -3434,7 +3765,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-e93f1336",
@@ -3467,7 +3798,7 @@
       "version": "v4",
       "first_seen": "2026-11-03",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-2bcd1ead",
@@ -3500,7 +3831,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-c7eef22d",
@@ -3533,7 +3864,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-98886739",
@@ -3564,7 +3895,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-9674bedc",
@@ -3598,7 +3929,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-75d4a297",
@@ -3629,7 +3960,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-e7795d43",
@@ -3690,7 +4021,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-334755e8",
@@ -3720,7 +4051,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-ec9cbdde",
@@ -3751,7 +4082,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-eaab064d",
@@ -3782,7 +4113,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-ce2b945c",
@@ -3816,7 +4147,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-654d547b",
@@ -3848,7 +4179,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-7119cadc",
@@ -3879,7 +4210,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-e98d2def",
@@ -3977,7 +4308,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-5ea7c08d",
@@ -4008,7 +4339,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-63fcaf15",
@@ -4039,7 +4370,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-4a808797",
@@ -4073,7 +4404,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-4c659499",
@@ -4107,7 +4438,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-032b4129",
@@ -4138,7 +4469,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-a7827022",
@@ -4171,7 +4502,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-3e5e37de",
@@ -4201,7 +4532,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-0e2172e4",
@@ -4333,7 +4664,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-c75e23b5",
@@ -4367,7 +4698,7 @@
       "version": "v3",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-78b779c0",
@@ -4428,7 +4759,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-817cd3f4",
@@ -4462,7 +4793,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-0740a315",
@@ -4496,7 +4827,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-51554747",
@@ -4527,7 +4858,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-c10fdb48",
@@ -4590,7 +4921,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-141a6509",
@@ -4620,7 +4951,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-efdeb24d",
@@ -4653,7 +4984,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-34283b44",
@@ -4683,7 +5014,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-d5b5bc02",
@@ -4717,7 +5048,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-afe1308d",
@@ -4751,7 +5082,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-8c1dafae",
@@ -4781,7 +5112,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-90e94078",
@@ -4815,7 +5146,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-da979121",
@@ -4845,7 +5176,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-94133d3f",
@@ -4910,7 +5241,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-d459af35",
@@ -4944,7 +5275,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-59f19a85",
@@ -4975,7 +5306,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-30e625d8",
@@ -5009,7 +5340,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-d7c70a7f",
@@ -5043,7 +5374,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-f3c39854",
@@ -5073,7 +5404,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-beb49b18",
@@ -5106,7 +5437,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-0422860f",
@@ -5137,7 +5468,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-7d364e2a",
@@ -5169,7 +5500,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-6d3dad69",
@@ -5202,7 +5533,7 @@
       "version": "v8",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-b8c3500f",
@@ -5233,7 +5564,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-2a099a53",
@@ -5267,7 +5598,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-dcabb32c",
@@ -5301,7 +5632,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-e8f9e287",
@@ -5335,7 +5666,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-70d7c140",
@@ -5369,7 +5700,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-50b59261",
@@ -5431,7 +5762,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-e3b0c442",
@@ -5462,7 +5793,7 @@
       "version": "v2",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-4983a3c0",
@@ -5496,7 +5827,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-6197dcda",
@@ -5563,7 +5894,7 @@
       "version": "v6",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-8731d7b5",
@@ -5628,7 +5959,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-28bc6468",
@@ -5856,7 +6187,7 @@
       "version": "v5",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-0b99f13b",
@@ -6022,7 +6353,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-7b021eac",
@@ -6121,7 +6452,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-e925ae3a",
@@ -6151,7 +6482,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-6eff24fd",
@@ -6271,7 +6602,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-2951b8a9",
@@ -6304,7 +6635,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-00668fbb",
@@ -6367,7 +6698,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-91ec16cd",
@@ -6496,7 +6827,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-6cf35908",
@@ -6530,7 +6861,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-b4c1c030",
@@ -6561,7 +6892,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-2638dec0",
@@ -6593,7 +6924,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-68757fc2",
@@ -6658,7 +6989,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-02574d66",
@@ -6688,7 +7019,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-b8aa1496",
@@ -6721,7 +7052,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-d1410ab7",
@@ -6753,7 +7084,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-b32750f0",
@@ -6787,7 +7118,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-ddb1b474",
@@ -6819,7 +7150,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "MIN-2026-213c4c58",
@@ -6852,7 +7183,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-6592982e",
@@ -6883,7 +7214,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-13a19d75",
@@ -6913,7 +7244,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-0e917c2e",
@@ -6943,7 +7274,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-566a6b41",
@@ -6973,7 +7304,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-8b30086f",
@@ -7007,7 +7338,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-52ca99ac",
@@ -7038,7 +7369,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-75579a20",
@@ -7071,7 +7402,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-831a6a05",
@@ -7102,7 +7433,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-9e99af36",
@@ -7135,7 +7466,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-7adbae69",
@@ -7168,7 +7499,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-eedb0085",
@@ -7202,7 +7533,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-ea69f702",
@@ -7232,7 +7563,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-7fb8c3c8",
@@ -7262,7 +7593,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-1560b52b",
@@ -7325,7 +7656,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-4c028f89",
@@ -7356,7 +7687,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-e4c2ad22",
@@ -7390,7 +7721,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-121b94a0",
@@ -7424,7 +7755,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-a67ec0fc",
@@ -7455,7 +7786,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-a3967c7a",
@@ -7488,7 +7819,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-60b53cdc",
@@ -7519,7 +7850,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-4c47f2f4",
@@ -7581,7 +7912,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-79bfa942",
@@ -7612,7 +7943,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-a40b6579",
@@ -7643,7 +7974,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-1da0c839",
@@ -7676,7 +8007,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-6a2150f6",
@@ -7706,7 +8037,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-354b3715",
@@ -7740,7 +8071,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-df66d6fe",
@@ -7770,7 +8101,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-7add38ca",
@@ -7804,7 +8135,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-7623a255",
@@ -7865,7 +8196,7 @@
       "version": "v2",
       "first_seen": "2026-01-01",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-6d16c343",
@@ -7928,7 +8259,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-7c7f401a",
@@ -8058,7 +8389,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-9ba153c2",
@@ -8155,7 +8486,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2026-acb3bca8",
@@ -8344,7 +8675,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-6fe8a2fc",
@@ -8377,7 +8708,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-15071f46",
@@ -8436,7 +8767,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2026-1e650f2b",
@@ -8467,7 +8798,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-2bdc099f",
@@ -8563,7 +8894,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2026-68682062",
@@ -8661,7 +8992,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2025-fb67eb6f",
@@ -8756,7 +9087,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2025-d7b4c21c",
@@ -8883,7 +9214,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-16"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-ef54ffab",
@@ -8916,7 +9247,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-a24fbecf",
@@ -8950,7 +9281,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-7368c9c9",
@@ -8984,7 +9315,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2025-86d5a667",
@@ -9047,7 +9378,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-2fc07dd5",
@@ -9080,7 +9411,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-3a15112e",
@@ -9110,7 +9441,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-0a1482cd",
@@ -9140,7 +9471,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-62d7ff67",
@@ -9174,7 +9505,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-a208bc83",
@@ -9208,7 +9539,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-b169dc13",
@@ -9242,7 +9573,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2025-4e0ab089",
@@ -9276,7 +9607,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2025-ed19107a",
@@ -9307,7 +9638,7 @@
       "version": "v2",
       "first_seen": "2025-07-28",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "SH-2025-f9ea593a",
@@ -9341,7 +9672,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-ae6a4bd4",
@@ -9375,7 +9706,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "CN-2025-6c2cbe6f",
@@ -9504,7 +9835,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-a0b2b7ab",
@@ -9538,7 +9869,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-40dd3f4c",
@@ -9572,7 +9903,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-c7e21630",
@@ -9606,7 +9937,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2025-cce785b5",
@@ -9640,7 +9971,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-f32472da",
@@ -9674,7 +10005,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-5b118ca8",
@@ -9708,7 +10039,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-30f4fc9f",
@@ -9742,7 +10073,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-772e5dfc",
@@ -9776,7 +10107,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-46645394",
@@ -9810,7 +10141,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-f78eca8d",
@@ -9844,7 +10175,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-011edbab",
@@ -9878,7 +10209,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2024-fce8cfdb",
@@ -9912,7 +10243,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2023-7a89b3b5",
@@ -9942,7 +10273,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2022-476f3cde",
@@ -9975,7 +10306,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-11-23"
+      "updated_at": "2026-11-24"
     },
     {
       "doc_id": "DIST-2021-96582c14",
@@ -10009,6 +10340,36 @@
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
       "updated_at": "2026-11-18"
+    },
+    {
+      "doc_id": "RPT-2026-11-24",
+      "title": "每日政策看点（2026-11-24）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-11-24",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 10 条，去重后 10 条；其中 3 条必看、6 条可关注，1 条带未来截止。重点：中国工程院关于发布国家重点研发计划“工程科学与复杂系统”重点专项2026。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-11-24.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-11-24",
+      "imported_at": "2026-11-25",
+      "updated_at": "2026-11-25"
     }
   ]
 }
