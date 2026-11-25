@@ -17277,6 +17277,7 @@
   var QUAL_PATH = "\u653F\u5E9C\u4E8B\u52A1/2026-11-\u653F\u7B56\u76D1\u6D4B\u5DE5\u4F5C\u53F0/extension/data/qualifications.json";
   var LOCAL_BASE = "http://127.0.0.1:17865/";
   var PREVIEW_INDEX = [
+    "./index.json",
     `/${LIB_ROOT}/00_\u7D22\u5F15/index.json`,
     "../../\u653F\u7B56\u5E93/00_\u7D22\u5F15/index.json"
   ];

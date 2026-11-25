@@ -369,6 +369,11 @@ def main() -> int:
     index["generated_at"] = today
     INDEX_PATH.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # 工作台静态预览读同一份索引，避免面板打包快照过期
+    panel_index = LIB.parent / "extension" / "panel" / "index.json"
+    if panel_index.parent.exists():
+        panel_index.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+
     # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
     print(f"【每日政策看点 · {report_date[5:]}】")
     print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，必看 {a_count} 条。")

@@ -13,6 +13,7 @@ const LOCAL_BASE = 'http://127.0.0.1:17865/';
 
 // 静态预览时，从项目根或扩展页面相对路径读取同一份文件
 const PREVIEW_INDEX = [
+  './index.json',
   `/${LIB_ROOT}/00_索引/index.json`,
   '../../政策库/00_索引/index.json',
 ];
