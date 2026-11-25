@@ -6,6 +6,10 @@
 # 不要用 $ErrorActionPreference = "Stop"：lark-cli 的普通 stderr 会被 PowerShell 当成终止错误
 $ErrorActionPreference = "Continue"
 
+# lark-cli 输出 UTF-8；PowerShell 默认按控制台代码页解码会把中文用户名截断，导致 ConvertFrom-Json 失败
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding = [System.Text.Encoding]::UTF8
+
 $root = Split-Path -Parent $PSScriptRoot
 $feishuFile = Join-Path $root "06_报告输出\日报\${Date}_飞书.md"
 
