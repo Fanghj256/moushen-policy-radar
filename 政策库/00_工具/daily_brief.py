@@ -310,20 +310,24 @@ def main() -> int:
     feishu_path = OUT_DIR / f"{report_date}_飞书.md"
     feishu_path.write_text("\n".join(feishu), encoding="utf-8")
 
-    # 微信版：纯文本单条消息，不带统计头和文末说明，直接转发即可读
-    wx = [f"【每日政策看点 · {report_date[5:]}】必看 {a_count} · 关注 {len(highlights) - a_count}", ""]
+    # 微信版：新闻摘要体，纯文本单条消息，直接转发即可读
+    wx = [f"【每日政策看点 · {report_date[5:]}】", ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
-        tag = "必看" if grade == "A" else "关注"
-        title = clean(note.get("wx_title")) or clean(doc.get("title"))[:40]
-        why = clean(note.get("wx_why")) or clean(note.get("why"))
-        next_step = clean(note.get("wx_next")) or clean(note.get("next"))
-        deadline = f"（截止 {doc['deadline']}）" if doc.get("deadline") else ""
-        wx.append(f"{position}.【{tag}】{title}{deadline}".rstrip())
-        if why:
-            wx.append(f"为什么：{why}")
-        if next_step:
-            wx.append(f"动作：{next_step}")
+        label = f"[{grade} · {doc.get('type','')}]"
+        title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
+        summary = clean(note.get("wx_summary")) or clean(doc.get("summary"))[:160]
+        meta = " · ".join(
+            part for part in [
+                doc.get("issuer") or doc.get("source_name", ""),
+                doc.get("publish_date", ""),
+            ] if part
+        )
+        wx.append(f"{position}. {label} {title}".rstrip())
+        if meta:
+            wx.append(meta)
+        if summary:
+            wx.append(summary)
         if doc.get("source_url"):
             wx.append(doc["source_url"])
         wx.append("")
