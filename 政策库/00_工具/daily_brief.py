@@ -314,7 +314,7 @@ def main() -> int:
     wx = [f"【每日政策看点 · {report_date[5:]}】", ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
-        label = f"[{grade} · {doc.get('type','')}]"
+        label = f"[{doc.get('type','')}]"
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
         summary = clean(note.get("wx_summary")) or clean(doc.get("summary"))[:160]
         meta = " · ".join(
