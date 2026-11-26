@@ -78,6 +78,7 @@ sources.yaml（怎么抓）
 ```
 
 - **原文不改**：同一 URL 内容变化时，写 `content_v2.md` / `original_v2.html`，旧版保留。
+- **摘要按完整句子生成**：`build_doc` 调用 `00_工具/summary.py`，不再截前 220 字；旧条目用 `python 00_工具/backfill_summaries.py --write` 回填。
 - **annotations.json 不碰**：你的摘要/判断/状态不会被采集覆盖。
 - **去重**：先按 `source_url`，再按内容 hash；同一内容不重复入库。
 - **索引**：采集完成后自动重写 `index.json`，工作台点“刷新”即可看到。

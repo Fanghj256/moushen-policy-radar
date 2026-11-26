@@ -24,6 +24,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
+from summary import make_summary
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -178,9 +180,7 @@ def main() -> None:
         description = meta_description(meta)
         if description and (description == title or description.startswith(title[:40])):
             description = ""
-        summary = description or first_paragraph(content, title)
-        if len(summary) > 220:
-            summary = summary[:220].rstrip() + "…"
+        summary = make_summary(description or content, title)
         theme = pick_rules(f"{title} {content[:8000]}", THEME_RULES)
         business = pick_rules(f"{title} {content[:8000]}", BUSINESS_RULES)
         number = doc_number(title, content)

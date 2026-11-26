@@ -24,6 +24,12 @@
 - 定时采集见 `00_采集/README.md`；Windows 计划任务 `MoushenPolicyCollector` 每天 21:00 跑一遍全部源。
 - 每天 09:00 由 OpenChamber 定时任务生成“昨天”的日报；Agent 自动写判断，脚本生成两个文件并自动提交 Git。详见 `06_报告输出/日报/README.md`。
 
+## 摘要规则
+
+- 摘要由 `00_工具/summary.py` 从正文生成：先去掉重复的标题和主送机关，按完整句子累积到 240 字左右，遇到落款、日期、“（此件公开）”就收尾。
+- 不再用“正文前 220 字”硬截断；旧数据可用 `python 00_工具/backfill_summaries.py --write` 回填。
+- 工作台里手工改过的摘要存在 `annotations.json`，回填脚本不会覆盖。
+
 ## 单篇投喂与公众号
 
 ```powershell

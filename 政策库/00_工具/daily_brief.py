@@ -31,6 +31,8 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from summary import excerpt
+
 LIB = Path(__file__).resolve().parents[1]
 INDEX_PATH = LIB / "00_索引" / "index.json"
 ANN_PATH = LIB / "00_索引" / "annotations.json"
@@ -318,7 +320,7 @@ def main() -> int:
         note = notes.get(doc.get("doc_id"), {})
         label = f"[{doc.get('type','')}]"
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
-        summary = clean(note.get("wx_summary")) or clean(doc.get("summary"))[:160]
+        summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
         meta = " · ".join(
             part for part in [
                 doc.get("issuer") or doc.get("source_name", ""),
@@ -354,7 +356,7 @@ def main() -> int:
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
-        summary = clean(note.get("wx_summary")) or clean(doc.get("summary"))[:160]
+        summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
         meta = " · ".join(
             part for part in [
                 doc.get("issuer") or doc.get("source_name", ""),

@@ -182,7 +182,7 @@ def main():
     item = {
         "title": parsed["title"],
         "content": parsed["content"],
-        "summary": parsed["content"][:220],
+        "summary": collect.make_summary(parsed["content"], parsed["title"]),
         "publish_date": publish_date,
         "source_url": args.url,
         "source_name": source_name,

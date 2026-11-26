@@ -45,6 +45,7 @@ TOOLS = LIB / "00_工具"
 
 sys.path.insert(0, str(TOOLS))
 import fetch_core  # noqa: E402
+from summary import make_summary  # noqa: E402
 
 LEVEL_FOLDER = {
     "国家": "01_国家宏观",
@@ -296,9 +297,7 @@ def clean_filename(value: str) -> str:
 def build_doc(item, src, existing=None):
     title = str(item.get("title") or "").strip()
     content = str(item.get("content") or item.get("summary") or "").strip()
-    summary = str(item.get("summary") or content or "").strip()
-    if len(summary) > 220:
-        summary = summary[:220].rstrip() + "…"
+    summary = make_summary(content, title)
     publish_date = str(item.get("publish_date") or today())
     hint = str(item.get("level_hint") or "")
     level_map = {"区级": "区级园区", "上海市": "上海", "国家": "国家"}
