@@ -349,6 +349,33 @@ def main() -> int:
     except subprocess.CalledProcessError as exc:
         print(f"poster failed: {(exc.stderr or exc.stdout or str(exc)).strip()}")
 
+    # 笔记版：飞书文档形态，保留标题层级和可点链接
+    note_lines = [f"# 每日政策看点 · {report_date[5:]}", ""]
+    for position, (value, grade, doc) in enumerate(highlights, 1):
+        note = notes.get(doc.get("doc_id"), {})
+        title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
+        summary = clean(note.get("wx_summary")) or clean(doc.get("summary"))[:160]
+        meta = " · ".join(
+            part for part in [
+                doc.get("issuer") or doc.get("source_name", ""),
+                doc.get("publish_date", ""),
+            ] if part
+        )
+        note_lines.append(f"## {position}. [{doc.get('type','')}] {title}")
+        note_lines.append("")
+        if meta:
+            note_lines.append(f"来源：{meta}")
+            note_lines.append("")
+        if summary:
+            note_lines.append(summary)
+            note_lines.append("")
+        if doc.get("source_url"):
+            note_lines.append(f"[原文链接]({doc['source_url']})")
+            note_lines.append("")
+    note_path = OUT_DIR / f"{report_date}_笔记.md"
+    note_path.write_text("\n".join(note_lines).rstrip() + "\n", encoding="utf-8")
+    print(f"note: {note_path}")
+
     # 把这份日报写进索引，工作台“报告 → 日报”能看到
     report_doc = {
         "doc_id": f"RPT-{report_date}",

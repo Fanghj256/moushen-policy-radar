@@ -11,10 +11,14 @@ $ErrorActionPreference = "Continue"
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 $root = Split-Path -Parent $PSScriptRoot
-$feishuFile = Join-Path $root "06_报告输出\日报\${Date}_飞书.md"
+$dir = Join-Path $root "06_报告输出\日报"
+$briefFile = Join-Path $dir "${Date}_飞书.md"
+$noteFile = Join-Path $dir "${Date}_笔记.md"
+$imageFile = Join-Path $dir "${Date}_微信长图_扫码.png"
+$txtFile = Join-Path $dir "${Date}_微信.txt"
 
-if (-not (Test-Path $feishuFile)) {
-  throw "找不到飞书文件：$feishuFile"
+foreach ($f in @($briefFile, $noteFile, $imageFile, $txtFile)) {
+  if (-not (Test-Path $f)) { throw "找不到文件：$f" }
 }
 
 # 当前用户 open_id：发到自己的飞书号
@@ -24,21 +28,30 @@ if (-not $openId) {
   throw "无法解析当前用户 open_id"
 }
 
-# 把飞书版 Markdown 上传为 Drive 原生 Markdown 文件
-$created = lark-cli markdown +create --file $feishuFile --as user --format json 2>$null | Out-String | ConvertFrom-Json
-if (-not $created.ok -or -not $created.data.url) {
-  throw "上传飞书文件失败：$($created.error.message)"
+Push-Location $dir
+try {
+  $brief = lark-cli markdown +create --file ([IO.Path]::GetFileName($briefFile)) --as user --format json 2>$null | Out-String | ConvertFrom-Json
+  if (-not $brief.ok -or -not $brief.data.url) { throw "上传飞书简报失败：$($brief.error.message)" }
+
+  $note = lark-cli markdown +create --file ([IO.Path]::GetFileName($noteFile)) --as user --format json 2>$null | Out-String | ConvertFrom-Json
+  if (-not $note.ok -or -not $note.data.url) { throw "上传笔记失败：$($note.error.message)" }
+
+  $img = lark-cli im +messages-send --user-id $openId --as bot --image ([IO.Path]::GetFileName($imageFile)) --format json 2>$null | Out-String | ConvertFrom-Json
+  if (-not $img.ok) { throw "发送长图失败：$($img.error.message)" }
+
+  $short = $Date.Substring(5)
+  $text = "【每日政策看点 · $short】`n长图见上；微信文本和笔记见下方。`n飞书完整版：$($brief.data.url)`n笔记版：$($note.data.url)"
+  $sent = lark-cli im +messages-send --user-id $openId --as bot --text $text --format json 2>$null | Out-String | ConvertFrom-Json
+  if (-not $sent.ok) { throw "发送飞书消息失败：$($sent.error.message)" }
+
+  $file = lark-cli im +messages-send --user-id $openId --as bot --file ([IO.Path]::GetFileName($txtFile)) --format json 2>$null | Out-String | ConvertFrom-Json
+  if (-not $file.ok) { throw "发送微信文本失败：$($file.error.message)" }
+
+  Write-Output "brief: $($brief.data.url)"
+  Write-Output "note: $($note.data.url)"
+  Write-Output "image: $($img.data.message_id)"
+  Write-Output "text: $($sent.data.message_id)"
+  Write-Output "txt: $($file.data.message_id)"
+} finally {
+  Pop-Location
 }
-$url = $created.data.url
-
-# 用机器人身份发消息给自己（用户身份缺 im:message.send_as_user 权限）
-$short = $Date.Substring(5)
-$text = "【每日政策看点 · $short】`n打开飞书文件查看今日重点、申报雷达和下一步动作。`n$url"
-$sent = lark-cli im +messages-send --user-id $openId --as bot --text $text --format json 2>$null | Out-String | ConvertFrom-Json
-if (-not $sent.ok) {
-  throw "发送飞书消息失败：$($sent.error.message)"
-}
-
-Write-Output "url: $url"
-Write-Output "message_id: $($sent.data.message_id)"
-
