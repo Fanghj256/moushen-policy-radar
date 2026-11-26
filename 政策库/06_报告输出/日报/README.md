@@ -31,6 +31,8 @@ python 政策库/00_工具/daily_brief.py --date 2026-11-18 --commit   # 生成�
 
 OpenChamber 定时任务：`每日政策看点（昨天）`，每天 09:00（Asia/Shanghai），模型 `magpie/workbuddy/deepseek-v4.1-flash`。
 
+任务固定跑在同一个常驻会话（`targetSessionId`），不再每天新建会话；旧的每日会话无法合并，只能在 OpenChamber 里归档。
+
 流程：脚本先生成候选 → Agent 写 `notes` 判断 → 脚本重跑并 `--commit --push` → 飞书上传三版 → 只回复极简摘要。
 
 ## 飞书推送（三版都发飞书）
