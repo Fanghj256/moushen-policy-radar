@@ -30,6 +30,13 @@
 - 不再用“正文前 220 字”硬截断；旧数据可用 `python 00_工具/backfill_summaries.py --write` 回填。
 - 工作台里手工改过的摘要存在 `annotations.json`，回填脚本不会覆盖。
 
+## 公众号渠道（实验）
+
+- 白名单：`00_采集/wechat_accounts.json`，只收列出的号；其余公众号一律忽略。
+- 增量：`python 00_采集/wechat_mp.py --limit 50`，读本机微信 `biz_message` 库，已挂到 `run_daily.cmd`（每天 21:00）。
+- 依赖本机自编译的 `wx.exe`（0.6.3 + PR #13 的 XOR 补丁），放在 `%USERPROFILE%\.local\bin\wx.exe`；微信升级后需重新取密钥 `wx init --force`（管理员）。
+- 历史补录：`python 00_采集/wx_history_backfill.py --link <该号任意文章> --level 区级`，调用 `wechat-mp-download-mcp`；微信 4.2.1.11 上 `capture_session` 会报 `missing_cookie`，见 https://github.com/Facetomyself/wechat-mp-download-mcp/issues/1 ，暂以逐篇投喂替代。
+
 ## 单篇投喂与公众号
 
 ```powershell
