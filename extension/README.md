@@ -68,6 +68,7 @@ npm run build
 OpenChamber → Settings → Extensions → 粘贴这个文件夹的绝对路径 → Add；允许：
 - Read and write files in the open project
 - Write into / send to the chat
+- Create and manage sessions（`sessions`，新对话里自动建会话需要）
 - Add a plugin to OpenCode
 
 ## 本地原件服务（B2）

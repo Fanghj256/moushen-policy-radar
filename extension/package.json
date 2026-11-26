@@ -23,7 +23,8 @@
       },
       "capabilities": [
         "files",
-        "prompt"
+        "prompt",
+        "sessions"
       ],
       "opencodePlugin": "plugin"
     }
