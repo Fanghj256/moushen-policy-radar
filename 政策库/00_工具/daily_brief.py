@@ -305,6 +305,7 @@ def main() -> int:
             break
         if line.startswith("- 增量明细见"):
             line = "- 增量明细记录在工作台的内部增量日志中。"
+        line = re.sub(r"\s*·\s*`[^`]+`\s*$", "", line)
         feishu.append(line)
     feishu += ["", "> 本简报由政策库自动采集与 Agent 判断生成；判断为初稿，请结合原文参考。", ""]
     feishu_path = OUT_DIR / f"{report_date}_飞书.md"
