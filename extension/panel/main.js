@@ -18126,7 +18126,11 @@
       "\u53EA\u5199\u5BA2\u89C2\u6761\u4EF6\u4E0E\u9608\u503C\uFF0C\u4E0D\u5199\u5DEE\u8DDD\u3001\u5EFA\u8BAE\u3001\u8D1F\u8D23\u4EBA\u3001\u4E0B\u4E00\u6B65\u3002",
       "\u628A xmind.generated_at \u4E0E xmind.source_revision \u56DE\u5199\u5230 qualifications.json\u3002"
     ].join("\n");
-    host.prompt({ text: prompt, send: true }).then(() => toast("\u5DF2\u4EA4\u7ED9 Agent \u91CD\u5EFA\u8DEF\u7EBF\u56FE")).catch((e) => toast(`\u53D1\u9001\u5931\u8D25\uFF1A${e?.message || e}`));
+    promptAgent(prompt, true, {
+      id: "qualification-xmind",
+      title: "\u8D44\u8D28\u8DEF\u7EBF\u56FE",
+      url: "https://moushen.local/qualification-xmind"
+    }).then((result) => toast(result.created ? "\u5DF2\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u4EA4\u7ED9 Agent \u91CD\u5EFA\u8DEF\u7EBF\u56FE" : "\u5DF2\u4EA4\u7ED9 Agent \u91CD\u5EFA\u8DEF\u7EBF\u56FE")).catch((e) => toast(`\u53D1\u9001\u5931\u8D25\uFF1A${e?.message || e}`));
   }
   function entryButton(label, onClick, disabled = false) {
     if (state.preview) {
@@ -18258,6 +18262,32 @@
     );
     return wrap;
   }
+  function isNoSessionError(error2) {
+    const message = String(error2?.message || error2 || "");
+    return error2?.code === "NO_SESSION" || /请先打开一个会话|NO_SESSION|no session/i.test(message);
+  }
+  async function promptAgent(text2, send, meta = {}) {
+    try {
+      const result = await host.prompt({ text: text2, send });
+      if (result?.sent === "no-model") throw new Error("\u5F53\u524D\u6CA1\u6709\u53EF\u7528\u6A21\u578B\uFF0C\u8BF7\u5148\u5728 OpenChamber \u91CC\u9009\u62E9\u6A21\u578B");
+      if (result?.sent === "failed") throw new Error("\u5F53\u524D\u4F1A\u8BDD\u53D1\u9001\u5931\u8D25");
+      return { created: false };
+    } catch (error2) {
+      if (!isNoSessionError(error2)) throw error2;
+      const created = await host.startSession({
+        providerId: "moushen-policy-workbench",
+        id: meta.id || `workbench-${Date.now()}`,
+        title: meta.title || "\u5DE5\u4F5C\u53F0",
+        url: meta.url || "https://moushen.local/workbench",
+        navigation: "open"
+      });
+      if (!created?.sessionId) throw new Error("\u65B0\u5EFA\u4F1A\u8BDD\u5931\u8D25");
+      const result = await host.prompt({ text: text2, send });
+      if (result?.sent === "no-model") throw new Error("\u5F53\u524D\u6CA1\u6709\u53EF\u7528\u6A21\u578B\uFF0C\u8BF7\u5148\u5728 OpenChamber \u91CC\u9009\u62E9\u6A21\u578B");
+      if (result?.sent === "failed") throw new Error("\u65B0\u4F1A\u8BDD\u53D1\u9001\u5931\u8D25");
+      return { created: true };
+    }
+  }
   async function sendQual(q, send, prefix = "") {
     const parts = [
       `\u3010\u8D44\u8D28\u7533\u62A5\u3011${q.name}`,
@@ -18270,8 +18300,14 @@
 
 ${parts.join("\n")}` : parts.join("\n");
     try {
-      await host.prompt({ text: text2, send });
-      toast(send ? "\u5DF2\u53D1\u9001\u5230\u5F53\u524D\u4F1A\u8BDD" : "\u5DF2\u653E\u5165\u8F93\u5165\u6846");
+      const result = await promptAgent(text2, send, {
+        id: q.id,
+        title: q.name,
+        url: `https://moushen.local/qualification/${encodeURIComponent(q.id)}`
+      });
+      toast(
+        result.created ? send ? "\u5DF2\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u53D1\u9001" : "\u5DF2\u65B0\u5EFA\u4F1A\u8BDD\uFF0C\u5185\u5BB9\u5DF2\u653E\u5165\u8F93\u5165\u6846" : send ? "\u5DF2\u53D1\u9001\u5230\u5F53\u524D\u4F1A\u8BDD" : "\u5DF2\u653E\u5165\u8F93\u5165\u6846"
+      );
     } catch (error2) {
       toast(`\u53D1\u9001\u5931\u8D25\uFF1A${error2?.message || error2}`);
     }
@@ -18690,8 +18726,14 @@ ${parts.join("\n")}` : parts.join("\n");
 
 ${parts.join("\n")}` : parts.join("\n");
     try {
-      await host.prompt({ text: text2, send });
-      toast(send ? "\u5DF2\u53D1\u9001\u5230\u5F53\u524D\u4F1A\u8BDD" : "\u5DF2\u653E\u5165\u8F93\u5165\u6846");
+      const result = await promptAgent(text2, send, {
+        id: doc.doc_id,
+        title: doc.title,
+        url: doc.source_url || `https://moushen.local/doc/${encodeURIComponent(doc.doc_id)}`
+      });
+      toast(
+        result.created ? send ? "\u5DF2\u65B0\u5EFA\u4F1A\u8BDD\u5E76\u53D1\u9001" : "\u5DF2\u65B0\u5EFA\u4F1A\u8BDD\uFF0C\u5185\u5BB9\u5DF2\u653E\u5165\u8F93\u5165\u6846" : send ? "\u5DF2\u53D1\u9001\u5230\u5F53\u524D\u4F1A\u8BDD" : "\u5DF2\u653E\u5165\u8F93\u5165\u6846"
+      );
     } catch (error2) {
       toast(`\u53D1\u9001\u5931\u8D25\uFF1A${error2?.message || error2}`);
     }

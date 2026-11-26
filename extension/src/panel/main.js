@@ -690,8 +690,12 @@ function updateXmindViaAgent() {
     '只写客观条件与阈值，不写差距、建议、负责人、下一步。',
     '把 xmind.generated_at 与 xmind.source_revision 回写到 qualifications.json。',
   ].join('\n');
-  host.prompt({ text: prompt, send: true })
-    .then(() => toast('已交给 Agent 重建路线图'))
+  promptAgent(prompt, true, {
+    id: 'qualification-xmind',
+    title: '资质路线图',
+    url: 'https://moushen.local/qualification-xmind',
+  })
+    .then((result) => toast(result.created ? '已新建会话并交给 Agent 重建路线图' : '已交给 Agent 重建路线图'))
     .catch((e) => toast(`发送失败：${e?.message || e}`));
 }
 function entryButton(label, onClick, disabled = false) {
@@ -841,6 +845,34 @@ function renderApply() {
   return wrap;
 }
 
+function isNoSessionError(error) {
+  const message = String(error?.message || error || '');
+  return error?.code === 'NO_SESSION' || /请先打开一个会话|NO_SESSION|no session/i.test(message);
+}
+
+async function promptAgent(text, send, meta = {}) {
+  try {
+    const result = await host.prompt({ text, send });
+    if (result?.sent === 'no-model') throw new Error('当前没有可用模型，请先在 OpenChamber 里选择模型');
+    if (result?.sent === 'failed') throw new Error('当前会话发送失败');
+    return { created: false };
+  } catch (error) {
+    if (!isNoSessionError(error)) throw error;
+    const created = await host.startSession({
+      providerId: 'moushen-policy-workbench',
+      id: meta.id || `workbench-${Date.now()}`,
+      title: meta.title || '工作台',
+      url: meta.url || 'https://moushen.local/workbench',
+      navigation: 'open',
+    });
+    if (!created?.sessionId) throw new Error('新建会话失败');
+    const result = await host.prompt({ text, send });
+    if (result?.sent === 'no-model') throw new Error('当前没有可用模型，请先在 OpenChamber 里选择模型');
+    if (result?.sent === 'failed') throw new Error('新会话发送失败');
+    return { created: true };
+  }
+}
+
 async function sendQual(q, send, prefix = '') {
   const parts = [
     `【资质申报】${q.name}`,
@@ -851,8 +883,16 @@ async function sendQual(q, send, prefix = '') {
   ];
   const text = prefix ? `${prefix}\n\n${parts.join('\n')}` : parts.join('\n');
   try {
-    await host.prompt({ text, send });
-    toast(send ? '已发送到当前会话' : '已放入输入框');
+    const result = await promptAgent(text, send, {
+      id: q.id,
+      title: q.name,
+      url: `https://moushen.local/qualification/${encodeURIComponent(q.id)}`,
+    });
+    toast(
+      result.created
+        ? (send ? '已新建会话并发送' : '已新建会话，内容已放入输入框')
+        : (send ? '已发送到当前会话' : '已放入输入框'),
+    );
   } catch (error) {
     toast(`发送失败：${error?.message || error}`);
   }
@@ -1298,8 +1338,16 @@ async function sendDoc(doc, send, prefix = '') {
   else if (doc.path) parts.push(`本地：${LIB_ROOT}/${doc.path}`);
   const text = prefix ? `${prefix}\n\n${parts.join('\n')}` : parts.join('\n');
   try {
-    await host.prompt({ text, send });
-    toast(send ? '已发送到当前会话' : '已放入输入框');
+    const result = await promptAgent(text, send, {
+      id: doc.doc_id,
+      title: doc.title,
+      url: doc.source_url || `https://moushen.local/doc/${encodeURIComponent(doc.doc_id)}`,
+    });
+    toast(
+      result.created
+        ? (send ? '已新建会话并发送' : '已新建会话，内容已放入输入框')
+        : (send ? '已发送到当前会话' : '已放入输入框'),
+    );
   } catch (error) {
     toast(`发送失败：${error?.message || error}`);
   }
