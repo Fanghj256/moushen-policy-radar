@@ -63,6 +63,7 @@ def wrap(draw, s, font, maxw):
         else:
             if ch in NO_START and cur:
                 out_lines.append(cur + ch)
+                cur = ""
             else:
                 out_lines.append(cur)
                 cur = ch
