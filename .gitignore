@@ -46,3 +46,6 @@ extension/data/*.changelog.jsonl
 
 # 飞书 API 凭证（本地保留，不进 Git）
 政策库/00_采集/feishu_config.local.json
+
+# 微信长图（每天生成，存本地/微信，不进 Git）
+政策库/06_报告输出/日报/*_微信长图*.png

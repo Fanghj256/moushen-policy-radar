@@ -27,6 +27,7 @@ import difflib
 import json
 import re
 import subprocess
+import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -334,6 +335,19 @@ def main() -> int:
         wx.append("")
     wx_path = OUT_DIR / f"{report_date}_微信.txt"
     wx_path.write_text("\n".join(wx).rstrip() + "\n", encoding="utf-8")
+
+    # 微信长图（扫码版）：供微信发送，图片里的链接用二维码兜底
+    poster_path = OUT_DIR / f"{report_date}_微信长图_扫码.png"
+    try:
+        subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("wechat_poster.py")), "--date", report_date],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        print(f"poster: {poster_path}")
+    except subprocess.CalledProcessError as exc:
+        print(f"poster failed: {(exc.stderr or exc.stdout or str(exc)).strip()}")
 
     # 把这份日报写进索引，工作台“报告 → 日报”能看到
     report_doc = {

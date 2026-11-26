@@ -1,0 +1,142 @@
+﻿from pathlib import Path
+from urllib.parse import urlparse
+import argparse
+import sys
+import qrcode
+from PIL import Image, ImageDraw, ImageFont
+
+LIB = Path(__file__).resolve().parents[1]
+OUT_DIR = LIB / "06_报告输出" / "日报"
+parser = argparse.ArgumentParser()
+parser.add_argument("--date", required=True)
+parser.add_argument("--no-qr", action="store_true")
+args = parser.parse_args()
+src = OUT_DIR / f"{args.date}_微信.txt"
+out = OUT_DIR / f"{args.date}_微信长图{'' if args.no_qr else '_扫码'}.png"
+
+W, M = 1080, 88
+BG = (250, 249, 245)
+INK = (26, 26, 26)
+BODY = (45, 45, 45)
+MUTED = (128, 124, 116)
+ACCENT = (22, 78, 54)
+RULE = (228, 223, 212)
+
+F_TITLE = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 68)
+F_SUB = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 30)
+F_LABEL = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 26)
+F_ITEM = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 44)
+F_META = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 24)
+F_BODY = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 32)
+F_SMALL = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 22)
+
+text = src.read_text(encoding="utf-8")
+blocks = [b.strip() for b in text.strip().split("\n\n") if b.strip()]
+header = blocks[0].strip("【】")
+items = []
+for b in blocks[1:]:
+    lines = [l.strip() for l in b.splitlines() if l.strip()]
+    if len(lines) < 3:
+        continue
+    num, rest = lines[0].split(". ", 1)
+    label, title = rest[1:].split("] ", 1)
+    items.append({
+        "num": num,
+        "label": label,
+        "title": title,
+        "meta": lines[1],
+        "body": lines[2],
+        "url": lines[3] if len(lines) > 3 and lines[3].startswith("http") else "",
+    })
+
+NO_START = set("\u3001\u3002\uff0c\uff1b\uff1a\uff09\u300b\u201d\u2019\uff01\uff1f")
+
+def wrap(draw, s, font, maxw):
+    out_lines, cur = [], ""
+    for ch in s:
+        if ch == "\n":
+            out_lines.append(cur)
+            cur = ""
+            continue
+        if draw.textlength(cur + ch, font=font) <= maxw:
+            cur += ch
+        else:
+            if ch in NO_START and cur:
+                out_lines.append(cur + ch)
+            else:
+                out_lines.append(cur)
+                cur = ch
+    if cur:
+        out_lines.append(cur)
+    return out_lines
+
+probe = Image.new("RGB", (W, 10))
+d = ImageDraw.Draw(probe)
+
+# 先算高度
+y = M
+y += 18 + 78 + 20 + 44 + 26
+for it in items:
+    y += 34
+    tl = wrap(d, it["title"], F_ITEM, W - 2 * M)
+    bl = wrap(d, it["body"], F_BODY, W - 2 * M)
+    y += len(tl) * 60 + 10 + 38 + 14 + len(bl) * 48
+    if it["url"]:
+        y += 36
+    y += 54
+y += 60
+
+H = 6000
+img = Image.new("RGB", (W, H), BG)
+draw = ImageDraw.Draw(img)
+
+y = M
+draw.rectangle([M, y, M + 72, y + 8], fill=ACCENT)
+y += 30
+draw.text((M, y), "\u6bcf\u65e5\u653f\u7b56\u770b\u70b9", font=F_TITLE, fill=INK)
+y += 86
+# header date: 【每日政策看点 · 11-24】
+date_part = header.split("\u00b7")[-1].strip() if "\u00b7" in header else ""
+sub = f"2026\u5e74{int(date_part.split('-')[0])}\u6708{int(date_part.split('-')[1])}\u65e5 \u00b7 {len(items)} \u6761"
+draw.text((M, y), sub, font=F_SUB, fill=MUTED)
+y += 50
+draw.line([M, y, W - M, y], fill=RULE, width=2)
+y += 40
+
+for idx, it in enumerate(items):
+    draw.text((M, y), f"{it['num']}  /  {it['label']}", font=F_LABEL, fill=ACCENT)
+    y += 34
+    for line in wrap(d, it["title"], F_ITEM, W - 2 * M):
+        draw.text((M, y), line, font=F_ITEM, fill=INK)
+        y += 60
+    y += 10
+    draw.text((M, y), it["meta"], font=F_META, fill=MUTED)
+    y += 38
+    y += 14
+    for line in wrap(d, it["body"], F_BODY, W - 2 * M):
+        draw.text((M, y), line, font=F_BODY, fill=BODY)
+        y += 48
+    if it["url"]:
+        y += 12
+        if args.no_qr:
+            draw.text((M, y + 20), "\u539f\u6587\uff1a" + urlparse(it["url"]).netloc, font=F_SMALL, fill=MUTED)
+            y += 60
+        else:
+            qr = qrcode.make(it["url"]).convert("RGB").resize((200, 200), Image.NEAREST)
+            qx = W - M - 200
+            draw.rectangle([qx - 10, y - 10, qx + 210, y + 210], fill=(255, 255, 255))
+            img.paste(qr, (qx, y))
+            draw.text((M, y + 60), "\u539f\u6587\uff1a" + urlparse(it["url"]).netloc, font=F_SMALL, fill=MUTED)
+            draw.text((M, y + 96), "\u957f\u6309\u4e8c\u7ef4\u7801\u8bc6\u522b\u539f\u6587", font=F_SMALL, fill=MUTED)
+            y += 230
+    y += 34
+    if idx < len(items) - 1:
+        draw.line([M, y, W - M, y], fill=RULE, width=1)
+        y += 40
+
+y += 20
+draw.text((M, y), "\u539f\u6587\u94fe\u63a5\u89c1\u540c\u65e5\u6587\u5b57\u7248", font=F_SMALL, fill=MUTED)
+y += 50
+img = img.crop((0, 0, W, min(H, y + M)))
+img.save(out, "PNG", optimize=True)
+print(out, img.size)
