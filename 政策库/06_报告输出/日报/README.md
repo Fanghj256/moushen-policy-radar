@@ -38,7 +38,7 @@
 ```powershell
 python 政策库/00_工具/daily_brief.py                 # 默认昨天
 python 政策库/00_工具/daily_brief.py --date 2026-11-18
-python 政策库/00_工具/daily_brief.py --date 2026-11-18 --commit   # 生成后 git add/commit/push
+python 政策库/00_工具/daily_brief.py --date 2026-11-18 --commit   # 只提交日报产物，推当前分支
 ```
 
 ## 定时任务

@@ -6,7 +6,7 @@
     python 政策库/00_工具/daily_brief.py                  # 默认生成“昨天”的日报
     python 政策库/00_工具/daily_brief.py --date 2026-11-18
     python 政策库/00_工具/daily_brief.py --force          # 强制写今天（仅调试）
-    python 政策库/00_工具/daily_brief.py --commit         # 生成后 git add/commit/push
+    python 政策库/00_工具/daily_brief.py --commit         # 只提交日报产物，推当前分支
 
 输出：
     政策库/06_报告输出/日报/YYYY-MM-DD.md          本地完整版（含 doc_id 与数据口径）
@@ -562,10 +562,15 @@ def main() -> int:
 
     if args.commit:
         repo_root = LIB.parent
-        subprocess.run(["git", "add", "政策库/", "extension/"], cwd=repo_root, check=True)
+        # 只提交日报自身产物，不把脚本/配置/采集改动卷进日报提交；推当前分支，不硬推 main
+        report_paths = [
+            "政策库/06_报告输出/日报/",
+            "政策库/00_索引/index.json",
+        ]
+        subprocess.run(["git", "add", *report_paths], cwd=repo_root, check=True)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo_root).returncode != 0:
             subprocess.run(["git", "commit", "-m", f"chore: daily brief {report_date}"], cwd=repo_root, check=True)
-            subprocess.run(["git", "push", "origin", "main"], cwd=repo_root, check=True)
+            subprocess.run(["git", "push", "origin", "HEAD"], cwd=repo_root, check=True)
             print(f"git: committed and pushed {report_date}")
         else:
             print("git: nothing to commit")
