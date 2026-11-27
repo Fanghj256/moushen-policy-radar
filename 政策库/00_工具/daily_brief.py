@@ -339,14 +339,17 @@ def main() -> int:
         doc.get("type") == "申报" or (doc.get("deadline") or "") > report_date
         for doc in relevant_docs
     )
-    opening = "" if has_policy else "今日无新增申报/政策窗口，以下以产业动态为主。"
 
     lines = [
         f"# 每日具身观察 · {report_date}",
         "",
         "> 政策 · 产业 · 技术",
         "",
-        f"> {opening}{conclusion}",
+    ]
+    if not has_policy:
+        lines += ["**今日无新增申报/政策窗口，以下以产业动态为主。**", ""]
+    lines += [
+        f"> {conclusion}",
         "",
         "## 今日数据",
         "",
