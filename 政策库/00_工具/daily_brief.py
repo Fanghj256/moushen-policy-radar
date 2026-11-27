@@ -92,6 +92,28 @@ def _hits(terms: list[str], text: str) -> list[str]:
     return [word for word in terms if word and word in text]
 
 
+_CONTENT_CACHE: dict[str, str] = {}
+
+
+def _content_text(doc: dict) -> str:
+    """读取原文正文，仅用于政策/原文类的相关性兜底判断。"""
+    key = str(doc.get("doc_id") or doc.get("path") or "")
+    if key in _CONTENT_CACHE:
+        return _CONTENT_CACHE[key]
+    text = ""
+    rel = str(doc.get("path") or "").strip()
+    if rel:
+        path = LIB / rel
+        if path.is_dir():
+            path = path / "content.md"
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")[:20000]
+        except OSError:
+            text = ""
+    _CONTENT_CACHE[key] = text
+    return text
+
+
 def relevance(doc: dict) -> tuple[bool, str]:
     """按眸深选题标准判断是否进入日报；返回 (是否相关, 原因)。"""
     title = clean(doc.get("title"))
@@ -110,6 +132,11 @@ def relevance(doc: dict) -> tuple[bool, str]:
     is_news = doc.get("type") == "新闻" or doc.get("source_name") in NEWS_SOURCES
     if not is_news and adjacent and (policy or doc.get("type") == "申报"):
         return True, f"关联词+政策：{'、'.join(adjacent[:2])}"
+    if not is_news:
+        content = _content_text(doc)
+        core_content = _hits(CORE_TERMS, content)
+        if core_content:
+            return True, f"正文核心词：{'、'.join(core_content[:2])}"
     if is_news:
         return False, "新闻无核心词"
     return False, "无相关词"
@@ -124,6 +151,8 @@ def score_doc(doc: dict, target: str) -> int:
         value += 6
     elif _hits(CORE_TERMS, summary):
         value += 4
+    elif _hits(CORE_TERMS, _content_text(doc)):
+        value += 3
     elif _hits(ADJACENT_TERMS, text):
         value += 2
     if doc.get("type") == "申报":
@@ -370,7 +399,7 @@ def main() -> int:
 
     # 相关性过滤明细只放本地版，供复核；飞书版在“数据口径”处截断。
     lines += ["## 附录：相关性过滤（本地版）", ""]
-    lines.append("- 规则：核心词直接入选；媒体新闻只有关联词不入选；无核心词时命中排除词即剔除；非新闻的关联词需搭配政策语境。")
+    lines.append("- 规则：核心词直接入选；媒体新闻只有关联词不入选；无核心词时命中排除词即剔除；非新闻的关联词需搭配政策语境，正文兜底只认核心词。")
     if excluded_docs:
         for doc in excluded_docs[:20]:
             reason = relevance_reasons.get(doc.get("doc_id"), "")
