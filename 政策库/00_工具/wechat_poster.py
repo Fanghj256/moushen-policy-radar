@@ -26,6 +26,8 @@ F_TITLE = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 68)
 F_SUB = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 30)
 F_LABEL = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 26)
 F_ITEM = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 44)
+F_SECTION_TITLE = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 60)
+F_SECTION = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 36)
 F_NOTICE = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 30)
 F_META = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 24)
 F_BODY = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 32)
@@ -33,16 +35,32 @@ F_SMALL = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 22)
 
 text = src.read_text(encoding="utf-8")
 blocks = [b.strip() for b in text.strip().split("\n\n") if b.strip()]
-header = blocks[0].strip("【】")
-notice = next((b for b in blocks[1:] if b.startswith("今日无新增")), "")
-items = []
+first_lines = [l.strip() for l in blocks[0].splitlines() if l.strip()]
+header = first_lines[0].strip("【】")
+sections = [{"title": "", "notice": "", "items": []}]
+default_title = header.split(" · ")[0].strip() if " · " in header else header
+sections[0]["title"] = default_title
+if len(first_lines) > 1:
+    for line in first_lines[1:]:
+        if line.startswith("今日无新增"):
+            sections[0]["notice"] = line
+current = sections[0]
 for b in blocks[1:]:
+    if b.startswith("【每日政策看点") or b.startswith("【每日行业热点"):
+        raw = b.strip("【】").split(" · ")[0]
+        title = raw
+        current = {"title": title, "notice": "", "items": []}
+        sections.append(current)
+        continue
     lines = [l.strip() for l in b.splitlines() if l.strip()]
+    if len(lines) == 1 and lines[0].startswith("今日无新增"):
+        current["notice"] = lines[0]
+        continue
     if len(lines) < 3:
         continue
     num, rest = lines[0].split(". ", 1)
     label, title = rest[1:].split("] ", 1)
-    items.append({
+    current["items"].append({
         "num": num,
         "label": label,
         "title": title,
@@ -50,6 +68,8 @@ for b in blocks[1:]:
         "body": lines[2],
         "url": lines[3] if len(lines) > 3 and lines[3].startswith("http") else "",
     })
+sections = [s for s in sections if s["title"] or s["notice"] or s["items"]]
+items = [it for s in sections for it in s["items"]]
 
 NO_START = set("\u3001\u3002\uff0c\uff1b\uff1a\uff09\u300b\u201d\u2019\uff01\uff1f")
 
@@ -94,53 +114,54 @@ img = Image.new("RGB", (W, H), BG)
 draw = ImageDraw.Draw(img)
 
 y = M
-draw.rectangle([M, y, M + 72, y + 8], fill=ACCENT)
-y += 30
-draw.text((M, y), "\u6bcf\u65e5\u5177\u8eab\u89c2\u5bdf", font=F_TITLE, fill=INK)
-y += 86
-# header date: 【每日具身观察 · 11-24】
 date_part = header.split("\u00b7")[-1].strip() if "\u00b7" in header else ""
-sub = f"2026\u5e74{int(date_part.split('-')[0])}\u6708{int(date_part.split('-')[1])}\u65e5 \u00b7 {len(items)} \u6761"
-draw.text((M, y), sub, font=F_SUB, fill=MUTED)
-y += 50
-if notice:
-    for line in wrap(d, notice, F_NOTICE, W - 2 * M):
-        draw.text((M, y), line, font=F_NOTICE, fill=ACCENT)
-        y += 44
-    y += 14
-draw.line([M, y, W - M, y], fill=RULE, width=2)
-y += 40
+date_cn = f"2026\u5e74{int(date_part.split('-')[0])}\u6708{int(date_part.split('-')[1])}\u65e5"
 
-for idx, it in enumerate(items):
-    draw.text((M, y), f"{it['num']}  /  {it['label']}", font=F_LABEL, fill=ACCENT)
-    y += 34
-    for line in wrap(d, it["title"], F_ITEM, W - 2 * M):
-        draw.text((M, y), line, font=F_ITEM, fill=INK)
-        y += 60
-    y += 10
-    draw.text((M, y), it["meta"], font=F_META, fill=MUTED)
-    y += 38
-    y += 14
-    for line in wrap(d, it["body"], F_BODY, W - 2 * M):
-        draw.text((M, y), line, font=F_BODY, fill=BODY)
-        y += 48
-    if it["url"]:
-        y += 12
-        if args.no_qr:
-            draw.text((M, y + 20), "\u539f\u6587\uff1a" + urlparse(it["url"]).netloc, font=F_SMALL, fill=MUTED)
+for section in sections:
+    if section["title"]:
+        draw.rectangle([M, y, M + 72, y + 8], fill=ACCENT)
+        y += 30
+        draw.text((M, y), section["title"], font=F_SECTION_TITLE, fill=INK)
+        y += 82
+        sub = f"{date_cn} \u00b7 {len(items)} \u6761" if section is sections[0] else date_cn
+        draw.text((M, y), sub, font=F_SUB, fill=MUTED)
+        y += 54
+    if section["notice"]:
+        for line in wrap(d, section["notice"], F_NOTICE, W - 2 * M):
+            draw.text((M, y), line, font=F_NOTICE, fill=ACCENT)
+            y += 44
+        y += 14
+    for idx, it in enumerate(section["items"]):
+        draw.text((M, y), f"{it['num']}  /  {it['label']}", font=F_LABEL, fill=ACCENT)
+        y += 34
+        for line in wrap(d, it["title"], F_ITEM, W - 2 * M):
+            draw.text((M, y), line, font=F_ITEM, fill=INK)
             y += 60
-        else:
-            qr = qrcode.make(it["url"]).convert("RGB").resize((200, 200), Image.NEAREST)
-            qx = W - M - 200
-            draw.rectangle([qx - 10, y - 10, qx + 210, y + 210], fill=(255, 255, 255))
-            img.paste(qr, (qx, y))
-            draw.text((M, y + 60), "\u539f\u6587\uff1a" + urlparse(it["url"]).netloc, font=F_SMALL, fill=MUTED)
-            draw.text((M, y + 96), "\u957f\u6309\u4e8c\u7ef4\u7801\u8bc6\u522b\u539f\u6587", font=F_SMALL, fill=MUTED)
-            y += 230
-    y += 34
-    if idx < len(items) - 1:
-        draw.line([M, y, W - M, y], fill=RULE, width=1)
-        y += 40
+        y += 10
+        draw.text((M, y), it["meta"], font=F_META, fill=MUTED)
+        y += 38
+        y += 14
+        for line in wrap(d, it["body"], F_BODY, W - 2 * M):
+            draw.text((M, y), line, font=F_BODY, fill=BODY)
+            y += 48
+        if it["url"]:
+            y += 12
+            if args.no_qr:
+                draw.text((M, y + 20), "\u539f\u6587\uff1a" + urlparse(it["url"]).netloc, font=F_SMALL, fill=MUTED)
+                y += 60
+            else:
+                qr = qrcode.make(it["url"]).convert("RGB").resize((200, 200), Image.NEAREST)
+                qx = W - M - 200
+                draw.rectangle([qx - 10, y - 10, qx + 210, y + 210], fill=(255, 255, 255))
+                img.paste(qr, (qx, y))
+                draw.text((M, y + 60), "\u539f\u6587\uff1a" + urlparse(it["url"]).netloc, font=F_SMALL, fill=MUTED)
+                draw.text((M, y + 96), "\u957f\u6309\u4e8c\u7ef4\u7801\u8bc6\u522b\u539f\u6587", font=F_SMALL, fill=MUTED)
+                y += 230
+        y += 34
+        if idx < len(section["items"]) - 1:
+            draw.line([M, y, W - M, y], fill=RULE, width=1)
+            y += 40
+    y += 26
 
 y += 20
 draw.text((M, y), "\u539f\u6587\u94fe\u63a5\u89c1\u540c\u65e5\u6587\u5b57\u7248", font=F_SMALL, fill=MUTED)
