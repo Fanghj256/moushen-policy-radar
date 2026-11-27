@@ -94,9 +94,9 @@ draw = ImageDraw.Draw(img)
 y = M
 draw.rectangle([M, y, M + 72, y + 8], fill=ACCENT)
 y += 30
-draw.text((M, y), "\u6bcf\u65e5\u653f\u7b56\u770b\u70b9", font=F_TITLE, fill=INK)
+draw.text((M, y), "\u6bcf\u65e5\u5177\u8eab\u89c2\u5bdf", font=F_TITLE, fill=INK)
 y += 86
-# header date: 【每日政策看点 · 11-24】
+# header date: 【每日具身观察 · 11-24】
 date_part = header.split("\u00b7")[-1].strip() if "\u00b7" in header else ""
 sub = f"2026\u5e74{int(date_part.split('-')[0])}\u6708{int(date_part.split('-')[1])}\u65e5 \u00b7 {len(items)} \u6761"
 draw.text((M, y), sub, font=F_SUB, fill=MUTED)

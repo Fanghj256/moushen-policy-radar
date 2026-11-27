@@ -1,6 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
 """
-每日政策看点生成器（面向带教，飞书优先）。
+每日具身观察生成器（面向带教，飞书优先）。
 
 用法：
     python 政策库/00_工具/daily_brief.py                  # 默认生成“昨天”的日报
@@ -260,7 +260,7 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="生成每日政策看点（本地 MD + 飞书 MD）")
+    parser = argparse.ArgumentParser(description="生成每日具身观察（本地 MD + 飞书 MD）")
     parser.add_argument("--date", help="报告日期，默认昨天")
     parser.add_argument("--force", action="store_true", help="允许在 20:00 前写今天")
     parser.add_argument("--commit", action="store_true", help="生成后提交并推送 Git")
@@ -335,10 +335,18 @@ def main() -> int:
             "没有达到 A 级的必看项，建议只做常规浏览。"
         )
 
+    has_policy = any(
+        doc.get("type") == "申报" or (doc.get("deadline") or "") > report_date
+        for doc in relevant_docs
+    )
+    opening = "" if has_policy else "今日无新增申报/政策窗口，以下以产业动态为主。"
+
     lines = [
-        f"# 每日政策看点 · {report_date}",
+        f"# 每日具身观察 · {report_date}",
         "",
-        f"> {conclusion}",
+        "> 政策 · 产业 · 技术",
+        "",
+        f"> {opening}{conclusion}",
         "",
         "## 今日数据",
         "",
@@ -429,7 +437,7 @@ def main() -> int:
     feishu_path.write_text("\n".join(feishu), encoding="utf-8")
 
     # 微信版：新闻摘要体，纯文本单条消息，直接转发即可读
-    wx = [f"【每日政策看点 · {report_date[5:]}】", ""]
+    wx = [f"【每日具身观察 · {report_date[5:]}】", ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         label = f"[{doc.get('type','')}]"
@@ -468,7 +476,7 @@ def main() -> int:
         print(f"poster failed: {(exc.stderr or exc.stdout or str(exc)).strip()}")
 
     # 笔记版：飞书文档形态，保留标题层级和可点链接
-    note_lines = [f"# 每日政策看点 · {report_date[5:]}", ""]
+    note_lines = [f"# 每日具身观察 · {report_date[5:]}", ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
@@ -497,7 +505,7 @@ def main() -> int:
     # 把这份日报写进索引，工作台“报告 → 日报”能看到
     report_doc = {
         "doc_id": f"RPT-{report_date}",
-        "title": f"每日政策看点（{report_date}）",
+        "title": f"每日具身观察（{report_date}）",
         "issuer": "内部",
         "doc_number": "",
         "level": "报告",
@@ -535,7 +543,7 @@ def main() -> int:
         panel_index.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
-    print(f"【每日政策看点 · {report_date[5:]}】")
+    print(f"【每日具身观察 · {report_date[5:]}】")
     print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)}），必看 {a_count} 条。")
     for value, grade, doc in highlights[:5]:
         note = notes.get(doc.get("doc_id"), {})
