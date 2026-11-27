@@ -1,6 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
 """
-每日具身观察生成器（面向带教，飞书优先）。
+每日政策看点生成器（面向带教，飞书优先）。
 
 用法：
     python 政策库/00_工具/daily_brief.py                  # 默认生成“昨天”的日报
@@ -187,6 +187,15 @@ def grade_doc(doc: dict, value: int, target: str) -> str:
     return "C"
 
 
+def is_policy_doc(doc: dict) -> bool:
+    """政策看点 vs 行业热点：申报/政府原文归政策，媒体新闻归行业。"""
+    if doc.get("type") == "申报":
+        return True
+    if doc.get("type") == "新闻" or doc.get("source_name") in NEWS_SOURCES:
+        return False
+    return doc.get("level") in {"国家", "部委", "上海", "区级园区"}
+
+
 def load_json(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -260,7 +269,7 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="生成每日具身观察（本地 MD + 飞书 MD）")
+    parser = argparse.ArgumentParser(description="生成每日政策看点（本地 MD + 飞书 MD）")
     parser.add_argument("--date", help="报告日期，默认昨天")
     parser.add_argument("--force", action="store_true", help="允许在 20:00 前写今天")
     parser.add_argument("--commit", action="store_true", help="生成后提交并推送 Git")
@@ -335,43 +344,41 @@ def main() -> int:
             "没有达到 A 级的必看项，建议只做常规浏览。"
         )
 
-    has_policy = any(
-        doc.get("type") == "申报" or (doc.get("deadline") or "") > report_date
-        for doc in relevant_docs
-    )
-    notice = "" if has_policy else "今日无新增申报/政策窗口，以下以产业动态为主。"
+    policy_highlights = [row for row in highlights if is_policy_doc(row[2])]
+    industry_highlights = [row for row in highlights if not is_policy_doc(row[2])]
+    has_policy = bool(policy_highlights) or bool(deadlines)
 
     lines = [
-        f"# 每日具身观察 · {report_date}",
-        "",
-        "> 政策 · 产业 · 技术",
+        f"# 每日政策看点 · {report_date}",
         "",
     ]
-    if notice:
-        lines += [f"**{notice}**", ""]
+    if policy_highlights:
+        for position, (value, grade, doc) in enumerate(policy_highlights, 1):
+            lines += render_item(doc, grade, notes.get(doc.get("doc_id"), {}), position)
+            lines.append("")
+    else:
+        lines += ["今日无新增申报/政策窗口。", ""]
+
+    lines += [f"# 每日行业热点 · {report_date}", ""]
+    if industry_highlights:
+        for position, (value, grade, doc) in enumerate(industry_highlights, 1):
+            lines += render_item(doc, grade, notes.get(doc.get("doc_id"), {}), position)
+            lines.append("")
+    else:
+        lines += ["今日无新增行业热点。", ""]
+
     lines += [
-        f"> {conclusion}",
-        "",
         "## 今日数据",
         "",
         f"- 新增：{len(raw)} 条",
         f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
         f"- 与眸深相关：{len(relevant_docs)} 条（过滤掉 {len(excluded_docs)} 条非相关）",
-        f"- 进入重点：{len(highlights)} 条",
+        f"- 进入重点：{len(highlights)} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)}）",
         f"- 库中待研判：{pending_count} 条",
         f"- 未来截止：{len(deadlines)} 条",
         f"- 今日变更：新增 {new_count} / 更新 {updated_count}",
         "",
-        "## 今日重点",
-        "",
     ]
-
-    if highlights:
-        for position, (value, grade, doc) in enumerate(highlights, 1):
-            lines += render_item(doc, grade, notes.get(doc.get("doc_id"), {}), position)
-            lines.append("")
-    else:
-        lines += ["今天没有可进入重点的条目。", ""]
 
     lines += ["## 申报与截止雷达", ""]
     if deadlines:
@@ -440,29 +447,41 @@ def main() -> int:
     feishu_path = OUT_DIR / f"{report_date}_飞书.md"
     feishu_path.write_text("\n".join(feishu), encoding="utf-8")
 
-    # 微信版：新闻摘要体，纯文本单条消息，直接转发即可读
-    wx = [f"【每日具身观察 · {report_date[5:]}】", ""]
-    if notice:
-        wx += [notice, ""]
-    for position, (value, grade, doc) in enumerate(highlights, 1):
-        note = notes.get(doc.get("doc_id"), {})
-        label = f"[{doc.get('type','')}]"
-        title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
-        summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
-        meta = " · ".join(
-            part for part in [
-                doc.get("issuer") or doc.get("source_name", ""),
-                doc.get("publish_date", ""),
-            ] if part
-        )
-        wx.append(f"{position}. {label} {title}".rstrip())
-        if meta:
-            wx.append(meta)
-        if summary:
-            wx.append(summary)
-        if doc.get("source_url"):
-            wx.append(doc["source_url"])
-        wx.append("")
+    # 微信版：新闻摘要体，按“政策看点 / 行业热点”两段发，纯文本单条消息
+    def wx_section(rows):
+        out = []
+        for position, (value, grade, doc) in enumerate(rows, 1):
+            note = notes.get(doc.get("doc_id"), {})
+            label = f"[{doc.get('type','')}]"
+            title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
+            summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
+            meta = " · ".join(
+                part for part in [
+                    doc.get("issuer") or doc.get("source_name", ""),
+                    doc.get("publish_date", ""),
+                ] if part
+            )
+            out.append(f"{position}. {label} {title}".rstrip())
+            if meta:
+                out.append(meta)
+            if summary:
+                out.append(summary)
+            if doc.get("source_url"):
+                out.append(doc["source_url"])
+            out.append("")
+        return out
+
+    short = report_date[5:]
+    wx = [f"【每日政策看点 · {short}】"]
+    if policy_highlights:
+        wx += [""] + wx_section(policy_highlights)
+    else:
+        wx += ["今日无新增申报/政策窗口。", ""]
+    wx += [f"【每日行业热点 · {short}】", ""]
+    if industry_highlights:
+        wx += wx_section(industry_highlights)
+    else:
+        wx += ["今日无新增行业热点。", ""]
     wx_path = OUT_DIR / f"{report_date}_微信.txt"
     wx_path.write_text("\n".join(wx).rstrip() + "\n", encoding="utf-8")
 
@@ -481,31 +500,42 @@ def main() -> int:
     except subprocess.CalledProcessError as exc:
         print(f"poster failed: {(exc.stderr or exc.stdout or str(exc)).strip()}")
 
-    # 笔记版：飞书文档形态，保留标题层级和可点链接
-    note_lines = [f"# 每日具身观察 · {report_date[5:]}", ""]
-    if notice:
-        note_lines += [f"> {notice}", ""]
-    for position, (value, grade, doc) in enumerate(highlights, 1):
-        note = notes.get(doc.get("doc_id"), {})
-        title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
-        summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
-        meta = " · ".join(
-            part for part in [
-                doc.get("issuer") or doc.get("source_name", ""),
-                doc.get("publish_date", ""),
-            ] if part
-        )
-        note_lines.append(f"## {position}. [{doc.get('type','')}] {title}")
-        note_lines.append("")
-        if meta:
-            note_lines.append(f"来源：{meta}")
-            note_lines.append("")
-        if summary:
-            note_lines.append(summary)
-            note_lines.append("")
-        if doc.get("source_url"):
-            note_lines.append(f"[原文链接]({doc['source_url']})")
-            note_lines.append("")
+    # 笔记版：飞书文档形态，按“政策看点 / 行业热点”两段，保留标题层级和可点链接
+    def note_section(rows):
+        out = []
+        for position, (value, grade, doc) in enumerate(rows, 1):
+            note = notes.get(doc.get("doc_id"), {})
+            title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
+            summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
+            meta = " · ".join(
+                part for part in [
+                    doc.get("issuer") or doc.get("source_name", ""),
+                    doc.get("publish_date", ""),
+                ] if part
+            )
+            out.append(f"### {position}. [{doc.get('type','')}] {title}")
+            out.append("")
+            if meta:
+                out.append(f"来源：{meta}")
+                out.append("")
+            if summary:
+                out.append(summary)
+                out.append("")
+            if doc.get("source_url"):
+                out.append(f"[原文链接]({doc['source_url']})")
+                out.append("")
+        return out
+
+    note_lines = [f"# 每日政策看点 · {report_date[5:]}", ""]
+    if policy_highlights:
+        note_lines += note_section(policy_highlights)
+    else:
+        note_lines += ["今日无新增申报/政策窗口。", ""]
+    note_lines += [f"# 每日行业热点 · {report_date[5:]}", ""]
+    if industry_highlights:
+        note_lines += note_section(industry_highlights)
+    else:
+        note_lines += ["今日无新增行业热点。", ""]
     note_path = OUT_DIR / f"{report_date}_笔记.md"
     note_path.write_text("\n".join(note_lines).rstrip() + "\n", encoding="utf-8")
     print(f"note: {note_path}")
@@ -513,7 +543,7 @@ def main() -> int:
     # 把这份日报写进索引，工作台“报告 → 日报”能看到
     report_doc = {
         "doc_id": f"RPT-{report_date}",
-        "title": f"每日具身观察（{report_date}）",
+        "title": f"每日政策看点（{report_date}）",
         "issuer": "内部",
         "doc_number": "",
         "level": "报告",
@@ -551,7 +581,7 @@ def main() -> int:
         panel_index.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
-    print(f"【每日具身观察 · {report_date[5:]}】")
+    print(f"【每日政策看点 · {report_date[5:]}】")
     print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)}），必看 {a_count} 条。")
     for value, grade, doc in highlights[:5]:
         note = notes.get(doc.get("doc_id"), {})
