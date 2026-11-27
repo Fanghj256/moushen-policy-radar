@@ -339,6 +339,7 @@ def main() -> int:
         doc.get("type") == "申报" or (doc.get("deadline") or "") > report_date
         for doc in relevant_docs
     )
+    notice = "" if has_policy else "今日无新增申报/政策窗口，以下以产业动态为主。"
 
     lines = [
         f"# 每日具身观察 · {report_date}",
@@ -346,8 +347,8 @@ def main() -> int:
         "> 政策 · 产业 · 技术",
         "",
     ]
-    if not has_policy:
-        lines += ["**今日无新增申报/政策窗口，以下以产业动态为主。**", ""]
+    if notice:
+        lines += [f"**{notice}**", ""]
     lines += [
         f"> {conclusion}",
         "",
@@ -441,6 +442,8 @@ def main() -> int:
 
     # 微信版：新闻摘要体，纯文本单条消息，直接转发即可读
     wx = [f"【每日具身观察 · {report_date[5:]}】", ""]
+    if notice:
+        wx += [notice, ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         label = f"[{doc.get('type','')}]"
@@ -480,6 +483,8 @@ def main() -> int:
 
     # 笔记版：飞书文档形态，保留标题层级和可点链接
     note_lines = [f"# 每日具身观察 · {report_date[5:]}", ""]
+    if notice:
+        note_lines += [f"> {notice}", ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
