@@ -123,7 +123,8 @@ for section in sections:
         y += 30
         draw.text((M, y), section["title"], font=F_SECTION_TITLE, fill=INK)
         y += 82
-        sub = f"{date_cn} \u00b7 {len(items)} \u6761" if section is sections[0] else date_cn
+        count = len(section["items"])
+        sub = f"{date_cn} \u00b7 {count} \u6761" if count else date_cn
         draw.text((M, y), sub, font=F_SUB, fill=MUTED)
         y += 54
     if section["notice"]:
