@@ -101,3 +101,10 @@ pip install requests beautifulsoup4 lxml pyyaml
 3. 打开工作台点“刷新”，确认新条目出现。
 4. 再装计划任务，让它每天 21:00 自己跑。
 
+## 九、收录口径（2026-11-27 起）
+
+- `sources.yaml` 的 `keywords / filter_keywords` 写“眸深关注词”，不要写“重点研发 / 申报指南 / 专项 / 标准 / 产业 / 规划 / 投资 / 创新”这类栏目词或泛词，否则会把整个栏目都收进来。
+- 聚合源（企业服务云、产业政策服务）用 `district_scope` 只保留徐汇/杨浦/漕河泾的区级政策，`district_exclude` 里的其他区县不收；市级/国家政策不受影响。
+- 历史遗留的无关条目：`python 政策库/00_工具/archive_offscope.py --dry-run` 预览，`--write` 归档到 `99_归档/<日期>_采集口径清理/`，清单写 `manifest.csv`，`index.json` 同步移除。
+- 降噪靠关注词和区县范围，不靠关闭信源；26 个启用源保持开启。
+

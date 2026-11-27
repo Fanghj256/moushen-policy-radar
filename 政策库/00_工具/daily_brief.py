@@ -1,12 +1,12 @@
 ﻿# -*- coding: utf-8 -*-
 """
-每日政策看点生成器（面向带教，飞书优先）。
+每日具身观察生成器（面向带教，飞书优先）。
 
 用法：
     python 政策库/00_工具/daily_brief.py                  # 默认生成“昨天”的日报
     python 政策库/00_工具/daily_brief.py --date 2026-11-18
     python 政策库/00_工具/daily_brief.py --force          # 强制写今天（仅调试）
-    python 政策库/00_工具/daily_brief.py --commit         # 生成后 git add/commit/push
+    python 政策库/00_工具/daily_brief.py --commit         # 只提交日报产物，推当前分支
 
 输出：
     政策库/06_报告输出/日报/YYYY-MM-DD.md          本地完整版（含 doc_id 与数据口径）
@@ -40,12 +40,37 @@ CHANGES_PATH = LIB / "00_索引" / "changes.csv"
 OUT_DIR = LIB / "06_报告输出" / "日报"
 NOTES_DIR = OUT_DIR / "notes"
 
-BIZ_WORDS = [
-    "具身智能", "人形机器人", "智能体", "端侧", "世界模型", "VLA",
-    "大脑", "本体", "机器人", "数据要素", "人工智能", "算力",
-    "大模型", "智能制造", "服务商", "专精特新",
+# 选题标准：只保留与眸深（具身智能/机器人）直接相关，或明确可用于申报/资质的信息。
+# 2026-11-27 修订：旧版把“人工智能/算力/大模型”等泛词等权计分，
+# 导致水利、林业、游戏生图、SpaceX 太空算力等无关条目进入 Top 5。
+CORE_TERMS = [
+    "具身智能", "具身", "具身大模型", "具身大脑", "人形机器人", "机器人",
+    "机器狗", "四足机器人", "灵巧手", "机械臂", "运动控制", "世界模型",
+    "VLA", "视觉语言动作", "视觉-语言-动作", "遥操作", "机器人操作系统",
+    "具身数据", "机器人数据集", "仿真训练", "机器人本体", "本体智能",
 ]
-LEVEL_SCORE = {"国家": 5, "部委": 4, "上海": 3, "区级园区": 2, "研究": 1, "报告": 0}
+# 关联词：本身不足以入选，需搭配政策/申报语境；媒体新闻只有关联词不入选。
+ADJACENT_TERMS = [
+    "人工智能", "大模型", "智能体", "端侧", "算力", "芯片", "智能制造",
+    "智能装备", "智能工厂", "数字化转型", "数据要素", "语料", "高质量数据集",
+    "数据安全", "个人信息保护", "算法备案", "生成式人工智能", "专精特新",
+    "高新技术企业", "企业技术中心", "首台套", "首版次", "研发费用",
+]
+# 政策语境词：判断“关联词+政策”是否构成可用信息。
+POLICY_TERMS = [
+    "申报", "通知", "办法", "方案", "意见", "规划", "指南", "细则", "条例",
+    "标准", "认证", "认定", "遴选", "揭榜挂帅", "试点", "示范", "名单",
+    "资金", "专项", "补贴", "支持", "征求意见", "公示", "政策",
+]
+# 排除词：没有核心词时，命中即剔除，避免泛行业信息混入日报。
+NEGATIVE_TERMS = [
+    "水利", "水网", "水务", "防洪", "流域", "林业", "草原", "森林", "荒漠",
+    "气象", "地震", "游戏", "原画", "3D建模", "渲染", "影视", "动画",
+    "卫星", "航天", "火箭", "太空", "星座", "轨道数据中心",
+    "会计", "银行", "保险", "证券", "法律服务", "法律顾问",
+]
+NEWS_SOURCES = {"第一财经·科技", "量子位"}
+LEVEL_SCORE = {"国家": 3, "部委": 3, "上海": 2, "区级园区": 2, "研究": 1, "报告": 0}
 
 
 def clean(value) -> str:
@@ -63,11 +88,73 @@ def days_between(a: str, b: str) -> int:
         return 999
 
 
+def _hits(terms: list[str], text: str) -> list[str]:
+    return [word for word in terms if word and word in text]
+
+
+_CONTENT_CACHE: dict[str, str] = {}
+
+
+def _content_text(doc: dict) -> str:
+    """读取原文正文，仅用于政策/原文类的相关性兜底判断。"""
+    key = str(doc.get("doc_id") or doc.get("path") or "")
+    if key in _CONTENT_CACHE:
+        return _CONTENT_CACHE[key]
+    text = ""
+    rel = str(doc.get("path") or "").strip()
+    if rel:
+        path = LIB / rel
+        if path.is_dir():
+            path = path / "content.md"
+        try:
+            text = path.read_text(encoding="utf-8", errors="ignore")[:20000]
+        except OSError:
+            text = ""
+    _CONTENT_CACHE[key] = text
+    return text
+
+
+def relevance(doc: dict) -> tuple[bool, str]:
+    """按眸深选题标准判断是否进入日报；返回 (是否相关, 原因)。"""
+    title = clean(doc.get("title"))
+    summary = clean(doc.get("summary"))
+    text = f"{title} {summary}"
+    core_title = _hits(CORE_TERMS, title)
+    core_summary = _hits(CORE_TERMS, summary)
+    adjacent = _hits(ADJACENT_TERMS, text)
+    negative = _hits(NEGATIVE_TERMS, text)
+    policy = _hits(POLICY_TERMS, text)
+    if core_title or core_summary:
+        words = core_title or core_summary
+        return True, f"核心词：{'、'.join(words[:2])}"
+    if negative:
+        return False, f"排除词：{'、'.join(negative[:2])}"
+    is_news = doc.get("type") == "新闻" or doc.get("source_name") in NEWS_SOURCES
+    if not is_news and adjacent and (policy or doc.get("type") == "申报"):
+        return True, f"关联词+政策：{'、'.join(adjacent[:2])}"
+    if not is_news:
+        content = _content_text(doc)
+        core_content = _hits(CORE_TERMS, content)
+        if core_content:
+            return True, f"正文核心词：{'、'.join(core_content[:2])}"
+    if is_news:
+        return False, "新闻无核心词"
+    return False, "无相关词"
+
+
 def score_doc(doc: dict, target: str) -> int:
-    text = f"{doc.get('title','')} {doc.get('summary','')}"
+    title = clean(doc.get("title"))
+    summary = clean(doc.get("summary"))
+    text = f"{title} {summary}"
     value = 0
-    if any(word in text for word in BIZ_WORDS):
-        value += 5
+    if _hits(CORE_TERMS, title):
+        value += 6
+    elif _hits(CORE_TERMS, summary):
+        value += 4
+    elif _hits(CORE_TERMS, _content_text(doc)):
+        value += 3
+    elif _hits(ADJACENT_TERMS, text):
+        value += 2
     if doc.get("type") == "申报":
         value += 4
     deadline = doc.get("deadline") or ""
@@ -88,10 +175,10 @@ def score_doc(doc: dict, target: str) -> int:
 
 
 def grade_doc(doc: dict, value: int, target: str) -> str:
-    title = doc.get("title", "")
+    title = clean(doc.get("title"))
     if value >= 10 and (
         doc.get("type") == "申报"
-        or any(word in title for word in BIZ_WORDS)
+        or _hits(CORE_TERMS, title)
         or (doc.get("deadline") and doc["deadline"] > target)
     ):
         return "A"
@@ -173,7 +260,7 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="生成每日政策看点（本地 MD + 飞书 MD）")
+    parser = argparse.ArgumentParser(description="生成每日具身观察（本地 MD + 飞书 MD）")
     parser.add_argument("--date", help="报告日期，默认昨天")
     parser.add_argument("--force", action="store_true", help="允许在 20:00 前写今天")
     parser.add_argument("--commit", action="store_true", help="生成后提交并推送 Git")
@@ -199,8 +286,16 @@ def main() -> int:
     ]
     deduped, duplicate_count = dedupe(raw)
 
-    scored = []
+    relevance_reasons = {}
+    relevant_docs = []
+    excluded_docs = []
     for doc in deduped:
+        ok, reason = relevance(doc)
+        relevance_reasons[doc.get("doc_id")] = reason
+        (relevant_docs if ok else excluded_docs).append(doc)
+
+    scored = []
+    for doc in relevant_docs:
         note = notes.get(doc.get("doc_id"), {})
         if note.get("drop"):
             continue
@@ -210,7 +305,7 @@ def main() -> int:
 
     highlights = scored[:5]
     deadlines = sorted(
-        [doc for doc in deduped if (doc.get("deadline") or "") > report_date],
+        [doc for doc in relevant_docs if (doc.get("deadline") or "") > report_date],
         key=lambda doc: doc["deadline"],
     )
 
@@ -228,21 +323,41 @@ def main() -> int:
     if a_count:
         conclusion = (
             f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；"
-            f"其中 {a_count} 条必看、{b_count} 条可关注，"
+            f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
+            f"进入重点 {len(highlights)} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
             f"{len(deadlines)} 条带未来截止。重点：{clean(highlights[0][2].get('title'))[:36]}。"
         )
     else:
-        conclusion = f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；没有达到 A 级的必看项，建议只做常规浏览。"
+        conclusion = (
+            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；"
+            f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
+            f"进入重点 {len(highlights)} 条，"
+            "没有达到 A 级的必看项，建议只做常规浏览。"
+        )
+
+    has_policy = any(
+        doc.get("type") == "申报" or (doc.get("deadline") or "") > report_date
+        for doc in relevant_docs
+    )
+    notice = "" if has_policy else "今日无新增申报/政策窗口，以下以产业动态为主。"
 
     lines = [
-        f"# 每日政策看点 · {report_date}",
+        f"# 每日具身观察 · {report_date}",
         "",
+        "> 政策 · 产业 · 技术",
+        "",
+    ]
+    if notice:
+        lines += [f"**{notice}**", ""]
+    lines += [
         f"> {conclusion}",
         "",
         "## 今日数据",
         "",
         f"- 新增：{len(raw)} 条",
         f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
+        f"- 与眸深相关：{len(relevant_docs)} 条（过滤掉 {len(excluded_docs)} 条非相关）",
+        f"- 进入重点：{len(highlights)} 条",
         f"- 库中待研判：{pending_count} 条",
         f"- 未来截止：{len(deadlines)} 条",
         f"- 今日变更：新增 {new_count} / 更新 {updated_count}",
@@ -288,11 +403,22 @@ def main() -> int:
         "## 附录：数据口径",
         "",
         f"- 统计范围：`first_seen = {report_date}`，不是政策发布日期。",
-        "- 排序：业务线命中、申报/截止、层级、征求意见加权；废止/未来日期/空摘要降权。",
+        "- 排序：核心词（标题优先）、申报/截止、层级、征求意见加权；泛行业排除词过滤；废止/未来日期/空摘要降权。",
         "- 判断字段优先读日报 notes，未标注的为待补充初稿。",
         "- 原文链接为外部 URL；doc_id 供内部追溯，不带本地路径。",
         "",
     ]
+
+    # 相关性过滤明细只放本地版，供复核；飞书版在“数据口径”处截断。
+    lines += ["## 附录：相关性过滤（本地版）", ""]
+    lines.append("- 规则：核心词直接入选；媒体新闻只有关联词不入选；无核心词时命中排除词即剔除；非新闻的关联词需搭配政策语境，正文兜底只认核心词。")
+    if excluded_docs:
+        for doc in excluded_docs[:20]:
+            reason = relevance_reasons.get(doc.get("doc_id"), "")
+            lines.append(f"- 剔除：{clean(doc.get('title'))[:48]}（{reason}）")
+    else:
+        lines.append("- 今日无剔除条目。")
+    lines.append("")
 
     # 本地完整版：保留 doc_id 与数据口径
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -315,7 +441,9 @@ def main() -> int:
     feishu_path.write_text("\n".join(feishu), encoding="utf-8")
 
     # 微信版：新闻摘要体，纯文本单条消息，直接转发即可读
-    wx = [f"【每日政策看点 · {report_date[5:]}】", ""]
+    wx = [f"【每日具身观察 · {report_date[5:]}】", ""]
+    if notice:
+        wx += [notice, ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         label = f"[{doc.get('type','')}]"
@@ -346,13 +474,17 @@ def main() -> int:
             check=True,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         print(f"poster: {poster_path}")
     except subprocess.CalledProcessError as exc:
         print(f"poster failed: {(exc.stderr or exc.stdout or str(exc)).strip()}")
 
     # 笔记版：飞书文档形态，保留标题层级和可点链接
-    note_lines = [f"# 每日政策看点 · {report_date[5:]}", ""]
+    note_lines = [f"# 每日具身观察 · {report_date[5:]}", ""]
+    if notice:
+        note_lines += [f"> {notice}", ""]
     for position, (value, grade, doc) in enumerate(highlights, 1):
         note = notes.get(doc.get("doc_id"), {})
         title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
@@ -381,7 +513,7 @@ def main() -> int:
     # 把这份日报写进索引，工作台“报告 → 日报”能看到
     report_doc = {
         "doc_id": f"RPT-{report_date}",
-        "title": f"每日政策看点（{report_date}）",
+        "title": f"每日具身观察（{report_date}）",
         "issuer": "内部",
         "doc_number": "",
         "level": "报告",
@@ -419,9 +551,9 @@ def main() -> int:
         panel_index.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
-    print(f"【每日政策看点 · {report_date[5:]}】")
-    print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，必看 {a_count} 条。")
-    for value, grade, doc in highlights[:4]:
+    print(f"【每日具身观察 · {report_date[5:]}】")
+    print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)}），必看 {a_count} 条。")
+    for value, grade, doc in highlights[:5]:
         note = notes.get(doc.get("doc_id"), {})
         title = clean(doc.get("title"))[:34]
         why = clean(note.get("why"))[:30] or "待补充判断"
@@ -430,10 +562,15 @@ def main() -> int:
 
     if args.commit:
         repo_root = LIB.parent
-        subprocess.run(["git", "add", "政策库/", "extension/"], cwd=repo_root, check=True)
+        # 只提交日报自身产物，不把脚本/配置/采集改动卷进日报提交；推当前分支，不硬推 main
+        report_paths = [
+            "政策库/06_报告输出/日报/",
+            "政策库/00_索引/index.json",
+        ]
+        subprocess.run(["git", "add", *report_paths], cwd=repo_root, check=True)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo_root).returncode != 0:
             subprocess.run(["git", "commit", "-m", f"chore: daily brief {report_date}"], cwd=repo_root, check=True)
-            subprocess.run(["git", "push", "origin", "main"], cwd=repo_root, check=True)
+            subprocess.run(["git", "push", "origin", "HEAD"], cwd=repo_root, check=True)
             print(f"git: committed and pushed {report_date}")
         else:
             print("git: nothing to commit")
@@ -444,6 +581,8 @@ def main() -> int:
             ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(push_script), "-Date", report_date],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         if result.returncode != 0:
             print(f"feishu push failed: {result.stderr.strip()}")

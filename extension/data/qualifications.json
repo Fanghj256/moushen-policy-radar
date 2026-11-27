@@ -1,7 +1,7 @@
 {
   "schema": "qualification-registry/v1",
-  "revision": 14,
-  "updated_at": "2026-11-17",
+  "revision": 15,
+  "updated_at": "2026-11-26",
   "source_doc": "项目申报/申报工作台账/02-资质路线图.md",
   "xmind": {
     "path": "政府事务/2026-11-政策监测工作台/out/qualification-map.xmind",
@@ -22,25 +22,60 @@
       "status": "未启动",
       "issuer": "上海市徐汇区商务委员会",
       "authority": "徐汇区人民政府",
-      "earliest": { "text": "2028", "from": "2028-01-01", "to": null },
+      "earliest": {
+        "text": "2028",
+        "from": "2028-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "收入 ≥ 8000 万", "tag": "收入", "source_id": "s1" },
-        { "text": "研发费 ≥ 500 万且占比 ≥ 2.5%", "tag": "费用", "source_id": "s1" },
-        { "text": "研发设备与软件 ≥ 500 万", "tag": "费用", "source_id": "s1" },
-        { "text": "研发人员 ≥ 35 人", "tag": "人员", "source_id": "s1" },
-        { "text": "前三年有自主知识产权", "tag": "知识产权", "source_id": "s1" }
+        {
+          "text": "收入 ≥ 8000 万",
+          "tag": "收入",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发费 ≥ 500 万且占比 ≥ 2.5%",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发设备与软件 ≥ 500 万",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发人员 ≥ 35 人",
+          "tag": "人员",
+          "source_id": "s1"
+        },
+        {
+          "text": "前三年有自主知识产权",
+          "tag": "知识产权",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzM1NTgxNQ==&mid=2656780119&idx=2&sn=389f0cb44e472440a2d5a97a9dea38f7", "label": "徐汇区企业技术中心认定通知（软协转载）", "doc_number": "徐商务发〔2022〕23 号", "date": "2026-07-28" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzA3MzM1NTgxNQ==&mid=2656780119&idx=2&sn=389f0cb44e472440a2d5a97a9dea38f7",
+          "label": "徐汇区企业技术中心认定通知（软协转载）",
+          "doc_number": "徐商务发〔2022〕23 号",
+          "date": "2026-07-28"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 1
     },
     {
@@ -60,12 +95,21 @@
       "requires": [],
       "conditions": [],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.xuhui.gov.cn/", "label": "徐汇区政府门户（检索用，无对应认定原文）" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.xuhui.gov.cn/",
+          "label": "徐汇区政府门户（检索用，无对应认定原文）"
+        }
       ],
       "notes": "查无此认定；徐汇报道的“小巨人”指国家级专精特新小巨人。未核官方口径前不宣称持有，也不展开条件。",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 2
     },
     {
@@ -78,25 +122,61 @@
       "status": "待核实",
       "issuer": "上海市科学技术委员会",
       "authority": "科技部 / 财政部 / 国家税务总局",
-      "earliest": { "text": "2027-06", "from": "2027-06-01", "to": null },
+      "earliest": {
+        "text": "2027-06",
+        "from": "2027-06-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "职工 ≤ 500 人；收入 ≤ 2 亿", "tag": "规模", "source_id": "s1" },
-        { "text": "评价 ≥ 60 分", "tag": "程序", "source_id": "s1" },
-        { "text": "不通过中介代报", "tag": "程序", "source_id": "s1" },
-        { "text": "首次参评必实地核查", "tag": "程序", "source_id": "s1" }
+        {
+          "text": "职工 ≤ 500 人；收入 ≤ 2 亿",
+          "tag": "规模",
+          "source_id": "s1"
+        },
+        {
+          "text": "评价 ≥ 60 分",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "不通过中介代报",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "首次参评必实地核查",
+          "tag": "程序",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/zhtz/20260615/872b344d25d141d1871e05c044603c9c.html", "label": "2026 年科技型中小企业评价通知", "doc_number": "沪科〔2026〕141 号", "date": "2026-06-15" },
-        { "id": "s2", "kind": "local", "path": "项目申报/申报工作台账/指南与模板/科技型中小企业评价系统用户手册.md", "label": "评价系统用户手册（归档）" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/zhtz/20260615/872b344d25d141d1871e05c044603c9c.html",
+          "label": "2026 年科技型中小企业评价通知",
+          "doc_number": "沪科〔2026〕141 号",
+          "date": "2026-06-15"
+        },
+        {
+          "id": "s2",
+          "kind": "local",
+          "path": "项目申报/申报工作台账/指南与模板/科技型中小企业评价系统用户手册.md",
+          "label": "评价系统用户手册（归档）"
+        }
       ],
       "notes": "平台显示已入库，官方名单未核；未核前仍列待申报。",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 3
     },
     {
@@ -110,21 +190,53 @@
       "issuer": "上海市经济和信息化委员会",
       "authority": "上海市经济和信息化委员会",
       "earliest": null,
-      "obtained": { "text": "2026 年第二批（序号 231）", "from": null, "to": null },
-      "validity": { "text": "2029 年", "from": null, "to": "2029-12-31" },
-      "review": { "text": "2029-10 前复核", "due": "2029-10-01" },
+      "obtained": {
+        "text": "2026 年第二批（序号 231）",
+        "from": null,
+        "to": null
+      },
+      "validity": {
+        "text": "2029 年",
+        "from": null,
+        "to": "2029-12-31"
+      },
+      "review": {
+        "text": "2029-10 前复核",
+        "due": "2029-10-01"
+      },
       "requires": [],
       "conditions": [
-        { "text": "评分 ≥ 60 分（创新能力 / 成长性 / 专业化）", "tag": "程序", "source_id": "s1" }
+        {
+          "text": "评分 ≥ 60 分（创新能力 / 成长性 / 专业化）",
+          "tag": "程序",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://sheitc.sh.gov.cn/cyfz/20260827/53879d3ce8cc49d09b8397e219ab5423.html", "label": "2026 年创新型中小企业评价通知", "doc_number": "沪经信企〔2026〕519 号", "date": "2026-08-27" },
-        { "id": "s2", "kind": "local", "path": "项目申报/申报工作台账/指南与模板/2026-08-沪经信企〔2026〕519号-创新型与专精特新申报材料.md", "label": "申报材料（归档）", "doc_number": "沪经信企〔2026〕519 号" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://sheitc.sh.gov.cn/cyfz/20260827/53879d3ce8cc49d09b8397e219ab5423.html",
+          "label": "2026 年创新型中小企业评价通知",
+          "doc_number": "沪经信企〔2026〕519 号",
+          "date": "2026-08-27"
+        },
+        {
+          "id": "s2",
+          "kind": "local",
+          "path": "项目申报/申报工作台账/指南与模板/2026-08-沪经信企〔2026〕519号-创新型与专精特新申报材料.md",
+          "label": "申报材料（归档）",
+          "doc_number": "沪经信企〔2026〕519 号"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 4
     },
     {
@@ -137,23 +249,52 @@
       "status": "筹备",
       "issuer": "上海市经济和信息化委员会",
       "authority": "工业和信息化部",
-      "earliest": { "text": "2027-08", "from": "2027-08-01", "to": null },
+      "earliest": {
+        "text": "2027-08",
+        "from": "2027-08-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：创新型中小企业或科技型中小企业", "tag": "程序", "source_id": "s1" },
-        { "text": "营收与研发费门槛以当年通知为准", "tag": "其他", "source_id": "s1" }
+        {
+          "text": "前置：创新型中小企业或科技型中小企业",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "营收与研发费门槛以当年通知为准",
+          "tag": "其他",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://sheitc.sh.gov.cn/cyfz/20260827/53879d3ce8cc49d09b8397e219ab5423.html", "label": "2026 年创新型与专精特新申报通知", "doc_number": "沪经信企〔2026〕519 号 / 工信部企业〔2026〕2 号", "date": "2026-08-27" },
-        { "id": "s2", "kind": "local", "path": "项目申报/申报工作台账/指南与模板/2026-08-沪经信企〔2026〕519号-创新型与专精特新申报材料.md", "label": "申报材料（归档）", "doc_number": "沪经信企〔2026〕519 号" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://sheitc.sh.gov.cn/cyfz/20260827/53879d3ce8cc49d09b8397e219ab5423.html",
+          "label": "2026 年创新型与专精特新申报通知",
+          "doc_number": "沪经信企〔2026〕519 号 / 工信部企业〔2026〕2 号",
+          "date": "2026-08-27"
+        },
+        {
+          "id": "s2",
+          "kind": "local",
+          "path": "项目申报/申报工作台账/指南与模板/2026-08-沪经信企〔2026〕519号-创新型与专精特新申报材料.md",
+          "label": "申报材料（归档）",
+          "doc_number": "沪经信企〔2026〕519 号"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 5
     },
     {
@@ -166,25 +307,60 @@
       "status": "未启动",
       "issuer": "上海市经济和信息化委员会",
       "authority": "上海市经济和信息化委员会",
-      "earliest": { "text": "2029+", "from": "2029-01-01", "to": null },
+      "earliest": {
+        "text": "2029+",
+        "from": "2029-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：区级企业技术中心", "tag": "程序", "source_id": "s1" },
-        { "text": "研发费 ≥ 1000 万且占比 ≥ 3%", "tag": "费用", "source_id": "s1" },
-        { "text": "研发设备与软件 ≥ 1000 万", "tag": "费用", "source_id": "s1" },
-        { "text": "研发人员 ≥ 60 人", "tag": "人员", "source_id": "s1" },
-        { "text": "前三年知识产权 ≥ 6 件", "tag": "知识产权", "source_id": "s1" }
+        {
+          "text": "前置：区级企业技术中心",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发费 ≥ 1000 万且占比 ≥ 3%",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发设备与软件 ≥ 1000 万",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发人员 ≥ 60 人",
+          "tag": "人员",
+          "source_id": "s1"
+        },
+        {
+          "text": "前三年知识产权 ≥ 6 件",
+          "tag": "知识产权",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://sheitc.sh.gov.cn/cyfz/20261023/a58de3de22674eddb8bf0770bd277d37.html", "label": "上海市企业技术中心（第 37 批）认定通知", "doc_number": "沪经信技〔2026〕653 号", "date": "2026-10-23" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://sheitc.sh.gov.cn/cyfz/20261023/a58de3de22674eddb8bf0770bd277d37.html",
+          "label": "上海市企业技术中心（第 37 批）认定通知",
+          "doc_number": "沪经信技〔2026〕653 号",
+          "date": "2026-10-23"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 6
     },
     {
@@ -197,24 +373,55 @@
       "status": "未启动",
       "issuer": "上海市科学技术委员会",
       "authority": "上海市科学技术委员会",
-      "earliest": { "text": "2029", "from": "2029-01-01", "to": null },
+      "earliest": {
+        "text": "2029",
+        "from": "2029-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：有效高新技术企业 + 注册年限 + 非上市", "tag": "程序", "source_id": "s1" },
-        { "text": "营收 3000 万–1 亿", "tag": "收入", "source_id": "s1" },
-        { "text": "近三年研发费占比 ≥ 6%", "tag": "费用", "source_id": "s1" },
-        { "text": "研发人员占比 ≥ 10%（软件/科技服务 ≥ 30%）", "tag": "人员", "source_id": "s1" }
+        {
+          "text": "前置：有效高新技术企业 + 注册年限 + 非上市",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "营收 3000 万–1 亿",
+          "tag": "收入",
+          "source_id": "s1"
+        },
+        {
+          "text": "近三年研发费占比 ≥ 6%",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发人员占比 ≥ 10%（软件/科技服务 ≥ 30%）",
+          "tag": "人员",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20250903/004afb8307c04624aaecfb1175c56e45.html", "label": "市科技小巨人（含培育）申报通知", "doc_number": "沪科指南〔2025〕31 号", "date": "2025-09-03" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20250903/004afb8307c04624aaecfb1175c56e45.html",
+          "label": "市科技小巨人（含培育）申报通知",
+          "doc_number": "沪科指南〔2025〕31 号",
+          "date": "2025-09-03"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 7
     },
     {
@@ -227,24 +434,55 @@
       "status": "未启动",
       "issuer": "上海市科学技术委员会",
       "authority": "上海市科学技术委员会",
-      "earliest": { "text": "2029+", "from": "2029-01-01", "to": null },
+      "earliest": {
+        "text": "2029+",
+        "from": "2029-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：有效高新技术企业 + 注册年限 + 非上市", "tag": "程序", "source_id": "s1" },
-        { "text": "营收 1–10 亿", "tag": "收入", "source_id": "s1" },
-        { "text": "研发费占比 ≥ 5%", "tag": "费用", "source_id": "s1" },
-        { "text": "研发人员 ≥ 20%（软件 ≥ 50%）", "tag": "人员", "source_id": "s1" }
+        {
+          "text": "前置：有效高新技术企业 + 注册年限 + 非上市",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "营收 1–10 亿",
+          "tag": "收入",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发费占比 ≥ 5%",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发人员 ≥ 20%（软件 ≥ 50%）",
+          "tag": "人员",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20250903/004afb8307c04624aaecfb1175c56e45.html", "label": "市科技小巨人（含培育）申报通知", "doc_number": "沪科指南〔2025〕31 号", "date": "2025-09-03" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20250903/004afb8307c04624aaecfb1175c56e45.html",
+          "label": "市科技小巨人（含培育）申报通知",
+          "doc_number": "沪科指南〔2025〕31 号",
+          "date": "2025-09-03"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 8
     },
     {
@@ -257,22 +495,45 @@
       "status": "未启动",
       "issuer": "上海市知识产权局",
       "authority": "上海市知识产权局",
-      "earliest": { "text": "2028", "from": "2028-01-01", "to": null },
+      "earliest": {
+        "text": "2028",
+        "from": "2028-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "注册满 3 年", "tag": "年限", "source_id": "s1" },
-        { "text": "专利机制健全，有高价值发明专利与 PCT", "tag": "知识产权", "source_id": "s1" }
+        {
+          "text": "注册满 3 年",
+          "tag": "年限",
+          "source_id": "s1"
+        },
+        {
+          "text": "专利机制健全，有高价值发明专利与 PCT",
+          "tag": "知识产权",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.shanghai.gov.cn/zjfcsj/20250709/11a8831d2793487a87aeb081ef00b215_af4.html", "label": "专利工作试点 / 示范单位认定通知", "doc_number": "沪知局促〔2025〕8 号", "date": "2025-07-09" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.shanghai.gov.cn/zjfcsj/20250709/11a8831d2793487a87aeb081ef00b215_af4.html",
+          "label": "专利工作试点 / 示范单位认定通知",
+          "doc_number": "沪知局促〔2025〕8 号",
+          "date": "2025-07-09"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 9
     },
     {
@@ -285,22 +546,45 @@
       "status": "未启动",
       "issuer": "上海市知识产权局",
       "authority": "上海市知识产权局",
-      "earliest": { "text": "2029+", "from": "2029-01-01", "to": null },
+      "earliest": {
+        "text": "2029+",
+        "from": "2029-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：须先通过专利工作试点验收", "tag": "程序", "source_id": "s1" },
-        { "text": "专利基础扎实、管理突出、转化成效明显", "tag": "知识产权", "source_id": "s1" }
+        {
+          "text": "前置：须先通过专利工作试点验收",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "专利基础扎实、管理突出、转化成效明显",
+          "tag": "知识产权",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.shanghai.gov.cn/zjfcsj/20250709/11a8831d2793487a87aeb081ef00b215_af4.html", "label": "专利工作试点 / 示范单位认定通知", "doc_number": "沪知局促〔2025〕8 号", "date": "2025-07-09" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.shanghai.gov.cn/zjfcsj/20250709/11a8831d2793487a87aeb081ef00b215_af4.html",
+          "label": "专利工作试点 / 示范单位认定通知",
+          "doc_number": "沪知局促〔2025〕8 号",
+          "date": "2025-07-09"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 10
     },
     {
@@ -314,19 +598,34 @@
       "status": "待核实",
       "issuer": "工业和信息化部（上海市受理）",
       "authority": "工业和信息化部",
-      "earliest": { "text": "待定", "from": null, "to": null },
+      "earliest": {
+        "text": "待定",
+        "from": null,
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.shanghai.gov.cn/gwk/search/content/196111ca1dad431fb1dfadea02f5308c", "label": "制造业单项冠军认定通知（转发）", "doc_number": "沪经信企〔2026〕522 号", "date": "2026-08-31" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.shanghai.gov.cn/gwk/search/content/196111ca1dad431fb1dfadea02f5308c",
+          "label": "制造业单项冠军认定通知（转发）",
+          "doc_number": "沪经信企〔2026〕522 号",
+          "date": "2026-08-31"
+        }
       ],
       "notes": "仅核到通知与窗口，认定指标原文未取到；按季度核对规则标待核实。",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 11
     },
     {
@@ -339,19 +638,34 @@
       "status": "待核实",
       "issuer": "徐汇区（沪发改规范口径）",
       "authority": "上海市发展和改革委员会",
-      "earliest": { "text": "待定", "from": null, "to": null },
+      "earliest": {
+        "text": "待定",
+        "from": null,
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.xuhui.gov.cn/zfjg_qzfbm_fgw_bmdt/20260914/576421.html", "label": "创新型企业总部徐汇受理通知", "doc_number": "沪发改规范〔2023〕3 号", "date": "2026-09-14" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.xuhui.gov.cn/zfjg_qzfbm_fgw_bmdt/20260914/576421.html",
+          "label": "创新型企业总部徐汇受理通知",
+          "doc_number": "沪发改规范〔2023〕3 号",
+          "date": "2026-09-14"
+        }
       ],
       "notes": "认定指标原文未取到；按季度核对规则标待核实。",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 12
     },
     {
@@ -365,23 +679,50 @@
       "status": "未启动",
       "issuer": "工业和信息化部（上海市经信委转发）",
       "authority": "工业和信息化部",
-      "earliest": { "text": "待定", "from": null, "to": null },
+      "earliest": {
+        "text": "待定",
+        "from": null,
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "重大技术突破、自主知识产权、市场初期", "tag": "其他", "source_id": "s1" },
-        { "text": "2026 版方向限工业软件", "tag": "其他", "source_id": "s1" },
-        { "text": "须第三方测评意见", "tag": "材料", "source_id": "s1" }
+        {
+          "text": "重大技术突破、自主知识产权、市场初期",
+          "tag": "其他",
+          "source_id": "s1"
+        },
+        {
+          "text": "2026 版方向限工业软件",
+          "tag": "其他",
+          "source_id": "s1"
+        },
+        {
+          "text": "须第三方测评意见",
+          "tag": "材料",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.ssme.sh.gov.cn/public/news!loadNewsDetail.do?id=2c9e88329b698344019b72481d650058", "label": "首版次软件申报通知（企业服务云）", "doc_number": "工信厅信发函〔2025〕529 号", "date": "2025-12-29" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.ssme.sh.gov.cn/public/news!loadNewsDetail.do?id=2c9e88329b698344019b72481d650058",
+          "label": "首版次软件申报通知（企业服务云）",
+          "doc_number": "工信厅信发函〔2025〕529 号",
+          "date": "2025-12-29"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 13
     },
     {
@@ -394,27 +735,76 @@
       "status": "筹备",
       "issuer": "上海市科学技术委员会",
       "authority": "科技部 / 财政部 / 国家税务总局",
-      "earliest": { "text": "2027-04–10", "from": "2027-04-01", "to": "2027-10-10" },
+      "earliest": {
+        "text": "2027-04–10",
+        "from": "2027-04-01",
+        "to": "2027-10-10"
+      },
       "obtained": null,
-      "validity": { "text": "认定后 3 年", "from": null, "to": null },
+      "validity": {
+        "text": "认定后 3 年",
+        "from": null,
+        "to": null
+      },
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "成立满 1 年（截至申报日）", "tag": "年限", "source_id": "s1" },
-        { "text": "知识产权：Ⅰ类 1 项，或 Ⅱ类 ≥ 5 项", "tag": "知识产权", "source_id": "s1" },
-        { "text": "科技人员占职工总数 ≥ 10%", "tag": "人员", "source_id": "s1" },
-        { "text": "研发费占销售收入：≤5000 万按 5%，5000 万–2 亿按 4%，>2 亿按 3%", "tag": "费用", "source_id": "s1" },
-        { "text": "高新技术产品（服务）收入 ≥ 60%", "tag": "收入", "source_id": "s1" },
-        { "text": "综合评分 ≥ 70 分（知识产权 30 / 成果转化 30 / 研发组织 20 / 成长性 20）", "tag": "程序", "source_id": "s1" }
+        {
+          "text": "成立满 1 年（截至申报日）",
+          "tag": "年限",
+          "source_id": "s1"
+        },
+        {
+          "text": "知识产权：Ⅰ类 1 项，或 Ⅱ类 ≥ 5 项",
+          "tag": "知识产权",
+          "source_id": "s1"
+        },
+        {
+          "text": "科技人员占职工总数 ≥ 10%",
+          "tag": "人员",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发费占销售收入：≤5000 万按 5%，5000 万–2 亿按 4%，>2 亿按 3%",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "高新技术产品（服务）收入 ≥ 60%",
+          "tag": "收入",
+          "source_id": "s1"
+        },
+        {
+          "text": "综合评分 ≥ 70 分（知识产权 30 / 成果转化 30 / 研发组织 20 / 成长性 20）",
+          "tag": "程序",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/zhtz/20260430/afacb50e07e74d27b3b852123654c1ab.html", "label": "2026 年高新技术企业认定通知", "doc_number": "沪科〔2026〕89 号", "date": "2026-04-30" },
-        { "id": "s2", "kind": "local", "path": "项目申报/申报工作台账/指南与模板/2026-04-高新技术企业认定申请书（样例）.md", "label": "高企认定申请书样例（归档）", "doc_number": "国科发火〔2016〕195 号" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://stcsm.sh.gov.cn/zwgk/tzgs/zhtz/20260430/afacb50e07e74d27b3b852123654c1ab.html",
+          "label": "2026 年高新技术企业认定通知",
+          "doc_number": "沪科〔2026〕89 号",
+          "date": "2026-04-30"
+        },
+        {
+          "id": "s2",
+          "kind": "local",
+          "path": "项目申报/申报工作台账/指南与模板/2026-04-高新技术企业认定申请书（样例）.md",
+          "label": "高企认定申请书样例（归档）",
+          "doc_number": "国科发火〔2016〕195 号"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 14
     },
     {
@@ -427,22 +817,45 @@
       "status": "未启动",
       "issuer": "工业和信息化部（上海市经信委推荐）",
       "authority": "工业和信息化部",
-      "earliest": { "text": "2029+", "from": "2029-01-01", "to": null },
+      "earliest": {
+        "text": "2029+",
+        "from": "2029-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：有效期内市级专精特新中小企业", "tag": "程序", "source_id": "s1" },
-        { "text": "按工信部企业〔2026〕2 号执行", "tag": "其他", "source_id": "s1" }
+        {
+          "text": "前置：有效期内市级专精特新中小企业",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "按工信部企业〔2026〕2 号执行",
+          "tag": "其他",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://www.sheitc.sh.gov.cn/cyfz/20260414/b2c115198bb64e8a9bf89114f0820b5a.html", "label": "国家级专精特新小巨人申报通知", "doc_number": "沪经信企〔2026〕199 号", "date": "2026-04-14" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://www.sheitc.sh.gov.cn/cyfz/20260414/b2c115198bb64e8a9bf89114f0820b5a.html",
+          "label": "国家级专精特新小巨人申报通知",
+          "doc_number": "沪经信企〔2026〕199 号",
+          "date": "2026-04-14"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 15
     },
     {
@@ -455,25 +868,59 @@
       "status": "未启动",
       "issuer": "国家发展和改革委员会",
       "authority": "国家发展和改革委员会",
-      "earliest": { "text": "待定", "from": null, "to": null },
+      "earliest": {
+        "text": "待定",
+        "from": null,
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "前置：市级企业技术中心", "tag": "程序", "source_id": "s1" },
-        { "text": "研发费 ≥ 3000 万", "tag": "费用", "source_id": "s1" },
-        { "text": "专职研发人员 ≥ 150 人", "tag": "人员", "source_id": "s1" },
-        { "text": "设备原值 ≥ 3000 万", "tag": "费用", "source_id": "s1" },
-        { "text": "原则上每两年认定一次", "tag": "程序", "source_id": "s1" }
+        {
+          "text": "前置：市级企业技术中心",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "研发费 ≥ 3000 万",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "专职研发人员 ≥ 150 人",
+          "tag": "人员",
+          "source_id": "s1"
+        },
+        {
+          "text": "设备原值 ≥ 3000 万",
+          "tag": "费用",
+          "source_id": "s1"
+        },
+        {
+          "text": "原则上每两年认定一次",
+          "tag": "程序",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20595", "label": "国家企业技术中心管理办法（第 39 号令）", "date": "2025-12-29" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20595",
+          "label": "国家企业技术中心管理办法（第 39 号令）",
+          "date": "2025-12-29"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 16
     },
     {
@@ -487,23 +934,115 @@
       "status": "未启动",
       "issuer": "上海市市场监督管理局",
       "authority": "上海市市场监督管理局",
-      "earliest": { "text": "2027（视有无标准）", "from": "2027-01-01", "to": null },
+      "earliest": {
+        "text": "2027（视有无标准）",
+        "from": "2027-01-01",
+        "to": null
+      },
       "obtained": null,
       "validity": null,
       "review": null,
       "requires": [],
       "conditions": [
-        { "text": "主导制修订国际 / 国家 / 行业 / 地方标准", "tag": "其他", "source_id": "s1" },
-        { "text": "同年度同类 ≤ 5 项", "tag": "规模", "source_id": "s1" }
+        {
+          "text": "主导制修订国际 / 国家 / 行业 / 地方标准",
+          "tag": "其他",
+          "source_id": "s1"
+        },
+        {
+          "text": "同年度同类 ≤ 5 项",
+          "tag": "规模",
+          "source_id": "s1"
+        }
       ],
       "sources": [
-        { "id": "s1", "kind": "url", "url": "https://scjgj.sh.gov.cn/1596/20260828/2c984ad6a046059701a047a135591a5b.html", "label": "标准化推进专项资金申报通知", "doc_number": "沪市监标准〔2026〕179 号", "date": "2026-08-24" }
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://scjgj.sh.gov.cn/1596/20260828/2c984ad6a046059701a047a135591a5b.html",
+          "label": "标准化推进专项资金申报通知",
+          "doc_number": "沪市监标准〔2026〕179 号",
+          "date": "2026-08-24"
+        }
       ],
       "notes": "",
       "updated_at": "2026-11-17",
       "updated_by": "human",
-      "sync": { "feishu_record_id": null, "pending_sync": false, "synced_at": "2026-11-04" },
+      "sync": {
+        "feishu_record_id": null,
+        "pending_sync": false,
+        "synced_at": "2026-11-04"
+      },
       "order": 17
+    },
+    {
+      "id": "Q-SH-MFG-SVC",
+      "name": "上海市新一代智能制造服务商",
+      "short_name": "智能制造服务商",
+      "bucket": "target",
+      "level": "市级",
+      "kind": "认定",
+      "status": "待核实",
+      "issuer": "上海市经济和信息化委员会",
+      "authority": "上海市经济和信息化委员会",
+      "earliest": {
+        "text": "2026-12-06",
+        "from": "2026-11-25",
+        "to": "2026-12-06"
+      },
+      "obtained": null,
+      "validity": null,
+      "review": null,
+      "requires": [],
+      "conditions": [
+        {
+          "text": "为制造业企业智能化转型提供第三方专业服务；经营、财务、信用正常",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "最多申报 3 个服务领域；评估诊断（方向12）与质量监督（方向13）互斥",
+          "tag": "程序",
+          "source_id": "s1"
+        },
+        {
+          "text": "每个服务能力至少 1 个 2023 年以来落地案例",
+          "tag": "材料",
+          "source_id": "s1"
+        },
+        {
+          "text": "方向5匹配：垂直行业大模型 / 决策大脑 / 工业模型平台",
+          "tag": "其他",
+          "source_id": "s1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "kind": "url",
+          "url": "https://mp.weixin.qq.com/s/sfcgqbSi18tCobwduEAfcQ",
+          "label": "徐汇区 2026 年度新一代智能制造服务商申报通知",
+          "doc_number": "—",
+          "date": "2026-11-25"
+        },
+        {
+          "id": "s2",
+          "kind": "url",
+          "url": "https://sheitc.sh.gov.cn/cyfz/20261117/95ba0f567df843a0bcd251dba5e0204b.html",
+          "label": "市经信委 2026 年度申报通知",
+          "doc_number": "沪经信制〔2026〕723 号",
+          "date": "2026-11-17"
+        }
+      ],
+      "notes": "方向5（智能制造模型）最贴，方向2备选；入选为市级名单，无直接奖金；待确认税收户管、2023-2025 财务与案例数量。飞书记录 reczz28e9nT1LG5c。",
+      "updated_at": "2026-11-26",
+      "updated_by": "agent",
+      "sync": {
+        "feishu_record_id": "reczz28e9nT1LG5c",
+        "pending_sync": false,
+        "synced_at": "2026-11-26"
+      },
+      "order": 18
     }
   ]
 }

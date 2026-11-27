@@ -26,6 +26,7 @@ F_TITLE = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 68)
 F_SUB = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 30)
 F_LABEL = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 26)
 F_ITEM = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 44)
+F_NOTICE = ImageFont.truetype("C:/Windows/Fonts/msyhbd.ttc", 30)
 F_META = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 24)
 F_BODY = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 32)
 F_SMALL = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 22)
@@ -33,6 +34,7 @@ F_SMALL = ImageFont.truetype("C:/Windows/Fonts/msyh.ttc", 22)
 text = src.read_text(encoding="utf-8")
 blocks = [b.strip() for b in text.strip().split("\n\n") if b.strip()]
 header = blocks[0].strip("【】")
+notice = next((b for b in blocks[1:] if b.startswith("今日无新增")), "")
 items = []
 for b in blocks[1:]:
     lines = [l.strip() for l in b.splitlines() if l.strip()]
@@ -94,13 +96,18 @@ draw = ImageDraw.Draw(img)
 y = M
 draw.rectangle([M, y, M + 72, y + 8], fill=ACCENT)
 y += 30
-draw.text((M, y), "\u6bcf\u65e5\u653f\u7b56\u770b\u70b9", font=F_TITLE, fill=INK)
+draw.text((M, y), "\u6bcf\u65e5\u5177\u8eab\u89c2\u5bdf", font=F_TITLE, fill=INK)
 y += 86
-# header date: 【每日政策看点 · 11-24】
+# header date: 【每日具身观察 · 11-24】
 date_part = header.split("\u00b7")[-1].strip() if "\u00b7" in header else ""
 sub = f"2026\u5e74{int(date_part.split('-')[0])}\u6708{int(date_part.split('-')[1])}\u65e5 \u00b7 {len(items)} \u6761"
 draw.text((M, y), sub, font=F_SUB, fill=MUTED)
 y += 50
+if notice:
+    for line in wrap(d, notice, F_NOTICE, W - 2 * M):
+        draw.text((M, y), line, font=F_NOTICE, fill=ACCENT)
+        y += 44
+    y += 14
 draw.line([M, y, W - M, y], fill=RULE, width=2)
 y += 40
 
