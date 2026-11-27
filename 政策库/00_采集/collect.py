@@ -427,6 +427,18 @@ def run_source(src, args, schedule) -> dict:
     interval = interval_hours(src, schedule)
     log(f"[source] {name} · interval={interval:g}h · adapter={src.get('adapter')}")
     items = fetch_items(src, args.limit)
+    district_scope = src.get("district_scope") or []
+    district_exclude = src.get("district_exclude") or []
+    if district_scope:
+        def _in_district_scope(item):
+            text = f"{item.get('title') or ''} {item.get('department') or ''}"
+            if district_exclude and any(name in text for name in district_exclude):
+                return False
+            if str(item.get("level_hint") or "") != "区级":
+                return True
+            return any(name in text for name in district_scope)
+
+        items = [item for item in items if _in_district_scope(item)]
     keywords = src.get("run_keywords") or src.get("filter_keywords") or src.get("keywords") or []
     body_keywords = src.get("body_keywords") or []
     if keywords or body_keywords:

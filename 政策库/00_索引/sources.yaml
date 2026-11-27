@@ -6,6 +6,8 @@
 #   - enabled: false 的源脚本跳过
 #   - 公众号走 manual_urls.txt，不做全量爬取
 #   - 所有 URL / 选择器均已实测；未验证的写 TODO，不猜
+#   - keywords / filter_keywords 写“眸深关注词”，不要写“重点研发 / 申报指南 / 专项 /
+#     标准 / 产业 / 规划 / 投资 / 创新”这类栏目词或泛词，否则会把整个栏目都收进来
 # ------------------------------------------------------------------
 
 defaults:
@@ -31,7 +33,7 @@ sources:
     detail_selector: .text-main
     doc_no_selector: .documentNum
     max_items: 10
-    keywords: ["人工智能", "机器人", "具身智能", "智能制造", "技术改造", "专精特新", "产业"]
+    keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "智能制造", "智能工厂", "技术改造", "专精特新", "算力", "芯片", "集成电路"]
     notes: "10条/页，66页；详情 .text-main；meta PubDate；文号 .documentNum。"
 
   - name: 上海市科委
@@ -47,7 +49,7 @@ sources:
     detail_selector: '#ivs_content'
     doc_no_selector: '.xxgk_content_time span:nth-child(2)'
     max_items: 10
-    keywords: ["高新技术企业", "科技计划", "重点研发", "成果转化", "创新平台", "人工智能", "机器人"]
+    keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "算力", "芯片", "集成电路", "高新技术企业", "高企", "科技型中小企业", "成果转化", "创新平台", "颠覆性"]
     notes: "20条/页，282页；详情 #ivs_content；文号在 .xxgk_content_time 第二个 span。"
 
   - name: 上海市数据局
@@ -105,7 +107,7 @@ sources:
     date_from_url: '/(\d{4})(\d{2})(\d{2})/'
     detail_selector: '#ivs_content'
     max_items: 10
-    keywords: ["标准", "标准化", "地方标准", "团体标准", "认证"]
+    keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "智能制造", "智能网联", "智能计算", "算力", "数据", "芯片", "集成电路"]
     notes: "正文极短，标准名称/编号在 PDF 附件里；先入库，PDF 解析后续。"
 
   # ================= 区级（P0，已打通 JSON） =================
@@ -168,7 +170,7 @@ sources:
     date_selector: '.news_content_box'
     skip_doc_no_regex: true
     max_items: 10
-    keywords: ["重点研发", "揭榜挂帅", "申报指南", "人工智能", "机器人", "专项"]
+    keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "世界模型", "智能制造", "算力", "芯片", "集成电路", "颠覆性"]
     notes: "列表用 div[onclick=openW(...)]，不是 <a>；日期 .table_gkgs_date；详情 .article-body，日期 .news_content_box。正文里的文号常是引用文件，默认不提取。"
 
   - name: 国家数据局·通知公告
@@ -196,7 +198,7 @@ sources:
     date_from_url: 't(\d{4})(\d{2})(\d{2})_'
     detail_selector: '.article_con'
     max_items: 10
-    keywords: ["人工智能", "机器人", "具身智能", "产业", "规划", "投资", "数据", "算力", "创新", "专项"]
+    keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "算力", "数据要素", "数字经济", "智能制造", "芯片", "集成电路"]
     notes: "列表链接为 ./YYYYMM/tYYYYMMDD_ID.html；详情 .article_con；正文可能较短，附件后续解析。"
 
   # ================= 媒体 / 同行（P0，先接 3 个） =================
@@ -211,8 +213,8 @@ sources:
     detail_selector: '#multi-text'
     date_selector: 'p.f-cb em'
     max_items: 10
-    keywords: ["人工智能", "机器人", "具身智能", "算力", "芯片", "政策"]
-    notes: "列表 25 条静态；日期进详情 p.f-cb em；只取首屏。"
+    keywords: ["具身智能", "人形机器人", "机器人", "世界模型", "VLA", "灵巧手", "智能制造", "端侧智能"]
+    notes: "列表 25 条静态；日期进详情 p.f-cb em；只取首屏。2026-11-27 收紧：只收具身/机器人核心词，泛 AI、算力、芯片新闻不再入库。"
 
   - name: 量子位
     enabled: true
@@ -301,7 +303,7 @@ sources:
     date_field: pubtime
     detail_selector: '#BodyLabel'
     max_items: 20
-    filter_keywords: ["人工智能", "算法", "备案", "数据", "安全", "个人信息", "生成式", "深度合成", "互联网"]
+    filter_keywords: ["人工智能", "算法", "备案", "数据", "数据安全", "数据出境", "个人信息", "生成式", "深度合成", "互联网"]
     notes: "form POST；必须带 Referer；返回 list[{topic,pubtime,infourl}]；infourl 为 // 开头。"
 
   - name: 中央网信办·网信要闻
@@ -326,7 +328,7 @@ sources:
     date_field: pubtime
     detail_selector: '#BodyLabel'
     max_items: 20
-    filter_keywords: ["人工智能", "算法", "备案", "生成式", "深度合成", "数据", "安全", "个人信息", "互联网"]
+    filter_keywords: ["人工智能", "算法", "备案", "生成式", "深度合成", "数据", "数据安全", "数据出境", "个人信息", "互联网"]
     notes: "网信要闻日更；备案公告常在此栏目。"
 
   - name: 市场监管总局·总局文件
@@ -354,7 +356,7 @@ sources:
     date_meta: PubDate
     skip_doc_no_regex: true
     max_items: 10
-    filter_keywords: ["人工智能", "机器人", "标准", "认证", "计量", "检验检测", "质量", "数据", "智能"]
+    filter_keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "智能制造", "智能网联", "算力", "数据", "芯片", "集成电路"]
     notes: "与工信部同属 jpaas 模板；queryData 见审计 C 组。"
 
   - name: 国家标准委·通知公告
@@ -382,7 +384,7 @@ sources:
     date_meta: PubDate
     skip_doc_no_regex: true
     max_items: 10
-    filter_keywords: ["人工智能", "机器人", "具身智能", "标准", "国家标准", "标准化", "数据", "智能"]
+    filter_keywords: ["人工智能", "机器人", "具身智能", "人形机器人", "智能体", "大模型", "智能制造", "智能网联", "智能计算", "算力", "数据", "芯片", "集成电路"]
     notes: "jpaas 模板；征求意见另抓 /xw/zqyj/。"
 
   # ================= 政策聚合平台（P0，已打通第三批） =================
@@ -427,6 +429,8 @@ sources:
     fetch_detail: false
     summary_field: content
     level_field: area
+    district_scope: ["徐汇", "杨浦", "漕河泾"]
+    district_exclude: ["嘉定", "闵行", "松江", "奉贤", "浦东", "宝山", "普陀", "青浦", "静安", "虹口", "黄浦", "长宁", "金山", "崇明", "虹桥", "紫竹", "临港"]
     filter_keywords: []
     run_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "专精特新", "小巨人", "高新技术企业", "企业技术中心", "知识产权", "专利", "标准化", "首版次", "技术改造", "标准体系"]
     body_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
@@ -448,6 +452,8 @@ sources:
     filter_keywords: []
     run_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
     body_keywords: ["人工智能", "机器人", "具身智能", "大模型", "智能体", "算力", "语料", "数据要素", "智能制造", "人形机器人"]
+    district_scope: ["徐汇", "杨浦", "漕河泾"]
+    district_exclude: ["嘉定", "闵行", "松江", "奉贤", "浦东", "宝山", "普陀", "青浦", "静安", "虹口", "黄浦", "长宁", "金山", "崇明", "虹桥", "紫竹", "临港"]
     notes: "政策聚合站（公众号/官网二次转载），只收 AI/机器人/数据核心词召回的条目；企业服务云已覆盖同类内容，重复条目人工合并。"
 
   # ================= 公众号（A 投喂 / B RSS） =================

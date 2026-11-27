@@ -37,6 +37,9 @@ desktop.ini
 政策库/00_采集/state.json
 政策库/00_采集/logs/
 
+# 政策库归档（本地保留，不进 Git）
+政策库/99_归档/
+
 # 扩展运行时产物（备份与审计日志）
 extension/data/*.bak.json
 extension/data/*.changelog.jsonl
