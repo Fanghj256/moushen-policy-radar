@@ -1,6 +1,11 @@
 ﻿param(
   [Parameter(Mandatory = $true)]
-  [string]$Date
+  [string]$Date,
+  # 合并版用短区间标题，如 11.27-28；不传则用 YYYY-MM-DD 的 MM-DD
+  [string]$Label = "",
+  # 重推时在摘要里注明替代的旧版链接
+  [string]$ReplaceBrief = "",
+  [string]$ReplaceNote = ""
 )
 
 # 不要用 $ErrorActionPreference = "Stop"：lark-cli 的普通 stderr 会被 PowerShell 当成终止错误
@@ -39,8 +44,15 @@ try {
   $img = lark-cli im +messages-send --user-id $openId --as bot --image ([IO.Path]::GetFileName($imageFile)) --format json 2>$null | Out-String | ConvertFrom-Json
   if (-not $img.ok) { throw "发送长图失败：$($img.error.message)" }
 
-  $short = $Date.Substring(5)
-  $text = "【每日具身观察 · $short】`n长图见上；微信文本和笔记见下方。`n飞书完整版：$($brief.data.url)`n笔记版：$($note.data.url)"
+  $short = if ($Label) { $Label } else { $Date.Substring(5) }
+  $header = if ($Label) { "【每日具身观察（$Label）】" } else { "【每日具身观察 · $short】" }
+  $text = "$header`n长图见上；微信文本和笔记见下方。`n飞书完整版：$($brief.data.url)`n笔记版：$($note.data.url)"
+  if ($ReplaceBrief -or $ReplaceNote) {
+    $old = @()
+    if ($ReplaceBrief) { $old += "完整版 $ReplaceBrief" }
+    if ($ReplaceNote) { $old += "笔记版 $ReplaceNote" }
+    $text += "`n本版替代旧版：" + ($old -join "；")
+  }
   $sent = lark-cli im +messages-send --user-id $openId --as bot --text $text --format json 2>$null | Out-String | ConvertFrom-Json
   if (-not $sent.ok) { throw "发送飞书消息失败：$($sent.error.message)" }
 

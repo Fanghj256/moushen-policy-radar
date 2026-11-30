@@ -1,6 +1,7 @@
 ﻿from pathlib import Path
 from urllib.parse import urlparse
 import argparse
+import re
 import sys
 import qrcode
 from PIL import Image, ImageDraw, ImageFont
@@ -93,6 +94,38 @@ def wrap(draw, s, font, maxw):
         out_lines.append(cur)
     return out_lines
 
+def fit_font(draw, s, path, size, maxw, min_size=36):
+    """长标题自动缩字号，保证整行画得下；缩到 min_size 仍超宽再交给 wrap 折行。"""
+    while size > min_size:
+        font = ImageFont.truetype(path, size)
+        if draw.textlength(s, font=font) <= maxw:
+            return font
+        size -= 2
+    return ImageFont.truetype(path, min_size)
+
+
+def header_dates(header, date_arg):
+    """从标题里的“（11.27-28）”读合并区间，读不到就退回 --date。"""
+    year = int(date_arg[:4])
+    match = re.search(
+        r"[（(](?!\d{4}[.\-/])(\d{1,2})[.\-/](\d{1,2})"
+        r"(?:\s*[-—–~至]\s*(?:(\d{1,2})[.\-/])?(\d{1,2}))?[）)]",
+        header,
+    )
+    if match:
+        month, first = int(match.group(1)), int(match.group(2))
+        last_month = int(match.group(3)) if match.group(3) else None
+        last = int(match.group(4)) if match.group(4) else None
+        return year, month, first, last_month, last
+    if "·" in header:
+        tail = header.split("·")[-1].strip()
+        single = re.match(r"(\d{1,2})-(\d{1,2})$", tail)
+        if single:
+            return year, int(single.group(1)), int(single.group(2)), None, None
+    _, month, day = (int(part) for part in date_arg.split("-"))
+    return year, month, day, None, None
+
+
 probe = Image.new("RGB", (W, 10))
 d = ImageDraw.Draw(probe)
 
@@ -114,14 +147,22 @@ img = Image.new("RGB", (W, H), BG)
 draw = ImageDraw.Draw(img)
 
 y = M
-date_part = header.split("\u00b7")[-1].strip() if "\u00b7" in header else ""
-date_cn = f"2026\u5e74{int(date_part.split('-')[0])}\u6708{int(date_part.split('-')[1])}\u65e5"
+year, month, first_day, last_month, last_day = header_dates(header, args.date)
+if last_day:
+    end_month = last_month or month
+    if end_month == month:
+        date_cn = f"{year}年{month}月{first_day}日-{last_day}日"
+    else:
+        date_cn = f"{year}年{month}月{first_day}日-{end_month}月{last_day}日"
+else:
+    date_cn = f"{year}年{month}月{first_day}日"
 
 for section in sections:
     if section["title"]:
         draw.rectangle([M, y, M + 72, y + 8], fill=ACCENT)
         y += 30
-        draw.text((M, y), section["title"], font=F_SECTION_TITLE, fill=INK)
+        title_font = fit_font(draw, section["title"], "C:/Windows/Fonts/msyhbd.ttc", 60, W - 2 * M)
+        draw.text((M, y), section["title"], font=title_font, fill=INK)
         y += 82
         count = len(section["items"])
         sub = f"{date_cn} \u00b7 {count} \u6761" if count else date_cn
