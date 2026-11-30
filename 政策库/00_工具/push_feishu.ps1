@@ -45,7 +45,7 @@ try {
   if (-not $img.ok) { throw "发送长图失败：$($img.error.message)" }
 
   $short = if ($Label) { $Label } else { $Date.Substring(5) }
-  $header = if ($Label) { "【每日具身观察（$Label）】" } else { "【每日具身观察 · $short】" }
+  $header = if ($Label) { "【每日政策看点（$Label）】" } else { "【每日政策看点 · $short】" }
   $text = "$header`n长图见上；微信文本和笔记见下方。`n飞书完整版：$($brief.data.url)`n笔记版：$($note.data.url)"
   if ($ReplaceBrief -or $ReplaceNote) {
     $old = @()
