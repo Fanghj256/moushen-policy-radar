@@ -310,6 +310,33 @@ def build_doc(item, src, existing=None):
     doc_no = str(item.get("doc_no") or extract_doc_no(f"{title}\n{content[:4000]}"))
     theme = pick_rules(f"{title} {content[:8000]}", THEME_RULES) or ["综合"]
     business = pick_rules(f"{title} {content[:8000]}", BUSINESS_RULES)
+    # 聚合站/镜像源只更新正文，不用它较低质量的元数据覆盖原文档
+    preserve = bool(src.get("preserve_metadata")) and existing
+    if preserve:
+        title = str(existing.get("title") or title)
+        publish_date = str(existing.get("publish_date") or publish_date)
+        level = str(existing.get("level") or level)
+        doc_type = str(existing.get("type") or doc_type)
+        issuer = str(existing.get("issuer") or issuer)
+        doc_no = str(existing.get("doc_number") or doc_no)
+        theme = existing.get("theme") or theme
+        business = existing.get("business_line") or business
+        summary = str(existing.get("summary") or summary)
+    source_name = str(
+        existing.get("source_name")
+        if preserve and existing.get("source_name")
+        else (item.get("source_name") or src.get("name") or "")
+    )
+    source_tier = str(
+        existing.get("source_tier")
+        if preserve and existing.get("source_tier")
+        else (item.get("source_tier") or src.get("source_tier") or "")
+    )
+    deadline = str(
+        item.get("deadline")
+        or (existing.get("deadline") if preserve else "")
+        or ""
+    )
     content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
     year = publish_date[:4] if re.match(r"\d{4}", publish_date) else str(date.today().year)
     code = LEVEL_CODE.get(level, "DOC")
@@ -334,13 +361,13 @@ def build_doc(item, src, existing=None):
         "business_line": business,
         "publish_date": publish_date,
         "effective_date": "",
-        "deadline": str(item.get("deadline") or ""),
+        "deadline": deadline,
         "status": "待研判",
         "priority": priority,
         "summary": summary,
         "source_url": str(item.get("source_url") or ""),
-        "source_name": str(item.get("source_name") or src.get("name") or ""),
-        "source_tier": str(item.get("source_tier") or src.get("source_tier") or ""),
+        "source_name": source_name,
+        "source_tier": source_tier,
         "folder": folder,
         "path": existing.get("path", "") if existing else "",
         "original_path": existing.get("original_path", "") if existing else "",
@@ -353,12 +380,12 @@ def build_doc(item, src, existing=None):
         "_html": str(item.get("html") or ""),
         "_source_item": {
             "source_url": item.get("source_url"),
-            "source_name": item.get("source_name"),
-            "publish_date": item.get("publish_date"),
-            "doc_no": item.get("doc_no"),
-            "policy_type": item.get("policy_type"),
+            "source_name": source_name,
+            "publish_date": publish_date,
+            "doc_no": doc_no,
+            "policy_type": item.get("policy_type") or (existing.get("subtype") if preserve else None),
             "signal": item.get("signal"),
-            "source_tier": item.get("source_tier"),
+            "source_tier": source_tier,
             "summary": item.get("summary"),
         },
     }
