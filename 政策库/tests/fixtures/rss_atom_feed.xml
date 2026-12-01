@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>IEEE Spectrum Robotics</title>
+  <entry>
+    <title>Can agentic robotics solve data scaling?</title>
+    <link href="https://spectrum.ieee.org/agentic-robotics-data" rel="alternate"/>
+    <published>2026-11-25T15:00:03Z</published>
+    <summary>Robotics models need data; sim-to-real helps.</summary>
+  </entry>
+  <entry>
+    <title>Soft exoskeleton makes standing easier</title>
+    <link href="https://spectrum.ieee.org/soft-exoskeleton" rel="alternate"/>
+    <updated>2026-11-24T08:30:00Z</updated>
+    <summary>A wearable actuator study.</summary>
+  </entry>
+</feed>

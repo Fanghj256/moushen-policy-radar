@@ -45,6 +45,7 @@ TOOLS = LIB / "00_工具"
 
 sys.path.insert(0, str(TOOLS))
 import fetch_core  # noqa: E402
+from origin_classify import classify_origin  # noqa: E402
 from summary import make_summary  # noqa: E402
 
 
@@ -291,6 +292,36 @@ def type_folder(level: str, doc_type: str) -> str:
     return f"{LEVEL_FOLDER[level]}/{doc_type}"
 
 
+def keyword_hit(text, words) -> bool:
+    """关键词命中：英文按大小写不敏感比较，中文不受影响。"""
+    folded = str(text or "").lower()
+    return any(str(word).lower() in folded for word in words)
+
+
+def keeps_by_keywords(item, keywords, body_keywords, mode="any") -> bool:
+    """按关键词决定是否保留一条。
+
+    mode:
+      - any（默认）：标题或摘要/正文任一处命中就保留；
+      - title：只看标题（旧行为）；
+      - none：不过滤，交给每源 max_items 与日报相关性控量。
+
+    mode="none" 是给国外中文源用的：中文标题习惯用公司名当主词
+    （“优艾智合通过港交所聆讯”），按标题硬过滤会把该发的条目滤掉。
+    """
+    if mode == "none":
+        return True
+    if keywords and keyword_hit(item.get("title"), keywords):
+        return True
+    if mode == "title":
+        return False
+    body = "\n".join((
+        str(item.get("summary") or ""),
+        str(item.get("content") or "")[:3000],
+    ))
+    return bool(body_keywords) and keyword_hit(body, body_keywords)
+
+
 def pick_rules(text: str, rules, limit: int = 2):
     found = []
     for keywords, label in rules:
@@ -360,6 +391,25 @@ def build_doc(item, src, existing=None):
         or (existing.get("deadline") if preserve else "")
         or ""
     )
+    # 地区：日报按 region 拆出“每日国外动态”；老条目没有这个字段，按国内处理。
+    region = str(
+        item.get("region")
+        or src.get("region")
+        or (existing.get("region") if preserve else "")
+        or "国内"
+    )
+    # 再分发范围：internal = 仅组织内部使用（如 RoboHot 条款），微信/长图等对外版本不出。
+    redistribute = str(
+        item.get("redistribute")
+        or src.get("redistribute")
+        or (existing.get("redistribute") if preserve else "")
+        or "public"
+    )
+    # 事件主体归属：国外动态只放主体在国外的新闻。中国政策/公司被外媒转述时
+    # 主体仍在中国，按国内事件处理（日报里回国内段，以国内源为准）。
+    origin = classify_origin(
+        title, content or summary, src.get("region") or "国内"
+    )
     content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
     year = publish_date[:4] if re.match(r"\d{4}", publish_date) else str(date.today().year)
     code = LEVEL_CODE.get(level, "DOC")
@@ -380,6 +430,9 @@ def build_doc(item, src, existing=None):
         "level": level,
         "type": doc_type,
         "subtype": str(item.get("policy_type") or ""),
+        "region": region,
+        "origin": origin,
+        "redistribute": redistribute,
         "theme": theme,
         "business_line": business,
         "publish_date": publish_date,
@@ -409,6 +462,8 @@ def build_doc(item, src, existing=None):
             "policy_type": item.get("policy_type") or (existing.get("subtype") if preserve else None),
             "signal": item.get("signal"),
             "source_tier": source_tier,
+            "region": region,
+            "origin": origin,
             "summary": item.get("summary"),
         },
     }
@@ -491,22 +546,14 @@ def run_source(src, args, schedule) -> dict:
         items = [item for item in items if _in_district_scope(item)]
     keywords = src.get("run_keywords") or src.get("filter_keywords") or src.get("keywords") or []
     body_keywords = src.get("body_keywords") or []
+    filter_mode = str(src.get("filter_mode") or "any")
     if keywords or body_keywords:
-        def _title_text(item):
-            return str(item.get("title") or "")
-
-        def _body_text(item):
-            return "\n".join((
-                str(item.get("summary") or ""),
-                str(item.get("content") or "")[:3000],
-            ))
-
-        def _keep(item):
-            if keywords and any(keyword in _title_text(item) for keyword in keywords):
-                return True
-            return bool(body_keywords) and any(keyword in _body_text(item) for keyword in body_keywords)
-
-        items = [item for item in items if _keep(item)]
+        items = [
+            item for item in items
+            if keeps_by_keywords(item, keywords, body_keywords, filter_mode)
+        ]
+    if filter_mode == "none":
+        log(f"  filter: none（不过滤关键词，按 max_items 控量）")
     log(f"  fetched {len(items)} items")
     index = load_json(INDEX_PATH, {"documents": []})
     documents = index.get("documents", []) or []

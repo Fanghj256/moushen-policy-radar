@@ -35,4 +35,13 @@ priority:
   - 银河通用
   - 宇树科技
   - 智元机器人
+  # 国外信源（2026-12 第二版：region=国外 → 日报“每日国外动态”）
+  - Robrief·中文
+  - The Robot Daily
+  - RoboHot·精选
+  - Physical AI Wire
+  - Physical AI 前沿雷达
+  - IEEE Spectrum·Robotics
+  - Robohub
+  - TechNode
 

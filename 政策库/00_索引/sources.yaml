@@ -254,6 +254,170 @@ sources:
     keywords: ["资质", "认定", "补贴", "专项", "项目", "中标", "政府", "调研", "合作", "战略", "协议", "场景", "示范", "标准", "联盟", "协会", "智库", "白皮书", "实验室", "基地", "风险", "处罚", "诉讼"]
     notes: "字段陷阱：content=标题，title=来源；publish_time=日期；url=原文。"
 
+  # ================= 国外信源（2026-12 第二版：region=国外 → 日报“每日国外动态”） =================
+  # 采集只做行业动态：signal=舆情 / level=研究（落 05_研究支持/行业），不替代政策源。
+  # region: 国外 会被 collect.py 写进 index.json，daily_brief.py 据此单独成节。
+  # filter_mode:
+  #   none = 不做标题关键词硬过滤（中文标题常用公司名做主词，“优艾智合通过港交所聆讯”
+  #          这类会整条被误杀）；由 max_items 与日报相关性控量。
+  #   any  = 标题或摘要/正文命中任一关键词才保留（默认）。
+  # 中文源（RoboHot / Robrief / 雷达）用 none；英文源（机器人日报 / PAI Wire / 兜底 RSS）用 any。
+  # 日报 notes 必须写 wx_summary（2 句中文摘要）；英文源还要写 title_zh（中文译名）。
+  # 版权：只存标题 + 原文链接 + 我们自己写的中文摘要，不落全文、不整段转载。
+
+  - name: RoboHot·精选
+    enabled: true
+    adapter: rss
+    region: 国外
+    redistribute: internal
+    signal: 舆情
+    level: 研究
+    source_tier: L2
+    list_url: https://robohot.news/feed.xml
+    fetch_detail: false
+    filter_mode: none
+    max_items: 12
+    notes: "中文标题 + 中文摘要现成，站内已做同事件多源合并；2026-12-01 实测 50 条、每天 5-13 条。使用规则：个人/公益/组织内部使用免费，对外商业、客户交付、公开镜像、批量再分发需书面授权 → redistribute: internal，只进完整版/飞书/笔记，不进微信文本与长图。"
+
+  - name: Robrief·中文
+    enabled: true
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L1
+    list_url: https://robrief.com/zh/rss.xml
+    fetch_detail: false
+    filter_mode: none
+    max_items: 12
+    notes: "唯一自带官方简体中文的国际源：/zh/rss.xml，370 条，每天 22:00（北京）批量 5-13 条，逐篇标 Sources verified，术语和数字翻得准。中文标题常用公司名做主词，故 filter_mode: none。"
+
+  - name: The Robot Daily
+    enabled: true
+    adapter: html
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L1
+    list_url: https://therobotdaily.com/
+    link_pattern: '^/[a-z0-9][a-z0-9-]+$'
+    detail_selector: .d-body
+    date_selector: '.d-meta > span:nth-of-type(3)'
+    fetch_detail: true
+    detail_delay: 0.3
+    max_items: 14
+    keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "quadruped", "biped", "actuator", "robot learning", "exoskeleton"]
+    run_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "quadruped", "biped", "actuator", "robot learning", "exoskeleton"]
+    body_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "quadruped", "biped", "actuator", "robot learning", "exoskeleton"]
+    notes: "无 RSS，首页 SSR 列表 38 条（每天 6-15 条，均 9.7）；详情 .d-body（约 3.9k 字符），日期 .d-meta 第 3 个 span（'Nov 30, 2026'）。2026-12-01 实测该选择器组合用现有 adapter: html 直接可跑，无需改代码。文末列 Sources，引用安全。"
+
+  - name: Physical AI Wire
+    enabled: true
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L2
+    list_url: https://physicalaiwire.com/feed.xml
+    fetch_detail: false
+    max_items: 8
+    keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "actuator", "quadruped", "biped", "robot learning"]
+    run_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "actuator", "quadruped", "biped", "robot learning"]
+    body_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "actuator", "quadruped", "biped", "robot learning"]
+    notes: "英文独立行业简报，0-4 条/天（均 2.1），每篇有 'Why it matters' 与逐条 Sources & evidence，证据链最硬；抓取约 11s，超时要放宽。"
+
+  - name: Physical AI 前沿雷达
+    enabled: true
+    adapter: json
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L3
+    api_url: https://noteflowai.github.io/physical-ai-radar/radar/latest.json
+    api_method: GET
+    items_path: picked
+    title_field: title
+    url_field: url
+    date_field: published
+    summary_field: summary
+    fetch_detail: false
+    filter_mode: none
+    max_items: 8
+    notes: "三语具身智能日报的 JSON（2026-12-01 实测 picked 7 条，全部 arXiv）。evidence: O 官方 / R 论文 / M 媒体；numbers[] 是可检验数字；lane 八条主线。代码 MIT、内容 CC BY 4.0（署名 + 回链）。"
+
+  - name: Humanoids Daily
+    enabled: false
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L3
+    list_url: https://www.humanoidsdaily.com/feed.xml
+    fetch_detail: false
+    max_items: 8
+    notes: "人形补漏备选。2026-12-01 实测 feed.xml 870KB 但不是合法 XML（line 4630 invalid token），且撇号双重编码（Hexagonâ€™s）；解析不了，先 disabled，等站点修好再开。"
+
+  # ---- 兜底：第一批 4 个英文 RSS（保留，量少时补位）----
+  - name: TechCrunch·Robotics
+    enabled: false
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L3
+    list_url: https://techcrunch.com/tag/robotics/feed/
+    fetch_detail: false
+    max_items: 10
+    keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    run_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    body_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    notes: "标签页太旧：2026-12-01 实测 20 条、最新一条为 2026-10-16，条目长期落进“补录（晚收录）”，先 disabled。"
+
+  - name: IEEE Spectrum·Robotics
+    enabled: true
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L3
+    list_url: https://spectrum.ieee.org/feeds/topic/robotics.rss
+    fetch_detail: false
+    max_items: 10
+    keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    run_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    body_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    notes: "英文 RSS，30 条；技术深度 + Video Friday。日报 notes 必须写 title_zh + wx_summary。"
+
+  - name: TechNode
+    enabled: true
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L3
+    list_url: https://technode.com/feed/
+    fetch_detail: false
+    max_items: 10
+    keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    run_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    body_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    notes: "英文 RSS（整站 2000 条/约 12MB）。综合科技站，只收标题命中英文核心词的条目，日均 1-2 条。"
+
+  - name: Robohub
+    enabled: true
+    adapter: rss
+    region: 国外
+    signal: 舆情
+    level: 研究
+    source_tier: L3
+    list_url: https://robohub.org/feed/
+    fetch_detail: false
+    max_items: 10
+    keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    run_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    body_keywords: ["humanoid", "robot", "robotics", "embodied", "world model", "VLA", "manipulation", "dexterous", "teleoperation", "sim-to-real", "exoskeleton", "quadruped", "biped", "actuator", "robot learning"]
+    notes: "英文 RSS，机器人研究/访谈/IROS 议题；响应约 25s，超时要放宽。"
+
   # ================= 国家部委（P0，已打通第二批） =================
   - name: 工信部·政策文件通知
     enabled: true

@@ -1,6 +1,6 @@
 ﻿# 政策库定时采集
 
-> 24 个已验证信源，每天 21:00 跑一遍；写入政策库，更新索引和增量日志。
+> 34 个已验证信源（含 8 个国外源），每天 21:00 跑一遍；写入政策库，更新索引和增量日志。
 > 旧工作台 `02_脚本/fetch.py` 不动；这里用的是复制版 `00_工具/fetch_core.py`。
 
 ## 一、文件
@@ -96,7 +96,7 @@ pip install requests beautifulsoup4 lxml pyyaml
 
 ## 八、第一次使用建议
 
-1. `--list` 确认 24 个源和周期。
+1. `--list` 确认 30 个源和周期。
 2. `--source "上海市经信委" --limit 2 --force` 跑一个源，检查 `政策库` 里是否出现新文件夹。
 3. 打开工作台点“刷新”，确认新条目出现。
 4. 再装计划任务，让它每天 21:00 自己跑。
@@ -106,5 +106,14 @@ pip install requests beautifulsoup4 lxml pyyaml
 - `sources.yaml` 的 `keywords / filter_keywords` 写“眸深关注词”，不要写“重点研发 / 申报指南 / 专项 / 标准 / 产业 / 规划 / 投资 / 创新”这类栏目词或泛词，否则会把整个栏目都收进来。
 - 聚合源（企业服务云、产业政策服务）用 `district_scope` 只保留徐汇/杨浦/漕河泾的区级政策，`district_exclude` 里的其他区县不收；市级/国家政策不受影响。
 - 历史遗留的无关条目：`python 政策库/00_工具/archive_offscope.py --dry-run` 预览，`--write` 归档到 `99_归档/<日期>_采集口径清理/`，清单写 `manifest.csv`，`index.json` 同步移除。
-- 降噪靠关注词和区县范围，不靠关闭信源；26 个启用源保持开启。
+- 降噪靠关注词和区县范围，不靠关闭信源。
+
+## 十、国外源（2026-12-01 第二版）
+
+- **`region: 国外`**：采集时写进 `index.json`（`region` / `redistribute` 两个字段），日报据此单独出“每日国外动态”，不再混进“每日行业热点”。没有该字段的老条目按国内处理。
+- **`filter_mode`**：`any`（默认，标题或摘要/正文命中即保留）/ `title`（只看标题，旧行为）/ `none`（不过滤）。
+  国外中文源（RoboHot、Robrief、Physical AI 前沿雷达）用 `none`：中文标题常用公司名做主词，“优艾智合通过港交所聆讯”这类按标题硬过滤会整条被误杀；改用每源 `max_items` 与日报相关性控量。
+- **`redistribute: internal`**：RoboHot 的使用规则是“组织内部使用免费，对外商业/公开再分发需书面授权”，只进完整版/飞书/笔记，不进微信文本与长图。
+- 英文源（The Robot Daily、Physical AI Wire、兜底 RSS）继续用 `any` + 英文机器人核心词；`fetch_core.parse_date` 已认 RFC822 与 `Nov 30, 2026` 两种英文日期。
+- 接入清单与实测结论见 `pending_sources.md`。
 

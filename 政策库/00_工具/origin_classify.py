@@ -1,0 +1,94 @@
+# -*- coding: utf-8 -*-
+"""事件主体归属：国内 / 国外。
+
+国外动态只放“事件主体在国外”的新闻。中国政策、国企、中国公司被外媒或
+Robrief 转述时，主体仍在中国，必须回国内段（政策/行业），并以国内源为准。
+
+判定顺序（国内优先，避免“中国公司 + 外媒报道”被误判成国外）：
+  1. 标题/摘要里出现中国机构、中国公司、中国城市 → 国内；
+  2. 出现明确的国外公司/机构 → 国外；
+  3. 都没有 → 用信源默认值（region: 国外 → 国外，其余 → 国内）。
+"""
+from __future__ import annotations
+
+import re
+
+DOMESTIC = "国内"
+FOREIGN = "国外"
+
+# 中国政府机构 / 地方 / 园区 / 行业组织
+DOMESTIC_INSTITUTIONS = [
+    "国务院", "中共中央", "工信部", "工业和信息化部", "商务部", "海关总署",
+    "科技部", "科学技术部", "发改委", "国家发展改革委", "市场监管总局",
+    "国家市场监督管理总局", "中央网信办", "国家网信办", "国家数据局",
+    "国家标准委", "国家知识产权局", "人社部", "财政部", "教育部", "卫健委",
+    "交通运输部", "住建部", "农业农村部", "生态环境部", "药监局", "医保局",
+    "中科院", "中国电子学会", "中国机器人产业联盟",
+    "国家地方共建人形机器人创新中心",
+    "上海市", "北京市", "深圳市", "杭州市", "广州市", "苏州市",
+    "广东省", "浙江省", "江苏省", "中关村", "张江", "临港", "徐汇",
+    "杨浦", "浦东", "漕河泾",
+]
+# 中国公司/品牌（中文名）：标题常用公司名做主词
+DOMESTIC_COMPANIES = [
+    "宇树", "智元", "优必选", "逐际动力", "银河通用", "星海图", "自变量",
+    "它石智航", "光象科技", "傅利叶", "云深处", "松延动力", "加速进化",
+    "众擎", "开普勒", "灵初智能", "千寻智能", "跨维智能", "非夕", "越疆",
+    "埃斯顿", "优艾智合", "斯坦德", "极智嘉", "梅卡曼德", "因时机器人",
+    "强脑科技", "傲意", "他山科技", "帕西尼", "奥比中光", "灵巧智能",
+    "速腾聚创", "禾赛", "大晓", "小鹏", "小米", "华为", "比亚迪",
+    "宁德时代", "中石油", "昆仑制造", "京东", "美团", "顺丰", "阿里",
+    "腾讯", "百度", "字节跳动", "新石器", "九识",
+]
+# 中国相关的通用词（中文 + 英文）
+DOMESTIC_GENERIC = [
+    "中国", "我国", "国内", "全国",
+    "china", "chinese", "beijing", "shanghai", "shenzhen", "hangzhou",
+    "guangdong", "zhejiang", "jiangsu",
+    # 中国公司的常用英文名
+    "unitree", "agibot", "ubtech", "limx", "galbot", "xpeng", "robosense",
+    "hesai", "ubt", "senseTime", "ubtrobot",
+]
+# 国外公司 / 机构：只在没有中国主体信号时才用
+FOREIGN_ENTITIES = [
+    "lg electronics", "lg", "samsung", "三星", "hyundai", "现代汽车", "kia",
+    "起亚", "tesla", "特斯拉", "optimus", "figure ai", "figure",
+    "boston dynamics", "波士顿动力", "1x technologies", "1x", "agility robotics",
+    "apptronik", "neura robotics", "physical intelligence", "toyota", "丰田",
+    "honda", "本田", "sony", "索尼", "kawasaki", "川崎", "fanuc", "发那科",
+    "yaskawa", "安川", "abb", "kuka", "库卡", "universal robots", "优傲",
+    "doosan", "斗山", "rainbow robotics", "robotis", "pal robotics", "sereact",
+    "nuro", "waymo", "faraday future", "ffr", "massrobotics", "nvidia",
+    "英伟达", "qualcomm", "高通", "lotte", "乐天", "dexory", "sanctuary ai",
+    "amazon", "aws", "google", "deepmind", "microsoft", "openai",
+]
+
+
+def _alias_hit(text: str, alias: str) -> bool:
+    """中文按包含，英文按单词边界（lg 不会命中 algorithm）。"""
+    alias = alias.lower()
+    if re.search(r"[\u4e00-\u9fff]", alias):
+        return alias in text
+    return re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", text) is not None
+
+
+def _any_hit(text: str, words) -> bool:
+    return any(_alias_hit(text, word) for word in words)
+
+
+def classify_origin(title: str, summary: str = "", source_region: str = DOMESTIC) -> str:
+    """返回 国内 / 国外。国内信号优先，其次国外实体，最后信源默认。"""
+    text = f"{str(title or '')} {str(summary or '')[:240]}".lower()
+    if _any_hit(text, DOMESTIC_INSTITUTIONS):
+        return DOMESTIC
+    if _any_hit(text, DOMESTIC_COMPANIES):
+        return DOMESTIC
+    if _any_hit(text, DOMESTIC_GENERIC):
+        return DOMESTIC
+    if _any_hit(text, FOREIGN_ENTITIES):
+        return FOREIGN
+    return FOREIGN if str(source_region or "") == FOREIGN else DOMESTIC
+
+
+def origin_from_source(source_region: str) -> str:
+    return FOREIGN if str(source_region or "") == FOREIGN else DOMESTIC

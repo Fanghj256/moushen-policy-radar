@@ -41,6 +41,9 @@ FONTS = {
 
 NO_START = set("\u3001\u3002\uff0c\uff1b\uff1a\uff09\u300b\u201d\u2019\uff01\uff1f")
 
+# 微信文本的大标题：政策看点 / 行业热点 / 国外动态（2026-12-01 起第三段）。
+SECTION_PREFIXES = ("【每日政策看点", "【每日行业热点", "【每日国外动态")
+
 # 标题里的合并区间：“（11.27-28）”“（11.27）”；排除完整年份的“（2026-11-30）”。
 RANGE_RE = re.compile(
     r"[（(](?!\d{4}[.\-/])(\d{1,2})[.\-/](\d{1,2})"
@@ -102,7 +105,7 @@ def parse_wechat_text(text: str) -> tuple[str, list]:
                 sections[0]["notice"] = line
     current = sections[0]
     for b in blocks[1:]:
-        if b.startswith("【每日政策看点") or b.startswith("【每日行业热点"):
+        if b.startswith(SECTION_PREFIXES):
             title = b.strip("【】").split(" · ")[0]
             current = {"title": title, "notice": "", "items": []}
             sections.append(current)
@@ -174,26 +177,36 @@ def main(argv=None) -> int:
     out = OUT_DIR / f"{args.date}_微信长图{'' if args.no_qr else '_扫码'}.png"
 
     header, sections = parse_wechat_text(src.read_text(encoding="utf-8"))
-    items = [it for s in sections for it in s["items"]]
     fonts = load_fonts()
 
     probe = Image.new("RGB", (W, 10))
     d = ImageDraw.Draw(probe)
 
-    # 先算高度
+    # 先算高度：必须和下面的绘制步骤逐项对齐，否则会算出比实际内容矮的画布，
+    # 最后 crop 时把后半段（板块标题之后的内容）直接切掉。
     y = M
-    y += 18 + 78 + 20 + 44 + 26
-    for it in items:
-        y += 34
-        tl = wrap(d, it["title"], fonts["item"], W - 2 * M)
-        bl = wrap(d, it["body"], fonts["body"], W - 2 * M)
-        y += len(tl) * 60 + 10 + 38 + 14 + len(bl) * 48
-        if it["url"]:
-            y += 36
-        y += 54
-    y += 60
+    for section in sections:
+        if section["title"]:
+            y += 30 + 82 + 54          # 色块 + 标题 + 副标题
+        if section["notice"]:
+            y += len(wrap(d, section["notice"], fonts["notice"], W - 2 * M)) * 44 + 14
+        for idx, it in enumerate(section["items"]):
+            y += 34                     # 序号/类型
+            y += len(wrap(d, it["title"], fonts["item"], W - 2 * M)) * 60 + 10
+            y += 38 + 14                # 来源/日期 + 间距
+            y += len(wrap(d, it["body"], fonts["body"], W - 2 * M)) * 48
+            if it["url"]:
+                y += 12
+                y += 60 if args.no_qr else 230
+            y += 34
+            if idx < len(section["items"]) - 1:
+                y += 40                 # 分隔线
+        y += 26
+    y += 20 + 50                        # 页脚
 
-    H = 6000
+    # 画布高度按上面估算的 y 定，再留 400px 余量：万一字体折行比估算多，
+    # 也不会在 crop 时被切掉（以前固定 6000，国外动态一多就会截断）。
+    H = max(4000, int(y) + M + 400)
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
