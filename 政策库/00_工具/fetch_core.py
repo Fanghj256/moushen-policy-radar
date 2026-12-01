@@ -156,9 +156,20 @@ def clean_html_text(s):
     return norm_space(html.unescape(s))
 
 
+# 英文月份缩写：Nov 30, 2026 / 30 Nov 2026 / Mon, 30 Nov 2026 ...
+_MONTHS = {
+    name: index
+    for index, name in enumerate(
+        ("jan", "feb", "mar", "apr", "may", "jun",
+         "jul", "aug", "sep", "oct", "nov", "dec"),
+        1,
+    )
+}
+
+
 def parse_date(value):
-    """把 2026-11-10 / 2026.11.02 / 2026年11月10日 / epoch / RSS 的
-    “Mon, 30 Nov 2026 07:11:47 +0000” 转成 YYYY-MM-DD。"""
+    """把 2026-11-10 / 2026.11.02 / 2026年11月10日 / epoch / 英文日期
+    （“Mon, 30 Nov 2026 07:11:47 +0000”“Nov 30, 2026”）转成 YYYY-MM-DD。"""
     if value is None:
         return ""
     if isinstance(value, (int, float)):
@@ -185,6 +196,10 @@ def parse_date(value):
             return parsedate_to_datetime(s).date().isoformat()
         except (TypeError, ValueError):
             return ""
+    # 国外站点的另一种写法：Nov 30, 2026 / Nov. 30 2026 / Nov 30 2026
+    m = re.search(r"\b([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),?\s+(20\d{2})", s)
+    if m and m.group(1).lower() in _MONTHS:
+        return f"{m.group(3)}-{_MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
     return ""
 
 

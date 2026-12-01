@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01",
+  "generated": "2026-11-30 23:40 UTC",
+  "window": "过去 24 小时",
+  "picked": [
+    {
+      "id": "arxiv:2611.37034",
+      "title": "MXI-ReTac: When to Intervene and How to Correct in Contact-Rich Visuotactile Manipulation",
+      "url": "https://arxiv.org/abs/2611.37034",
+      "publisher": "arXiv 2611.37034",
+      "source_id": "arxiv",
+      "evidence": "R",
+      "published": "2026-11-27",
+      "lane": "data",
+      "score": 2.902,
+      "numbers": ["87.8%", "64.2%"],
+      "signals": ["numbers", "real_robot"],
+      "summary": "Tactile signals improve vision-language-action policies, but when to correct remains open."
+    },
+    {
+      "id": "arxiv:2611.37941",
+      "title": "COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields",
+      "url": "https://arxiv.org/abs/2611.37941",
+      "publisher": "arXiv 2611.37941",
+      "evidence": "R",
+      "published": "2026-11-28",
+      "lane": "brain",
+      "score": 2.5,
+      "summary": "A compiled task-field approach for dexterous manipulation."
+    }
+  ]
+}

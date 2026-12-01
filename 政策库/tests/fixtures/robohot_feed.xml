@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>RoboHot — 精选</title>
+    <link>https://robohot.news/</link>
+    <description>最新精选摘要</description>
+    <language>zh-CN</language>
+    <item>
+      <title>中国出台机器人出口新规，或限制美国获取机器人硬件</title>
+      <link>https://robohot.news/items/gg55ti59cdl42zhjmicgtmixv</link>
+      <description><![CDATA[<p>中国商务部 11 月 30 日宣布扩大出口管制，将腿式机器人、轮式机器人及机器人一体化关节等“两用物项”纳入限制范围，新规年底前生效。</p>]]></description>
+      <category>行业动态</category>
+      <pubDate>Mon, 30 Nov 2026 22:07:30 GMT</pubDate>
+      <guid>gg55ti59cdl42zhjmicgtmixv</guid>
+      <author>noreply@robohot.news (Ars Technica)</author>
+    </item>
+    <item>
+      <title>优艾智合通过港交所聆讯，半导体厂占了在手订单的一半</title>
+      <link>https://robohot.news/items/youai-ipo-hearing</link>
+      <description>优艾智合通过港交所上市聆讯，募资用于移动操作机器人产线与海外交付。</description>
+      <category>行业动态</category>
+      <pubDate>Mon, 30 Nov 2026 13:18:10 GMT</pubDate>
+      <guid>youai-ipo-hearing</guid>
+    </item>
+    <item>
+      <title>小米开源 4B 多模态模型 Xiaomi-Lens-0</title>
+      <link>https://robohot.news/items/xiaomi-lens-0</link>
+      <description>小米开源 4B 多模态模型，支持一句话圈图理解。</description>
+      <category>模型</category>
+      <pubDate>Mon, 30 Nov 2026 11:37:35 GMT</pubDate>
+      <guid>xiaomi-lens-0</guid>
+    </item>
+  </channel>
+</rss>

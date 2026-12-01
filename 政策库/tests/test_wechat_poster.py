@@ -103,5 +103,90 @@ class RenderTest(unittest.TestCase):
                 self.assertGreater(img.height, 600)
 
 
+FOREIGN_WECHAT_TEXT = """【每日政策看点 · 12-01】
+
+今日无新增申报/政策窗口。
+
+【每日行业热点 · 12-01】
+
+今日无新增行业热点。
+
+【每日国外动态 · 12-01】
+
+1. [新闻] 12 月 29 日起多款四足机器人出口需许可
+Robrief·中文 · 2026-11-30
+商务部、海关总署把腿式机器人纳入出口管制，年底前生效。
+https://robrief.com/zh/news/export-licence
+
+2. [新闻] 三星首款人形机器人定档 CES 2027
+RoboHot·精选 · 2026-11-30
+三星将在 2027 年 1 月 CES 亮相首款自研人形。
+https://robohot.news/items/samsung-ces
+"""
+
+
+class ParseForeignSectionTest(unittest.TestCase):
+    """第三段“每日国外动态”要能进微信长图：标题、来源、摘要、链接都要解析出来。"""
+
+    def test_three_sections_parsed(self):
+        header, sections = wechat_poster.parse_wechat_text(FOREIGN_WECHAT_TEXT)
+        self.assertEqual(header, "每日政策看点 · 12-01")
+        self.assertEqual(
+            [section["title"] for section in sections],
+            ["每日政策看点", "每日行业热点", "每日国外动态"],
+        )
+        foreign = sections[2]
+        self.assertEqual(len(foreign["items"]), 2)
+        first = foreign["items"][0]
+        self.assertEqual(first["num"], "1")
+        self.assertEqual(first["label"], "新闻")
+        self.assertEqual(first["title"], "12 月 29 日起多款四足机器人出口需许可")
+        self.assertEqual(first["meta"], "Robrief·中文 · 2026-11-30")
+        self.assertIn("出口管制", first["body"])
+        self.assertTrue(first["url"].startswith("https://robrief.com/"))
+
+    @unittest.skipUnless(FONT.exists(), "缺少微软雅黑字体，跳过长图渲染")
+    def test_renders_foreign_section(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "日报"
+            out_dir.mkdir()
+            (out_dir / "2026-11-30_微信.txt").write_text(FOREIGN_WECHAT_TEXT, encoding="utf-8")
+            with mock.patch.object(wechat_poster, "OUT_DIR", out_dir), contextlib.redirect_stdout(io.StringIO()):
+                code = wechat_poster.main(["--date", "2026-11-30", "--no-qr"])
+            self.assertEqual(code, 0)
+            png = out_dir / "2026-11-30_微信长图.png"
+            self.assertTrue(png.exists())
+            with wechat_poster.Image.open(png) as img:
+                self.assertEqual(img.width, 1080)
+                # 三段 + 两条国外动态，比只有政策/行业的版式更高
+                self.assertGreater(img.height, 700)
+
+    @unittest.skipUnless(FONT.exists(), "缺少微软雅黑字体，跳过长图渲染")
+    def test_long_report_is_not_clipped_at_6000(self):
+        # 国外动态条数不设上限，20 条以上时旧版固定 6000 高会截断
+        items = []
+        for index in range(1, 25):
+            items.append(
+                f"{index}. [新闻] 第 {index} 条国外机器人动态标题，用来撑高长图\n"
+                "Robrief·中文 · 2026-11-30\n"
+                "这是一条两句话的摘要，用来验证长图高度会跟着条目数增长。\n"
+                f"https://example.com/news/{index}\n"
+            )
+        text = "【每日政策看点 · 12-01】\n\n今日无新增申报/政策窗口。\n\n"
+        text += "【每日行业热点 · 12-01】\n\n今日无新增行业热点。\n\n"
+        text += "【每日国外动态 · 12-01】\n\n" + "\n".join(items)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "日报"
+            out_dir.mkdir()
+            (out_dir / "2026-11-30_微信.txt").write_text(text, encoding="utf-8")
+            with mock.patch.object(wechat_poster, "OUT_DIR", out_dir), contextlib.redirect_stdout(io.StringIO()):
+                code = wechat_poster.main(["--date", "2026-11-30", "--no-qr"])
+            self.assertEqual(code, 0)
+            png = out_dir / "2026-11-30_微信长图.png"
+            with wechat_poster.Image.open(png) as img:
+                self.assertEqual(img.width, 1080)
+                self.assertGreater(img.height, 6000)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -74,6 +74,7 @@ CORE_TERMS = [
     "机器狗", "四足机器人", "灵巧手", "机械臂", "运动控制", "世界模型",
     "VLA", "视觉语言动作", "视觉-语言-动作", "遥操作", "机器人操作系统",
     "具身数据", "机器人数据集", "仿真训练", "机器人本体", "本体智能",
+    "双足", "四足", "腿式", "轮足", "灵巧操作",
     # 国外信源（英文）：大小写不敏感匹配，robot 同时覆盖 robots/robotic。
     "humanoid", "robot", "robotics", "embodied", "world model",
     "manipulation", "dexterous", "teleoperation", "sim-to-real",
@@ -114,6 +115,103 @@ LATE_ENTRY_DAYS = 7
 # 文件名、notes、数据筛选、去重、统计仍用数据日期；标题、海报、飞书/微信/笔记、
 # RPT 索引的可见日期用 display_date。周末合并版写数据区间标题，不再后移一天。
 DISPLAY_OFFSET_DAYS = 1
+
+# ==================== 每日国外动态 ====================
+# sources.yaml 里 region: 国外 的源，日报按 region 拆进“每日国外动态”这一节，
+# 不再混在“每日行业热点”里。老条目没有 region 字段，按来源名兜底判断。
+FOREIGN_REGION = "国外"
+FOREIGN_SOURCE_RANK = {
+    # 同事件合并时保留权威度最高的一条作主条，其余进“另见”。
+    "Robrief·中文": 6,
+    "The Robot Daily": 5,
+    "RoboHot·精选": 4,
+    "Physical AI Wire": 4,
+    "Physical AI 前沿雷达": 3,
+    "Humanoids Daily": 2,
+    "IEEE Spectrum·Robotics": 1,
+    "Robohub": 1,
+    "TechNode": 1,
+    "TechCrunch·Robotics": 1,
+}
+# 中文标题常以公司名做主词（“优艾智合通过港交所聆讯”），
+# 这些中文公司/品牌名本身就算核心信号，避免只靠“机器人”三个字命中；
+# 英文公司名走 FOREIGN_ENTITY_ALIASES（带单词边界，避免 lg 命中 algorithm）。
+FOREIGN_ENTITY_TERMS = [
+    "宇树", "智元", "优必选", "逐际动力", "银河通用", "星海图", "自变量",
+    "它石智航", "光象科技", "傅利叶", "云深处", "松延动力", "加速进化",
+    "众擎", "开普勒", "灵初智能", "千寻智能", "跨维智能", "非夕", "越疆",
+    "埃斯顿", "优艾智合", "斯坦德", "极智嘉", "梅卡曼德", "因时机器人",
+    "强脑科技", "傲意", "他山科技", "帕西尼", "奥比中光", "灵巧智能",
+]
+# 同事件判断用的实体别名：先对齐中英文公司/产品名（宇树 = Unitree）。
+FOREIGN_ENTITY_ALIASES = {
+    "unitree": ("unitree", "宇树"),
+    "agibot": ("agibot", "智元"),
+    "ubtech": ("ubtech", "优必选"),
+    "limx": ("limx", "逐际动力"),
+    "galbot": ("galbot", "银河通用"),
+    "xpeng": ("xpeng", "小鹏"),
+    "figure": ("figure ai", "figure", "菲格"),
+    "tesla": ("tesla", "optimus", "特斯拉"),
+    "boston-dynamics": ("boston dynamics",),
+    "1x": ("1x technologies", "1x"),
+    "agility": ("agility robotics", "agility"),
+    "apptronik": ("apptronik",),
+    "samsung": ("samsung", "三星"),
+    "lg": ("lg electronics", "lg"),
+    "nvidia": ("nvidia", "英伟达"),
+    "hyundai": ("hyundai", "现代"),
+    "xiaomi": ("xiaomi", "小米"),
+    "huawei": ("huawei", "华为"),
+}
+# 泛科技/消费电子公司：标题里出现它们本身不足以入选，仍需机器人核心词。
+FOREIGN_WEAK_ENTITIES = {"samsung", "lg", "nvidia", "hyundai", "xiaomi", "huawei"}
+# 事件动作概念：同一天、同一动作、都在讲机器人时，视为同一事件。
+FOREIGN_EVENT_ACTIONS = {
+    "export-control": (
+        "export licen", "export control", "export curb", "export rule",
+        "出口许可", "出口需许可", "出口许可证", "出口管制", "出口限制",
+        "出口新规", "两用物项", "需许可",
+    ),
+    "funding": (
+        "raises", "raise ", "funding", "seed round", "series a", "series b",
+        "pre-a", "pre-seed", "融资", "领投", "轮融资",
+    ),
+    "ipo": (
+        "ipo", "listing", "港交所", "上市", "聆讯",
+    ),
+    "mass-production": (
+        "mass-produc", "mass produc", "量产", "交付", "deliver", "ships",
+    ),
+    "launch": (
+        "unveil", "launch", "发布", "亮相", "introduc", "debut",
+    ),
+    "partnership": (
+        "partner", "joint venture", "合作", "合资", "战略协议",
+    ),
+    "regulation": (
+        "regulat", "guideline", "指引", "规范", "监管", "policy",
+    ),
+    "people": (
+        "appoint", "names ", "hire", "ceo", "任命", "离职", "人事",
+    ),
+}
+# 判断“是不是机器人/具身智能题材”，用于跨语言合并。
+FOREIGN_TOPIC_TERMS = (
+    "robot", "robotic", "humanoid", "embodied", "quadruped", "legged",
+    "vla", "manipulat", "dexterous", "actuator",
+    "机器人", "具身", "人形", "四足", "灵巧手", "机械臂", "本体",
+)
+FOREIGN_EVENT_THRESHOLD = 0.70
+# 跨语言合并不靠通用动作词（发布/融资这种一天能有好几条），
+# 只认“同日同主题、大概率只有一件”的政策类事件。
+CROSS_LINGUAL_ACTIONS = {"export-control"}
+_LATIN_STOPWORDS = {
+    "the", "and", "for", "with", "from", "that", "this", "will", "into",
+    "its", "has", "have", "after", "over", "more", "says", "said", "amid",
+    "than", "what", "when", "where", "which", "their", "about", "under",
+}
+
 
 
 def display_date_of(report_date: str, offset_days: int = DISPLAY_OFFSET_DAYS) -> str:
@@ -222,11 +320,14 @@ def relevance(doc: dict) -> tuple[bool, str]:
     text = f"{title} {summary}"
     core_title = _hits(CORE_TERMS, title)
     core_summary = _hits(CORE_TERMS, summary)
+    # 国外条目：中文标题常以公司名做主词（“优艾智合通过港交所聆讯”），
+    # 机器人专业公司的名字本身算核心信号；三星/LG/英伟达这类泛科技公司不算。
+    entity_title = foreign_entity_hits(title) if is_foreign(doc) else []
     adjacent = _hits(ADJACENT_TERMS, text)
     negative = _hits(NEGATIVE_TERMS, text)
     policy = _hits(POLICY_TERMS, text)
-    if core_title or core_summary:
-        words = core_title or core_summary
+    if core_title or entity_title or core_summary:
+        words = core_title or entity_title or core_summary
         return True, f"核心词：{'、'.join(words[:2])}"
     if negative:
         return False, f"排除词：{'、'.join(negative[:2])}"
@@ -351,6 +452,233 @@ def dedupe(docs: list) -> tuple[list, int]:
     return kept, len(docs) - len(kept)
 
 
+def is_foreign(doc: dict) -> bool:
+    """是不是国外动态：优先看 region，老条目按来源名兜底。"""
+    if clean(doc.get("region")) == FOREIGN_REGION:
+        return True
+    return clean(doc.get("source_name")) in FOREIGN_SOURCE_RANK
+
+
+def foreign_source_rank(doc: dict) -> int:
+    return FOREIGN_SOURCE_RANK.get(clean(doc.get("source_name")), 1)
+
+
+def _event_text(doc: dict) -> str:
+    """同事件判断用的文本：标题 + 摘要开头（实体可能只出现在摘要里）。"""
+    return f"{clean(doc.get('title'))} {clean(doc.get('summary'))[:160]}".lower()
+
+
+def _alias_hit(text: str, alias: str) -> bool:
+    """别名命中：中文按包含，英文按单词边界（避免 figure 命中 figures）。"""
+    alias = alias.lower()
+    if re.search(r"[\u4e00-\u9fff]", alias):
+        return alias in text
+    return re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", text) is not None
+
+
+def foreign_entities(doc: dict) -> set[str]:
+    text = _event_text(doc)
+    return {
+        name for name, aliases in FOREIGN_ENTITY_ALIASES.items()
+        if any(_alias_hit(text, alias) for alias in aliases)
+    }
+
+
+def foreign_entity_hits(text: str) -> list[str]:
+    """标题里的公司/产品名：机器人专业公司算核心信号，泛科技公司不算。
+
+    只做单词边界匹配（lg 不会命中 algorithm），中文按包含。
+    """
+    text = clean(text).lower()
+    hits = [
+        name for name, aliases in FOREIGN_ENTITY_ALIASES.items()
+        if name not in FOREIGN_WEAK_ENTITIES
+        and any(_alias_hit(text, alias) for alias in aliases)
+    ]
+    for term in FOREIGN_ENTITY_TERMS:
+        if re.search(r"[\u4e00-\u9fff]", term) and term in text:
+            hits.append(term)
+    return list(dict.fromkeys(hits))
+
+
+def foreign_actions(doc: dict) -> set[str]:
+    text = _event_text(doc)
+    return {
+        name for name, words in FOREIGN_EVENT_ACTIONS.items()
+        if any(word in text for word in words)
+    }
+
+
+def _latin_tokens(title: str) -> set[str]:
+    tokens = re.findall(r"[a-z][a-z0-9\-]{3,}", clean(title).lower())
+    return {token for token in tokens if token not in _LATIN_STOPWORDS}
+
+
+def foreign_event_similarity(a: dict, b: dict) -> float:
+    """两条国外条目的同事件相似度（0-1），不引入 embedding。
+
+    轻量三层：
+      1. 规范化标题完全相同 -> 1.0；
+      2. 标题字符相似度 / 英文词集合 Jaccard 取大（同语言改写/转载）；
+      3. 跨语言靠“实体 + 动作概念”对齐（宇树 = Unitree；出口许可 = export license）。
+    两家明确是不同公司（三星 vs LG）时不下调，避免把同一天的发布会合成一条。
+    """
+    norm_a = re.sub(r"[\s\W_]+", "", clean(a.get("title")).lower())
+    norm_b = re.sub(r"[\s\W_]+", "", clean(b.get("title")).lower())
+    if not norm_a or not norm_b:
+        return 0.0
+    if norm_a == norm_b:
+        return 1.0
+    ratio = difflib.SequenceMatcher(None, norm_a, norm_b).ratio()
+    tokens_a, tokens_b = _latin_tokens(a.get("title")), _latin_tokens(b.get("title"))
+    if tokens_a and tokens_b:
+        jaccard = len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
+        ratio = max(ratio, jaccard)
+
+    entities_a, entities_b = foreign_entities(a), foreign_entities(b)
+    text_a, text_b = _event_text(a), _event_text(b)
+    if entities_a and entities_b and not (entities_a & entities_b):
+        return ratio  # 不同公司/产品，不下调
+
+    if entities_a & entities_b:
+        if foreign_actions(a) & foreign_actions(b):
+            return max(ratio, 0.85)
+        # 同一家公司、同一天：轻量版按同事件处理，另一条作为“另见”保留，信息不丢。
+        same_day = clean(a.get("publish_date")) == clean(b.get("publish_date"))
+        return max(ratio, 0.72 if same_day else 0.55)
+
+    both_topic = (
+        any(word in text_a for word in FOREIGN_TOPIC_TERMS)
+        and any(word in text_b for word in FOREIGN_TOPIC_TERMS)
+    )
+    if both_topic and (foreign_actions(a) & foreign_actions(b) & CROSS_LINGUAL_ACTIONS):
+        ratio = max(ratio, 0.78)
+    return ratio
+
+
+def same_foreign_event(a: dict, b: dict) -> bool:
+    return foreign_event_similarity(a, b) >= FOREIGN_EVENT_THRESHOLD
+
+
+def merge_foreign_events(rows: list) -> list:
+    """同类事件合并：保留最早/最权威一条作主条，其余进“另见”。
+
+    rows 是 [(score, grade, doc)]。返回
+    [{"value", "grade", "doc", "others": [doc, ...]}]。
+    只做标题相似度 + 实体/动作对齐，不引入向量与 LLM；阈值见
+    FOREIGN_EVENT_THRESHOLD（0.70，参考 NewsGator 的灰区下限）。
+    """
+    clusters = []
+    for row in rows:
+        for cluster in clusters:
+            if any(same_foreign_event(row[2], member[2]) for member in cluster["members"]):
+                cluster["members"].append(row)
+                break
+        else:
+            clusters.append({"members": [row]})
+
+    groups = []
+    for cluster in clusters:
+        members = sorted(
+            cluster["members"],
+            key=lambda row: (
+                -foreign_source_rank(row[2]),
+                str(row[2].get("publish_date") or ""),
+                -row[0],
+            ),
+        )
+        main = members[0]
+        # “另见”同一来源只列一次：RoboHot 自己会为同一事件发多条，全部列出来太吵。
+        others, seen_sources = [], {clean(main[2].get("source_name"))}
+        for row in members[1:]:
+            source = clean(row[2].get("source_name"))
+            if source in seen_sources:
+                continue
+            seen_sources.add(source)
+            others.append(row[2])
+        groups.append({
+            "value": main[0],
+            "grade": main[1],
+            "doc": main[2],
+            "others": others,
+        })
+    groups.sort(key=lambda group: (-group["value"], -foreign_source_rank(group["doc"])))
+    return groups
+
+
+def foreign_summary(doc: dict, note: dict | None = None, limit: int = 220) -> str:
+    """国外条目的摘要：notes 的 wx_summary 优先，否则回退原文摘要。"""
+    note = note or {}
+    summary = clean(note.get("wx_summary"))
+    if summary:
+        return summary
+    return excerpt(clean(doc.get("summary")), limit)
+
+
+def render_foreign_item(group: dict, note: dict, index: int, full: bool = True) -> list[str]:
+    """一条国外动态：中文标题 + 来源/日期 + 2 句摘要 + 原文链接（+ 另见）。"""
+    doc = group["doc"]
+    note = note or {}
+    title = display_title(doc, note)
+    source = clean(doc.get("source_name")) or clean(doc.get("issuer"))
+    date = clean(doc.get("publish_date"))
+    summary = foreign_summary(doc, note)
+    lines = [f"{index}. **【{FOREIGN_REGION} · {doc.get('type') or '新闻'}】{title}**"]
+    meta = " · ".join(part for part in (source, date) if part)
+    if meta:
+        lines.append(f"   - 来源：{meta}")
+    original = clean(doc.get("title"))
+    if full and original and title != original:
+        lines.append(f"   - 原标题：{original}")
+    if summary:
+        lines.append(f"   - 摘要：{summary}")
+    if group.get("others"):
+        refs = []
+        for other in group["others"]:
+            label = f"{clean(other.get('source_name')) or '其他来源'}（{clean(other.get('publish_date'))}）"
+            if full and other.get("source_url"):
+                label += f" {other['source_url']}"
+            refs.append(label)
+        lines.append(f"   - 另见：{'；'.join(refs)}")
+    if doc.get("source_url"):
+        lines.append(f"   - 原文：{doc['source_url']}")
+    if full:
+        lines.append(f"   - doc_id：`{doc.get('doc_id','')}`")
+    return lines
+
+
+def render_foreign_section(
+    groups: list,
+    notes: dict,
+    report_date: str,
+    label: str = "",
+    full: bool = True,
+) -> list[str]:
+    """“每日国外动态”小节；没有条目时写一句占位，与另外两节保持一致。"""
+    lines = [f"# {heading('每日国外动态', report_date, label)}", ""]
+    if not groups:
+        lines += ["今日无新增国外动态。", ""]
+        return lines
+    for index, group in enumerate(groups, 1):
+        lines += render_foreign_item(
+            group, notes.get(group["doc"].get("doc_id")), index, full=full
+        )
+        lines.append("")
+    return lines
+
+
+def public_foreign_groups(groups: list) -> list:
+    """微信/长图等对外版本：只用允许再分发的源。
+
+    RoboHot 的使用规则是“组织内部使用免费，对外商业/公开再分发需书面授权”，
+    所以它的条目只进完整版/飞书/笔记，不进微信文本与长图（redistribute: internal）。
+    """
+    return [
+        group for group in groups
+        if clean(group["doc"].get("redistribute")) != "internal"
+    ]
+
+
 def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     why = clean(note.get("why")) or "（待补充判断：为什么跟眸深有关）"
     next_step = clean(note.get("next")) or "（待补充判断：下一步动作）"
@@ -465,6 +793,12 @@ def main() -> int:
     scored.sort(key=lambda row: (-row[0], -int(row[2].get("priority") or 0)))
 
     highlights = select_highlights(scored)
+    # 国外条目单独成节（“每日国外动态”），不混进“每日行业热点”；
+    # 同事件多源合并：保留最权威/最早一条，其余作“另见”。
+    foreign_highlights = [row for row in highlights if is_foreign(row[2])]
+    domestic_highlights = [row for row in highlights if not is_foreign(row[2])]
+    foreign_groups = merge_foreign_events(foreign_highlights)
+    foreign_merged = len(foreign_highlights) - len(foreign_groups)
     # 截止雷达把补录也算上：晚收录的申报窗口如果还没过期，仍然要提醒。
     deadlines = sorted(
         [
@@ -486,23 +820,28 @@ def main() -> int:
     b_count = sum(1 for _, grade, _ in scored if grade == "B")
 
     late_note = f"，补录（晚收录）{len(late_relevant)} 条" if late_relevant else ""
+    foreign_note = (
+        f"，国外动态 {len(foreign_groups)} 条（同事件合并 {foreign_merged} 条）"
+        if foreign_groups else ""
+    )
     if a_count:
         conclusion = (
             f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
             f"进入重点 {len(highlights)} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
-            f"{len(deadlines)} 条带未来截止。重点：{display_title(highlights[0][2], notes.get(highlights[0][2].get('doc_id')), 36)}。"
+            f"{len(deadlines)} 条带未来截止{foreign_note}。"
+            f"重点：{display_title(highlights[0][2], notes.get(highlights[0][2].get('doc_id')), 36)}。"
         )
     else:
         conclusion = (
             f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
-            f"进入重点 {len(highlights)} 条，"
+            f"进入重点 {len(highlights)} 条{foreign_note}，"
             "没有达到 A 级的必看项，建议只做常规浏览。"
         )
 
-    policy_highlights = [row for row in highlights if is_policy_doc(row[2])]
-    industry_highlights = [row for row in highlights if not is_policy_doc(row[2])]
+    policy_highlights = [row for row in domestic_highlights if is_policy_doc(row[2])]
+    industry_highlights = [row for row in domestic_highlights if not is_policy_doc(row[2])]
     has_policy = bool(policy_highlights) or bool(deadlines)
 
     lines = [
@@ -526,6 +865,8 @@ def main() -> int:
     else:
         lines += ["今日无新增行业热点。", ""]
 
+    lines += render_foreign_section(foreign_groups, notes, report_date, label)
+
     if late_relevant:
         lines += render_late_section(late_relevant, report_date, notes)
 
@@ -535,7 +876,8 @@ def main() -> int:
         f"- 新增：{len(raw)} 条",
         f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
         f"- 与眸深相关：{len(relevant_docs)} 条（过滤掉 {len(excluded_docs)} 条非相关）",
-        f"- 进入重点：{len(highlights)} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)}）",
+        f"- 进入重点：{len(highlights)} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)} / 国外 {len(foreign_highlights)}）",
+        f"- 国外动态：{len(foreign_groups)} 条（原始 {len(foreign_highlights)} 条，同事件合并 {foreign_merged} 条）",
         f"- 补录（晚收录）：{len(late_relevant)} 条（发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上，单列不占重点位）",
         f"- 库中待研判：{pending_count} 条",
         f"- 未来截止：{len(deadlines)} 条",
@@ -575,6 +917,8 @@ def main() -> int:
         f"- 统计范围：`first_seen = {report_date}`，不是政策发布日期。",
         f"- 收录口径：候选只按 `first_seen = {report_date}`；`publish_date` 早于统计日 {LATE_ENTRY_DAYS} 天以上的归入“补录（晚收录）”，不进主列表、不占重点位，但仍计入截止雷达。",
         "- 排序：核心词（标题优先）、申报/截止、层级、征求意见加权；泛行业排除词过滤；废止/未来日期/空摘要降权。",
+        "- 国外动态：`region: 国外` 的源单独成节；同事件按标题相似度 + 中英文实体/动作对齐合并，保留最权威/最早一条，其余作“另见”；条数不设上限。",
+        "- 再分发：`redistribute: internal` 的源（RoboHot）只进完整版/飞书/笔记，不进微信文本与长图。",
         "- 判断字段优先读日报 notes，未标注的为待补充初稿。",
         "- 原文链接为外部 URL；doc_id 供内部追溯，不带本地路径。",
         "",
@@ -645,6 +989,13 @@ def main() -> int:
         wx += wx_section(industry_highlights)
     else:
         wx += ["今日无新增行业热点。", ""]
+    # 微信版（对外）：国外动态只放允许再分发的源；不加统计头、不加文末说明。
+    wx_foreign = public_foreign_groups(foreign_groups)
+    wx += [f"【{heading('每日国外动态', report_date, label, short=True)}】", ""]
+    if wx_foreign:
+        wx += wx_section([(group["value"], group["grade"], group["doc"]) for group in wx_foreign])
+    else:
+        wx += ["今日无新增国外动态。", ""]
     wx_path = OUT_DIR / f"{report_date}_微信.txt"
     wx_path.write_text("\n".join(wx).rstrip() + "\n", encoding="utf-8")
 
@@ -699,6 +1050,11 @@ def main() -> int:
         note_lines += note_section(industry_highlights)
     else:
         note_lines += ["今日无新增行业热点。", ""]
+    note_lines += [f"# {heading('每日国外动态', report_date, label, short=True)}", ""]
+    if foreign_groups:
+        note_lines += note_section([(group["value"], group["grade"], group["doc"]) for group in foreign_groups])
+    else:
+        note_lines += ["今日无新增国外动态。", ""]
     note_path = OUT_DIR / f"{report_date}_笔记.md"
     note_path.write_text("\n".join(note_lines).rstrip() + "\n", encoding="utf-8")
     print(f"note: {note_path}")
@@ -754,6 +1110,12 @@ def main() -> int:
         why = clean(note.get("why"))[:30] or "待补充判断"
         link = doc.get("source_url") or ""
         print(f"· [{grade}] {title}｜{why}｜{link}")
+    for group in foreign_groups:
+        doc = group["doc"]
+        note = notes.get(doc.get("doc_id"), {})
+        title = display_title(doc, note, 34)
+        source = clean(doc.get("source_name")) or "国外"
+        print(f"· [国外·{group['grade']}] {title}｜{source}｜{doc.get('source_url') or ''}")
 
     if args.commit:
         repo_root = LIB.parent

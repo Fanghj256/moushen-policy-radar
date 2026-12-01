@@ -21,6 +21,8 @@
 - 文件名：`YYYY-MM-DD_发文机关_标题`；稳定引用用 `doc_id`。
 - 原文不改；工作台的摘要/判断写 `annotations.json` 和 `00_索引/_工作台/<doc_id>.md`。
 - 索引由 `00_采集/collect.py` 定时抓取更新；首次导入用 `00_工具/import_existing.py`；不要手改 `index.json`。
+- 索引字段 `region`：`国内`（默认）/ `国外`。`region: 国外` 的条目在日报里单独进“每日国外动态”，不混进国内行业热点。
+- 索引字段 `redistribute`：`public`（默认）/ `internal`。`internal` 表示来源条款只允许组织内部使用（目前只有 RoboHot），微信文本与长图等对外版本会跳过它。
 - 定时采集见 `00_采集/README.md`；Windows 计划任务 `MoushenPolicyCollector` 每天 21:00 跑一遍全部源。
 - 每天 09:00 由 OpenChamber 定时任务生成“昨天”的日报；Agent 自动写判断，脚本生成两个文件并自动提交 Git。详见 `06_报告输出/日报/README.md`。
 

@@ -175,6 +175,17 @@ class RssFeedTest(unittest.TestCase):
         )
         self.assertEqual(items[0]["publish_date"], "2026-11-25")
 
+    def test_robohot_chinese_feed(self):
+        # RoboHot 中文 RSS：中文标题 + 中文摘要 + RFC822 日期
+        items = self._fetch("robohot_feed.xml", name="RoboHot·精选")
+        self.assertEqual(len(items), 3)
+        first = items[0]
+        self.assertEqual(first["title"], "中国出台机器人出口新规，或限制美国获取机器人硬件")
+        self.assertEqual(first["publish_date"], "2026-11-30")
+        self.assertEqual(first["source_url"], "https://robohot.news/items/gg55ti59cdl42zhjmicgtmixv")
+        self.assertIn("出口管制", first["summary"])
+        self.assertEqual(first["source_name"], "RoboHot·精选")
+
 
 class RssDateTest(unittest.TestCase):
     """RSS 的 RFC 822 日期要能落到 YYYY-MM-DD。"""
@@ -194,6 +205,19 @@ class RssDateTest(unittest.TestCase):
 
     def test_bad_date_returns_empty(self):
         self.assertEqual(fetch_core.parse_date("not a date"), "")
+
+    def test_english_month_name(self):
+        # 国外站点常见写法：The Robot Daily 的 .d-meta 就是 “Nov 30, 2026”
+        self.assertEqual(fetch_core.parse_date("Nov 30, 2026"), "2026-11-30")
+        self.assertEqual(fetch_core.parse_date("Nov. 30 2026"), "2026-11-30")
+        self.assertEqual(fetch_core.parse_date("Published Nov 29, 2026"), "2026-11-29")
+
+    def test_full_month_name(self):
+        # 完整月份名也认：March 5, 2027
+        self.assertEqual(fetch_core.parse_date("March 5, 2027"), "2027-03-05")
+
+    def test_english_month_name_not_matched_without_year(self):
+        self.assertEqual(fetch_core.parse_date("Nov 30"), "")
 
 
 if __name__ == "__main__":

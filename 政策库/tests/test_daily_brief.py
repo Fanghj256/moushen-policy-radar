@@ -342,6 +342,20 @@ class EnglishSourceTest(unittest.TestCase):
         self.assertTrue(ok)
         self.assertIn("核心词", reason)
 
+    def test_report_cases_pass_relevance(self):
+        # 实测报告里的两条英文标题：一条只有 quadruped(s)，一条只有 robot
+        cases = [
+            "China puts many quadrupeds under export licence from Dec. 29, and its "
+            "software clauses reach humanoids too",
+            "Ant Group leads RhOS's Pre-A as the Shanghai start-up claims 70% of its "
+            "robot data is usable",
+        ]
+        for title in cases:
+            with self.subTest(title=title[:32]):
+                doc = make_english_doc(title=title, summary="")
+                ok, reason = daily_brief.relevance(doc)
+                self.assertTrue(ok, reason)
+
     def test_english_core_term_is_case_insensitive(self):
         doc = make_english_doc(title="HUMANOID maker shows a new quadruped")
         self.assertTrue(daily_brief.relevance(doc)[0])
@@ -435,6 +449,204 @@ class ForeignProductTest(unittest.TestCase):
             # 行业热点段里出现英文标题，政策段不出现
             self.assertIn(EN_TITLE, md[industry_at:])
             self.assertNotIn(EN_TITLE, md[:industry_at])
+
+
+class ForeignSectionTest(unittest.TestCase):
+    """region=国外 单独成节：位置在行业热点之后，同事件合并，微信不出内部源。"""
+
+    def make_foreign(self, doc_id, source, title, date=REPORT_DATE, **extra):
+        doc = make_doc(
+            doc_id,
+            date,
+            title=title,
+            type="新闻",
+            level="研究",
+            source_name=source,
+            region="国外",
+            summary="",
+        )
+        doc.update(extra)
+        return doc
+
+    def test_foreign_docs_leave_industry_section(self):
+        docs = [
+            make_doc("SH-1", REPORT_DATE, title="上海市具身智能机器人创新产品推荐目录申报通知"),
+            make_doc("NEWS-1", REPORT_DATE, title="机器人本体订单放量", type="新闻", level="研究", source_name="量子位"),
+            self.make_foreign(
+                "FR-1", "Robrief·中文",
+                "12 月 29 日起多款四足机器人出口需许可",
+                summary="商务部、海关总署把腿式机器人纳入出口管制。",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            policy_at = md.index("# 每日政策看点")
+            industry_at = md.index("# 每日行业热点")
+            foreign_at = md.index("# 每日国外动态")
+            self.assertLess(policy_at, industry_at)
+            self.assertLess(industry_at, foreign_at)
+            industry_block = md[industry_at:foreign_at]
+            self.assertIn("机器人本体订单放量", industry_block)
+            self.assertNotIn("12 月 29 日起多款四足机器人出口需许可", industry_block)
+            self.assertIn("12 月 29 日起多款四足机器人出口需许可", md[foreign_at:])
+
+    def test_foreign_item_has_source_date_summary_and_link(self):
+        docs = [self.make_foreign(
+            "FR-1", "The Robot Daily",
+            "China Puts Export Licenses on Advanced Legged Robots",
+            summary="Beijing will require export licenses for heavy legged robots.",
+        )]
+        notes = {"FR-1": {
+            "title_zh": "中国对先进腿式机器人实施出口许可",
+            "wx_summary": "商务部要求重型腿式机器人出口申请许可，12 月 29 日起执行。",
+        }}
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs, notes=notes)
+            self.assertEqual(code, 0)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            self.assertIn("中国对先进腿式机器人实施出口许可", md)
+            self.assertIn("来源：The Robot Daily · 2026-11-30", md)
+            self.assertIn("摘要：商务部要求重型腿式机器人出口申请许可", md)
+            self.assertIn("https://example.gov.cn/notice/1", md)
+            self.assertIn("# 每日国外动态 · 2026-12-01", md)
+
+    def test_same_event_merges_with_alternative_sources(self):
+        docs = [
+            self.make_foreign(
+                "FR-ROBRIEF", "Robrief·中文",
+                "12 月 29 日起多款四足机器人出口需许可，软件和技术条款把人形机器人也管了进去",
+            ),
+            self.make_foreign(
+                "FR-ROBOTDAILY", "The Robot Daily",
+                "China Puts Export Licenses on Advanced Legged Robots, Joints and Robot Software",
+            ),
+            self.make_foreign(
+                "FR-LG", "Robrief·中文",
+                "LG 将在 CES 2027 首次展示双足 CLOiD",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            self.assertEqual(md.count("12 月 29 日起多款四足机器人出口需许可"), 1)
+            self.assertIn("另见：The Robot Daily（2026-11-30）", md)
+            self.assertIn("LG 将在 CES 2027 首次展示双足 CLOiD", md)
+            # 无 note 时退回原文摘要，不再重复“待补充判断”
+            self.assertNotIn("待补充判断", md[md.index("# 每日国外动态"):])
+
+    def test_wechat_section_has_no_stats_and_skips_internal_source(self):
+        docs = [
+            self.make_foreign(
+                "FR-ROBOHOT", "RoboHot·精选",
+                "中国出台机器人出口新规，或限制美国获取机器人硬件",
+                redistribute="internal",
+            ),
+            self.make_foreign(
+                "FR-ROBRIEF", "Robrief·中文",
+                "逐际动力上线机器人技能商城",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            wx = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
+            self.assertIn("【每日国外动态 · 12-01】", wx)
+            self.assertIn("逐际动力上线机器人技能商城", wx)
+            # RoboHot 只进内部版本（完整版/飞书/笔记），不进微信
+            self.assertNotIn("中国出台机器人出口新规", wx)
+            foreign_block = wx[wx.index("【每日国外动态"):]
+            self.assertNotIn("条（", foreign_block)
+            self.assertNotIn("另见", foreign_block)
+            self.assertNotIn("本期数据", wx)
+
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            self.assertIn("中国出台机器人出口新规", md)
+            note = (out_dir / f"{REPORT_DATE}_笔记.md").read_text(encoding="utf-8")
+            self.assertIn("# 每日国外动态 · 12-01", note)
+            self.assertIn("中国出台机器人出口新规", note)
+
+    def test_company_name_title_counts_as_core_signal(self):
+        doc = self.make_foreign(
+            "FR-1", "Robrief·中文",
+            "优艾智合通过港交所聆讯，半导体厂占了在手订单的一半",
+        )
+        ok, reason = daily_brief.relevance(doc)
+        self.assertTrue(ok)
+        self.assertIn("核心词", reason)
+
+    def test_non_robotics_item_still_filtered(self):
+        doc = self.make_foreign(
+            "FR-2", "RoboHot·精选",
+            "小米开源 4B 多模态模型 Xiaomi-Lens-0",
+            summary="小米开源 4B 多模态模型，支持一句话圈图理解。",
+        )
+        ok, reason = daily_brief.relevance(doc)
+        self.assertFalse(ok)
+        self.assertIn("新闻无核心词", reason)
+
+
+class ForeignMergeTest(unittest.TestCase):
+    """同事件合并的轻量三层：标题相似度 + 实体 + 动作概念。"""
+
+    def doc(self, doc_id, source, title, summary="", date=REPORT_DATE):
+        return {
+            "doc_id": doc_id,
+            "title": title,
+            "summary": summary,
+            "source_name": source,
+            "source_url": f"https://example.com/{doc_id}",
+            "publish_date": date,
+            "region": "国外",
+            "type": "新闻",
+            "level": "研究",
+        }
+
+    def test_near_duplicate_titles_merge(self):
+        a = self.doc("A", "The Robot Daily", "Hyundai Delivers Its First Mass-Produced MobED Robot")
+        b = self.doc("B", "Robohub", "Hyundai delivers its first mass-produced MobED robot")
+        self.assertTrue(daily_brief.same_foreign_event(a, b))
+
+    def test_cross_language_export_control_merges(self):
+        a = self.doc("A", "Robrief·中文", "12 月 29 日起多款四足机器人出口需许可")
+        b = self.doc("B", "The Robot Daily", "China Puts Export Licenses on Advanced Legged Robots")
+        self.assertTrue(daily_brief.same_foreign_event(a, b))
+
+    def test_different_companies_do_not_merge(self):
+        a = self.doc("A", "Humanoids Daily", "Samsung to Unveil Its First Humanoid Robot at CES")
+        b = self.doc("B", "Robrief·中文", "LG 将在 CES 2027 首次展示双足 CLOiD")
+        self.assertFalse(daily_brief.same_foreign_event(a, b))
+
+    def test_entity_alias_aligns_unitree(self):
+        a = self.doc("A", "Robrief·中文", "宇树完成股改，量产节奏加快", summary="宇树科技")
+        b = self.doc("B", "The Robot Daily", "Unitree completes share reform ahead of production ramp")
+        self.assertTrue(daily_brief.same_foreign_event(a, b))
+
+    def test_merge_keeps_most_authoritative_as_main(self):
+        rows = [
+            (9, "A", self.doc("A", "Physical AI Wire", "China Puts Export Licenses on Advanced Legged Robots")),
+            (7, "B", self.doc("B", "Robrief·中文", "12 月 29 日起多款四足机器人出口需许可")),
+        ]
+        groups = daily_brief.merge_foreign_events(rows)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["doc"]["doc_id"], "B")
+        self.assertEqual([doc["doc_id"] for doc in groups[0]["others"]], ["A"])
+
+    def test_merge_single_row(self):
+        rows = [(6, "B", self.doc("A", "Robrief·中文", "逐际动力上线机器人技能商城"))]
+        groups = daily_brief.merge_foreign_events(rows)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["others"], [])
+
+    def test_public_groups_drop_internal(self):
+        groups = daily_brief.merge_foreign_events([
+            (6, "B", dict(self.doc("A", "RoboHot·精选", "中国出台机器人出口新规"), redistribute="internal")),
+            (6, "B", self.doc("B", "Robrief·中文", "逐际动力上线机器人技能商城")),
+        ])
+        public = daily_brief.public_foreign_groups(groups)
+        self.assertEqual([group["doc"]["doc_id"] for group in public], ["B"])
 
 
 if __name__ == "__main__":

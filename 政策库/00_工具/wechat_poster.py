@@ -41,6 +41,9 @@ FONTS = {
 
 NO_START = set("\u3001\u3002\uff0c\uff1b\uff1a\uff09\u300b\u201d\u2019\uff01\uff1f")
 
+# 微信文本的大标题：政策看点 / 行业热点 / 国外动态（2026-12-01 起第三段）。
+SECTION_PREFIXES = ("【每日政策看点", "【每日行业热点", "【每日国外动态")
+
 # 标题里的合并区间：“（11.27-28）”“（11.27）”；排除完整年份的“（2026-11-30）”。
 RANGE_RE = re.compile(
     r"[（(](?!\d{4}[.\-/])(\d{1,2})[.\-/](\d{1,2})"
@@ -102,7 +105,7 @@ def parse_wechat_text(text: str) -> tuple[str, list]:
                 sections[0]["notice"] = line
     current = sections[0]
     for b in blocks[1:]:
-        if b.startswith("【每日政策看点") or b.startswith("【每日行业热点"):
+        if b.startswith(SECTION_PREFIXES):
             title = b.strip("【】").split(" · ")[0]
             current = {"title": title, "notice": "", "items": []}
             sections.append(current)
@@ -193,7 +196,8 @@ def main(argv=None) -> int:
         y += 54
     y += 60
 
-    H = 6000
+    # 画布高度按上面估算的 y 定；以前固定 6000，国外动态一多就会在 6000 处被裁掉。
+    H = max(4000, int(y) + 2 * M)
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
