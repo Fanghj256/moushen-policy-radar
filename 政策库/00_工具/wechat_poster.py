@@ -177,7 +177,6 @@ def main(argv=None) -> int:
     out = OUT_DIR / f"{args.date}_微信长图{'' if args.no_qr else '_扫码'}.png"
 
     header, sections = parse_wechat_text(src.read_text(encoding="utf-8"))
-    items = [it for s in sections for it in s["items"]]
     fonts = load_fonts()
 
     probe = Image.new("RGB", (W, 10))
@@ -205,8 +204,9 @@ def main(argv=None) -> int:
         y += 26
     y += 20 + 50                        # 页脚
 
-    # 画布高度按上面估算的 y 定；以前固定 6000，国外动态一多就会在 6000 处被裁掉。
-    H = max(4000, int(y) + M)
+    # 画布高度按上面估算的 y 定，再留 400px 余量：万一字体折行比估算多，
+    # 也不会在 crop 时被切掉（以前固定 6000，国外动态一多就会截断）。
+    H = max(4000, int(y) + M + 400)
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
