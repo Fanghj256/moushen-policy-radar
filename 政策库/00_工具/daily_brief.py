@@ -39,6 +39,9 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from origin_classify import DOMESTIC as ORIGIN_DOMESTIC
+from origin_classify import FOREIGN as ORIGIN_FOREIGN
+from origin_classify import classify_origin
 from summary import excerpt
 
 
@@ -320,9 +323,10 @@ def relevance(doc: dict) -> tuple[bool, str]:
     text = f"{title} {summary}"
     core_title = _hits(CORE_TERMS, title)
     core_summary = _hits(CORE_TERMS, summary)
-    # 国外条目：中文标题常以公司名做主词（“优艾智合通过港交所聆讯”），
+    # 中文标题常以公司名做主词（“优艾智合通过港交所聆讯”），
     # 机器人专业公司的名字本身算核心信号；三星/LG/英伟达这类泛科技公司不算。
-    entity_title = foreign_entity_hits(title) if is_foreign(doc) else []
+    # 国内条目同样适用：机器人公司名比“机器人”三个字更具体。
+    entity_title = foreign_entity_hits(title)
     adjacent = _hits(ADJACENT_TERMS, text)
     negative = _hits(NEGATIVE_TERMS, text)
     policy = _hits(POLICY_TERMS, text)
@@ -399,11 +403,14 @@ def select_highlights(scored: list) -> list:
 
 
 def is_policy_doc(doc: dict) -> bool:
-    """政策看点 vs 行业热点：申报/政府原文归政策，媒体新闻归行业。"""
+    """政策看点 vs 行业热点：申报/政府原文归政策，媒体新闻归行业。
+
+    外媒/Robrief 转述的中国政策（公告/指引/管制…）也归政策看点。
+    """
     if doc.get("type") == "申报":
         return True
     if doc.get("type") == "新闻" or doc.get("source_name") in NEWS_SOURCES:
-        return False
+        return is_domestic_policy_report(doc)
     return doc.get("level") in {"国家", "部委", "上海", "区级园区"}
 
 
@@ -437,7 +444,13 @@ def dedupe(docs: list) -> tuple[list, int]:
         if not key:
             continue
         duplicate = False
-        for known in keys:
+        for known_doc, known in zip(kept, keys):
+            # 明确是不同公司（三星 vs LG）时不算重复：同一天的发布会标题很像，
+            # 但它们是两条新闻。
+            entities = foreign_entities(doc)
+            known_entities = foreign_entities(known_doc)
+            if entities and known_entities and not (entities & known_entities):
+                continue
             if key in known or known in key:
                 duplicate = True
                 break
@@ -453,10 +466,23 @@ def dedupe(docs: list) -> tuple[list, int]:
 
 
 def is_foreign(doc: dict) -> bool:
-    """是不是国外动态：优先看 region，老条目按来源名兜底。"""
-    if clean(doc.get("region")) == FOREIGN_REGION:
-        return True
-    return clean(doc.get("source_name")) in FOREIGN_SOURCE_RANK
+    """是不是国外动态：看事件主体，不只看信源。
+
+    `origin` 由 collect.py 写入（信源默认 + 机构/公司关键词覆盖）；
+    老条目没有 origin，就按标题/摘要重新判一次，最后才用信源默认。
+    """
+    return doc_origin(doc) == FOREIGN_REGION
+
+
+def doc_origin(doc: dict) -> str:
+    origin = clean(doc.get("origin"))
+    if origin in (ORIGIN_DOMESTIC, ORIGIN_FOREIGN):
+        return origin
+    default = FOREIGN_REGION if (
+        clean(doc.get("region")) == FOREIGN_REGION
+        or clean(doc.get("source_name")) in FOREIGN_SOURCE_RANK
+    ) else ORIGIN_DOMESTIC
+    return classify_origin(doc.get("title"), doc.get("summary"), default)
 
 
 def foreign_source_rank(doc: dict) -> int:
@@ -558,6 +584,58 @@ def foreign_event_similarity(a: dict, b: dict) -> float:
 
 def same_foreign_event(a: dict, b: dict) -> bool:
     return foreign_event_similarity(a, b) >= FOREIGN_EVENT_THRESHOLD
+
+
+# 国内段里合并“外媒转述的中国事件”用更严的阈值：
+# 0.78 是“同动作 + 同题材”的跨语言合并，0.72 是“同公司同一天”，
+# 取 0.75 只合并前者，避免把同一家公司的两条不同新闻并掉。
+DOMESTIC_DUPLICATE_THRESHOLD = 0.75
+
+# 外媒转述的中国政策：这些标题词说明是政策/监管事项，放政策看点。
+DOMESTIC_POLICY_WORDS = (
+    "公告", "通知", "指引", "办法", "规定", "条例", "规划", "意见",
+    "细则", "标准", "管制", "许可", "试点", "清单", "备案",
+)
+
+
+def is_foreign_source(doc: dict) -> bool:
+    return clean(doc.get("source_name")) in FOREIGN_SOURCE_RANK
+
+
+def is_domestic_policy_report(doc: dict) -> bool:
+    """外媒/Robrief 转述的中国政策：回政策看点，而不是行业热点。"""
+    if not is_foreign_source(doc) or doc_origin(doc) != ORIGIN_DOMESTIC:
+        return False
+    text = f"{clean(doc.get('title'))} {clean(doc.get('summary'))[:100]}"
+    return any(word in text for word in DOMESTIC_POLICY_WORDS)
+
+
+def resolve_domestic_reporting(rows: list) -> tuple[list, int]:
+    """国内段里由国外源转述的中国事件：同事件只留一条，已有国内源就丢。
+
+    返回 (保留下来的 rows, 丢掉条数)。入参顺序保持不变（分数序）。
+    """
+    domestic_docs = [row[2] for row in rows if not is_foreign_source(row[2])]
+    foreign_rows = [row for row in rows if is_foreign_source(row[2])]
+    dropped = set()
+    kept_foreign = []
+    for row in sorted(foreign_rows, key=lambda item: -foreign_source_rank(item[2])):
+        doc = row[2]
+        if any(
+            foreign_event_similarity(doc, other) >= DOMESTIC_DUPLICATE_THRESHOLD
+            for other in domestic_docs
+        ):
+            dropped.add(doc.get("doc_id"))
+            continue
+        if any(
+            foreign_event_similarity(doc, other[2]) >= DOMESTIC_DUPLICATE_THRESHOLD
+            for other in kept_foreign
+        ):
+            dropped.add(doc.get("doc_id"))
+            continue
+        kept_foreign.append(row)
+    kept = [row for row in rows if row[2].get("doc_id") not in dropped]
+    return kept, len(dropped)
 
 
 def merge_foreign_events(rows: list) -> list:
@@ -793,10 +871,11 @@ def main() -> int:
     scored.sort(key=lambda row: (-row[0], -int(row[2].get("priority") or 0)))
 
     highlights = select_highlights(scored)
-    # 国外条目单独成节（“每日国外动态”），不混进“每日行业热点”；
-    # 同事件多源合并：保留最权威/最早一条，其余作“另见”。
+    # 国外条目按“事件主体”分节：主体在国外才进“每日国外动态”；
+    # 中国政策/公司被外媒转述的，回国内段，并以国内源为准。
     foreign_highlights = [row for row in highlights if is_foreign(row[2])]
     domestic_highlights = [row for row in highlights if not is_foreign(row[2])]
+    domestic_highlights, replaced_domestic = resolve_domestic_reporting(domestic_highlights)
     foreign_groups = merge_foreign_events(foreign_highlights)
     foreign_merged = len(foreign_highlights) - len(foreign_groups)
     # 截止雷达把补录也算上：晚收录的申报窗口如果还没过期，仍然要提醒。
@@ -824,19 +903,23 @@ def main() -> int:
         f"，国外动态 {len(foreign_groups)} 条（同事件合并 {foreign_merged} 条）"
         if foreign_groups else ""
     )
+    policy_highlights = [row for row in domestic_highlights if is_policy_doc(row[2])]
+    industry_highlights = [row for row in domestic_highlights if not is_policy_doc(row[2])]
+    kept_total = len(policy_highlights) + len(industry_highlights) + len(foreign_highlights)
+    top_rows = sorted(domestic_highlights + foreign_highlights, key=lambda row: -row[0])
     if a_count:
         conclusion = (
             f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
-            f"进入重点 {len(highlights)} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
+            f"进入重点 {kept_total} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
             f"{len(deadlines)} 条带未来截止{foreign_note}。"
-            f"重点：{display_title(highlights[0][2], notes.get(highlights[0][2].get('doc_id')), 36)}。"
+            f"重点：{display_title(top_rows[0][2], notes.get(top_rows[0][2].get('doc_id')), 36)}。"
         )
     else:
         conclusion = (
             f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
-            f"进入重点 {len(highlights)} 条{foreign_note}，"
+            f"进入重点 {kept_total} 条{foreign_note}，"
             "没有达到 A 级的必看项，建议只做常规浏览。"
         )
 
@@ -876,8 +959,9 @@ def main() -> int:
         f"- 新增：{len(raw)} 条",
         f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
         f"- 与眸深相关：{len(relevant_docs)} 条（过滤掉 {len(excluded_docs)} 条非相关）",
-        f"- 进入重点：{len(highlights)} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)} / 国外 {len(foreign_highlights)}）",
+        f"- 进入重点：{kept_total} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)} / 国外 {len(foreign_highlights)}）",
         f"- 国外动态：{len(foreign_groups)} 条（原始 {len(foreign_highlights)} 条，同事件合并 {foreign_merged} 条）",
+        f"- 国内事件的外媒转述：{replaced_domestic} 条（同事件已有国内源或重复转述，只保留一条）",
         f"- 补录（晚收录）：{len(late_relevant)} 条（发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上，单列不占重点位）",
         f"- 库中待研判：{pending_count} 条",
         f"- 未来截止：{len(deadlines)} 条",

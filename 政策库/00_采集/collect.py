@@ -45,6 +45,7 @@ TOOLS = LIB / "00_工具"
 
 sys.path.insert(0, str(TOOLS))
 import fetch_core  # noqa: E402
+from origin_classify import classify_origin  # noqa: E402
 from summary import make_summary  # noqa: E402
 
 
@@ -404,6 +405,11 @@ def build_doc(item, src, existing=None):
         or (existing.get("redistribute") if preserve else "")
         or "public"
     )
+    # 事件主体归属：国外动态只放主体在国外的新闻。中国政策/公司被外媒转述时
+    # 主体仍在中国，按国内事件处理（日报里回国内段，以国内源为准）。
+    origin = classify_origin(
+        title, content or summary, src.get("region") or "国内"
+    )
     content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
     year = publish_date[:4] if re.match(r"\d{4}", publish_date) else str(date.today().year)
     code = LEVEL_CODE.get(level, "DOC")
@@ -425,6 +431,7 @@ def build_doc(item, src, existing=None):
         "type": doc_type,
         "subtype": str(item.get("policy_type") or ""),
         "region": region,
+        "origin": origin,
         "redistribute": redistribute,
         "theme": theme,
         "business_line": business,
@@ -456,6 +463,7 @@ def build_doc(item, src, existing=None):
             "signal": item.get("signal"),
             "source_tier": source_tier,
             "region": region,
+            "origin": origin,
             "summary": item.get("summary"),
         },
     }

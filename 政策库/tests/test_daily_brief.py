@@ -474,8 +474,8 @@ class ForeignSectionTest(unittest.TestCase):
             make_doc("NEWS-1", REPORT_DATE, title="机器人本体订单放量", type="新闻", level="研究", source_name="量子位"),
             self.make_foreign(
                 "FR-1", "Robrief·中文",
-                "12 月 29 日起多款四足机器人出口需许可",
-                summary="商务部、海关总署把腿式机器人纳入出口管制。",
+                "LG 将在 CES 2027 首次展示双足 CLOiD",
+                summary="LG 计划在 1 月 5 日 CES 开幕前发布双足人形机器人。",
             ),
         ]
         with tempfile.TemporaryDirectory() as tmp:
@@ -489,26 +489,58 @@ class ForeignSectionTest(unittest.TestCase):
             self.assertLess(industry_at, foreign_at)
             industry_block = md[industry_at:foreign_at]
             self.assertIn("机器人本体订单放量", industry_block)
-            self.assertNotIn("12 月 29 日起多款四足机器人出口需许可", industry_block)
-            self.assertIn("12 月 29 日起多款四足机器人出口需许可", md[foreign_at:])
+            self.assertNotIn("LG 将在 CES 2027 首次展示双足 CLOiD", industry_block)
+            self.assertIn("LG 将在 CES 2027 首次展示双足 CLOiD", md[foreign_at:])
+
+    def test_domestic_policy_reported_by_foreign_source_stays_domestic(self):
+        """外媒/Robrief 转述的中国政策回国内段，不进国外动态。"""
+        docs = [
+            self.make_foreign(
+                "FR-1", "The Robot Daily",
+                "China Puts Export Licenses on Advanced Legged Robots",
+                summary="商务部、海关总署发布公告，对腿式机器人实施出口管制。",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            foreign_block = md[md.index("# 每日国外动态"):]
+            self.assertNotIn("China Puts Export Licenses", foreign_block)
+            self.assertIn("China Puts Export Licenses", md[: md.index("# 每日国外动态")])
+
+    def test_domestic_company_reported_by_foreign_source_stays_domestic(self):
+        """中国公司被外媒报道时主体仍在中国，不进国外动态。"""
+        docs = [
+            self.make_foreign(
+                "FR-1", "Robrief·中文",
+                "宇树科技通过港交所聆讯，人形机器人出货继续放量",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            foreign_block = md[md.index("# 每日国外动态"):]
+            self.assertNotIn("宇树科技通过港交所聆讯", foreign_block)
 
     def test_foreign_item_has_source_date_summary_and_link(self):
         docs = [self.make_foreign(
             "FR-1", "The Robot Daily",
-            "China Puts Export Licenses on Advanced Legged Robots",
-            summary="Beijing will require export licenses for heavy legged robots.",
+            "LG to unveil bipedal CLOiD humanoid at CES 2027",
+            summary="LG will show its first bipedal humanoid before CES opens in January.",
         )]
         notes = {"FR-1": {
-            "title_zh": "中国对先进腿式机器人实施出口许可",
-            "wx_summary": "商务部要求重型腿式机器人出口申请许可，12 月 29 日起执行。",
+            "title_zh": "LG 将在 CES 2027 首次展示双足 CLOiD",
+            "wx_summary": "LG 计划在 1 月 5 日 CES 开幕前发布双足人形机器人，路线从轮式转向双足。",
         }}
         with tempfile.TemporaryDirectory() as tmp:
             code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs, notes=notes)
             self.assertEqual(code, 0)
             md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
-            self.assertIn("中国对先进腿式机器人实施出口许可", md)
+            self.assertIn("LG 将在 CES 2027 首次展示双足 CLOiD", md)
             self.assertIn("来源：The Robot Daily · 2026-11-30", md)
-            self.assertIn("摘要：商务部要求重型腿式机器人出口申请许可", md)
+            self.assertIn("摘要：LG 计划在 1 月 5 日 CES 开幕前发布双足人形机器人", md)
             self.assertIn("https://example.gov.cn/notice/1", md)
             self.assertIn("# 每日国外动态 · 2026-12-01", md)
 
@@ -516,11 +548,11 @@ class ForeignSectionTest(unittest.TestCase):
         docs = [
             self.make_foreign(
                 "FR-ROBRIEF", "Robrief·中文",
-                "12 月 29 日起多款四足机器人出口需许可，软件和技术条款把人形机器人也管了进去",
+                "三星将在 CES 2027 首次展示自研人形机器人，主打灵巧手",
             ),
             self.make_foreign(
                 "FR-ROBOTDAILY", "The Robot Daily",
-                "China Puts Export Licenses on Advanced Legged Robots, Joints and Robot Software",
+                "Samsung to unveil its first humanoid at CES 2027, focusing on dexterous hands",
             ),
             self.make_foreign(
                 "FR-LG", "Robrief·中文",
@@ -531,7 +563,7 @@ class ForeignSectionTest(unittest.TestCase):
             code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
             self.assertEqual(code, 0)
             md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
-            self.assertEqual(md.count("12 月 29 日起多款四足机器人出口需许可"), 1)
+            self.assertEqual(md.count("三星将在 CES 2027 首次展示自研人形机器人"), 1)
             self.assertIn("另见：The Robot Daily（2026-11-30）", md)
             self.assertIn("LG 将在 CES 2027 首次展示双足 CLOiD", md)
             # 无 note 时退回原文摘要，不再重复“待补充判断”
@@ -541,12 +573,12 @@ class ForeignSectionTest(unittest.TestCase):
         docs = [
             self.make_foreign(
                 "FR-ROBOHOT", "RoboHot·精选",
-                "中国出台机器人出口新规，或限制美国获取机器人硬件",
+                "Tesla Optimus 开始在弗里蒙特工厂做夜间值守",
                 redistribute="internal",
             ),
             self.make_foreign(
                 "FR-ROBRIEF", "Robrief·中文",
-                "逐际动力上线机器人技能商城",
+                "LG 将在 CES 2027 首次展示双足 CLOiD",
             ),
         ]
         with tempfile.TemporaryDirectory() as tmp:
@@ -554,19 +586,19 @@ class ForeignSectionTest(unittest.TestCase):
             self.assertEqual(code, 0)
             wx = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
             self.assertIn("【每日国外动态 · 12-01】", wx)
-            self.assertIn("逐际动力上线机器人技能商城", wx)
+            self.assertIn("LG 将在 CES 2027 首次展示双足 CLOiD", wx)
             # RoboHot 只进内部版本（完整版/飞书/笔记），不进微信
-            self.assertNotIn("中国出台机器人出口新规", wx)
+            self.assertNotIn("Tesla Optimus 开始在弗里蒙特工厂做夜间值守", wx)
             foreign_block = wx[wx.index("【每日国外动态"):]
             self.assertNotIn("条（", foreign_block)
             self.assertNotIn("另见", foreign_block)
             self.assertNotIn("本期数据", wx)
 
             md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
-            self.assertIn("中国出台机器人出口新规", md)
+            self.assertIn("Tesla Optimus 开始在弗里蒙特工厂做夜间值守", md)
             note = (out_dir / f"{REPORT_DATE}_笔记.md").read_text(encoding="utf-8")
             self.assertIn("# 每日国外动态 · 12-01", note)
-            self.assertIn("中国出台机器人出口新规", note)
+            self.assertIn("Tesla Optimus 开始在弗里蒙特工厂做夜间值守", note)
 
     def test_company_name_title_counts_as_core_signal(self):
         doc = self.make_foreign(
