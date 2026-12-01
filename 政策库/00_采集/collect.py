@@ -47,6 +47,25 @@ sys.path.insert(0, str(TOOLS))
 import fetch_core  # noqa: E402
 from summary import make_summary  # noqa: E402
 
+
+def _force_utf8_stdio() -> None:
+    """把 stdout/stderr 固定为 UTF-8 + 出错替换。
+
+    Windows 控制台默认 GBK，日志里出现“¥”这类字符会直接抛 UnicodeEncodeError
+    把整轮采集打断。这里在脚本层兜底，不依赖调用方设置 PYTHONIOENCODING；
+    run_daily.cmd 里再设一次是同名变量的双保险。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            continue
+
+
+_force_utf8_stdio()
+
 LEVEL_FOLDER = {
     "国家": "01_国家宏观",
     "部委": "02_部委产业",
@@ -95,7 +114,11 @@ def today() -> str:
 
 def log(message: str) -> None:
     line = f"[{now_iso()}] {message}"
-    print(line)
+    try:
+        print(line)
+    except UnicodeEncodeError:
+        # 控制台仍不接受 UTF-8 时的最后一道保险：非 ASCII 字符替换掉，日志文件里保留完整文本。
+        print(line.encode("ascii", "replace").decode("ascii"))
     try:
         LOG_DIR.mkdir(parents=True, exist_ok=True)
         with LOG_PATH.open("a", encoding="utf-8") as handle:

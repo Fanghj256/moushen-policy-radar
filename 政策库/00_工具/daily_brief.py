@@ -33,6 +33,24 @@ from pathlib import Path
 
 from summary import excerpt
 
+
+def _force_utf8_stdio() -> None:
+    """把 stdout/stderr 固定为 UTF-8 + 出错替换。
+
+    日报会把采集到的标题打到控制台，标题里可能出现“¥”这类 GBK 编不出来的字符；
+    这里在脚本层兜底，不依赖调用方设置 PYTHONIOENCODING。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        if stream is None:
+            continue
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            continue
+
+
+_force_utf8_stdio()
+
 LIB = Path(__file__).resolve().parents[1]
 INDEX_PATH = LIB / "00_索引" / "index.json"
 ANN_PATH = LIB / "00_索引" / "annotations.json"
@@ -71,6 +89,8 @@ NEGATIVE_TERMS = [
 ]
 NEWS_SOURCES = {"第一财经·科技", "量子位"}
 LEVEL_SCORE = {"国家": 3, "部委": 3, "上海": 2, "区级园区": 2, "研究": 1, "报告": 0}
+# 补录阈值：发布日期早于统计日这么多天以上、当天才入库的条目，不进主列表，单列“补录”。
+LATE_ENTRY_DAYS = 7
 
 
 def clean(value) -> str:
@@ -86,6 +106,25 @@ def days_between(a: str, b: str) -> int:
         return (datetime.strptime(b, "%Y-%m-%d") - datetime.strptime(a, "%Y-%m-%d")).days
     except ValueError:
         return 999
+
+
+def is_late_entry(doc: dict, report_date: str, limit_days: int = LATE_ENTRY_DAYS) -> bool:
+    """发布日期早于统计日 limit_days 天以上（晚收录）。
+
+    候选仍按 first_seen 选；这类条目保守起见不进主列表，单列“补录”。
+    """
+    publish_date = clean(doc.get("publish_date"))[:10]
+    if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", publish_date):
+        return False
+    return days_between(publish_date, report_date) >= limit_days
+
+
+def split_late_entries(docs: list, report_date: str) -> tuple[list, list]:
+    """把 first_seen 候选拆成 (主列表, 补录)。"""
+    main_docs, late_docs = [], []
+    for doc in docs:
+        (late_docs if is_late_entry(doc, report_date) else main_docs).append(doc)
+    return main_docs, late_docs
 
 
 def _hits(terms: list[str], text: str) -> list[str]:
@@ -268,6 +307,27 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     return lines
 
 
+def render_late_section(docs: list, report_date: str = "") -> list[str]:
+    """补录（晚收录）小节：单列备查，不占重点位。"""
+    if not docs:
+        return []
+    lines = ["## 补录（晚收录）", ""]
+    lines.append(
+        f"> 发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上、今天才入库的条目；"
+        "单列备查，不占重点位。"
+    )
+    lines.append("")
+    for doc in docs:
+        title = clean(doc.get("title"))[:52]
+        link = doc.get("source_url") or ""
+        lines.append(
+            f"- {doc.get('publish_date','')} 发布 · 入库 {doc.get('first_seen') or report_date} · "
+            f"{doc.get('level','')} · [{title}]({link}) · `{doc.get('doc_id','')}`"
+        )
+    lines.append("")
+    return lines
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成每日政策看点（本地 MD + 飞书 MD）")
     parser.add_argument("--date", help="报告日期，默认昨天")
@@ -294,14 +354,17 @@ def main() -> int:
         and not str(doc.get("doc_id", "")).startswith("RPT-")
     ]
     deduped, duplicate_count = dedupe(raw)
+    # 候选仍按 first_seen 选；发布日期早于统计日 7 天以上的单列“补录”，不进主列表。
+    deduped_main, deduped_late = split_late_entries(deduped, report_date)
 
     relevance_reasons = {}
     relevant_docs = []
     excluded_docs = []
-    for doc in deduped:
+    for doc in deduped_main:
         ok, reason = relevance(doc)
         relevance_reasons[doc.get("doc_id")] = reason
         (relevant_docs if ok else excluded_docs).append(doc)
+    late_relevant = [doc for doc in deduped_late if relevance(doc)[0]]
 
     scored = []
     for doc in relevant_docs:
@@ -313,8 +376,12 @@ def main() -> int:
     scored.sort(key=lambda row: (-row[0], -int(row[2].get("priority") or 0)))
 
     highlights = scored[:5]
+    # 截止雷达把补录也算上：晚收录的申报窗口如果还没过期，仍然要提醒。
     deadlines = sorted(
-        [doc for doc in relevant_docs if (doc.get("deadline") or "") > report_date],
+        [
+            doc for doc in relevant_docs + late_relevant
+            if (doc.get("deadline") or "") > report_date
+        ],
         key=lambda doc: doc["deadline"],
     )
 
@@ -329,16 +396,17 @@ def main() -> int:
     a_count = sum(1 for _, grade, _ in scored if grade == "A")
     b_count = sum(1 for _, grade, _ in scored if grade == "B")
 
+    late_note = f"，补录（晚收录）{len(late_relevant)} 条" if late_relevant else ""
     if a_count:
         conclusion = (
-            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；"
+            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
             f"进入重点 {len(highlights)} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
             f"{len(deadlines)} 条带未来截止。重点：{clean(highlights[0][2].get('title'))[:36]}。"
         )
     else:
         conclusion = (
-            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条；"
+            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
             f"进入重点 {len(highlights)} 条，"
             "没有达到 A 级的必看项，建议只做常规浏览。"
@@ -367,6 +435,9 @@ def main() -> int:
     else:
         lines += ["今日无新增行业热点。", ""]
 
+    if late_relevant:
+        lines += render_late_section(late_relevant, report_date)
+
     lines += [
         "## 今日数据",
         "",
@@ -374,6 +445,7 @@ def main() -> int:
         f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
         f"- 与眸深相关：{len(relevant_docs)} 条（过滤掉 {len(excluded_docs)} 条非相关）",
         f"- 进入重点：{len(highlights)} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)}）",
+        f"- 补录（晚收录）：{len(late_relevant)} 条（发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上，单列不占重点位）",
         f"- 库中待研判：{pending_count} 条",
         f"- 未来截止：{len(deadlines)} 条",
         f"- 今日变更：新增 {new_count} / 更新 {updated_count}",
@@ -410,6 +482,7 @@ def main() -> int:
         "## 附录：数据口径",
         "",
         f"- 统计范围：`first_seen = {report_date}`，不是政策发布日期。",
+        f"- 收录口径：候选只按 `first_seen = {report_date}`；`publish_date` 早于统计日 {LATE_ENTRY_DAYS} 天以上的归入“补录（晚收录）”，不进主列表、不占重点位，但仍计入截止雷达。",
         "- 排序：核心词（标题优先）、申报/截止、层级、征求意见加权；泛行业排除词过滤；废止/未来日期/空摘要降权。",
         "- 判断字段优先读日报 notes，未标注的为待补充初稿。",
         "- 原文链接为外部 URL；doc_id 供内部追溯，不带本地路径。",
