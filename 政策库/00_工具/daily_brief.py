@@ -60,7 +60,7 @@ NOTES_DIR = OUT_DIR / "notes"
 
 # 选题标准：只保留与眸深（具身智能/机器人）直接相关，或明确可用于申报/资质的信息。
 # 2026-11-27 修订：旧版把“人工智能/算力/大模型”等泛词等权计分，
-# 导致水利、林业、游戏生图、SpaceX 太空算力等无关条目进入 Top 5。
+# 导致水利、林业、游戏生图、SpaceX 太空算力等无关条目抢占日报重点。
 CORE_TERMS = [
     "具身智能", "具身", "具身大模型", "具身大脑", "人形机器人", "机器人",
     "机器狗", "四足机器人", "灵巧手", "机械臂", "运动控制", "世界模型",
@@ -226,6 +226,15 @@ def grade_doc(doc: dict, value: int, target: str) -> str:
     return "C"
 
 
+def select_highlights(scored: list) -> list:
+    """入选重点条目：条数不设上限，有相关就写。
+
+    2026-12-01 起取消原来的 5 条上限：相关条目多就全写进日报，
+    不为凑数硬加，也不为保持 5 条替换或删减已入选内容。
+    """
+    return list(scored)
+
+
 def is_policy_doc(doc: dict) -> bool:
     """政策看点 vs 行业热点：申报/政府原文归政策，媒体新闻归行业。"""
     if doc.get("type") == "申报":
@@ -375,7 +384,7 @@ def main() -> int:
         scored.append((value, grade_doc(doc, value, report_date), doc))
     scored.sort(key=lambda row: (-row[0], -int(row[2].get("priority") or 0)))
 
-    highlights = scored[:5]
+    highlights = select_highlights(scored)
     # 截止雷达把补录也算上：晚收录的申报窗口如果还没过期，仍然要提醒。
     deadlines = sorted(
         [
@@ -656,7 +665,7 @@ def main() -> int:
     # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
     print(f"【每日政策看点 · {report_date[5:]}】")
     print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)}），必看 {a_count} 条。")
-    for value, grade, doc in highlights[:5]:
+    for value, grade, doc in highlights:
         note = notes.get(doc.get("doc_id"), {})
         title = clean(doc.get("title"))[:34]
         why = clean(note.get("why"))[:30] or "待补充判断"
