@@ -1,0 +1,44 @@
+{
+  "doc_id": "RES-2026-8b84553c",
+  "title": "Astra上线近90天后，机器人“大脑”企业心态变了",
+  "issuer": "第一财经·科技",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-11-30",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "GPT-6 Astra的出现，正在改变具身智能行业人士的心态。11月29日，在开发者生态大会上，自变量联合创始人兼CTO王昊介绍称，近期行业的心路历程分为质疑Astra、理解Astra、成为Astra、超越Astra四个阶段。他认为，具身智能目前所面临的问题并不是靠通用模型一蹴而就解决的，自变量要打的是“持久战”。据了解，自变量也测试过Astra部署在机器人本体上的效果。",
+  "source_url": "https://www.yicai.com/news/103459379.html",
+  "source_name": "第一财经·科技",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-30_第一财经·科技_Astra上线近90天后，机器人“大脑”企业心态变了",
+  "path": "05_研究支持/行业/2026-11-30_第一财经·科技_Astra上线近90天后，机器人“大脑”企业心态变了/content.md",
+  "original_path": "05_研究支持/行业/2026-11-30_第一财经·科技_Astra上线近90天后，机器人“大脑”企业心态变了/original.html",
+  "hash": "8b84553cddb7d454c84c129c9ace132ce8ccf1ec07f05f739e86ba95308d9b0c",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://www.yicai.com/news/103459379.html",
+    "source_name": "第一财经·科技",
+    "publish_date": "2026-11-30",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "summary": "GPT-6 Astra的出现，正在改变具身智能行业人士的心态。 11月29日，在开发者生态大会上，自变量联合创始人兼CTO王昊介绍称，近期行业的心路历程分为质疑Astra、理解Astra、成为Astra、超越Astra四个阶段。他认为，具身智能目前所面临的问题并不是靠通用模型一蹴而就解决的，自变量要打的是“持久战”。 据了解，自变量也测试过Astra部署在机器人本体上的效果。另外在“具亮计划”全球具身智能黑客松・深圳场活动中，他们为参赛选手们提供自家模型WALL-OSS-1.0的API，同时配套机器人硬件，还允许上层使用Astra或者其他通用大模型。 Astra也给具身智能技术路线的探索带来一"
+  }
+}
