@@ -183,21 +183,30 @@ def main(argv=None) -> int:
     probe = Image.new("RGB", (W, 10))
     d = ImageDraw.Draw(probe)
 
-    # 先算高度
+    # 先算高度：必须和下面的绘制步骤逐项对齐，否则会算出比实际内容矮的画布，
+    # 最后 crop 时把后半段（板块标题之后的内容）直接切掉。
     y = M
-    y += 18 + 78 + 20 + 44 + 26
-    for it in items:
-        y += 34
-        tl = wrap(d, it["title"], fonts["item"], W - 2 * M)
-        bl = wrap(d, it["body"], fonts["body"], W - 2 * M)
-        y += len(tl) * 60 + 10 + 38 + 14 + len(bl) * 48
-        if it["url"]:
-            y += 36
-        y += 54
-    y += 60
+    for section in sections:
+        if section["title"]:
+            y += 30 + 82 + 54          # 色块 + 标题 + 副标题
+        if section["notice"]:
+            y += len(wrap(d, section["notice"], fonts["notice"], W - 2 * M)) * 44 + 14
+        for idx, it in enumerate(section["items"]):
+            y += 34                     # 序号/类型
+            y += len(wrap(d, it["title"], fonts["item"], W - 2 * M)) * 60 + 10
+            y += 38 + 14                # 来源/日期 + 间距
+            y += len(wrap(d, it["body"], fonts["body"], W - 2 * M)) * 48
+            if it["url"]:
+                y += 12
+                y += 60 if args.no_qr else 230
+            y += 34
+            if idx < len(section["items"]) - 1:
+                y += 40                 # 分隔线
+        y += 26
+    y += 20 + 50                        # 页脚
 
     # 画布高度按上面估算的 y 定；以前固定 6000，国外动态一多就会在 6000 处被裁掉。
-    H = max(4000, int(y) + 2 * M)
+    H = max(4000, int(y) + M)
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
