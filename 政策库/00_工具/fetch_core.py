@@ -23,6 +23,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin
 
 import requests
@@ -141,7 +142,9 @@ def passes_filter(title, src):
     kws = src.get("filter_keywords") or []
     if not kws:
         return True
-    return any(k in title for k in kws)
+    # 英文关键词按大小写不敏感匹配（标题常以大写字母开头）；中文不受影响。
+    text = str(title or "").lower()
+    return any(str(k).lower() in text for k in kws)
 
 
 def clean_html_text(s):
@@ -154,7 +157,8 @@ def clean_html_text(s):
 
 
 def parse_date(value):
-    """把 2026-11-10 / 2026.11.02 / 2026年11月10日 / epoch 转成 YYYY-MM-DD。"""
+    """把 2026-11-10 / 2026.11.02 / 2026年11月10日 / epoch / RSS 的
+    “Mon, 30 Nov 2026 07:11:47 +0000” 转成 YYYY-MM-DD。"""
     if value is None:
         return ""
     if isinstance(value, (int, float)):
@@ -174,6 +178,13 @@ def parse_date(value):
     m = re.search(r"(20\d{2})(\d{2})(\d{2})", s)
     if m:
         return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    # RSS/Atom 常见的 RFC 822 日期：Mon, 30 Nov 2026 07:11:47 +0000
+    # 不认月份缩写，RSS 条目的日期会全空，落库时只能退化成入库日。
+    if re.search(r"\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}", s):
+        try:
+            return parsedate_to_datetime(s).date().isoformat()
+        except (TypeError, ValueError):
+            return ""
     return ""
 
 

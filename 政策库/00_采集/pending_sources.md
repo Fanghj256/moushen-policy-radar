@@ -34,6 +34,21 @@
 | 机器人大讲堂 | 待接 | 旧配置 disabled |
 | 雷峰网 | 待接 | RSS，旧配置 disabled |
 
+## 国外信源（2026-12-01 第一批）
+
+已接 4 个英文 RSS：`TechCrunch·Robotics`、`IEEE Spectrum·Robotics`、`TechNode`、`Robohub`，配置见 `00_索引/sources.yaml`，调度见 `schedule.yaml` 的 `priority`。
+
+以下 2026-12-01 实测不可用，不硬接、不绕过反爬：
+
+| 源 | 状态 | 说明 |
+|---|---|---|
+| The Robot Report | 暂不可接 | Cloudflare 403，请求被拦 |
+| Robotics Business Review | 暂不可接 | Cloudflare 403，请求被拦 |
+| Robot Frontline | 暂不可接 | 没有可用 RSS（站点无 feed） |
+| Deployed Daily | 暂不可接 | 没有可用 RSS（站点无 feed） |
+
+复测通过后再按下面的“接入方法”加进 `sources.yaml`；仍需 `adapter: rss`、`signal: 舆情`、`level: 研究`、`source_tier: L3`，并在日报 notes 里写 `title_zh` + `wx_summary`。
+
 ## 接入方法
 
 1. 先在 `sources.yaml` 补 `adapter` / URL / 选择器 / 关键词。

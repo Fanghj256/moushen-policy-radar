@@ -35,4 +35,9 @@ priority:
   - 银河通用
   - 宇树科技
   - 智元机器人
+  # 国外信源（2026-12 第一批，RSS）
+  - TechCrunch·Robotics
+  - IEEE Spectrum·Robotics
+  - TechNode
+  - Robohub
 

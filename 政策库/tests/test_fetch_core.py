@@ -6,10 +6,14 @@
 现在优先识别申报窗口并取结束日，没有明确窗口时返回空串。
 """
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import support  # noqa: F401  （把 00_工具 放进 sys.path）
 
 import fetch_core
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
 # 上海第16批《上海市创新产品推荐目录》申报通知里的两段原文
 PATENT_WINDOW = "（三）产品在三年内（2023年11月30日至2026年11月30日）取得发明专利权或集成电路布图设计专有权。"
@@ -114,6 +118,82 @@ class NoWindowTest(unittest.TestCase):
     def test_empty_input(self):
         self.assertEqual(fetch_core.extract_deadline(""), "")
         self.assertEqual(fetch_core.extract_deadline(None), "")
+
+
+class RssFeedTest(unittest.TestCase):
+    """RSS/Atom 解析：标题、日期、链接、摘要都要拿到。
+
+    国外信源走 fetch_rss；日期是 RFC 822（Mon, 30 Nov 2026 ...），
+    旧 parse_date 不认识，会把发布日期丢成入库日。
+    """
+
+    def _fetch(self, fixture, **overrides):
+        body = (FIXTURES / fixture).read_bytes()
+        response = mock.Mock(
+            status_code=200, content=body, text=body.decode("utf-8"), url=""
+        )
+        src = {
+            "name": "TechCrunch·Robotics",
+            "list_url": "https://techcrunch.com/tag/robotics/feed/",
+            "signal": "舆情",
+            "level": "研究",
+            "source_tier": "L3",
+            "max_items": 10,
+        }
+        src.update(overrides)
+        with mock.patch.object(fetch_core, "http_get", return_value=response):
+            return fetch_core.fetch_rss(src)
+
+    def test_rss_item_has_title_date_link_summary(self):
+        items = self._fetch("rss_feed.xml")
+        self.assertEqual(len(items), 2)
+        first = items[0]
+        self.assertEqual(
+            first["title"], "Humanoid startup ships dexterous hands to factories"
+        )
+        self.assertEqual(first["publish_date"], "2026-11-30")
+        self.assertEqual(
+            first["source_url"],
+            "https://techcrunch.com/2026/11/30/humanoid-dexterous-hands/",
+        )
+        self.assertIn("sim-to-real", first["summary"])
+
+    def test_rss_respects_max_items(self):
+        self.assertEqual(len(self._fetch("rss_feed.xml", max_items=1)), 1)
+
+    def test_rss_item_keeps_source_metadata(self):
+        first = self._fetch("rss_feed.xml")[0]
+        self.assertEqual(first["source_name"], "TechCrunch·Robotics")
+        self.assertEqual(first["signal"], "舆情")
+        self.assertEqual(first["level"], "研究")
+
+    def test_atom_link_href_and_iso_date(self):
+        items = self._fetch("rss_atom_feed.xml", name="IEEE Spectrum·Robotics")
+        self.assertEqual(len(items), 2)
+        self.assertEqual(
+            items[0]["source_url"], "https://spectrum.ieee.org/agentic-robotics-data"
+        )
+        self.assertEqual(items[0]["publish_date"], "2026-11-25")
+
+
+class RssDateTest(unittest.TestCase):
+    """RSS 的 RFC 822 日期要能落到 YYYY-MM-DD。"""
+
+    def test_rfc822_pubdate(self):
+        self.assertEqual(
+            fetch_core.parse_date("Mon, 30 Nov 2026 07:11:47 +0000"), "2026-11-30"
+        )
+
+    def test_rfc822_with_named_timezone(self):
+        self.assertEqual(
+            fetch_core.parse_date("Tue, 01 Dec 2026 09:00:00 GMT"), "2026-12-01"
+        )
+
+    def test_chinese_date_still_works(self):
+        self.assertEqual(fetch_core.parse_date("2026年11月30日"), "2026-11-30")
+
+    def test_bad_date_returns_empty(self):
+        self.assertEqual(fetch_core.parse_date("not a date"), "")
 
 
 if __name__ == "__main__":

@@ -175,7 +175,7 @@ class ProductsKeepAllHighlightsTest(unittest.TestCase):
                         self.assertIn(doc["title"], text)
 
 
-def render_products(tmp: Path, report_date: str, docs: list, *extra_args: str):
+def render_products(tmp: Path, report_date: str, docs: list, *extra_args: str, notes: dict | None = None):
     """在临时目录跑一遍 daily_brief.main，返回 (退出码, 日报目录, 索引路径)。
 
     长图和飞书推送都 mock 掉，只验证文本产物和索引。
@@ -187,6 +187,12 @@ def render_products(tmp: Path, report_date: str, docs: list, *extra_args: str):
     index_path.write_text(
         json.dumps({"documents": docs}, ensure_ascii=False), encoding="utf-8"
     )
+    if notes:
+        notes_dir = out_dir / "notes"
+        notes_dir.mkdir(parents=True, exist_ok=True)
+        (notes_dir / f"{report_date}.json").write_text(
+            json.dumps(notes, ensure_ascii=False), encoding="utf-8"
+        )
     argv = ["daily_brief.py", "--date", report_date, "--force", *extra_args]
     with contextlib.ExitStack() as stack:
         for name, value in [
@@ -308,6 +314,127 @@ class DisplayDateProductsTest(unittest.TestCase):
             self.assertEqual(len(rpt), 1)
             self.assertIn("11.27-28", rpt[0]["title"])
             self.assertEqual(rpt[0]["publish_date"], "2026-11-29")
+
+
+EN_TITLE = "Humanoid startup ships dexterous hands to factories"
+
+
+def make_english_doc(doc_id="EN-1", title=EN_TITLE, **extra):
+    """国外信源条目：英文标题、type=新闻、level=研究。"""
+    doc = make_doc(
+        doc_id,
+        REPORT_DATE,
+        title=title,
+        type="新闻",
+        level="研究",
+        source_name="TechCrunch·Robotics",
+        summary="The robot is trained with sim-to-real and teleoperation data.",
+    )
+    doc.update(extra)
+    return doc
+
+
+class EnglishSourceTest(unittest.TestCase):
+    """国外信源：英文核心词、英文排除词、只进行业热点。"""
+
+    def test_english_core_term_hits_title(self):
+        ok, reason = daily_brief.relevance(make_english_doc())
+        self.assertTrue(ok)
+        self.assertIn("核心词", reason)
+
+    def test_english_core_term_is_case_insensitive(self):
+        doc = make_english_doc(title="HUMANOID maker shows a new quadruped")
+        self.assertTrue(daily_brief.relevance(doc)[0])
+        doc_robot = make_english_doc("EN-2", title="A new ROBOT for warehouses")
+        self.assertTrue(daily_brief.relevance(doc_robot)[0])
+
+    def test_english_negative_term_excluded_without_core(self):
+        doc = make_english_doc(
+            "EN-3",
+            title="Gaming startup raises $10M for its game engine",
+            summary="The studio also makes movie tie-in films.",
+        )
+        ok, reason = daily_brief.relevance(doc)
+        self.assertFalse(ok)
+        self.assertIn("排除词", reason)
+
+    def test_english_news_goes_to_industry_section(self):
+        doc = make_english_doc()
+        self.assertFalse(daily_brief.is_policy_doc(doc))
+
+    def test_all_foreign_sources_are_news_sources(self):
+        for name in ("TechCrunch·Robotics", "IEEE Spectrum·Robotics", "TechNode", "Robohub"):
+            with self.subTest(source=name):
+                self.assertIn(name, daily_brief.NEWS_SOURCES)
+
+
+class TitleZhTest(unittest.TestCase):
+    """标题取值：title_zh > wx_title > 原文标题。"""
+
+    def test_title_zh_wins(self):
+        note = {"title_zh": "人形机器人公司向工厂交付灵巧手", "wx_title": "微信标题"}
+        self.assertEqual(
+            daily_brief.display_title(make_english_doc(), note),
+            "人形机器人公司向工厂交付灵巧手",
+        )
+
+    def test_falls_back_to_wx_title(self):
+        note = {"title_zh": "  ", "wx_title": "微信标题"}
+        self.assertEqual(daily_brief.display_title(make_english_doc(), note), "微信标题")
+
+    def test_falls_back_to_original_title(self):
+        self.assertEqual(daily_brief.display_title(make_english_doc(), {}), EN_TITLE)
+        self.assertEqual(daily_brief.display_title(make_english_doc(), None), EN_TITLE)
+
+    def test_limit_is_applied_after_choice(self):
+        note = {"title_zh": "人形机器人公司向工厂交付灵巧手"}
+        title = daily_brief.display_title(make_english_doc(), note, 5)
+        self.assertEqual(len(title), 5)
+
+
+class ForeignProductTest(unittest.TestCase):
+    """英文条目：各版标题出中文译名，完整版留英文原标题，原文链接不变。"""
+
+    def test_title_zh_in_products_and_original_kept(self):
+        docs = [make_english_doc()]
+        notes = {
+            "EN-1": {
+                "title_zh": "人形机器人公司向工厂交付灵巧手",
+                "wx_summary": "美国一家人形机器人公司向工厂交付灵巧手，配套遥操作数据采集。",
+            }
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(
+                Path(tmp), REPORT_DATE, docs, notes=notes
+            )
+            self.assertEqual(code, 0)
+
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            self.assertIn("人形机器人公司向工厂交付灵巧手", md)
+            self.assertIn(f"原标题：{EN_TITLE}", md)
+            self.assertIn("https://example.gov.cn/notice/1", md)
+
+            feishu = (out_dir / f"{REPORT_DATE}_飞书.md").read_text(encoding="utf-8")
+            self.assertIn("人形机器人公司向工厂交付灵巧手", feishu)
+            self.assertIn(f"原标题：{EN_TITLE}", feishu)
+
+            wx = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
+            self.assertIn("人形机器人公司向工厂交付灵巧手", wx)
+            self.assertNotIn(EN_TITLE, wx)
+
+            note_md = (out_dir / f"{REPORT_DATE}_笔记.md").read_text(encoding="utf-8")
+            self.assertIn("人形机器人公司向工厂交付灵巧手", note_md)
+
+    def test_foreign_news_lands_in_industry_heading(self):
+        docs = [make_english_doc()]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            industry_at = md.index("# 每日行业热点")
+            # 行业热点段里出现英文标题，政策段不出现
+            self.assertIn(EN_TITLE, md[industry_at:])
+            self.assertNotIn(EN_TITLE, md[:industry_at])
 
 
 if __name__ == "__main__":

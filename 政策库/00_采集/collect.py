@@ -291,6 +291,23 @@ def type_folder(level: str, doc_type: str) -> str:
     return f"{LEVEL_FOLDER[level]}/{doc_type}"
 
 
+def keyword_hit(text, words) -> bool:
+    """关键词命中：英文按大小写不敏感比较，中文不受影响。"""
+    folded = str(text or "").lower()
+    return any(str(word).lower() in folded for word in words)
+
+
+def keeps_by_keywords(item, keywords, body_keywords) -> bool:
+    """标题命中 run_keywords，或正文命中 body_keywords 才保留。"""
+    if keywords and keyword_hit(item.get("title"), keywords):
+        return True
+    body = "\n".join((
+        str(item.get("summary") or ""),
+        str(item.get("content") or "")[:3000],
+    ))
+    return bool(body_keywords) and keyword_hit(body, body_keywords)
+
+
 def pick_rules(text: str, rules, limit: int = 2):
     found = []
     for keywords, label in rules:
@@ -492,21 +509,7 @@ def run_source(src, args, schedule) -> dict:
     keywords = src.get("run_keywords") or src.get("filter_keywords") or src.get("keywords") or []
     body_keywords = src.get("body_keywords") or []
     if keywords or body_keywords:
-        def _title_text(item):
-            return str(item.get("title") or "")
-
-        def _body_text(item):
-            return "\n".join((
-                str(item.get("summary") or ""),
-                str(item.get("content") or "")[:3000],
-            ))
-
-        def _keep(item):
-            if keywords and any(keyword in _title_text(item) for keyword in keywords):
-                return True
-            return bool(body_keywords) and any(keyword in _body_text(item) for keyword in body_keywords)
-
-        items = [item for item in items if _keep(item)]
+        items = [item for item in items if keeps_by_keywords(item, keywords, body_keywords)]
     log(f"  fetched {len(items)} items")
     index = load_json(INDEX_PATH, {"documents": []})
     documents = index.get("documents", []) or []

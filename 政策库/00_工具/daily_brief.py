@@ -74,6 +74,10 @@ CORE_TERMS = [
     "机器狗", "四足机器人", "灵巧手", "机械臂", "运动控制", "世界模型",
     "VLA", "视觉语言动作", "视觉-语言-动作", "遥操作", "机器人操作系统",
     "具身数据", "机器人数据集", "仿真训练", "机器人本体", "本体智能",
+    # 国外信源（英文）：大小写不敏感匹配，robot 同时覆盖 robots/robotic。
+    "humanoid", "robot", "robotics", "embodied", "world model",
+    "manipulation", "dexterous", "teleoperation", "sim-to-real",
+    "exoskeleton", "quadruped", "biped", "actuator", "robot learning",
 ]
 # 关联词：本身不足以入选，需搭配政策/申报语境；媒体新闻只有关联词不入选。
 ADJACENT_TERMS = [
@@ -94,8 +98,15 @@ NEGATIVE_TERMS = [
     "气象", "地震", "游戏", "原画", "3D建模", "渲染", "影视", "动画",
     "卫星", "航天", "火箭", "太空", "星座", "轨道数据中心",
     "会计", "银行", "保险", "证券", "法律服务", "法律顾问",
+    # 国外信源的英文排除词：不是机器人的娱乐/航天题材，命中且无核心词即剔除。
+    "game", "gaming", "esports", "movie", "film", "box office",
+    "satellite", "spacecraft", "rocket", "space station",
 ]
-NEWS_SOURCES = {"第一财经·科技", "量子位"}
+NEWS_SOURCES = {
+    "第一财经·科技", "量子位",
+    # 国外信源：英文行业新闻，只进“每日行业热点”，不进政策看点。
+    "TechCrunch·Robotics", "IEEE Spectrum·Robotics", "TechNode", "Robohub",
+}
 LEVEL_SCORE = {"国家": 3, "部委": 3, "上海": 2, "区级园区": 2, "研究": 1, "报告": 0}
 # 补录阈值：发布日期早于统计日这么多天以上、当天才入库的条目，不进主列表，单列“补录”。
 LATE_ENTRY_DAYS = 7
@@ -130,6 +141,22 @@ def clean(value) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+def display_title(doc: dict, note: dict | None = None, limit: int = 0) -> str:
+    """日报里的条目显示标题：title_zh（中文译名）> wx_title > 原文标题。
+
+    英文源（TechCrunch·Robotics / IEEE Spectrum·Robotics / TechNode / Robohub）
+    由 Agent 在 notes 里写 title_zh；没写就退回 wx_title，再退回英文原文。
+    原文链接始终用 doc["source_url"]，不因译名改变。
+    """
+    note = note or {}
+    for key in ("title_zh", "wx_title"):
+        value = clean(note.get(key))
+        if value:
+            return value[:limit] if limit else value
+    title = clean(doc.get("title"))
+    return title[:limit] if limit else title
+
+
 def norm_title(title: str) -> str:
     return re.sub(r"[\s\W_]+", "", clean(title)).lower()[:40]
 
@@ -161,7 +188,9 @@ def split_late_entries(docs: list, report_date: str) -> tuple[list, list]:
 
 
 def _hits(terms: list[str], text: str) -> list[str]:
-    return [word for word in terms if word and word in text]
+    """返回命中的词。中英文统一按小写比较：英文大小写不敏感，中文不受影响。"""
+    folded = str(text or "").lower()
+    return [word for word in terms if word and str(word).lower() in folded]
 
 
 _CONTENT_CACHE: dict[str, str] = {}
@@ -325,7 +354,8 @@ def dedupe(docs: list) -> tuple[list, int]:
 def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     why = clean(note.get("why")) or "（待补充判断：为什么跟眸深有关）"
     next_step = clean(note.get("next")) or "（待补充判断：下一步动作）"
-    title = clean(doc.get("title"))
+    title = display_title(doc, note)
+    original_title = clean(doc.get("title"))
     meta = " · ".join(
         part for part in [
             doc.get("level", ""),
@@ -338,6 +368,11 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     lines = [
         f"{index}. **[{grade} · {doc.get('type','')}] {title}**",
         f"   - 元数据：{meta}",
+    ]
+    # 译名替换了英文原标题：完整版/飞书版留一行原文标题，便于回查。
+    if original_title and title != original_title:
+        lines.append(f"   - 原标题：{original_title}")
+    lines += [
         f"   - 为什么相关：{why}",
         f"   - 下一步：{next_step}",
     ]
@@ -349,10 +384,11 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     return lines
 
 
-def render_late_section(docs: list, report_date: str = "") -> list[str]:
+def render_late_section(docs: list, report_date: str = "", notes: dict | None = None) -> list[str]:
     """补录（晚收录）小节：单列备查，不占重点位。"""
     if not docs:
         return []
+    notes = notes or {}
     lines = ["## 补录（晚收录）", ""]
     lines.append(
         f"> 发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上、今天才入库的条目；"
@@ -360,7 +396,7 @@ def render_late_section(docs: list, report_date: str = "") -> list[str]:
     )
     lines.append("")
     for doc in docs:
-        title = clean(doc.get("title"))[:52]
+        title = display_title(doc, notes.get(doc.get("doc_id")), 52)
         link = doc.get("source_url") or ""
         lines.append(
             f"- {doc.get('publish_date','')} 发布 · 入库 {doc.get('first_seen') or report_date} · "
@@ -455,7 +491,7 @@ def main() -> int:
             f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
             f"进入重点 {len(highlights)} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
-            f"{len(deadlines)} 条带未来截止。重点：{clean(highlights[0][2].get('title'))[:36]}。"
+            f"{len(deadlines)} 条带未来截止。重点：{display_title(highlights[0][2], notes.get(highlights[0][2].get('doc_id')), 36)}。"
         )
     else:
         conclusion = (
@@ -491,7 +527,7 @@ def main() -> int:
         lines += ["今日无新增行业热点。", ""]
 
     if late_relevant:
-        lines += render_late_section(late_relevant, report_date)
+        lines += render_late_section(late_relevant, report_date, notes)
 
     lines += [
         f"## 本期数据（数据日期 {report_date}）",
@@ -581,7 +617,7 @@ def main() -> int:
         for position, (value, grade, doc) in enumerate(rows, 1):
             note = notes.get(doc.get("doc_id"), {})
             label = f"[{doc.get('type','')}]"
-            title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
+            title = display_title(doc, note, 50)
             summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
             meta = " · ".join(
                 part for part in [
@@ -632,7 +668,7 @@ def main() -> int:
         out = []
         for position, (value, grade, doc) in enumerate(rows, 1):
             note = notes.get(doc.get("doc_id"), {})
-            title = clean(note.get("wx_title")) or clean(doc.get("title"))[:50]
+            title = display_title(doc, note, 50)
             summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
             meta = " · ".join(
                 part for part in [
@@ -714,7 +750,7 @@ def main() -> int:
     print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)}），必看 {a_count} 条。")
     for value, grade, doc in highlights:
         note = notes.get(doc.get("doc_id"), {})
-        title = clean(doc.get("title"))[:34]
+        title = display_title(doc, note, 34)
         why = clean(note.get("why"))[:30] or "待补充判断"
         link = doc.get("source_url") or ""
         print(f"· [{grade}] {title}｜{why}｜{link}")

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+	<title>TechCrunch » Robotics</title>
+	<link>https://techcrunch.com/tag/robotics/</link>
+	<description>Robotics news</description>
+	<item>
+		<title>Humanoid startup ships dexterous hands to factories</title>
+		<link>https://techcrunch.com/2026/11/30/humanoid-dexterous-hands/</link>
+		<pubDate>Mon, 30 Nov 2026 07:11:47 +0000</pubDate>
+		<description><![CDATA[<p>The <b>robot</b> is trained with sim-to-real and teleoperation data.</p>]]></description>
+	</item>
+	<item>
+		<title>Robot learning startup raises $40M for world model research</title>
+		<link>https://techcrunch.com/2026/11/29/robot-learning-40m/</link>
+		<pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+		<description>Series B led by an existing investor.</description>
+	</item>
+</channel>
+</rss>
