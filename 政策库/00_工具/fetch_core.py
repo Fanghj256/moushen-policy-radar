@@ -249,18 +249,80 @@ def fetch_detail(url, src):
         return {"error": str(exc)[:120]}
 
 
+# 日期片段：2026-12-21 / 2026.12.21 / 2026年12月21日
+_DATE_RE = r"20\d{2}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?"
+# 日期后面可能跟的时刻：9:00 / 24:00
+_TIME_RE = r"(?:\s*\d{1,2}\s*[:：]\s*\d{2})?"
+# 起止连接符：至 / 到 / 各类横线 / 波浪号
+_RANGE_RE = r"(?:至|到|—|–|－|-|~|～)"
+# 只有这些“申报窗口”词后面跟着起止两段日期，才认定是申报时间窗口。
+_WINDOW_WORDS = (
+    "网上申报", "在线申报", "网上填报", "在线填报",
+    "申报时间", "申报日期", "申报期限", "申报期",
+    "受理时间", "受理日期", "受理期限", "受理期",
+    "填报时间", "报送时间", "提交时间", "申请时间", "报名时间",
+    "征集时间", "截止时间", "截止日期",
+)
+_WINDOW_PREFIX = "(?:" + "|".join(_WINDOW_WORDS) + r")(?:时间|日期|期限|期|起止)?\s*[：:为]?\s*"
+
+
 def extract_deadline(text):
+    """从正文里提取申报截止日；拿不准就返回空串。
+
+    规则（保守，宁可空也不猜）：
+      1. 有明确申报窗口（“网上申报时间 2026年12月1日9:00-2026年12月21日24:00”）
+         时取窗口结束日，不取起始日；
+      2. 没有窗口、但有“截止时间 / 申报截止 / 请于……前”这类显式说法时，取该日期；
+      3. 都没有就返回空串——不把正文第一个日期当截止日。
+    """
     if not text:
         return ""
-    patterns = [
-        r"截止(?:时间|日期)?[：:为]?\s*(20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2})",
-        r"请于\s*(20\d{2}年\d{1,2}月\d{1,2}日)\s*前",
-        r"申报(?:时间|截止)[：:为]?\s*(20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2})",
-    ]
-    for p in patterns:
-        m = re.search(p, text)
-        if m:
-            return parse_date(m.group(1))
+    body = re.sub(r"\s+", " ", str(text))
+
+    # 1) 申报窗口：起 - 止，取结束日；结束日省略年份（“12月21日”）时沿用起始年份。
+    window = re.search(
+        rf"{_WINDOW_PREFIX}({_DATE_RE}){_TIME_RE}\s*{_RANGE_RE}\s*({_DATE_RE}){_TIME_RE}",
+        body,
+    )
+    if window:
+        start, end = parse_date(window.group(1)), parse_date(window.group(2))
+        if end and (not start or end >= start):
+            return end
+    window_md = re.search(
+        rf"{_WINDOW_PREFIX}({_DATE_RE}){_TIME_RE}\s*{_RANGE_RE}\s*(\d{{1,2}})\s*月\s*(\d{{1,2}})\s*日",
+        body,
+    )
+    if window_md:
+        start = parse_date(window_md.group(1))
+        if start:
+            end = f"{start[:4]}-{int(window_md.group(2)):02d}-{int(window_md.group(3)):02d}"
+            if end >= start:
+                return end
+
+    # 2) 显式截止日：截止时间 / 截止到 / 申报截止……
+    explicit = re.search(
+        rf"(?:截止(?:时间|日期|日|期限)?|申报截止|报名截止|受理截止|提交截止|报送截止|填报截止)"
+        rf"\s*(?:[：:]|为|是|至|到|于)?\s*({_DATE_RE})",
+        body,
+    )
+    if explicit:
+        return parse_date(explicit.group(1))
+
+    # 3) “请于 X 前” / “X 前提交”
+    before = re.search(rf"请(?:于|在)\s*({_DATE_RE}){_TIME_RE}\s*之?前", body)
+    if before:
+        return parse_date(before.group(1))
+    before_action = re.search(
+        rf"({_DATE_RE}){_TIME_RE}\s*之?前\s*(?:完成)?(?:提交|报送|上报|申报|反馈|填报)",
+        body,
+    )
+    if before_action:
+        return parse_date(before_action.group(1))
+
+    # 4) “X 截止 / X 为止”
+    tail = re.search(rf"({_DATE_RE}){_TIME_RE}\s*(?:截止|为止)", body)
+    if tail:
+        return parse_date(tail.group(1))
     return ""
 
 
