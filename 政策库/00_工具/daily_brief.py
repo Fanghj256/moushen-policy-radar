@@ -7,6 +7,14 @@
     python 政策库/00_工具/daily_brief.py --date 2026-11-18
     python 政策库/00_工具/daily_brief.py --force          # 强制写今天（仅调试）
     python 政策库/00_工具/daily_brief.py --commit         # 只提交日报产物，推当前分支
+    python 政策库/00_工具/daily_brief.py --date 2026-11-28 --label 11.27-28  # 周末合并版
+
+日期口径（2026-12-01 起）：
+    数据日期 report_date：文件名、notes、数据筛选、去重、统计都用它，永远是事实日期。
+    可见日期 display_date = 数据日期 + 1 天：标题、微信/飞书/笔记、长图、RPT 索引的
+    title/publish_date 用它，避免“今天发昨天的日报”在标题上错位。
+    条目里的 publish_date 仍是事实日期。周末合并版用 --label 写数据区间短标题
+    （如“每日政策看点（11.27-28）”），标题保持数据区间，不再后移一天。
 
 输出：
     政策库/06_报告输出/日报/YYYY-MM-DD.md          本地完整版（含 doc_id 与数据口径）
@@ -91,6 +99,31 @@ NEWS_SOURCES = {"第一财经·科技", "量子位"}
 LEVEL_SCORE = {"国家": 3, "部委": 3, "上海": 2, "区级园区": 2, "研究": 1, "报告": 0}
 # 补录阈值：发布日期早于统计日这么多天以上、当天才入库的条目，不进主列表，单列“补录”。
 LATE_ENTRY_DAYS = 7
+# 可见日期口径：日报的阅读/发布日 = 数据日期 + 1 天（2026-12-01 起）。
+# 文件名、notes、数据筛选、去重、统计仍用数据日期；标题、海报、飞书/微信/笔记、
+# RPT 索引的可见日期用 display_date。周末合并版写数据区间标题，不再后移一天。
+DISPLAY_OFFSET_DAYS = 1
+
+
+def display_date_of(report_date: str, offset_days: int = DISPLAY_OFFSET_DAYS) -> str:
+    """数据日期 -> 可见日期（阅读/发布日）；日期不合法时原样返回。"""
+    try:
+        parsed = datetime.strptime(report_date, "%Y-%m-%d")
+    except ValueError:
+        return report_date
+    return (parsed + timedelta(days=offset_days)).date().isoformat()
+
+
+def heading(kind: str, report_date: str, label: str = "", short: bool = False) -> str:
+    """报告标题，如“每日政策看点 · 2026-12-01”（short 时只留 MM-DD）。
+
+    label 是周末合并版的短区间（如 11.27-28）：合并版按数据区间出标题，
+    保持“每日政策看点（11.27-28）”，不再后移一天。
+    """
+    if label:
+        return f"{kind}（{label}）"
+    shown = display_date_of(report_date)
+    return f"{kind} · {shown[5:] if short else shown}"
 
 
 def clean(value) -> str:
@@ -340,6 +373,11 @@ def render_late_section(docs: list, report_date: str = "") -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="生成每日政策看点（本地 MD + 飞书 MD）")
     parser.add_argument("--date", help="报告日期，默认昨天")
+    parser.add_argument(
+        "--label",
+        default="",
+        help="周末合并版短区间标题（如 11.27-28）；给了就保持数据区间标题，不再后移一天",
+    )
     parser.add_argument("--force", action="store_true", help="允许在 20:00 前写今天")
     parser.add_argument("--commit", action="store_true", help="生成后提交并推送 Git")
     parser.add_argument("--push", action="store_true", help="生成后用 lark-cli 推送到飞书自己的号")
@@ -350,6 +388,12 @@ def main() -> int:
     if report_date == today and not args.force and datetime.now().hour < 20:
         print("日报须在 20:00 后写当天；默认生成昨天，或 --force（仅调试）")
         return 2
+
+    # 数据日期（report_date）定文件名和统计；可见日期（display_date）定标题和发布物。
+    label = clean(args.label)
+    display_date = display_date_of(report_date)
+    shown_date = label or display_date
+    shown_note = f"{label} 合并版" if label else f"{display_date} 日报"
 
     index = load_json(INDEX_PATH, {"documents": []})
     documents = index.get("documents", []) or []
@@ -426,7 +470,9 @@ def main() -> int:
     has_policy = bool(policy_highlights) or bool(deadlines)
 
     lines = [
-        f"# 每日政策看点 · {report_date}",
+        f"# {heading('每日政策看点', report_date, label)}",
+        "",
+        f"> 数据日期：{report_date}；本期为 {shown_note}。",
         "",
     ]
     if policy_highlights:
@@ -436,7 +482,7 @@ def main() -> int:
     else:
         lines += ["今日无新增申报/政策窗口。", ""]
 
-    lines += [f"# 每日行业热点 · {report_date}", ""]
+    lines += [f"# {heading('每日行业热点', report_date, label)}", ""]
     if industry_highlights:
         for position, (value, grade, doc) in enumerate(industry_highlights, 1):
             lines += render_item(doc, grade, notes.get(doc.get("doc_id"), {}), position)
@@ -448,7 +494,7 @@ def main() -> int:
         lines += render_late_section(late_relevant, report_date)
 
     lines += [
-        "## 今日数据",
+        f"## 本期数据（数据日期 {report_date}）",
         "",
         f"- 新增：{len(raw)} 条",
         f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
@@ -553,13 +599,12 @@ def main() -> int:
             out.append("")
         return out
 
-    short = report_date[5:]
-    wx = [f"【每日政策看点 · {short}】"]
+    wx = [f"【{heading('每日政策看点', report_date, label, short=True)}】"]
     if policy_highlights:
         wx += [""] + wx_section(policy_highlights)
     else:
         wx += ["今日无新增申报/政策窗口。", ""]
-    wx += [f"【每日行业热点 · {short}】", ""]
+    wx += [f"【{heading('每日行业热点', report_date, label, short=True)}】", ""]
     if industry_highlights:
         wx += wx_section(industry_highlights)
     else:
@@ -608,12 +653,12 @@ def main() -> int:
                 out.append("")
         return out
 
-    note_lines = [f"# 每日政策看点 · {report_date[5:]}", ""]
+    note_lines = [f"# {heading('每日政策看点', report_date, label, short=True)}", ""]
     if policy_highlights:
         note_lines += note_section(policy_highlights)
     else:
         note_lines += ["今日无新增申报/政策窗口。", ""]
-    note_lines += [f"# 每日行业热点 · {report_date[5:]}", ""]
+    note_lines += [f"# {heading('每日行业热点', report_date, label, short=True)}", ""]
     if industry_highlights:
         note_lines += note_section(industry_highlights)
     else:
@@ -622,10 +667,12 @@ def main() -> int:
     note_path.write_text("\n".join(note_lines).rstrip() + "\n", encoding="utf-8")
     print(f"note: {note_path}")
 
-    # 把这份日报写进索引，工作台“报告 → 日报”能看到
+    # 把这份日报写进索引，工作台“报告 → 日报”能看到。
+    # doc_id 用数据日期（与文件名一一对应，避免和下一天撞车）；title/publish_date
+    # 用可见日期，工作台里按“阅读日”排序和显示。
     report_doc = {
         "doc_id": f"RPT-{report_date}",
-        "title": f"每日政策看点（{report_date}）",
+        "title": f"每日政策看点（{shown_date}）",
         "issuer": "内部",
         "doc_number": "",
         "level": "报告",
@@ -633,7 +680,7 @@ def main() -> int:
         "subtype": "日报",
         "theme": ["政策监测"],
         "business_line": [],
-        "publish_date": report_date,
+        "publish_date": display_date,
         "effective_date": "",
         "deadline": "",
         "status": "已完成",
@@ -663,7 +710,7 @@ def main() -> int:
         panel_index.write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # 飞书消息卡片文本打印到标准输出，由定时任务/会话转发
-    print(f"【每日政策看点 · {report_date[5:]}】")
+    print(f"【{heading('每日政策看点', report_date, label, short=True)}】")
     print(f"今日新增 {len(raw)} 条，去重后 {len(deduped)} 条，相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)}），必看 {a_count} 条。")
     for value, grade, doc in highlights:
         note = notes.get(doc.get("doc_id"), {})
@@ -689,8 +736,14 @@ def main() -> int:
 
     if args.push:
         push_script = LIB / "00_工具" / "push_feishu.ps1"
+        push_cmd = [
+            "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-File", str(push_script), "-Date", report_date,
+        ]
+        if label:
+            push_cmd += ["-Label", label]
         result = subprocess.run(
-            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(push_script), "-Date", report_date],
+            push_cmd,
             capture_output=True,
             text=True,
             encoding="utf-8",

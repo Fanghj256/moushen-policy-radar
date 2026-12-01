@@ -77,7 +77,7 @@ python 02_脚本\fetch.py --no-detail
 - `03_数据/policy_ledger.csv`：政策主表
 - `03_数据/source_health.csv`：信源健康
 - `04_产出/政策台账.md`：全量台账
-- `04_产出/日报/YYYY-MM-DD.md`：当日核心 Top 10
+- `04_产出/日报/YYYY-MM-DD.md`：当日全部入选条目（不设上限）
 - `04_产出/舆情简报.md`：媒体/同行参考
 
 ## 空壳 UI（OpenChamber 扩展）

@@ -44,8 +44,11 @@ try {
   $img = lark-cli im +messages-send --user-id $openId --as bot --image ([IO.Path]::GetFileName($imageFile)) --format json 2>$null | Out-String | ConvertFrom-Json
   if (-not $img.ok) { throw "发送长图失败：$($img.error.message)" }
 
-  $short = if ($Label) { $Label } else { $Date.Substring(5) }
-  $header = if ($Label) { "【每日政策看点（$Label）】" } else { "【每日政策看点 · $short】" }
+  # 消息头跟日报的可见标题一致（可见日期 = 数据日期 + 1 天）：直接取 _微信.txt 首行
+  $cover = (Get-Content -Path $txtFile -TotalCount 1 -Encoding UTF8)
+  if ($cover) { $cover = $cover.Trim() -replace '^【', '' -replace '】$', '' }
+  if (-not $cover) { $cover = "每日政策看点 · $($Date.Substring(5))" }
+  $header = if ($Label) { "【每日政策看点（$Label）】" } else { "【$cover】" }
   $text = "$header`n长图见上；微信文本和笔记见下方。`n飞书完整版：$($brief.data.url)`n笔记版：$($note.data.url)"
   if ($ReplaceBrief -or $ReplaceNote) {
     $old = @()

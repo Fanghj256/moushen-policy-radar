@@ -8,6 +8,9 @@
    统计日 7 天以上的单列“补录（晚收录）”，不进主列表、不占重点位。
 2. 重点条目条数不设上限（2026-12-01 起取消 5 条上限）。
    相关条目有 6 条以上时全部进入重点和各版产物，不被截断。
+3. 可见日期口径（2026-12-01 起）：标题/发布物/RPT 索引写“数据日期 + 1 天”，
+   文件名、notes、数据筛选、条目日期仍是数据日期；周末合并版保持数据区间标题，
+   不后移一天。
 """
 import contextlib
 import io
@@ -170,6 +173,141 @@ class ProductsKeepAllHighlightsTest(unittest.TestCase):
                 for name, text in products.items():
                     with self.subTest(doc_id=doc["doc_id"], product=name):
                         self.assertIn(doc["title"], text)
+
+
+def render_products(tmp: Path, report_date: str, docs: list, *extra_args: str):
+    """在临时目录跑一遍 daily_brief.main，返回 (退出码, 日报目录, 索引路径)。
+
+    长图和飞书推送都 mock 掉，只验证文本产物和索引。
+    """
+    lib = tmp / "政策库"
+    index_path = lib / "00_索引" / "index.json"
+    out_dir = lib / "06_报告输出" / "日报"
+    index_path.parent.mkdir(parents=True)
+    index_path.write_text(
+        json.dumps({"documents": docs}, ensure_ascii=False), encoding="utf-8"
+    )
+    argv = ["daily_brief.py", "--date", report_date, "--force", *extra_args]
+    with contextlib.ExitStack() as stack:
+        for name, value in [
+            ("LIB", lib),
+            ("INDEX_PATH", index_path),
+            ("ANN_PATH", lib / "00_索引" / "annotations.json"),
+            ("CHANGES_PATH", lib / "00_索引" / "changes.csv"),
+            ("OUT_DIR", out_dir),
+            ("NOTES_DIR", out_dir / "notes"),
+        ]:
+            stack.enter_context(mock.patch.object(daily_brief, name, value))
+        stack.enter_context(mock.patch.object(sys, "argv", argv))
+        stack.enter_context(mock.patch.object(daily_brief.subprocess, "run"))
+        stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+        code = daily_brief.main()
+    return code, out_dir, index_path
+
+
+class DisplayDateTest(unittest.TestCase):
+    """可见日期 = 数据日期 + 1 天；周末合并短标题例外。"""
+
+    def test_display_date_is_next_day(self):
+        self.assertEqual(daily_brief.display_date_of(REPORT_DATE), "2026-12-01")
+
+    def test_display_date_crosses_year(self):
+        self.assertEqual(daily_brief.display_date_of("2026-12-31"), "2027-01-01")
+
+    def test_display_date_keeps_bad_input(self):
+        self.assertEqual(daily_brief.display_date_of("待定"), "待定")
+
+    def test_heading_uses_display_date(self):
+        self.assertEqual(
+            daily_brief.heading("每日政策看点", REPORT_DATE), "每日政策看点 · 2026-12-01"
+        )
+        self.assertEqual(
+            daily_brief.heading("每日行业热点", REPORT_DATE, short=True), "每日行业热点 · 12-01"
+        )
+
+    def test_weekend_merge_heading_keeps_data_range(self):
+        # 周末合并版按数据区间出标题，不被“+1 天”改写
+        self.assertEqual(
+            daily_brief.heading("每日政策看点", "2026-11-28", label="11.27-28"),
+            "每日政策看点（11.27-28）",
+        )
+        self.assertEqual(
+            daily_brief.heading("每日政策看点", "2026-11-28", label="11.27-28", short=True),
+            "每日政策看点（11.27-28）",
+        )
+
+
+class DisplayDateProductsTest(unittest.TestCase):
+    """数据日 11-30 的日报：标题写 12-01，文件名/条目日期/notes 仍是 11-30。"""
+
+    def test_report_date_moves_title_but_not_item_dates(self):
+        docs = [
+            make_doc("SH-1", REPORT_DATE, title="上海市具身智能机器人创新产品推荐目录申报通知")
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, index_path = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+
+            # 文件名仍按数据日期
+            report_path = out_dir / f"{REPORT_DATE}.md"
+            self.assertTrue(report_path.exists())
+            md = report_path.read_text(encoding="utf-8")
+            self.assertIn("# 每日政策看点 · 2026-12-01", md)
+            self.assertIn("# 每日行业热点 · 2026-12-01", md)
+            self.assertIn("> 数据日期：2026-11-30；本期为 2026-12-01 日报。", md)
+            self.assertIn("## 本期数据（数据日期 2026-11-30）", md)
+            self.assertNotIn("## 今日数据", md)
+            # 条目元数据里的发布日期是事实日期，不跟着后移
+            meta_lines = [line for line in md.splitlines() if line.startswith("   - 元数据：")]
+            self.assertTrue(meta_lines)
+            self.assertTrue(all(line.rstrip().endswith("2026-11-30") for line in meta_lines))
+
+            feishu = (out_dir / f"{REPORT_DATE}_飞书.md").read_text(encoding="utf-8")
+            self.assertIn("# 每日政策看点 · 2026-12-01", feishu)
+            self.assertIn("> 数据日期：2026-11-30；本期为 2026-12-01 日报。", feishu)
+
+            wx = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
+            self.assertEqual(wx.splitlines()[0], "【每日政策看点 · 12-01】")
+            self.assertIn("【每日行业热点 · 12-01】", wx)
+            self.assertIn("2026-11-30", wx)
+
+            note = (out_dir / f"{REPORT_DATE}_笔记.md").read_text(encoding="utf-8")
+            self.assertEqual(note.splitlines()[0], "# 每日政策看点 · 12-01")
+
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            rpt = [doc for doc in index["documents"] if doc["doc_id"] == "RPT-2026-11-30"]
+            self.assertEqual(len(rpt), 1)
+            self.assertEqual(rpt[0]["publish_date"], "2026-12-01")
+            self.assertIn("2026-12-01", rpt[0]["title"])
+            self.assertEqual(rpt[0]["path"], "06_报告输出/日报/2026-11-30.md")
+            self.assertEqual(rpt[0]["first_seen"], "2026-11-30")
+
+    def test_weekend_merge_keeps_data_range_title(self):
+        docs = [make_doc("SH-1", "2026-11-28", first_seen="2026-11-28")]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, index_path = render_products(
+                Path(tmp), "2026-11-28", docs, "--label", "11.27-28"
+            )
+            self.assertEqual(code, 0)
+
+            md = (out_dir / "2026-11-28.md").read_text(encoding="utf-8")
+            self.assertTrue(md.startswith("# 每日政策看点（11.27-28）\n"))
+            self.assertIn("# 每日行业热点（11.27-28）", md)
+            self.assertNotIn("2026-11-29", md)
+
+            wx = (out_dir / "2026-11-28_微信.txt").read_text(encoding="utf-8")
+            self.assertEqual(wx.splitlines()[0], "【每日政策看点（11.27-28）】")
+            self.assertNotIn("11-29", wx)
+
+            note = (out_dir / "2026-11-28_笔记.md").read_text(encoding="utf-8")
+            self.assertEqual(note.splitlines()[0], "# 每日政策看点（11.27-28）")
+
+            # 标题保持区间；索引里的发布日仍是“阅读日”（合并版周日早上发）
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            rpt = [doc for doc in index["documents"] if doc["doc_id"] == "RPT-2026-11-28"]
+            self.assertEqual(len(rpt), 1)
+            self.assertIn("11.27-28", rpt[0]["title"])
+            self.assertEqual(rpt[0]["publish_date"], "2026-11-29")
 
 
 if __name__ == "__main__":
