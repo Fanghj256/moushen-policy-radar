@@ -20,7 +20,8 @@ $dir = Join-Path $root "06_报告输出\日报"
 $briefFile = Join-Path $dir "${Date}_飞书.md"
 $noteFile = Join-Path $dir "${Date}_笔记.md"
 $imageFile = Join-Path $dir "${Date}_微信长图_扫码.png"
-$txtFile = Join-Path $dir "${Date}_微信.txt"
+$txtFile = Join-Path $dir "${Date}_微信_转发.txt"
+if (-not (Test-Path $txtFile)) { $txtFile = Join-Path $dir "${Date}_微信.txt" }
 
 foreach ($f in @($briefFile, $noteFile, $imageFile, $txtFile)) {
   if (-not (Test-Path $f)) { throw "找不到文件：$f" }

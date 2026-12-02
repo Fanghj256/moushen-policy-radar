@@ -838,5 +838,21 @@ class CompanyNewsNotPolicyTest(unittest.TestCase):
         self.assertTrue(daily_brief.is_domestic_policy_report(doc))
 
 
+class ForwardTextTest(unittest.TestCase):
+    """微信笔记转发版：空行用全角空格占位，避免微信转发时压缩空行。"""
+
+    def test_forward_text_uses_ideographic_space(self):
+        docs = [make_doc("SH-1", REPORT_DATE)]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            normal = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
+            forward = (out_dir / f"{REPORT_DATE}_微信_转发.txt").read_text(encoding="utf-8")
+            self.assertIn("\n\n", normal)
+            self.assertNotIn("\n\n", forward)
+            self.assertIn("\u3000", forward)
+            self.assertIn("【每日政策看点", forward)
+
+
 if __name__ == "__main__":
     unittest.main()

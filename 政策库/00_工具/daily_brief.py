@@ -1177,6 +1177,14 @@ def main() -> int:
     wx_path = OUT_DIR / f"{report_date}_微信.txt"
     wx_path.write_text("\n".join(wx).rstrip() + "\n", encoding="utf-8")
 
+    # 微信笔记转发版：微信“笔记转发”会压缩连续空行，空行用全角空格占位，
+    # 视觉上仍是空行，但不会被当成空行删掉。海报仍读 _微信.txt。
+    wx_forward_path = OUT_DIR / f"{report_date}_微信_转发.txt"
+    wx_forward_path.write_text(
+        "\n".join(line if line.strip() else "\u3000" for line in wx).rstrip() + "\n",
+        encoding="utf-8",
+    )
+
     # 微信长图（扫码版）：供微信发送，图片里的链接用二维码兜底
     poster_path = OUT_DIR / f"{report_date}_微信长图_扫码.png"
     try:
