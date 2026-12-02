@@ -847,6 +847,8 @@ def public_foreign_groups(groups: list) -> list:
 # 国内默认不少于国外；国外当天明显更重要（分数高出一截）时才允许反超。
 WECHAT_INDUSTRY_LIMIT = 6
 WECHAT_DOMESTIC_BIAS = 2
+WECHAT_MIN_FOREIGN = 2
+WECHAT_MIN_DOMESTIC = 2
 
 
 def select_wechat_industry(domestic_rows: list, foreign_groups: list,
@@ -872,6 +874,29 @@ def select_wechat_industry(domestic_rows: list, foreign_groups: list,
 
     def count(kind: str) -> int:
         return sum(1 for item in selected if item["kind"] == kind)
+
+    def ensure_min(kind: str, minimum: int) -> None:
+        """保证某一类至少 minimum 条；不足时用另一类最低分条目换。"""
+        while count(kind) < minimum:
+            selected_ids = {id(item) for item in selected}
+            rest = [
+                item for item in items
+                if id(item) not in selected_ids and item["kind"] == kind
+            ]
+            other_kind = "domestic" if kind == "foreign" else "foreign"
+            low_other = min(
+                (item for item in selected if item["kind"] == other_kind),
+                key=lambda item: item["value"],
+                default=None,
+            )
+            if not rest or low_other is None:
+                break
+            selected.remove(low_other)
+            selected.append(max(rest, key=lambda item: item["value"]))
+
+    # 国外/国内都要有；默认国内 4 + 国外 2。
+    ensure_min("foreign", WECHAT_MIN_FOREIGN)
+    ensure_min("domestic", WECHAT_MIN_DOMESTIC)
 
     # 默认国内 >= 国外；只有当国外条目分数明显更高时才允许国外更多。
     while count("foreign") > count("domestic"):

@@ -869,6 +869,7 @@ class WechatQuotaTest(unittest.TestCase):
         dom, for_ = daily_brief.select_wechat_industry(domestic, foreign)
         self.assertEqual(len(dom) + len(for_), 6)
         self.assertGreaterEqual(len(dom), len(for_))
+        self.assertGreaterEqual(len(for_), 2)
 
     def test_foreign_big_day_can_outnumber_domestic(self):
         domestic = [self.domestic(v, i) for i, v in enumerate(range(50, 40, -1))]
@@ -876,6 +877,7 @@ class WechatQuotaTest(unittest.TestCase):
         dom, for_ = daily_brief.select_wechat_industry(domestic, foreign)
         self.assertEqual(len(dom) + len(for_), 6)
         self.assertGreater(len(for_), len(dom))
+        self.assertGreaterEqual(len(dom), 2)
 
     def test_policy_is_always_in_wechat(self):
         docs = [
