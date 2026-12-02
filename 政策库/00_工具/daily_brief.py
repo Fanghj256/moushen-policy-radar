@@ -1041,6 +1041,8 @@ def main() -> int:
 
     # 微信版：新闻摘要体，按“政策看点 / 行业热点”两段发，纯文本单条消息
     def wx_section(rows):
+        # 对外版本（微信文本/长图）不放只允许内部再分发的源；国内段口径也一样。
+        rows = [row for row in rows if clean(row[2].get("redistribute")) != "internal"]
         out = []
         for position, (value, grade, doc) in enumerate(rows, 1):
             note = notes.get(doc.get("doc_id"), {})
