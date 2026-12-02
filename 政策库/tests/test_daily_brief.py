@@ -708,5 +708,135 @@ class ForeignMergeTest(unittest.TestCase):
         self.assertEqual([group["doc"]["doc_id"] for group in public], ["B"])
 
 
+class OriginRecomputeTest(unittest.TestCase):
+    """事件主体每次重判：索引里存着的 origin 不能覆盖当前关键词表。"""
+
+    def test_stored_foreign_origin_is_recomputed_for_chinese_company(self):
+        doc = make_doc(
+            "RES-1", REPORT_DATE,
+            title="Youibot passes Hong Kong listing hearing",
+            type="新闻", level="研究", source_name="The Robot Daily",
+            region="国外", origin="国外",
+        )
+        self.assertEqual(daily_brief.doc_origin(doc), "国内")
+
+    def test_chinese_funding_round_named_in_english_stays_domestic(self):
+        for title in (
+            "Sunrising AI announces several-hundred-million-yuan Pre-A",
+            "Ant Group leads RhOS Pre-A round",
+            "FFR takes six robots to the Middle East",
+            "FF OmniMind tops RoboColiseum dexterity ranking",
+            "TensorOrbit releases physical-world simulator",
+        ):
+            doc = make_doc(
+                "RES-2", REPORT_DATE, title=title, type="新闻", level="研究",
+                source_name="Physical AI Wire", region="国外", origin="国外",
+            )
+            self.assertEqual(daily_brief.doc_origin(doc), "国内", title)
+
+
+class ForeignBacklogTest(unittest.TestCase):
+    """国外源只保留近两天的条目，更早的进补录。"""
+
+    def test_foreign_item_older_than_two_days_is_late(self):
+        doc = make_doc(
+            "FR-1", "2026-11-28",
+            title="LG to Reveal Bipedal CLOiD Humanoid at CES 2027",
+            type="新闻", level="研究", source_name="The Robot Daily", region="国外",
+        )
+        self.assertTrue(daily_brief.is_late_entry(doc, "2026-11-30"))
+
+    def test_foreign_item_from_yesterday_stays_in_main_list(self):
+        doc = make_doc(
+            "FR-2", "2026-11-29",
+            title="LG to Reveal Bipedal CLOiD Humanoid at CES 2027",
+            type="新闻", level="研究", source_name="The Robot Daily", region="国外",
+        )
+        self.assertFalse(daily_brief.is_late_entry(doc, "2026-11-30"))
+
+
+class RoundupMergeTest(unittest.TestCase):
+    """速递/周报型标题不参与合并，也不能当成“已被国内源覆盖”。"""
+
+    def test_digest_title_is_roundup(self):
+        self.assertTrue(daily_brief.is_roundup(
+            make_doc("D-1", REPORT_DATE, title="第一财经 AI 进化速递丨Deepseek 放出具身岗位")
+        ))
+        self.assertTrue(daily_brief.is_roundup(
+            make_doc("D-2", REPORT_DATE, title="机器人行业周报：本周十件事")
+        )) 
+        self.assertFalse(daily_brief.is_roundup(
+            make_doc("D-3", REPORT_DATE, title="智元完成新一轮融资，估值超 600 亿元")
+        ))
+
+    def test_roundup_does_not_cover_standalone_event(self):
+        digest = make_doc(
+            "D-1", REPORT_DATE,
+            title="AI进化速递丨智元完成新一轮融资估值超 600 亿元",
+            type="新闻", level="研究", source_name="第一财经·科技",
+        )
+        story = make_doc(
+            "D-2", REPORT_DATE,
+            title="智元完成新一轮融资，估值超 600 亿元",
+            type="新闻", level="研究", source_name="Robrief·中文", region="国外",
+        )
+        kept, dropped = daily_brief.resolve_domestic_reporting([(9, "A", story), (7, "B", digest)])
+        self.assertEqual(dropped, 0)
+        self.assertIn("D-2", [row[2]["doc_id"] for row in kept])
+
+
+class DifferentEntityTest(unittest.TestCase):
+    """同句式不同公司、同栏目不同期号，不能当成同一条。"""
+
+    def doc(self, doc_id, title):
+        return make_doc(
+            doc_id, REPORT_DATE, title=title, type="新闻", level="研究",
+            source_name="Physical AI Wire", region="国外",
+        )
+
+    def test_black_ai_and_sunrising_are_different_companies(self):
+        a = self.doc("A", "Black AI announces seed round for full-stack humanoid development")
+        b = self.doc("B", "Sunrising AI announces several-hundred-million-yuan Pre-A")
+        self.assertTrue(daily_brief.different_entities(a, b))
+        kept, _ = daily_brief.dedupe([a, b])
+        self.assertEqual(len(kept), 2)
+
+    def test_stroke_surgery_and_universal_robots_are_different_events(self):
+        a = self.doc("A", "Can Robots Bring Stroke Surgery to Remote Hospitals?")
+        b = self.doc("B", "Universal Robots brings Inbolt vision guidance onto Gen 7 controller")
+        self.assertTrue(daily_brief.different_entities(a, b))
+        kept, _ = daily_brief.dedupe([a, b])
+        self.assertEqual(len(kept), 2)
+
+    def test_robot_talk_episodes_are_different(self):
+        a = self.doc("A", "Robot Talk Episode 171 – Programming robot behaviour")
+        b = self.doc("B", "Robot Talk Episode 172 – Robots that learn like children")
+        self.assertTrue(daily_brief.different_entities(a, b))
+
+
+class CompanyNewsNotPolicyTest(unittest.TestCase):
+    """公司发产品/发商城不算政策，哪怕正文出现“规划”“标准”。"""
+
+    def test_company_product_news_is_industry(self):
+        doc = make_doc(
+            "RES-1", REPORT_DATE,
+            title="小鹏发布图灵具身智能架构",
+            type="新闻", level="研究", source_name="RoboHot·精选",
+            region="国内", origin="国内",
+            summary="System 2 负责目标理解与任务规划，System 1 形成行动策略。",
+        )
+        self.assertFalse(daily_brief.is_domestic_policy_report(doc))
+
+    def test_regulator_guideline_is_policy(self):
+        doc = make_doc(
+            "RES-2", REPORT_DATE,
+            title="科技部发布智能机器人研发伦理指引",
+            type="新闻", level="研究", source_name="Robrief·中文",
+            region="国内", origin="国内",
+            summary="指引提出五项基本原则。",
+        )
+        self.assertTrue(daily_brief.is_domestic_policy_report(doc))
+
+
 if __name__ == "__main__":
     unittest.main()
