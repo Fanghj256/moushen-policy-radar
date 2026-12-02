@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-e3b0537a",
+  "title": "蚂蚁集团领投 RhOS Pre-A 轮，这家上交系公司称自己的机器人数据七成可用",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-11-29",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "上海交大副教授李永露创办的物理 AI 公司 RhOS 连续完成天使轮和 Pre-A 轮，累计数亿元，分别由元璟资本和蚂蚁集团领投。它押的是：挑对数据比多采数据更值钱。",
+  "source_url": "https://robrief.com/zh/articles/rhos-ant-group-pre-a-70-percent-usable-robot-data",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-11-29_Robrief·中文_蚂蚁集团领投_RhOS_Pre-A_轮，这家上交系公司称自己的机器人数据七成可用",
+  "path": "05_研究支持/行业/2026-11-29_Robrief·中文_蚂蚁集团领投_RhOS_Pre-A_轮，这家上交系公司称自己的机器人数据七成可用/content.md",
+  "original_path": "",
+  "hash": "e3b0537accc0e2da57430149526bce03134d3b49ab767771e10b8251a8aff8e5",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/rhos-ant-group-pre-a-70-percent-usable-robot-data",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-11-29",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "上海交大副教授李永露创办的物理 AI 公司 RhOS 连续完成天使轮和 Pre-A 轮，累计数亿元，分别由元璟资本和蚂蚁集团领投。它押的是：挑对数据比多采数据更值钱。"
+  }
+}

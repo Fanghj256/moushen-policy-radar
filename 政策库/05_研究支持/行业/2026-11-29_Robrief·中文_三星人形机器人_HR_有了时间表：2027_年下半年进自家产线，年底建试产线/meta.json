@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-8502c216",
+  "title": "三星人形机器人 HR 有了时间表：2027 年下半年进自家产线，年底建试产线",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-11-29",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "据《韩民族日报》报道，三星计划从 2027 年下半年起在自家家电、电视和手机产线上试用人形机器人 HR，并在当年年底前建成试生产线。它的“大脑”直接采用英伟达 Jetson Thor，三星自己的工程力量押在了手上。",
+  "source_url": "https://robrief.com/zh/articles/samsung-hr-humanoid-own-lines-h2-2027-jetson-thor",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-11-29_Robrief·中文_三星人形机器人_HR_有了时间表：2027_年下半年进自家产线，年底建试产线",
+  "path": "05_研究支持/行业/2026-11-29_Robrief·中文_三星人形机器人_HR_有了时间表：2027_年下半年进自家产线，年底建试产线/content.md",
+  "original_path": "",
+  "hash": "8502c216b94803cf2b322fafdfef56a57f685d9b7c494dcb505807a15bd547cb",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/samsung-hr-humanoid-own-lines-h2-2027-jetson-thor",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-11-29",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "据《韩民族日报》报道，三星计划从 2027 年下半年起在自家家电、电视和手机产线上试用人形机器人 HR，并在当年年底前建成试生产线。它的“大脑”直接采用英伟达 Jetson Thor，三星自己的工程力量押在了手上。"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-f2230827",
+  "title": "中国出台机器人出口新规，或限制美国获取机器人硬件",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-11-30",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "中国商务部11月30日宣布扩大出口管制，将腿式机器人、轮式机器人及机器人一体化关节等“两用物项”纳入限制范围，新规年底前生效。受管制的轮式机器人指不含电池重量超过65公斤，或具备无线电与卫星通信能力、可在极端高低温环境运行等特征的机型，规则还涉及速度、射程、跳跃与攀爬性能指标。报道指出，这可能加大外国客户获取中国机器人供应链的难度，而特斯拉等美国公司仍在大量使用中国制造的机器人部件。",
+  "source_url": "https://robohot.news/items/gg55ti59cdl42zhjmicgtmixv",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-11-30_RoboHot·精选_中国出台机器人出口新规，或限制美国获取机器人硬件",
+  "path": "05_研究支持/行业/2026-11-30_RoboHot·精选_中国出台机器人出口新规，或限制美国获取机器人硬件/content.md",
+  "original_path": "",
+  "hash": "f2230827036b4553d4f3fae5330f71f4275a9b984e8686872b6b74500040196a",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robohot.news/items/gg55ti59cdl42zhjmicgtmixv",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-11-30",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "中国商务部11月30日宣布扩大出口管制，将腿式机器人、轮式机器人及机器人一体化关节等“两用物项”纳入限制范围，新规年底前生效。受管制的轮式机器人指不含电池重量超过65公斤，或具备无线电与卫星通信能力、可在极端高低温环境运行等特征的机型，规则还涉及速度、射程、跳跃与攀爬性能指标。报道指出，这可能加大外国客户获取中国机器人供应链的难度，而特斯拉等美国公司仍在大量使用中国制造的机器人部件。 🔗 阅读原文 via RoboHot · https://robohot.news/items/gg55ti59cdl42zhjmicgtmixv"
+  }
+}

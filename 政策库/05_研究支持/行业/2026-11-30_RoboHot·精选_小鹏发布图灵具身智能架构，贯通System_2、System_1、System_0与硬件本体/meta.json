@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-bd2acde9",
+  "title": "小鹏发布图灵具身智能架构，贯通System 2、System 1、System 0与硬件本体",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "规划"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-11-30",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "小鹏在第八届科技日发布图灵具身智能架构，以System 2负责目标理解与任务规划、System 1结合环境与身体状态形成行动策略、System 0承担底层实时控制，并向下贯通硬件本体。🔗 阅读原文 via RoboHot · https://robohot.news/items/io5m2udm2b93nv77z1rom0gzx。",
+  "source_url": "https://robohot.news/items/io5m2udm2b93nv77z1rom0gzx",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-11-30_RoboHot·精选_小鹏发布图灵具身智能架构，贯通System_2、System_1、System_0与硬件本体",
+  "path": "05_研究支持/行业/2026-11-30_RoboHot·精选_小鹏发布图灵具身智能架构，贯通System_2、System_1、System_0与硬件本体/content.md",
+  "original_path": "",
+  "hash": "bd2acde988aaa38012f7740d1e5cbe8a5ac85757d1a2cd6514f9d21365b83270",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robohot.news/items/io5m2udm2b93nv77z1rom0gzx",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-11-30",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "小鹏在第八届科技日发布图灵具身智能架构，以System 2负责目标理解与任务规划、System 1结合环境与身体状态形成行动策略、System 0承担底层实时控制，并向下贯通硬件本体。 🔗 阅读原文 via RoboHot · https://robohot.news/items/io5m2udm2b93nv77z1rom0gzx"
+  }
+}

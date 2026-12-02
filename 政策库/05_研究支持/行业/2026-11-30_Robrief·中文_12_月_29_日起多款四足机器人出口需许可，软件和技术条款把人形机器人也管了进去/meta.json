@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-f6dc3f94",
+  "title": "12 月 29 日起多款四足机器人出口需许可，软件和技术条款把人形机器人也管了进去",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-11-30",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "商务部、海关总署公告把满足七项指标任一项的腿式机器人、高扭矩一体化关节，以及所有腿式机器人的软件和技术纳入出口管制。双足机器人整机不在管制之列，但它的操作系统、训练系统和灵巧手技术在。",
+  "source_url": "https://robrief.com/zh/articles/china-export-controls-legged-robots-software-reaches-humanoids",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-11-30_Robrief·中文_12_月_29_日起多款四足机器人出口需许可，软件和技术条款把人形机器人也管了进去",
+  "path": "05_研究支持/行业/2026-11-30_Robrief·中文_12_月_29_日起多款四足机器人出口需许可，软件和技术条款把人形机器人也管了进去/content.md",
+  "original_path": "",
+  "hash": "f6dc3f94c50a76985fb3e36f7c6ed7219ca674689d6e0b28043ebfa6acb22574",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/china-export-controls-legged-robots-software-reaches-humanoids",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-11-30",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "商务部、海关总署公告把满足七项指标任一项的腿式机器人、高扭矩一体化关节，以及所有腿式机器人的软件和技术纳入出口管制。双足机器人整机不在管制之列，但它的操作系统、训练系统和灵巧手技术在。"
+  }
+}

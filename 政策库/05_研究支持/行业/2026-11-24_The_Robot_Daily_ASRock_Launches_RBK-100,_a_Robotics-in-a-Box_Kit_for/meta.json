@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-f201e2c1",
+  "title": "ASRock Launches RBK-100, a Robotics-in-a-Box Kit for Physical AI Development",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-11-24",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The Intel-powered kit bundles a mini PC, a depth camera and two robot arms with software for teaching robots new skills. ASRock Industrial has launched the RBK-100 Robotics-in-a-Box, an integrated development platform for physical AI, the company announced on November 24 in Taipei. The kit combines edge AI computing, an RGB-D camera…",
+  "source_url": "https://therobotdaily.com/asrock-rbk-100-robotics-in-a-box",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-11-24_The_Robot_Daily_ASRock_Launches_RBK-100,_a_Robotics-in-a-Box_Kit_for",
+  "path": "05_研究支持/行业/2026-11-24_The_Robot_Daily_ASRock_Launches_RBK-100,_a_Robotics-in-a-Box_Kit_for/content.md",
+  "original_path": "05_研究支持/行业/2026-11-24_The_Robot_Daily_ASRock_Launches_RBK-100,_a_Robotics-in-a-Box_Kit_for/original.html",
+  "hash": "f201e2c127b016409a007aa794bb100705921311554d337493ab1716d8c94f6f",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/asrock-rbk-100-robotics-in-a-box",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-11-24",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The Intel-powered kit bundles a mini PC, a depth camera and two robot arms with software for teaching robots new skills. ASRock Industrial has launched the RBK-100 Robotics-in-a-Box, an integrated development platform for physical AI, the company announced on November 24 in Taipei. The kit combines"
+  }
+}

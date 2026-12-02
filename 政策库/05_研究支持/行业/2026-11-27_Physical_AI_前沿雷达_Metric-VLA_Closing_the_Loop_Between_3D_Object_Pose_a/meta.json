@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-0d8ef7e1",
+  "title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-11-27",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains to reach the target…",
+  "source_url": "https://arxiv.org/abs/2611.37830",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-27_Physical_AI_前沿雷达_Metric-VLA_Closing_the_Loop_Between_3D_Object_Pose_a",
+  "path": "05_研究支持/行业/2026-11-27_Physical_AI_前沿雷达_Metric-VLA_Closing_the_Loop_Between_3D_Object_Pose_a/content.md",
+  "original_path": "",
+  "hash": "0d8ef7e1f44c96ac7ac42e87152be84c67b9e06c6ba9286abc7e21db7e2c8f18",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2611.37830",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-11-27",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains"
+  }
+}

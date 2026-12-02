@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-91cf971a",
+  "title": "Beyond Global Instructions: Stage-Aware Coordination for Long-Horizon VLA Manipulation",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-11-27",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Despite recent progress in VLA models, achieving reliable long-horizon manipulation remains a significant challenge. Our experiments reveal that model success rates drop sharply as task length increases。",
+  "source_url": "https://arxiv.org/abs/2611.37013",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-27_Physical_AI_前沿雷达_Beyond_Global_Instructions_Stage-Aware_Coordination",
+  "path": "05_研究支持/行业/2026-11-27_Physical_AI_前沿雷达_Beyond_Global_Instructions_Stage-Aware_Coordination/content.md",
+  "original_path": "",
+  "hash": "91cf971aa9993d8f76d3905c5670acb34810b0aba83f957000ee6836a3e033b2",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2611.37013",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-11-27",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Despite recent progress in VLA models, achieving reliable long-horizon manipulation remains a significant challenge. Our experiments reveal that model success rates drop sharply as task length increases; we hypothesize that as execution unfolds, both task progress and cross-stage dependencies become"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-11819d09",
+  "title": "NVIDIA 发布开源 Aerial Sense，用 5G 信号实现目标检测与定位",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据",
+    "场景"
+  ],
+  "publish_date": "2026-12-01",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "NVIDIA 发布开源产品组合 Aerial Sense，可从 5G 及未来 6G 信号中提取信息，在无专用雷达硬件的情况下检测、跟踪和定位物体，包含软件、开发者工具、数据集和示例应用。🔗 阅读原文 via RoboHot · https://robohot.news/items/omsdhq86y8wct8x15bepelp49。",
+  "source_url": "https://robohot.news/items/omsdhq86y8wct8x15bepelp49",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-01_RoboHot·精选_NVIDIA_发布开源_Aerial_Sense，用_5G_信号实现目标检测与定位",
+  "path": "05_研究支持/行业/2026-12-01_RoboHot·精选_NVIDIA_发布开源_Aerial_Sense，用_5G_信号实现目标检测与定位/content.md",
+  "original_path": "",
+  "hash": "11819d09424f98220658081093db827bab602140664b7f3a787b8c76000dff51",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robohot.news/items/omsdhq86y8wct8x15bepelp49",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-01",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "NVIDIA 发布开源产品组合 Aerial Sense，可从 5G 及未来 6G 信号中提取信息，在无专用雷达硬件的情况下检测、跟踪和定位物体，包含软件、开发者工具、数据集和示例应用。 🔗 阅读原文 via RoboHot · https://robohot.news/items/omsdhq86y8wct8x15bepelp49"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-139ea866",
+  "title": "FF OmniMind 拿下 RoboColiseum 第一靠的是手指：灵巧操作 38.86 分，一周前智能体最高只有 5.19",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-11-29",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Faraday Future 旗下机器人公司 FFR 的 OmniMind 在 RoboColiseum 仿真榜第二赛季以 0.09 分领先 GPT-6.2 Astra。这点领先全部来自灵巧操作赛道，而在榜单方一周前发布的论文里，基于语言模型的智能体在这条赛道上几乎拿不到分。",
+  "source_url": "https://robrief.com/zh/articles/ff-omnimind-robocoliseum-first-on-dexterity-38-86",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-11-29_Robrief·中文_FF_OmniMind_拿下_RoboColiseum_第一靠的是手指：灵巧操作_38.86_分，一周前智能体最高只",
+  "path": "05_研究支持/行业/2026-11-29_Robrief·中文_FF_OmniMind_拿下_RoboColiseum_第一靠的是手指：灵巧操作_38.86_分，一周前智能体最高只/content.md",
+  "original_path": "",
+  "hash": "139ea866d2d558fe53e647cc57885b721f3116a5c172aff8437eb670f8cf68a3",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/ff-omnimind-robocoliseum-first-on-dexterity-38-86",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-11-29",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Faraday Future 旗下机器人公司 FFR 的 OmniMind 在 RoboColiseum 仿真榜第二赛季以 0.09 分领先 GPT-6.2 Astra。这点领先全部来自灵巧操作赛道，而在榜单方一周前发布的论文里，基于语言模型的智能体在这条赛道上几乎拿不到分。"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-0e86fa5e",
+  "title": "MXI-ReTac: When to Intervene and How to Correct in Contact-Rich Visuotactile Manipulation",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-11-27",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Tactile signals have been widely studied for improving vision-language-action (VLA) policies. However…",
+  "source_url": "https://arxiv.org/abs/2611.37034",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-11-27_Physical_AI_前沿雷达_MXI-ReTac_When_to_Intervene_and_How_to_Correct_in_Co",
+  "path": "05_研究支持/行业/2026-11-27_Physical_AI_前沿雷达_MXI-ReTac_When_to_Intervene_and_How_to_Correct_in_Co/content.md",
+  "original_path": "",
+  "hash": "0e86fa5e28bee9411663ed53b300b1d676d8e47745ea92173717dbdcd2e60b76",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2611.37034",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-11-27",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Tactile signals have been widely studied for improving vision-language-action (VLA) policies. However, when and how to apply tactile corrections during action-chunk execution remain underexplored. We first build Tactile Simple Baseline from existing designs as a reference policy with both tactile hi"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-95273d38",
+  "title": "法国武器装备总局局长：人形机器人在军中只找到一个值得投钱的用途，潜艇内部维护",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "科技创新"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-11-29",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "法国武器装备总局（DGA）局长帕特里克·帕尤在参议院表示，他认为人形机器人唯一真正有意思的用途是在狭小空间里做潜艇维护，目前看不到启动大型项目的理由。法国在这件事上的投入，体量相当于创新局的一笔研发资助。",
+  "source_url": "https://robrief.com/zh/articles/france-dga-humanoids-one-use-submarine-maintenance",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-11-29_Robrief·中文_法国武器装备总局局长：人形机器人在军中只找到一个值得投钱的用途，潜艇内部维护",
+  "path": "05_研究支持/行业/2026-11-29_Robrief·中文_法国武器装备总局局长：人形机器人在军中只找到一个值得投钱的用途，潜艇内部维护/content.md",
+  "original_path": "",
+  "hash": "95273d38097c823a2fdcf2dd45c56c3eabc66119fea926f1f9275a3e68faecc8",
+  "version": "v1",
+  "first_seen": "2026-12-01",
+  "imported_at": "2026-12-01",
+  "updated_at": "2026-12-01",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/france-dga-humanoids-one-use-submarine-maintenance",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-11-29",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "法国武器装备总局（DGA）局长帕特里克·帕尤在参议院表示，他认为人形机器人唯一真正有意思的用途是在狭小空间里做潜艇维护，目前看不到启动大型项目的理由。法国在这件事上的投入，体量相当于创新局的一笔研发资助。"
+  }
+}
