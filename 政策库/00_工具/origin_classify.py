@@ -39,6 +39,9 @@ DOMESTIC_COMPANIES = [
     "速腾聚创", "禾赛", "大晓", "小鹏", "小米", "华为", "比亚迪",
     "宁德时代", "中石油", "昆仑制造", "京东", "美团", "顺丰", "阿里",
     "腾讯", "百度", "字节跳动", "新石器", "九识",
+    # 外媒转述时常用英文名/机构名，缺了这些会被判成国外主体
+    "蚂蚁集团", "蚂蚁", "物原科技", "上交系", "上海交大", "云鲸",
+    "光象", "逐际",
 ]
 # 中国相关的通用词（中文 + 英文）
 DOMESTIC_GENERIC = [
@@ -48,6 +51,8 @@ DOMESTIC_GENERIC = [
     # 中国公司的常用英文名
     "unitree", "agibot", "ubtech", "limx", "galbot", "xpeng", "robosense",
     "hesai", "ubt", "senseTime", "ubtrobot",
+    "youibot", "rhos", "tensorworld", "tensororbit", "omnimind", "faraday future", "ffr",
+    "sunrising", "narwal", "ant group", "guangxiang", "nanyang technological",
 ]
 # 国外公司 / 机构：只在没有中国主体信号时才用
 FOREIGN_ENTITIES = [
@@ -58,7 +63,7 @@ FOREIGN_ENTITIES = [
     "honda", "本田", "sony", "索尼", "kawasaki", "川崎", "fanuc", "发那科",
     "yaskawa", "安川", "abb", "kuka", "库卡", "universal robots", "优傲",
     "doosan", "斗山", "rainbow robotics", "robotis", "pal robotics", "sereact",
-    "nuro", "waymo", "faraday future", "ffr", "massrobotics", "nvidia",
+    "nuro", "waymo", "massrobotics", "nvidia",
     "英伟达", "qualcomm", "高通", "lotte", "乐天", "dexory", "sanctuary ai",
     "amazon", "aws", "google", "deepmind", "microsoft", "openai",
 ]

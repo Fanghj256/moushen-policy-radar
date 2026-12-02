@@ -41,7 +41,7 @@ from pathlib import Path
 
 from origin_classify import DOMESTIC as ORIGIN_DOMESTIC
 from origin_classify import FOREIGN as ORIGIN_FOREIGN
-from origin_classify import classify_origin
+from origin_classify import DOMESTIC_COMPANIES, DOMESTIC_INSTITUTIONS, classify_origin
 from summary import excerpt
 
 
@@ -114,6 +114,9 @@ NEWS_SOURCES = {
 LEVEL_SCORE = {"国家": 3, "部委": 3, "上海": 2, "区级园区": 2, "研究": 1, "报告": 0}
 # 补录阈值：发布日期早于统计日这么多天以上、当天才入库的条目，不进主列表，单列“补录”。
 LATE_ENTRY_DAYS = 7
+# 国外源的“当期”窗口：首批国外源一次补了一周的旧闻，只有近两天的才算
+# 当期国外动态，更早的归“补录（晚收录）”。
+FOREIGN_LATE_DAYS = 2
 # 可见日期口径：日报的阅读/发布日 = 数据日期 + 1 天（2026-12-01 起）。
 # 文件名、notes、数据筛选、去重、统计仍用数据日期；标题、海报、飞书/微信/笔记、
 # RPT 索引的可见日期用 display_date。周末合并版写数据区间标题，不再后移一天。
@@ -270,14 +273,20 @@ def days_between(a: str, b: str) -> int:
 
 
 def is_late_entry(doc: dict, report_date: str, limit_days: int = LATE_ENTRY_DAYS) -> bool:
-    """发布日期早于统计日 limit_days 天以上（晚收录）。
+    """发布日期早于统计日的条目（晚收录）。
+
+    国内条目按 limit_days（7 天）；国外条目按 FOREIGN_LATE_DAYS（2 天），
+    首批国外源一次补了一周的旧闻，不能全塞进当期“国外动态”。
 
     候选仍按 first_seen 选；这类条目保守起见不进主列表，单列“补录”。
     """
     publish_date = clean(doc.get("publish_date"))[:10]
     if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", publish_date):
         return False
-    return days_between(publish_date, report_date) >= limit_days
+    days = days_between(publish_date, report_date)
+    if is_foreign(doc):
+        return days >= FOREIGN_LATE_DAYS
+    return days >= limit_days
 
 
 def split_late_entries(docs: list, report_date: str) -> tuple[list, list]:
@@ -427,6 +436,56 @@ def source_rank(doc: dict) -> int:
     return 2 if any(word in name for word in authoritative) else 1
 
 
+# 合集型标题（速递/周报/盘点…）不参与去重：它一天装很多事，拿它当
+# “同事件”会把其中一条独立事件并掉（例如第一财经 AI 速递里提到智元融资）。
+ROUNDUP_TITLE_WORDS = (
+    "速递", "周报", "日报", "盘点", "合集", "早报", "晚报", "简报",
+    "一览", "要闻", "汇总", "weekly", "roundup", "digest", "newsletter",
+)
+# 英文专名判断里的通用词：这些不算“实体”，避免把“AI”“Robot”当公司名。
+_PROPER_NOUN_STOPWORDS = {
+    "the", "a", "an", "and", "for", "with", "from", "into", "its", "new",
+    "ai", "robot", "robots", "robotics", "humanoid", "humanoids", "china",
+    "chinese", "home", "first", "top", "how", "why", "what", "when",
+    "can", "will", "is", "are", "be", "on", "in", "of", "to", "at", "by",
+    "gpu", "vla", "ces",
+}
+
+
+def is_roundup(doc: dict) -> bool:
+    """标题是不是合集/速递型（一条装多件事）。"""
+    title = clean(doc.get("title")).lower()
+    return any(word in title for word in ROUNDUP_TITLE_WORDS)
+
+
+def _proper_nouns(doc: dict) -> set[str]:
+    """标题里的英文专名（首字母大写、非通用词）。"""
+    words = re.findall(r"[A-Za-z][A-Za-z0-9\-]*", clean(doc.get("title")))
+    return {
+        word.lower() for word in words
+        if word[0].isupper() and word.lower() not in _PROPER_NOUN_STOPWORDS
+    }
+
+
+def _title_numbers(doc: dict) -> set[str]:
+    return set(re.findall(r"\d+", clean(doc.get("title"))))
+
+
+def different_entities(a: dict, b: dict) -> bool:
+    """标题各指向不同英文专名，或各自带了不同编号 → 不是同一事件。
+
+    用于挡住“Black AI / Sunrising AI”这类只有句式相同、公司不同的误合并，
+    以及“Robot Talk 第 170/171/172 期”这类编号不同的同栏目条目。
+    """
+    nouns_a, nouns_b = _proper_nouns(a), _proper_nouns(b)
+    if nouns_a and nouns_b and not (nouns_a & nouns_b):
+        return True
+    numbers_a, numbers_b = _title_numbers(a), _title_numbers(b)
+    if numbers_a and numbers_b and not (numbers_a & numbers_b):
+        return True
+    return False
+
+
 def dedupe(docs: list) -> tuple[list, int]:
     docs = sorted(
         docs,
@@ -445,11 +504,16 @@ def dedupe(docs: list) -> tuple[list, int]:
             continue
         duplicate = False
         for known_doc, known in zip(kept, keys):
+            # 合集/速递型标题不参与合并；不同实体、不同编号也不算重复。
+            if is_roundup(doc) or is_roundup(known_doc):
+                continue
             # 明确是不同公司（三星 vs LG）时不算重复：同一天的发布会标题很像，
             # 但它们是两条新闻。
             entities = foreign_entities(doc)
             known_entities = foreign_entities(known_doc)
             if entities and known_entities and not (entities & known_entities):
+                continue
+            if different_entities(doc, known_doc):
                 continue
             if key in known or known in key:
                 duplicate = True
@@ -475,9 +539,11 @@ def is_foreign(doc: dict) -> bool:
 
 
 def doc_origin(doc: dict) -> str:
-    origin = clean(doc.get("origin"))
-    if origin in (ORIGIN_DOMESTIC, ORIGIN_FOREIGN):
-        return origin
+    """事件主体归属：每次按标题/摘要重判，不信任索引里已存的 origin。
+
+    索引里的 origin 是采集当时写下的，关键词表更新后不会自动回填；日报按
+    当前规则重算，避免中国公司被外媒报道后一直留在“国外动态”。
+    """
     default = FOREIGN_REGION if (
         clean(doc.get("region")) == FOREIGN_REGION
         or clean(doc.get("source_name")) in FOREIGN_SOURCE_RANK
@@ -603,24 +669,43 @@ def is_foreign_source(doc: dict) -> bool:
 
 
 def is_domestic_policy_report(doc: dict) -> bool:
-    """外媒/Robrief 转述的中国政策：回政策看点，而不是行业热点。"""
+    """外媒/Robrief 转述的中国政策：回政策看点，而不是行业热点。
+
+    标题里是某家公司在发产品/发商城（有公司名、没有政府机构），即使正文
+    碰巧出现“规划”“标准”这类词，也按行业新闻处理。
+    """
     if not is_foreign_source(doc) or doc_origin(doc) != ORIGIN_DOMESTIC:
         return False
     text = f"{clean(doc.get('title'))} {clean(doc.get('summary'))[:100]}"
-    return any(word in text for word in DOMESTIC_POLICY_WORDS)
+    if not any(word in text for word in DOMESTIC_POLICY_WORDS):
+        return False
+    has_company = any(name in text for name in DOMESTIC_COMPANIES)
+    has_institution = any(name in text for name in DOMESTIC_INSTITUTIONS)
+    if has_company and not has_institution:
+        return False
+    return True
 
 
 def resolve_domestic_reporting(rows: list) -> tuple[list, int]:
     """国内段里由国外源转述的中国事件：同事件只留一条，已有国内源就丢。
 
+    合集/速递型条目（第一财经 AI 速递之类）不作为“已报道”的凭证：它只是
+    顺带提了一句，不能把一条独立事件当成被覆盖。
+
     返回 (保留下来的 rows, 丢掉条数)。入参顺序保持不变（分数序）。
     """
-    domestic_docs = [row[2] for row in rows if not is_foreign_source(row[2])]
+    domestic_docs = [
+        row[2] for row in rows
+        if not is_foreign_source(row[2]) and not is_roundup(row[2])
+    ]
     foreign_rows = [row for row in rows if is_foreign_source(row[2])]
     dropped = set()
     kept_foreign = []
     for row in sorted(foreign_rows, key=lambda item: -foreign_source_rank(item[2])):
         doc = row[2]
+        if is_roundup(doc):
+            kept_foreign.append(row)
+            continue
         if any(
             foreign_event_similarity(doc, other) >= DOMESTIC_DUPLICATE_THRESHOLD
             for other in domestic_docs
@@ -628,7 +713,8 @@ def resolve_domestic_reporting(rows: list) -> tuple[list, int]:
             dropped.add(doc.get("doc_id"))
             continue
         if any(
-            foreign_event_similarity(doc, other[2]) >= DOMESTIC_DUPLICATE_THRESHOLD
+            not is_roundup(other[2])
+            and foreign_event_similarity(doc, other[2]) >= DOMESTIC_DUPLICATE_THRESHOLD
             for other in kept_foreign
         ):
             dropped.add(doc.get("doc_id"))
@@ -797,7 +883,8 @@ def render_late_section(docs: list, report_date: str = "", notes: dict | None = 
     notes = notes or {}
     lines = ["## 补录（晚收录）", ""]
     lines.append(
-        f"> 发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上、今天才入库的条目；"
+        f"> 国内条目：发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上、今天才入库；"
+        f"国外条目：发布日期早于统计日 {FOREIGN_LATE_DAYS} 天以上。"
         "单列备查，不占重点位。"
     )
     lines.append("")
@@ -859,7 +946,11 @@ def main() -> int:
         ok, reason = relevance(doc)
         relevance_reasons[doc.get("doc_id")] = reason
         (relevant_docs if ok else excluded_docs).append(doc)
-    late_relevant = [doc for doc in deduped_late if relevance(doc)[0]]
+    # 补录只列还保留的条目：notes 置 drop 的（重复转述）不再出现在附录。
+    late_relevant = [
+        doc for doc in deduped_late
+        if relevance(doc)[0] and not notes.get(doc.get("doc_id"), {}).get("drop")
+    ]
 
     scored = []
     for doc in relevant_docs:
@@ -951,6 +1042,7 @@ def main() -> int:
     lines += render_foreign_section(foreign_groups, notes, report_date, label)
 
     if late_relevant:
+        # 被 notes 置 drop 的条目不进补录列表（例如同事件的重复转述）。
         lines += render_late_section(late_relevant, report_date, notes)
 
     lines += [
@@ -962,7 +1054,7 @@ def main() -> int:
         f"- 进入重点：{kept_total} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)} / 国外 {len(foreign_highlights)}）",
         f"- 国外动态：{len(foreign_groups)} 条（原始 {len(foreign_highlights)} 条，同事件合并 {foreign_merged} 条）",
         f"- 国内事件的外媒转述：{replaced_domestic} 条（同事件已有国内源或重复转述，只保留一条）",
-        f"- 补录（晚收录）：{len(late_relevant)} 条（发布日期早于统计日 {LATE_ENTRY_DAYS} 天以上，单列不占重点位）",
+        f"- 补录（晚收录）：{len(late_relevant)} 条（国内早于统计日 {LATE_ENTRY_DAYS} 天、国外早于统计日 {FOREIGN_LATE_DAYS} 天，单列不占重点位）",
         f"- 库中待研判：{pending_count} 条",
         f"- 未来截止：{len(deadlines)} 条",
         f"- 今日变更：新增 {new_count} / 更新 {updated_count}",
@@ -999,7 +1091,7 @@ def main() -> int:
         "## 附录：数据口径",
         "",
         f"- 统计范围：`first_seen = {report_date}`，不是政策发布日期。",
-        f"- 收录口径：候选只按 `first_seen = {report_date}`；`publish_date` 早于统计日 {LATE_ENTRY_DAYS} 天以上的归入“补录（晚收录）”，不进主列表、不占重点位，但仍计入截止雷达。",
+        f"- 收录口径：候选只按 `first_seen = {report_date}`；`publish_date` 早于统计日 {LATE_ENTRY_DAYS} 天以上（国外条目 {FOREIGN_LATE_DAYS} 天以上）的归入“补录（晚收录）”，不进主列表、不占重点位，但仍计入截止雷达。",
         "- 排序：核心词（标题优先）、申报/截止、层级、征求意见加权；泛行业排除词过滤；废止/未来日期/空摘要降权。",
         "- 国外动态：`region: 国外` 的源单独成节；同事件按标题相似度 + 中英文实体/动作对齐合并，保留最权威/最早一条，其余作“另见”；条数不设上限。",
         "- 再分发：`redistribute: internal` 的源（RoboHot）只进完整版/飞书/笔记，不进微信文本与长图。",
