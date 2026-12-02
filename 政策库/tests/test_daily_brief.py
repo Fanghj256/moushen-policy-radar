@@ -854,5 +854,42 @@ class ForwardTextTest(unittest.TestCase):
             self.assertIn("【每日政策看点", forward)
 
 
+class WechatQuotaTest(unittest.TestCase):
+    """微信版行业段：国内 + 国外合计 6 条；国内默认不少于国外，国外大日可反超。"""
+
+    def domestic(self, value, index):
+        return (value, "B", make_doc(f"DOM-{index}", REPORT_DATE))
+
+    def foreign(self, value, index):
+        return {"value": value, "grade": "B", "doc": make_doc(f"FOR-{index}", REPORT_DATE)}
+
+    def test_total_six_and_domestic_not_less(self):
+        domestic = [self.domestic(v, i) for i, v in enumerate(range(10, 0, -1))]
+        foreign = [self.foreign(v, i) for i, v in enumerate(range(5, 0, -1))]
+        dom, for_ = daily_brief.select_wechat_industry(domestic, foreign)
+        self.assertEqual(len(dom) + len(for_), 6)
+        self.assertGreaterEqual(len(dom), len(for_))
+
+    def test_foreign_big_day_can_outnumber_domestic(self):
+        domestic = [self.domestic(v, i) for i, v in enumerate(range(50, 40, -1))]
+        foreign = [self.foreign(v, i) for i, v in enumerate(range(100, 95, -1))]
+        dom, for_ = daily_brief.select_wechat_industry(domestic, foreign)
+        self.assertEqual(len(dom) + len(for_), 6)
+        self.assertGreater(len(for_), len(dom))
+
+    def test_policy_is_always_in_wechat(self):
+        docs = [
+            make_doc("POLICY-1", REPORT_DATE, title="上海市具身智能机器人创新产品推荐目录申报通知"),
+            make_doc("POLICY-2", REPORT_DATE, title="科技部智能机器人研发伦理指引", type="新闻", level="研究", source_name="Robrief·中文"),
+        ]
+        docs += [make_doc(f"DOM-{i}", REPORT_DATE, title=f"国内行业新闻 {i}", type="新闻", level="研究", source_name="量子位") for i in range(8)]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            wx = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
+            self.assertIn("上海市具身智能机器人创新产品推荐目录申报通知", wx)
+            self.assertIn("科技部智能机器人研发伦理指引", wx)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -843,6 +843,63 @@ def public_foreign_groups(groups: list) -> list:
     ]
 
 
+# 微信/长图：政策必写；国内行业 + 国外动态合计最多 6 条。
+# 国内默认不少于国外；国外当天明显更重要（分数高出一截）时才允许反超。
+WECHAT_INDUSTRY_LIMIT = 6
+WECHAT_DOMESTIC_BIAS = 2
+
+
+def select_wechat_industry(domestic_rows: list, foreign_groups: list,
+                           limit: int = WECHAT_INDUSTRY_LIMIT) -> tuple[list, list]:
+    """微信版行业段：国内 + 国外合计 limit 条，国内默认多于国外。
+
+    domestic_rows: [(value, grade, doc), ...]
+    foreign_groups: [{"value": int, "grade": str, "doc": dict, ...}, ...]
+    返回 (domestic_rows, foreign_groups)，都按分数从高到低。
+    """
+    items = [
+        {"kind": "domestic", "value": int(row[0] or 0), "obj": row}
+        for row in domestic_rows
+    ]
+    items += [
+        {"kind": "foreign", "value": int(group.get("value") or 0), "obj": group}
+        for group in foreign_groups
+    ]
+    if not items:
+        return [], []
+    items.sort(key=lambda item: -item["value"])
+    selected = items[:limit]
+
+    def count(kind: str) -> int:
+        return sum(1 for item in selected if item["kind"] == kind)
+
+    # 默认国内 >= 国外；只有当国外条目分数明显更高时才允许国外更多。
+    while count("foreign") > count("domestic"):
+        selected_ids = {id(item) for item in selected}
+        low_foreign = min(
+            (item for item in selected if item["kind"] == "foreign"),
+            key=lambda item: item["value"],
+            default=None,
+        )
+        rest_domestic = [
+            item for item in items
+            if id(item) not in selected_ids and item["kind"] == "domestic"
+        ]
+        if low_foreign is None or not rest_domestic:
+            break
+        best_domestic = max(rest_domestic, key=lambda item: item["value"])
+        if best_domestic["value"] >= low_foreign["value"] - WECHAT_DOMESTIC_BIAS:
+            selected.remove(low_foreign)
+            selected.append(best_domestic)
+        else:
+            break
+
+    selected.sort(key=lambda item: -item["value"])
+    domestic = [item["obj"] for item in selected if item["kind"] == "domestic"]
+    foreign = [item["obj"] for item in selected if item["kind"] == "foreign"]
+    return domestic, foreign
+
+
 def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     why = clean(note.get("why")) or "（待补充判断：为什么跟眸深有关）"
     next_step = clean(note.get("next")) or "（待补充判断：下一步动作）"
@@ -1162,13 +1219,15 @@ def main() -> int:
         wx += [""] + wx_section(policy_highlights)
     else:
         wx += ["今日无新增申报/政策窗口。", ""]
+    # 微信版只保留：政策全部 + 国内行业/国外动态合计 6 条（国内默认多于国外）。
+    wx_foreign_all = public_foreign_groups(foreign_groups)
+    wx_industry, wx_foreign = select_wechat_industry(industry_highlights, wx_foreign_all)
     wx += [f"【{heading('每日行业热点', report_date, label, short=True)}】", ""]
-    if industry_highlights:
-        wx += wx_section(industry_highlights)
+    if wx_industry:
+        wx += wx_section(wx_industry)
     else:
         wx += ["今日无新增行业热点。", ""]
     # 微信版（对外）：国外动态只放允许再分发的源；不加统计头、不加文末说明。
-    wx_foreign = public_foreign_groups(foreign_groups)
     wx += [f"【{heading('每日国外动态', report_date, label, short=True)}】", ""]
     if wx_foreign:
         wx += wx_section([(group["value"], group["grade"], group["doc"]) for group in wx_foreign])
