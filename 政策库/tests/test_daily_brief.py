@@ -600,6 +600,33 @@ class ForeignSectionTest(unittest.TestCase):
             self.assertIn("# 每日国外动态 · 12-01", note)
             self.assertIn("Tesla Optimus 开始在弗里蒙特工厂做夜间值守", note)
 
+    def test_wechat_skips_internal_domestic_source(self):
+        """国内段的内部源（RoboHot）同样不进微信文本，只进完整版/飞书/笔记。"""
+        docs = [
+            make_doc(
+                "RES-1", REPORT_DATE,
+                title="小鹏发布图灵具身智能架构", type="新闻", level="研究",
+                source_name="RoboHot·精选", region="国内", origin="国内",
+                summary="小鹏发布分层具身智能架构。", redistribute="internal",
+            ),
+            make_doc(
+                "RES-2", REPORT_DATE,
+                title="逐际动力上线机器人技能商城", type="新闻", level="研究",
+                source_name="Robrief·中文", region="国内", origin="国内",
+                summary="逐际动力发布技能商城。",
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            code, out_dir, _ = render_products(Path(tmp), REPORT_DATE, docs)
+            self.assertEqual(code, 0)
+            wx = (out_dir / f"{REPORT_DATE}_微信.txt").read_text(encoding="utf-8")
+            self.assertNotIn("小鹏发布图灵具身智能架构", wx)
+            self.assertIn("逐际动力上线机器人技能商城", wx)
+            md = (out_dir / f"{REPORT_DATE}.md").read_text(encoding="utf-8")
+            self.assertIn("小鹏发布图灵具身智能架构", md)
+            note = (out_dir / f"{REPORT_DATE}_笔记.md").read_text(encoding="utf-8")
+            self.assertIn("小鹏发布图灵具身智能架构", note)
+
     def test_company_name_title_counts_as_core_signal(self):
         doc = self.make_foreign(
             "FR-1", "Robrief·中文",
