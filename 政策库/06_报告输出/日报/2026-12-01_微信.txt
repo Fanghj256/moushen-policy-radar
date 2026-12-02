@@ -10,11 +10,6 @@ Robrief·中文 · 2026-11-30
 逐际动力 11 月 30 日在深圳首届 LIMX DAY 发布机器人技能商城、技能工坊，并与基石资本设立 X-World 生态基金。创始人张巍提出“机器人净值 RNV”，即岗位价值减去陪护人力成本，用来衡量技能是否值得购买。
 https://robrief.com/zh/articles/limx-skill-store-robot-net-value-minders
 
-3. [新闻] 小鹏发布图灵具身智能架构，贯通 System 2、System 1、System 0 与硬件本体
-RoboHot·精选 · 2026-11-30
-小鹏在第八届科技日发布图灵具身智能架构：System 2 负责目标理解与任务规划，System 1 结合环境与身体状态形成行动策略，System 0 承担底层实时控制，并向下贯通硬件本体。该架构与同期公布的 IRON 人形机器人量产计划配套推进。
-https://robohot.news/items/io5m2udm2b93nv77z1rom0gzx
-
 【每日行业热点 · 12-02】
 
 1. [新闻] 自变量办具身黑客松：机器人现场煮饺子、求签卜卦
@@ -37,32 +32,22 @@ The Robot Daily · 2026-11-30
 在深圳举行的第 28 届高交会（11 月 26-28 日）上，Knowin 让 25 台 KNOWIN-X1 家用机器人同时做收拾餐桌、收纳鞋子、浇花等不同家务，全程没有遥操作。公司称用户示范一次即可生成可复用技能，量产计划从 2027 年开始。
 https://therobotdaily.com/knowin-x1-25-robots-home-demo
 
-5. [新闻] 大晓机器人联合南洋理工 S-Lab 推出可定制世界模型 Mundo
-RoboHot·精选 · 2026-11-30
-大晓机器人联合南洋理工大学 S-Lab 推出可定制世界模型 Mundo，可从少量真实场景图像构建可探索、可编程编辑、可物理交互的三维世界。团队称重建一个环境约需 10-20 分钟，八张 A100、20 步推理下视频生成约 1.5 帧/秒，现阶段更适合离线场景构建与训练数据生成。
-https://robohot.news/items/xcrz4ufyqaitdo35yr9bq7dxu
-
-6. [新闻] 速腾聚创：截至 9 月机器人领域激光雷达出货 42.78 万台
+5. [新闻] 速腾聚创：截至 9 月机器人领域激光雷达出货 42.78 万台
 Physical AI Wire · 2026-11-26
 速腾聚创在未经审计的更新中称，截至 9 月机器人领域激光雷达累计出货 427,800 台。公司同时表示，其 RGB-D Space Camera 已进入多家未具名 AI 公司的供应链。
 https://physicalaiwire.com/article/robosense-q3-robotics-lidar-space-camera
 
-7. [新闻] 小鹏 IRON 定价超 30 万元，何小鹏称毛利率约 50%
+6. [新闻] 小鹏 IRON 定价超 30 万元，何小鹏称毛利率约 50%
 Robrief·中文 · 2026-11-30
 何小鹏对彭博社表示，小鹏人形机器人 IRON 售价将超过 30 万元，与小鹏高端车型 GX 相当，毛利率约 50%，接近汽车业务的四倍。他称机器人业务利润三到五年内可能超过汽车，IRON 计划 2027 年 1 月量产、二季度交付，约 98% 面向外部客户。
 https://robrief.com/zh/articles/xpeng-iron-300000-yuan-50-percent-margin
 
-8. [新闻] 小米开源 4B 多模态模型 Xiaomi-Lens-0，支持一句话圈图与推理分割
-RoboHot·精选 · 2026-11-30
-小米发布并开源 4B 多模态模型 Xiaomi-Lens-0，以 Qwen3.5-4B 为基座，可完成指代定位、指代分割、推理分割、细粒度感知、具身指称与多示例定位六类视觉任务。模型规模面向端侧部署。
-https://robohot.news/items/y3lumfyfth3pnej0xvnxd2c0n
-
-9. [新闻] 流形空间登顶 RoboDojo 成功率榜，按默认排序仍落后自变量
+7. [新闻] 流形空间登顶 RoboDojo 成功率榜，按默认排序仍落后自变量
 Robrief·中文 · 2026-11-29
 流形空间的 WorldScape Policy 2.5-Preview 于 11 月 29 日登上 RoboDojo 仿真榜，36.05% 的平均成功率为所有参评模型最高。但按榜单默认分数排序，它排在自变量 WALL-OSS-1.0-lite 之后 0.14 分，换成另一列排序第一又变成 Motubrain。
 https://robrief.com/zh/articles/manifold-robodojo-36-percent-second-on-score
 
-10. [新闻] 光象科技完成春华资本领投的数亿元 Pre-A 轮
+8. [新闻] 光象科技完成春华资本领投的数亿元 Pre-A 轮
 Robrief·中文 · 2026-11-30
 清华孵化的光象科技完成数亿元 Pre-A 轮融资，春华资本领投，这是公司一年内的第 4 轮。公司称落地周期比同行更长，年底能否上线车厂正式产线将成为检验。
 https://robrief.com/zh/articles/guangxiang-pre-a-primavera-car-line-by-year-end
