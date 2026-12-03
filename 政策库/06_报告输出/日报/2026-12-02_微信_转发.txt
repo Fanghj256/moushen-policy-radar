@@ -37,6 +37,11 @@ The Robot Daily · 2026-12-02
 市场监管总局 11 月 30 日无条件批准中石油昆仑制造与宇树科技、北京泛界智能设立合资公司，昆仑方合计持股 60%，宇树与泛界各持 20%。合资公司面向油田、炼厂、储运与智能能源站开发巡检和应急机器人，宇树提供防爆四足硬件，泛界提供 AI 模型。
 https://therobotdaily.com/cnpc-unitree-joint-venture-energy-robots
 　
+5. [新闻] 深圳 VLAI Robotics 连续完成三轮天使融资
+Physical AI Wire · 2026-12-02
+深圳操作机器人公司 VLAI Robotics 宣布连续完成 Angel、Angel+ 与 Angel++ 三轮天使融资，并公布五家投资方。公司未披露各轮金额与时点。
+https://physicalaiwire.com/article/vlai-robotics-three-angel-rounds
+　
 【每日国外动态 · 12-03】
 　
 1. [新闻] Dyna Robotics 洽谈以 30 亿美元估值融资 3 亿美元
@@ -48,3 +53,13 @@ https://therobotdaily.com/dyna-robotics-300m-3b-valuation-talks
 The Robot Daily · 2026-12-02
 波士顿动力 12 月 2 日称，Stretch 卸货机器人累计卸载超过 5000 万箱，车队每周约 80 万箱，客户包括 DHL、Gap、马士基、Puma、DSV。单机可搬 50 磅、作业高度 10.5 英尺、单次充电运行 16 小时，上月发布第二代。
 https://therobotdaily.com/boston-dynamics-stretch-50-million-boxes
+　
+3. [新闻] 服务机器人公司 Enchanted Tools 进入司法清算，12 月 11 日前征集接盘方
+Robrief·中文 · 2026-12-02
+巴黎服务机器人公司 Enchanted Tools 因新一轮融资未能落地进入司法清算，将在 12 月 11 日前接受收购报价。公司 2024 年金融负债增长近 8 倍，Mirokaï 机器人至今仍在等待 CE 认证。
+https://robrief.com/zh/articles/enchanted-tools-liquidation-mirokai-bids-december-11
+　
+4. [新闻] Serve Robotics 用学习模型替换手写人行道规则，称人工干预减少三分之一
+Robrief·中文 · 2026-12-02
+Serve Robotics 将端到端 Shared-Space Foundation Model 部署到 2000 多台配送机器人。公司称早期结果显示人工干预减少三分之一，人流密集处速度提升 50% 以上。
+https://robrief.com/zh/articles/serve-robotics-shared-space-foundation-model-interventions-third
