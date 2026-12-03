@@ -32,19 +32,19 @@ The Robot Daily · 2026-12-02
 小鹏副总裁顾宏地 12 月 1 日在微博称，IRON 人形机器人高 170 厘米、重 62 公斤，低于第 63 号公告 80 公斤的整机门槛，已完成出口合规审查。但公告同时管制高扭矩一体化关节与腿式机器人软件，IRON 的关节、部件和软件栈仍在许可范围内。
 https://therobotdaily.com/xpeng-iron-export-controls-cleared
 
+4. [新闻] 中石油与宇树合资公司获批，昆仑方持股 60%，做能源场景工业具身智能机器人
+The Robot Daily · 2026-12-02
+市场监管总局 11 月 30 日无条件批准中石油昆仑制造与宇树科技、北京泛界智能设立合资公司，昆仑方合计持股 60%，宇树与泛界各持 20%。合资公司面向油田、炼厂、储运与智能能源站开发巡检和应急机器人，宇树提供防爆四足硬件，泛界提供 AI 模型。
+https://therobotdaily.com/cnpc-unitree-joint-venture-energy-robots
+
 【每日国外动态 · 12-03】
 
-1. [政策] 服务机器人公司 Enchanted Tools 进入司法清算，12 月 11 日前征集接盘方
-Robrief·中文 · 2026-12-02
-巴黎服务机器人公司 Enchanted Tools 因新一轮融资未能落地进入司法清算，将在 12 月 11 日前接受收购报价。公司 2024 年金融负债增长近 8 倍，Mirokaï 机器人至今仍在等待 CE 认证。
-https://robrief.com/zh/articles/enchanted-tools-liquidation-mirokai-bids-december-11
-
-2. [新闻] Dyna Robotics 洽谈以 30 亿美元估值融资 3 亿美元
+1. [新闻] Dyna Robotics 洽谈以 30 亿美元估值融资 3 亿美元
 The Robot Daily · 2026-12-02
 Dyna Robotics 正洽谈以 30 亿美元估值融资 3 亿美元，DCVC 预计领投，交易尚未关闭。公司做固定双臂工位与轮式半人形 DYNA 2.1，在鼎泰丰折餐巾、酒店叠毛巾，计划 2027 年上半年部署数百台。
 https://therobotdaily.com/dyna-robotics-300m-3b-valuation-talks
 
-3. [新闻] 波士顿动力 Stretch 卸货机器人累计卸载 5000 万箱
+2. [新闻] 波士顿动力 Stretch 卸货机器人累计卸载 5000 万箱
 The Robot Daily · 2026-12-02
 波士顿动力 12 月 2 日称，Stretch 卸货机器人累计卸载超过 5000 万箱，车队每周约 80 万箱，客户包括 DHL、Gap、马士基、Puma、DSV。单机可搬 50 磅、作业高度 10.5 英尺、单次充电运行 16 小时，上月发布第二代。
 https://therobotdaily.com/boston-dynamics-stretch-50-million-boxes
