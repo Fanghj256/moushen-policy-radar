@@ -42,7 +42,7 @@ from pathlib import Path
 from origin_classify import DOMESTIC as ORIGIN_DOMESTIC
 from origin_classify import FOREIGN as ORIGIN_FOREIGN
 from origin_classify import DOMESTIC_COMPANIES, DOMESTIC_INSTITUTIONS, classify_origin
-from doc_type import classify_type
+from doc_type import classify_type, policy_unit_label
 from summary import excerpt
 
 
@@ -249,6 +249,13 @@ def clean(value) -> str:
 def doc_type_label(doc: dict) -> str:
     """日报展示用标签：按标题/摘要判断，不直接用索引里机械写入的 type。"""
     return classify_type(doc)
+
+
+def display_label(doc: dict) -> str:
+    """政策段用发文单位（工信部/科委/徐汇新工办…），行业/国外段用内容标签。"""
+    if is_policy_doc(doc):
+        return policy_unit_label(doc)
+    return doc_type_label(doc)
 
 
 def display_title(doc: dict, note: dict | None = None, limit: int = 0) -> str:
@@ -947,7 +954,7 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     )
     deadline = doc.get("deadline") or ""
     lines = [
-        f"{index}. **[{grade} · {doc_type_label(doc)}] {title}**",
+        f"{index}. **[{grade} · {display_label(doc)}] {title}**",
         f"   - 元数据：{meta}",
     ]
     # 译名替换了英文原标题：完整版/飞书版留一行原文标题，便于回查。
@@ -1227,7 +1234,7 @@ def main() -> int:
         out = []
         for position, (value, grade, doc) in enumerate(rows, 1):
             note = notes.get(doc.get("doc_id"), {})
-            label = f"[{doc_type_label(doc)}]"
+            label = f"[{display_label(doc)}]"
             title = display_title(doc, note, 50)
             summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
             meta = " · ".join(
@@ -1304,7 +1311,7 @@ def main() -> int:
                     doc.get("publish_date", ""),
                 ] if part
             )
-            out.append(f"### {position}. [{doc_type_label(doc)}] {title}")
+            out.append(f"### {position}. [{display_label(doc)}] {title}")
             out.append("")
             if meta:
                 out.append(f"来源：{meta}")

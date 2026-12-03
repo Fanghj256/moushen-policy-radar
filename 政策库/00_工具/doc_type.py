@@ -58,3 +58,44 @@ def classify_type(doc: dict) -> str:
     if any(word in summary for word in NOTICE):
         return "通知"
     return original or "原文"
+
+UNIT_ALIASES = [
+    ("徐汇新工办", ("徐汇区新型工业化推进办公室", "徐汇新工办", "徐汇区新工办", "新工办", "新型工业化办")),
+    ("徐汇科委", ("徐汇区科委", "徐汇科委")),
+    ("科委", ("上海市科学技术委员会", "上海市科委", "市科委", "科委")),
+    ("经信委", ("上海市经济和信息化委员会", "上海市经信委", "市经信委", "经信委")),
+    ("数据局", ("上海市数据局", "市数据局", "国家数据局")),
+    ("人社局", ("上海市人力资源和社会保障局", "上海市人社局", "人社局")),
+    ("市监局", ("上海市市场监督管理局", "上海市市监局", "市监局")),
+    ("发改委", ("国家发展和改革委员会", "国家发展改革委", "国家发改委", "发改委")),
+    ("网信办", ("中央网络安全和信息化委员会办公室", "中央网信办", "国家网信办", "网信办")),
+    ("市场监管总局", ("国家市场监督管理总局", "市场监管总局")),
+    ("国家标准委", ("国家标准化管理委员会", "国家标准委")),
+    ("知识产权局", ("国家知识产权局", "知识产权局")),
+    ("科技部", ("科学技术部", "科技部")),
+    ("工信部", ("工业和信息化部", "工信部", "工信厅")),
+    ("商务部", ("商务部",)),
+    ("海关总署", ("海关总署",)),
+    ("国务院", ("国务院",)),
+]
+
+
+def policy_unit_label(doc: dict) -> str:
+    """政策看点的分组标签：用发文单位，不用“新闻/申报/通知”。
+
+    先认标题/摘要/issuer/source 里的机构名；认不到再用 issuer 去掉后缀。
+    """
+    title = str(doc.get("title") or "")
+    summary = str(doc.get("summary") or "")
+    issuer = str(doc.get("issuer") or "")
+    source = str(doc.get("source_name") or "")
+    text = f"{title} {summary[:200]} {issuer} {source}"
+    for label, aliases in UNIT_ALIASES:
+        if any(alias in text for alias in aliases):
+            return label
+    if issuer:
+        short = issuer.split("·")[0].strip()
+        short = short.replace("上海市", "").replace("上海", "")
+        if short:
+            return short
+    return "政策"
