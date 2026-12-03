@@ -864,9 +864,9 @@ def public_foreign_groups(groups: list) -> list:
     ]
 
 
-# 微信/长图：政策必写；国内行业 + 国外动态合计最多 6 条。
+# 微信/长图：政策必写；国内行业 + 国外动态合计最多 10 条。
 # 国内默认不少于国外；国外当天明显更重要（分数高出一截）时才允许反超。
-WECHAT_INDUSTRY_LIMIT = 6
+WECHAT_INDUSTRY_LIMIT = 10
 WECHAT_DOMESTIC_BIAS = 2
 WECHAT_MIN_FOREIGN = 2
 WECHAT_MIN_DOMESTIC = 2
@@ -1265,7 +1265,7 @@ def main() -> int:
         wx += [""] + wx_section(policy_highlights)
     else:
         wx += ["今日无新增申报/政策窗口。", ""]
-    # 微信版只保留：政策全部 + 国内行业/国外动态合计 6 条（国内默认多于国外）。
+    # 微信版只保留：政策全部 + 国内行业/国外动态合计 10 条（国内默认多于国外）。
     wx_foreign_all = public_foreign_groups(foreign_groups)
     wx_industry, wx_foreign = select_wechat_industry(industry_highlights, wx_foreign_all)
     wx += [f"【{heading('每日行业热点', report_date, label, short=True)}】", ""]

@@ -863,19 +863,19 @@ class WechatQuotaTest(unittest.TestCase):
     def foreign(self, value, index):
         return {"value": value, "grade": "B", "doc": make_doc(f"FOR-{index}", REPORT_DATE)}
 
-    def test_total_six_and_domestic_not_less(self):
+    def test_total_ten_and_domestic_not_less(self):
         domestic = [self.domestic(v, i) for i, v in enumerate(range(10, 0, -1))]
         foreign = [self.foreign(v, i) for i, v in enumerate(range(5, 0, -1))]
         dom, for_ = daily_brief.select_wechat_industry(domestic, foreign)
-        self.assertEqual(len(dom) + len(for_), 6)
+        self.assertEqual(len(dom) + len(for_), 10)
         self.assertGreaterEqual(len(dom), len(for_))
         self.assertGreaterEqual(len(for_), 2)
 
     def test_foreign_big_day_can_outnumber_domestic(self):
         domestic = [self.domestic(v, i) for i, v in enumerate(range(50, 40, -1))]
-        foreign = [self.foreign(v, i) for i, v in enumerate(range(100, 95, -1))]
+        foreign = [self.foreign(v, i) for i, v in enumerate(range(100, 93, -1))]
         dom, for_ = daily_brief.select_wechat_industry(domestic, foreign)
-        self.assertEqual(len(dom) + len(for_), 6)
+        self.assertEqual(len(dom) + len(for_), 10)
         self.assertGreater(len(for_), len(dom))
         self.assertGreaterEqual(len(dom), 2)
 
