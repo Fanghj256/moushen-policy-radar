@@ -927,6 +927,26 @@ class DocTypeLabelTest(unittest.TestCase):
             "新闻",
         )
 
+    def test_foreign_liquidation_is_news_not_policy(self):
+        doc = {
+            "title": "服务机器人公司 Enchanted Tools 进入司法清算，12 月 11 日前征集接盘方",
+            "summary": "巴黎服务机器人公司因融资未能落地进入司法清算。",
+            "type": "新闻",
+            "source_name": "Robrief·中文",
+            "region": "国外",
+            "origin": "国外",
+        }
+        self.assertEqual(daily_brief.doc_type_label(doc), "新闻")
+        self.assertFalse(daily_brief.is_policy_doc(doc))
+
+    def test_domestic_solicitation_project_is_application(self):
+        doc = {
+            "title": "关于征集具身智能应用场景案例的通知",
+            "type": "新闻",
+            "source_name": "上海市经信委",
+        }
+        self.assertEqual(daily_brief.doc_type_label(doc), "申报")
+
 
 class PolicyUnitLabelTest(unittest.TestCase):
     """政策看点的小标题用发文单位，不用内容类型。"""

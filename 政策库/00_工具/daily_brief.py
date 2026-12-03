@@ -427,8 +427,11 @@ def select_highlights(scored: list) -> list:
 def is_policy_doc(doc: dict) -> bool:
     """政策看点 vs 行业热点：申报/政府原文归政策，媒体新闻归行业。
 
-    外媒/Robrief 转述的中国政策（公告/指引/管制…）也归政策看点。
+    外媒/Robrief 转述的中国政策（公告/指引/管制…）也归政策看点；
+    主体在国外的新闻（含公司清算、融资、产品）一律不进政策段。
     """
+    if is_foreign(doc):
+        return False
     label = doc_type_label(doc)
     if label in {"申报", "公示", "征求意见", "政策", "通知"}:
         return True
