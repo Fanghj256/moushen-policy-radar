@@ -894,37 +894,68 @@ class WechatQuotaTest(unittest.TestCase):
 
 
 class DocTypeLabelTest(unittest.TestCase):
-    """??????????????????"""
+    """小标题按内容判断，不按信源机械映射。"""
 
-    def label(self, title, summary="", original="??"):
+    def label(self, title, summary="", original="新闻"):
         return daily_brief.doc_type_label({"title": title, "summary": summary, "type": original})
 
     def test_standard_plan_is_policy(self):
         self.assertEqual(
-            self.label("???????????????????????????????????"),
-            "??",
+            self.label("工信部拟制定人形机器人伦理设计强制性国标，要求配备情感模式一键关闭功能"),
+            "政策",
         )
 
     def test_public_list_is_public_notice_not_application(self):
         self.assertEqual(
-            self.label("???? 2026 ?????????????1938 ??????????"),
-            "??",
+            self.label("上海公示 2026 年拟认定高新技术企业名单，1938 家在列，上海高仙领衔"),
+            "公示",
         )
 
     def test_ministry_notice_is_notice(self):
         self.assertEqual(
             self.label(
-                "?????????????? 2028 ??? 1000 ????????? 2 ??????",
-                "????????????????????????????",
+                "工信部启动智赋万企全国行：到 2028 年开发 1000 个工业智能体、服务 2 万家中小企业",
+                "工信部办公厅印发智赋万企人工智能赋能中小企业全国行通知。",
+                original="原文",
             ),
-            "??",
+            "通知",
         )
 
     def test_market_news_stays_news(self):
         self.assertEqual(
-            self.label("?????????????????????"),
-            "??",
+            self.label("机器人出口管制将实施，宇树等相关概念股走弱"),
+            "新闻",
         )
+
+
+class PolicyUnitLabelTest(unittest.TestCase):
+    """政策看点的小标题用发文单位，不用内容类型。"""
+
+    def test_three_examples(self):
+        cases = [
+            (
+                {"title": "工信部拟制定人形机器人伦理设计强制性国标", "type": "新闻", "source_name": "Robrief·中文"},
+                "工信部",
+            ),
+            (
+                {"title": "上海公示 2026 年拟认定高新技术企业名单", "type": "新闻", "issuer": "上海市科委", "source_name": "上海市科委"},
+                "科委",
+            ),
+            (
+                {"title": "工信部启动智赋万企全国行", "summary": "工信部办公厅印发通知", "type": "原文", "issuer": "工信部·政策文件通知", "source_name": "工信部·政策文件通知"},
+                "工信部",
+            ),
+        ]
+        for doc, expected in cases:
+            self.assertEqual(daily_brief.display_label(doc), expected)
+
+    def test_xuhui_new_industrialization_office(self):
+        doc = {
+            "title": "徐汇区新型工业化办发布具身智能专项",
+            "type": "申报",
+            "source_name": "徐汇区·政策文件",
+        }
+        self.assertEqual(daily_brief.display_label(doc), "徐汇新工办")
 
 
 if __name__ == "__main__":
