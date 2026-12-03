@@ -42,6 +42,7 @@ from pathlib import Path
 from origin_classify import DOMESTIC as ORIGIN_DOMESTIC
 from origin_classify import FOREIGN as ORIGIN_FOREIGN
 from origin_classify import DOMESTIC_COMPANIES, DOMESTIC_INSTITUTIONS, classify_origin
+from doc_type import classify_type
 from summary import excerpt
 
 
@@ -245,6 +246,11 @@ def clean(value) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+def doc_type_label(doc: dict) -> str:
+    """日报展示用标签：按标题/摘要判断，不直接用索引里机械写入的 type。"""
+    return classify_type(doc)
+
+
 def display_title(doc: dict, note: dict | None = None, limit: int = 0) -> str:
     """日报里的条目显示标题：title_zh（中文译名）> wx_title > 原文标题。
 
@@ -344,8 +350,8 @@ def relevance(doc: dict) -> tuple[bool, str]:
         return True, f"核心词：{'、'.join(words[:2])}"
     if negative:
         return False, f"排除词：{'、'.join(negative[:2])}"
-    is_news = doc.get("type") == "新闻" or doc.get("source_name") in NEWS_SOURCES
-    if not is_news and adjacent and (policy or doc.get("type") == "申报"):
+    is_news = doc_type_label(doc) == "新闻" or doc.get("source_name") in NEWS_SOURCES
+    if not is_news and adjacent and (policy or doc_type_label(doc) == "申报"):
         return True, f"关联词+政策：{'、'.join(adjacent[:2])}"
     if not is_news:
         content = _content_text(doc)
@@ -370,7 +376,7 @@ def score_doc(doc: dict, target: str) -> int:
         value += 3
     elif _hits(ADJACENT_TERMS, text):
         value += 2
-    if doc.get("type") == "申报":
+    if doc_type_label(doc) == "申报":
         value += 4
     deadline = doc.get("deadline") or ""
     if deadline and deadline > target:
@@ -392,7 +398,7 @@ def score_doc(doc: dict, target: str) -> int:
 def grade_doc(doc: dict, value: int, target: str) -> str:
     title = clean(doc.get("title"))
     if value >= 10 and (
-        doc.get("type") == "申报"
+        doc_type_label(doc) == "申报"
         or _hits(CORE_TERMS, title)
         or (doc.get("deadline") and doc["deadline"] > target)
     ):
@@ -416,9 +422,10 @@ def is_policy_doc(doc: dict) -> bool:
 
     外媒/Robrief 转述的中国政策（公告/指引/管制…）也归政策看点。
     """
-    if doc.get("type") == "申报":
+    label = doc_type_label(doc)
+    if label in {"申报", "公示", "征求意见", "政策", "通知"}:
         return True
-    if doc.get("type") == "新闻" or doc.get("source_name") in NEWS_SOURCES:
+    if label == "新闻" or doc.get("source_name") in NEWS_SOURCES:
         return is_domestic_policy_report(doc)
     return doc.get("level") in {"国家", "部委", "上海", "区级园区"}
 
@@ -787,7 +794,7 @@ def render_foreign_item(group: dict, note: dict, index: int, full: bool = True) 
     source = clean(doc.get("source_name")) or clean(doc.get("issuer"))
     date = clean(doc.get("publish_date"))
     summary = foreign_summary(doc, note)
-    lines = [f"{index}. **【{FOREIGN_REGION} · {doc.get('type') or '新闻'}】{title}**"]
+    lines = [f"{index}. **【{FOREIGN_REGION} · {doc_type_label(doc)}】{title}**"]
     meta = " · ".join(part for part in (source, date) if part)
     if meta:
         lines.append(f"   - 来源：{meta}")
@@ -933,14 +940,14 @@ def render_item(doc: dict, grade: str, note: dict, index: int) -> list[str]:
     meta = " · ".join(
         part for part in [
             doc.get("level", ""),
-            doc.get("type", ""),
+            doc_type_label(doc),
             doc.get("issuer") or doc.get("source_name", ""),
             doc.get("publish_date", ""),
         ] if part
     )
     deadline = doc.get("deadline") or ""
     lines = [
-        f"{index}. **[{grade} · {doc.get('type','')}] {title}**",
+        f"{index}. **[{grade} · {doc_type_label(doc)}] {title}**",
         f"   - 元数据：{meta}",
     ]
     # 译名替换了英文原标题：完整版/飞书版留一行原文标题，便于回查。
@@ -1220,7 +1227,7 @@ def main() -> int:
         out = []
         for position, (value, grade, doc) in enumerate(rows, 1):
             note = notes.get(doc.get("doc_id"), {})
-            label = f"[{doc.get('type','')}]"
+            label = f"[{doc_type_label(doc)}]"
             title = display_title(doc, note, 50)
             summary = clean(note.get("wx_summary")) or excerpt(clean(doc.get("summary")), 160)
             meta = " · ".join(
@@ -1297,7 +1304,7 @@ def main() -> int:
                     doc.get("publish_date", ""),
                 ] if part
             )
-            out.append(f"### {position}. [{doc.get('type','')}] {title}")
+            out.append(f"### {position}. [{doc_type_label(doc)}] {title}")
             out.append("")
             if meta:
                 out.append(f"来源：{meta}")
