@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-b64874f6",
+  "title": "OmAI联汇再获资本青睐完成新一轮融资，加速领跑物理AI基础模型",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能",
+    "算力/端侧"
+  ],
+  "business_line": [
+    "端侧"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "OmAI 联汇正以端侧原生多模态基础模型，推动人工智能在真实物理世界的规模化落地。",
+  "source_url": "https://www.qbitai.com/2026/12/514400.html",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_OmAI联汇再获资本青睐完成新一轮融资，加速领跑物理AI基础模型",
+  "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_OmAI联汇再获资本青睐完成新一轮融资，加速领跑物理AI基础模型/content.md",
+  "original_path": "",
+  "hash": "b64874f65729b433a44c168f6075364bb0fac87354be5bcae884c61b70ef98a7",
+  "version": "v1",
+  "first_seen": "2026-12-02",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/514400.html",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "OmAI 联汇正以端侧原生多模态基础模型，推动人工智能在真实物理世界的规模化落地"
+  }
+}

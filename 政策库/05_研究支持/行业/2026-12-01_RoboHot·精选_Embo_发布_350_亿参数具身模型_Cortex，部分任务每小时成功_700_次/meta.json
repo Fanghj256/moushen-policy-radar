@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-afea9536",
+  "title": "Embo 发布 350 亿参数具身模型 Cortex，部分任务每小时成功 700 次",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-01",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "美国机器人大脑公司 Embo 发布 350 亿参数的具身模型 Cortex，采用统一多模态 Transformer 架构，公司称其为目前参数规模最大的具身模型。🔗 阅读原文 via RoboHot · https://robohot.news/items/hl0b2zn69kstv08bo92v4eaem。",
+  "source_url": "https://robohot.news/items/hl0b2zn69kstv08bo92v4eaem",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-01_RoboHot·精选_Embo_发布_350_亿参数具身模型_Cortex，部分任务每小时成功_700_次",
+  "path": "05_研究支持/行业/2026-12-01_RoboHot·精选_Embo_发布_350_亿参数具身模型_Cortex，部分任务每小时成功_700_次/content.md",
+  "original_path": "",
+  "hash": "afea95367625e126dcba64bf9d8d8c252113cb588d718b2d57eda0a7c145d0b3",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robohot.news/items/hl0b2zn69kstv08bo92v4eaem",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-01",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "美国机器人大脑公司 Embo 发布 350 亿参数的具身模型 Cortex，采用统一多模态 Transformer 架构，公司称其为目前参数规模最大的具身模型。 🔗 阅读原文 via RoboHot · https://robohot.news/items/hl0b2zn69kstv08bo92v4eaem"
+  }
+}

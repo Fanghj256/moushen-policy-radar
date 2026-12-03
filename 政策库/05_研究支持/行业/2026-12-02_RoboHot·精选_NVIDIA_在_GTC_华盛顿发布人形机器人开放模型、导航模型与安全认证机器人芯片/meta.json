@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-0520317f",
+  "title": "NVIDIA 在 GTC 华盛顿发布人形机器人开放模型、导航模型与安全认证机器人芯片",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "监管",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "算力/端侧"
+  ],
+  "business_line": [
+    "本体",
+    "端侧"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "NVIDIA 物理 AI 仿真副总裁 Rev Lebaredian 在 GTC 华盛顿宣布面向人形机器人和导航的新开放模型、一款通过安全认证的机器人芯片，以及与 Agile Robots 合作的研究型人形机器人。🔗 阅读原文 via RoboHot · https://robohot.news/items/wregbqde7yq8ycqwdt1rzkcgq。",
+  "source_url": "https://robohot.news/items/wregbqde7yq8ycqwdt1rzkcgq",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-02_RoboHot·精选_NVIDIA_在_GTC_华盛顿发布人形机器人开放模型、导航模型与安全认证机器人芯片",
+  "path": "05_研究支持/行业/2026-12-02_RoboHot·精选_NVIDIA_在_GTC_华盛顿发布人形机器人开放模型、导航模型与安全认证机器人芯片/content.md",
+  "original_path": "",
+  "hash": "0520317fd325c73442aa7edad96e6003da72535a41e2b62d1844fed5436add48",
+  "version": "v1",
+  "first_seen": "2026-12-02",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robohot.news/items/wregbqde7yq8ycqwdt1rzkcgq",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "监管",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "NVIDIA 物理 AI 仿真副总裁 Rev Lebaredian 在 GTC 华盛顿宣布面向人形机器人和导航的新开放模型、一款通过安全认证的机器人芯片，以及与 Agile Robots 合作的研究型人形机器人。 🔗 阅读原文 via RoboHot · https://robohot.news/items/wregbqde7yq8ycqwdt1rzkcgq"
+  }
+}

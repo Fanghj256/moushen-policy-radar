@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-40b90fe7",
+  "title": "MMLab@NTU提出Embo-Harness，拆解GPT-6-Astra做机器人的空间智能机制",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "南洋理工大学MMLab@NTU联合大晓机器人等团队提出Embo-Harness，将GPT-6-Astra等前沿模型接入仿真与真实环境测试，在RoboLab-120上取得83.3%成功率，比同样使用GPT-6-Astra的SenseNova-RoboRSI高26.2个百分点。🔗 阅读原文 via RoboHot · https://robohot.news/items/z7yuq0f15crwi080la70z07x6。",
+  "source_url": "https://robohot.news/items/z7yuq0f15crwi080la70z07x6",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-02_RoboHot·精选_MMLab@NTU提出Embo-Harness，拆解GPT-6-Astra做机器人的空间智能机制",
+  "path": "05_研究支持/行业/2026-12-02_RoboHot·精选_MMLab@NTU提出Embo-Harness，拆解GPT-6-Astra做机器人的空间智能机制/content.md",
+  "original_path": "",
+  "hash": "40b90fe7a5843d3dd98f432b237e7c9429efd4122d6f2ec3ba634995d42ea78c",
+  "version": "v1",
+  "first_seen": "2026-12-02",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robohot.news/items/z7yuq0f15crwi080la70z07x6",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "南洋理工大学MMLab@NTU联合大晓机器人等团队提出Embo-Harness，将GPT-6-Astra等前沿模型接入仿真与真实环境测试，在RoboLab-120上取得83.3%成功率，比同样使用GPT-6-Astra的SenseNova-RoboRSI高26.2个百分点。 🔗 阅读原文 via RoboHot · https://robohot.news/items/z7yuq0f15crwi080la70z07x6"
+  }
+}

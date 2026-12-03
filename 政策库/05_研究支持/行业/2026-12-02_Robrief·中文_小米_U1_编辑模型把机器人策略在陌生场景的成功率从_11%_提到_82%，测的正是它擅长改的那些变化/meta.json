@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-4c4d58e6",
+  "title": "小米 U1 编辑模型把机器人策略在陌生场景的成功率从 11% 提到 82%，测的正是它擅长改的那些变化",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "小米机器人发布 340 亿参数的 Xiaomi-Robotics-U1，能同时改写机器人的三路相机画面。用它编辑过的示范数据，让策略在陌生真实场景里的成功次数从 45 次中的 5 次升到 37 次；而同时改变房间和物体的仿真测试里，提升小得多。",
+  "source_url": "https://robrief.com/zh/articles/xiaomi-robotics-u1-edited-demos-11-to-82-percent",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-02_Robrief·中文_小米_U1_编辑模型把机器人策略在陌生场景的成功率从_11%_提到_82%，测的正是它擅长改的那些变化",
+  "path": "05_研究支持/行业/2026-12-02_Robrief·中文_小米_U1_编辑模型把机器人策略在陌生场景的成功率从_11%_提到_82%，测的正是它擅长改的那些变化/content.md",
+  "original_path": "",
+  "hash": "4c4d58e63b50965b91f656e97caa0c9117f3dc171f995f8f2d17713ee02be973",
+  "version": "v1",
+  "first_seen": "2026-12-02",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/xiaomi-robotics-u1-edited-demos-11-to-82-percent",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "小米机器人发布 340 亿参数的 Xiaomi-Robotics-U1，能同时改写机器人的三路相机画面。用它编辑过的示范数据，让策略在陌生真实场景里的成功次数从 45 次中的 5 次升到 37 次；而同时改变房间和物体的仿真测试里，提升小得多。"
+  }
+}

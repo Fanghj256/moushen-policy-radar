@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-75bd7117",
+  "title": "未来动力连完成三轮天使轮融资，1.98 万元起的双臂机器人半年出货近千台，买家大多是其他机器人公司",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-01",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "南山战新投、瑞穗力合美元基金和奇绩创坛等参投了 VLAI Robotics 未来动力的天使、天使+、天使++ 三轮融资。它的低价双臂机器人卖给智元、自变量等数百家具身智能厂商，销量跟着行业对训练数据的需求走，所以下一款产品是按 Token 收费的 API。",
+  "source_url": "https://robrief.com/zh/articles/vlai-robotics-angel-rounds-19800-yuan-dual-arm-robots",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-01_Robrief·中文_未来动力连完成三轮天使轮融资，1.98_万元起的双臂机器人半年出货近千台，买家大多是其他机器人公司",
+  "path": "05_研究支持/行业/2026-12-01_Robrief·中文_未来动力连完成三轮天使轮融资，1.98_万元起的双臂机器人半年出货近千台，买家大多是其他机器人公司/content.md",
+  "original_path": "",
+  "hash": "75bd7117646034420567824178fe858bacbe6cf1414794058da3c1c0023727bb",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/vlai-robotics-angel-rounds-19800-yuan-dual-arm-robots",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-01",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "南山战新投、瑞穗力合美元基金和奇绩创坛等参投了 VLAI Robotics 未来动力的天使、天使+、天使++ 三轮融资。它的低价双臂机器人卖给智元、自变量等数百家具身智能厂商，销量跟着行业对训练数据的需求走，所以下一款产品是按 Token 收费的 API。"
+  }
+}

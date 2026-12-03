@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-1ff2cc05",
+  "title": "三菱地所在东京总部试用两款租来的智元人形机器人，目标 2030 年代前半进入物流仓库装卸",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-01",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "日本开发商三菱地所从 11 月 16 日起，用芙蓉综合租赁提供的智元双足和轮式人形机器人在总部办公室做搬运测试，仓库阶段随后开始。出钱为租户自动化装卸的是房东，这意味着日本装卸人形机器人的第一批买家，很可能是地产和租赁公司。",
+  "source_url": "https://robrief.com/zh/articles/mitsubishi-estate-agibot-humanoids-leased-loading-trial",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-01_Robrief·中文_三菱地所在东京总部试用两款租来的智元人形机器人，目标_2030_年代前半进入物流仓库装卸",
+  "path": "05_研究支持/行业/2026-12-01_Robrief·中文_三菱地所在东京总部试用两款租来的智元人形机器人，目标_2030_年代前半进入物流仓库装卸/content.md",
+  "original_path": "",
+  "hash": "1ff2cc057e1eb982ee5fcc5bbc4a98e540e17dd04d460bcb2d143b321dafc27a",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/mitsubishi-estate-agibot-humanoids-leased-loading-trial",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-01",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "日本开发商三菱地所从 11 月 16 日起，用芙蓉综合租赁提供的智元双足和轮式人形机器人在总部办公室做搬运测试，仓库阶段随后开始。出钱为租户自动化装卸的是房东，这意味着日本装卸人形机器人的第一批买家，很可能是地产和租赁公司。"
+  }
+}

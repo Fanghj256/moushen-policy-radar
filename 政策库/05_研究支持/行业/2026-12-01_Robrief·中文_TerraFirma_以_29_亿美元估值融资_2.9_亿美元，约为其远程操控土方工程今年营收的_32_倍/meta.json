@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-2fe65b61",
+  "title": "TerraFirma 以 29 亿美元估值融资 2.9 亿美元，约为其远程操控土方工程今年营收的 32 倍",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-01",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Felicis 领投奥斯汀施工公司 TerraFirma 2.9 亿美元 B 轮。它的机器人驾驶员在得州的控制中心里每人同时照看三到四台挖掘机或推土机，今年预计营收超过 9000 万美元。投资人买的是这个人机比，下一批设备类型会检验它。",
+  "source_url": "https://robrief.com/zh/articles/terrafirma-290m-series-b-one-pilot-four-machines",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-01_Robrief·中文_TerraFirma_以_29_亿美元估值融资_2.9_亿美元，约为其远程操控土方工程今年营收的_32_倍",
+  "path": "05_研究支持/行业/2026-12-01_Robrief·中文_TerraFirma_以_29_亿美元估值融资_2.9_亿美元，约为其远程操控土方工程今年营收的_32_倍/content.md",
+  "original_path": "",
+  "hash": "2fe65b61de1e2a79dea2cf6e738ca15c80890a65d0046a0a29dbc72eed57d4c8",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/terrafirma-290m-series-b-one-pilot-four-machines",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-01",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Felicis 领投奥斯汀施工公司 TerraFirma 2.9 亿美元 B 轮。它的机器人驾驶员在得州的控制中心里每人同时照看三到四台挖掘机或推土机，今年预计营收超过 9000 万美元。投资人买的是这个人机比，下一批设备类型会检验它。"
+  }
+}

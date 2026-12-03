@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-d30ff52a",
+  "title": "Fauna Robotics 开源 fauna-lab，公开 Sprout 行走策略训练配方与仿真环境",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Fauna Robotics 发布开源仓库 fauna-lab，包含训练 Sprout 行走的策略配方、仿真环境和 USD、URDF、MJCF 格式的机器人模型，任何人都能在仿真中用强化学习训练运动策略。🔗 阅读原文 via RoboHot · https://robohot.news/items/qw5z5y87zmi4dzj7afskb9zj6。",
+  "source_url": "https://robohot.news/items/qw5z5y87zmi4dzj7afskb9zj6",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-02_RoboHot·精选_Fauna_Robotics_开源_fauna-lab，公开_Sprout_行走策略训练配方与仿真环境",
+  "path": "05_研究支持/行业/2026-12-02_RoboHot·精选_Fauna_Robotics_开源_fauna-lab，公开_Sprout_行走策略训练配方与仿真环境/content.md",
+  "original_path": "",
+  "hash": "d30ff52aaa2c8772141da2ec6c159462b9f779b15bdf4df84deb08aafd1afeda",
+  "version": "v1",
+  "first_seen": "2026-12-02",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robohot.news/items/qw5z5y87zmi4dzj7afskb9zj6",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Fauna Robotics 发布开源仓库 fauna-lab，包含训练 Sprout 行走的策略配方、仿真环境和 USD、URDF、MJCF 格式的机器人模型，任何人都能在仿真中用强化学习训练运动策略。 🔗 阅读原文 via RoboHot · https://robohot.news/items/qw5z5y87zmi4dzj7afskb9zj6"
+  }
+}

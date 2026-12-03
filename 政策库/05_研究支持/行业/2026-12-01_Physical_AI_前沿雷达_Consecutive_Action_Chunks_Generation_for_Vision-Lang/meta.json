@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-fe98c3ed",
+  "title": "Consecutive Action Chunks Generation for Vision-Language-Action Models",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-01",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Vision-language-action (VLA) models widely adopt action chunking to capture temporal dependencies in action sequences. However, continuity within individual action chunks does not guarantee continuity between successive chunks. Conditioned on the same multimodal context, the action expert can generate different action chunks. At successive replanning steps…",
+  "source_url": "https://arxiv.org/abs/2612.01298",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-01_Physical_AI_前沿雷达_Consecutive_Action_Chunks_Generation_for_Vision-Lang",
+  "path": "05_研究支持/行业/2026-12-01_Physical_AI_前沿雷达_Consecutive_Action_Chunks_Generation_for_Vision-Lang/content.md",
+  "original_path": "",
+  "hash": "fe98c3edd13c284259c80ee2c6246402e1571b8964396187d504050ae40f1329",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.01298",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-01",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Vision-language-action (VLA) models widely adopt action chunking to capture temporal dependencies in action sequences. However, continuity within individual action chunks does not guarantee continuity between successive chunks. Conditioned on the same multimodal context, the action expert can genera"
+  }
+}
