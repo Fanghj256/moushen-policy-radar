@@ -5,7 +5,9 @@
   [string]$Label = "",
   # 重推时在摘要里注明替代的旧版链接
   [string]$ReplaceBrief = "",
-  [string]$ReplaceNote = ""
+  [string]$ReplaceNote = "",
+  # 已推送过时，确需重发全套才加 -Force（会产生重复图片/文件，慎用）
+  [switch]$Force
 )
 
 # 不要用 $ErrorActionPreference = "Stop"：lark-cli 的普通 stderr 会被 PowerShell 当成终止错误
@@ -17,6 +19,10 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 
 $root = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $root "06_报告输出\日报"
+$stateFile = Join-Path $dir ".push_state_${Date}.json"
+if ((Test-Path $stateFile) -and -not $Force) {
+  throw "已为 $Date 推送过（状态：$stateFile）。不要重复推全套——那会再发一张相同长图和一份相同文件。如需更正，只用 lark-cli 发一条文字说明并引用原链接；确需重发全套请加 -Force。"
+}
 $briefFile = Join-Path $dir "${Date}_飞书.md"
 $noteFile = Join-Path $dir "${Date}_笔记.md"
 $imageFile = Join-Path $dir "${Date}_微信长图_扫码.png"
@@ -68,6 +74,15 @@ try {
   Write-Output "image: $($img.data.message_id)"
   Write-Output "text: $($sent.data.message_id)"
   Write-Output "txt: $($file.data.message_id)"
+  [ordered]@{
+    date = $Date
+    pushed_at = (Get-Date).ToString("o")
+    brief = $brief.data.url
+    note = $note.data.url
+    image_message_id = $img.data.message_id
+    text_message_id = $sent.data.message_id
+    file_message_id = $file.data.message_id
+  } | ConvertTo-Json | Set-Content -Path $stateFile -Encoding UTF8
 } finally {
   Pop-Location
 }
