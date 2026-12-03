@@ -9,6 +9,7 @@ NEWS_HINTS = (
     "概念股", "股价", "走弱", "涨停", "跌停", "报道", "记者", "消息",
     "速递", "周报", "盘点", "榜单", "观察", "专访",
 )
+EN_NEWS_HINTS = (" says ", " said ", " ceo ", " reports ")
 PUBLIC_NOTICE = (
     "公示", "名单", "拟认定", "拟入选", "入围", "拟支持", "拟立项",
     "拟奖励", "拟资助", "拟更名",
@@ -36,6 +37,8 @@ def classify_type(doc: dict) -> str:
     text = f"{title} {summary[:200]}"
     lower = text.lower()
 
+    if any(word in lower for word in EN_NEWS_HINTS):
+        return "新闻"
     if any(word in title for word in NEWS_HINTS):
         return "新闻"
     if any(word in title for word in PUBLIC_NOTICE):
@@ -58,6 +61,12 @@ def classify_type(doc: dict) -> str:
     if any(word in summary for word in NOTICE):
         return "通知"
     return original or "原文"
+
+MEDIA_SOURCES = {
+    "Robrief·中文", "The Robot Daily", "RoboHot·精选", "Physical AI Wire",
+    "Physical AI 前沿雷达", "TechNode", "Robohub", "IEEE Spectrum·Robotics",
+    "TechCrunch·Robotics", "第一财经·科技", "量子位",
+}
 
 UNIT_ALIASES = [
     ("徐汇新工办", ("徐汇区新型工业化推进办公室", "徐汇新工办", "徐汇区新工办", "新工办", "新型工业化办")),
@@ -93,6 +102,8 @@ def policy_unit_label(doc: dict) -> str:
     for label, aliases in UNIT_ALIASES:
         if any(alias in text for alias in aliases):
             return label
+    if source in MEDIA_SOURCES or issuer in MEDIA_SOURCES:
+        return "政策"
     if issuer:
         short = issuer.split("·")[0].strip()
         short = short.replace("上海市", "").replace("上海", "")

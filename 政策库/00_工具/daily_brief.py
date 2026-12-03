@@ -690,7 +690,11 @@ def is_domestic_policy_report(doc: dict) -> bool:
     """
     if not is_foreign_source(doc) or doc_origin(doc) != ORIGIN_DOMESTIC:
         return False
-    text = f"{clean(doc.get('title'))} {clean(doc.get('summary'))[:100]}"
+    title = clean(doc.get("title"))
+    # 公司回应/声明（“小鹏称…”）是新闻，不是政策，即使摘要提到公告。
+    if any(word in title.lower() for word in ("公司称", "小鹏称", "表示", "回应", "says", "said")):
+        return False
+    text = f"{title} {clean(doc.get('summary'))[:100]}"
     if not any(word in text for word in DOMESTIC_POLICY_WORDS):
         return False
     has_company = any(name in text for name in DOMESTIC_COMPANIES)

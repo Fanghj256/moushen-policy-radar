@@ -957,6 +957,27 @@ class PolicyUnitLabelTest(unittest.TestCase):
         }
         self.assertEqual(daily_brief.display_label(doc), "徐汇新工办")
 
+    def test_company_statement_is_news_even_if_summary_mentions_policy(self):
+        doc = {
+            "title": "XPeng Says Its IRON Humanoid Clears China's New Export Controls",
+            "summary": "商务部、海关总署第 63 号公告对腿式机器人实施出口管制。",
+            "type": "新闻",
+            "source_name": "The Robot Daily",
+            "region": "国外",
+            "origin": "国内",
+        }
+        self.assertEqual(daily_brief.doc_type_label(doc), "新闻")
+        self.assertFalse(daily_brief.is_domestic_policy_report(doc))
+
+    def test_media_issuer_falls_back_to_policy(self):
+        doc = {
+            "title": "小鹏称 IRON 不受出口管制约束",
+            "type": "政策",
+            "issuer": "The Robot Daily",
+            "source_name": "The Robot Daily",
+        }
+        self.assertEqual(daily_brief.policy_unit_label(doc), "政策")
+
 
 if __name__ == "__main__":
     unittest.main()
