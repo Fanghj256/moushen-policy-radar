@@ -8,6 +8,7 @@ from __future__ import annotations
 NEWS_HINTS = (
     "概念股", "股价", "走弱", "涨停", "跌停", "报道", "记者", "消息",
     "速递", "周报", "盘点", "榜单", "观察", "专访",
+    "清算", "接盘", "收购", "破产", "裁员", "融资", "并购", "停业", "倒闭",
 )
 EN_NEWS_HINTS = (" says ", " said ", " ceo ", " reports ")
 PUBLIC_NOTICE = (
