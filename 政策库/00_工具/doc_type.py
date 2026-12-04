@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import re
+
 NEWS_HINTS = (
     "概念股", "股价", "走弱", "涨停", "跌停", "报道", "记者", "消息",
     "速递", "周报", "盘点", "榜单", "观察", "专访",
@@ -27,7 +29,7 @@ POLICY = (
 NOTICE = ("通知", "印发", "发布", "公告", "下达", "计划")
 EN_POLICY = (
     "export control", "export license", "export licence", "regulation",
-    "standard", "policy", "guideline", "ban ", "license", "act ",
+    "standard", "policy", "guideline", "ban", "license", "act",
 )
 
 
@@ -48,9 +50,16 @@ def classify_type(doc: dict) -> str:
         return "征求意见"
     if any(word in title for word in APPLICATION):
         return "申报"
-    if any(word in title for word in POLICY) or any(word in lower for word in EN_POLICY):
+    if any(word in title for word in POLICY) or any(
+        re.search(rf"\b{re.escape(word)}s?\b", lower) for word in EN_POLICY
+    ):
         return "政策"
-    if any(word in title for word in NOTICE):
+    # 媒体源的新闻稿里，公司“发布新品”不是政府发文，别标成通知。
+    notice_words = NOTICE
+    if (str(doc.get("type") or "") == "新闻"
+            and str(doc.get("source_name") or "") in MEDIA_SOURCES):
+        notice_words = tuple(word for word in NOTICE if word != "发布")
+    if any(word in title for word in notice_words):
         return "通知"
 
     original = str(doc.get("type") or "")
@@ -85,6 +94,7 @@ UNIT_ALIASES = [
     ("科技部", ("科学技术部", "科技部")),
     ("工信部", ("工业和信息化部", "工信部", "工信厅")),
     ("商务部", ("商务部",)),
+    ("商务委", ("上海市商务委员会", "市商务委", "商务委")),
     ("海关总署", ("海关总署",)),
     ("国务院", ("国务院",)),
 ]
@@ -99,9 +109,15 @@ def policy_unit_label(doc: dict) -> str:
     summary = str(doc.get("summary") or "")
     issuer = str(doc.get("issuer") or "")
     source = str(doc.get("source_name") or "")
-    text = f"{title} {summary[:200]} {issuer} {source}"
+    # 先看标题、发文单位、信源；摘要里常引“党中央、国务院关于……”的套话，
+    # 直接混在一起匹配会把市商务委的目录标成国务院。
+    text = f"{title} {issuer} {source}"
     for label, aliases in UNIT_ALIASES:
         if any(alias in text for alias in aliases):
+            return label
+    summary_text = summary[:200]
+    for label, aliases in UNIT_ALIASES:
+        if any(alias in summary_text for alias in aliases):
             return label
     if source in MEDIA_SOURCES or issuer in MEDIA_SOURCES:
         return "政策"
