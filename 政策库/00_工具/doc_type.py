@@ -54,7 +54,12 @@ def classify_type(doc: dict) -> str:
         re.search(rf"\b{re.escape(word)}s?\b", lower) for word in EN_POLICY
     ):
         return "政策"
-    if any(word in title for word in NOTICE):
+    # 媒体源的新闻稿里，公司“发布新品”不是政府发文，别标成通知。
+    notice_words = NOTICE
+    if (str(doc.get("type") or "") == "新闻"
+            and str(doc.get("source_name") or "") in MEDIA_SOURCES):
+        notice_words = tuple(word for word in NOTICE if word != "发布")
+    if any(word in title for word in notice_words):
         return "通知"
 
     original = str(doc.get("type") or "")
