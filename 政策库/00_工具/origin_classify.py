@@ -42,6 +42,9 @@ DOMESTIC_COMPANIES = [
     # 外媒转述时常用英文名/机构名，缺了这些会被判成国外主体
     "蚂蚁集团", "蚂蚁", "物原科技", "上交系", "上海交大", "云鲸",
     "光象", "逐际",
+    # 2026-12-03：地平线（HoloBrain/HoloMotion）、千诀科技（PoliAct）被外媒报道时
+    # 常用中文公司名，缺失会把中国公司错判成国外主体、混进「每日国外动态」。
+    "地平线", "千诀",
 ]
 # 中国相关的通用词（中文 + 英文）
 DOMESTIC_GENERIC = [
@@ -49,7 +52,7 @@ DOMESTIC_GENERIC = [
     "china", "chinese", "beijing", "shanghai", "shenzhen", "hangzhou",
     "guangdong", "zhejiang", "jiangsu",
     # 中国公司的常用英文名
-    "unitree", "agibot", "ubtech", "limx", "galbot", "xpeng", "robosense",
+    "unitree", "agibot", "ubtech", "limx", "galbot", "xpeng", "xiaomi", "robosense",
     "hesai", "ubt", "senseTime", "ubtrobot",
     "youibot", "rhos", "tensorworld", "tensororbit", "omnimind", "faraday future", "ffr",
     "sunrising", "narwal", "ant group", "guangxiang", "nanyang technological",
