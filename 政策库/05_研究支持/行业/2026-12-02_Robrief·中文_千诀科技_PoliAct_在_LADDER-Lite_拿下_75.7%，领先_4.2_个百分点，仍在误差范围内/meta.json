@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-dbd3b18f",
+  "title": "千诀科技 PoliAct 在 LADDER-Lite 拿下 75.7%，领先 4.2 个百分点，仍在误差范围内",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "清华系具身大脑公司千诀科技称，其 PoliAct1-Preview 智能体完成了 LADDER-Lite 中 75.7% 的长程机器人任务，高于 Gemini 4 Carbon 的 71.5%。这份提交针对榜单做过调优、尚未经过核验，两者的误差范围都在 8 个百分点左右。",
+  "source_url": "https://robrief.com/zh/articles/qj-robots-poliact-ladder-lite-75-7-percent-error-bars",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-02_Robrief·中文_千诀科技_PoliAct_在_LADDER-Lite_拿下_75.7%，领先_4.2_个百分点，仍在误差范围内",
+  "path": "05_研究支持/行业/2026-12-02_Robrief·中文_千诀科技_PoliAct_在_LADDER-Lite_拿下_75.7%，领先_4.2_个百分点，仍在误差范围内/content.md",
+  "original_path": "",
+  "hash": "dbd3b18f4006ed354a9f7add3b7637decaa8e10e459799e8657780cc717f1a70",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/qj-robots-poliact-ladder-lite-75-7-percent-error-bars",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "清华系具身大脑公司千诀科技称，其 PoliAct1-Preview 智能体完成了 LADDER-Lite 中 75.7% 的长程机器人任务，高于 Gemini 4 Carbon 的 71.5%。这份提交针对榜单做过调优、尚未经过核验，两者的误差范围都在 8 个百分点左右。"
+  }
+}

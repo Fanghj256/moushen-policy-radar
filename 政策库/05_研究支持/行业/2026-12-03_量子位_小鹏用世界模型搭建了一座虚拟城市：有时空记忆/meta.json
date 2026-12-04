@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-64bb5abd",
+  "title": "小鹏用世界模型搭建了一座虚拟城市：有时空记忆",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "小鹏图灵世界模型完成重要升级。",
+  "source_url": "https://www.qbitai.com/2026/12/514773.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-03_量子位_小鹏用世界模型搭建了一座虚拟城市：有时空记忆",
+  "path": "05_研究支持/行业/2026-12-03_量子位_小鹏用世界模型搭建了一座虚拟城市：有时空记忆/content.md",
+  "original_path": "",
+  "hash": "64bb5abd54af3bd406bda469093db918f25d7c1cd31ba558126eabfd7b92d11a",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/514773.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "小鹏图灵世界模型完成重要升级"
+  }
+}

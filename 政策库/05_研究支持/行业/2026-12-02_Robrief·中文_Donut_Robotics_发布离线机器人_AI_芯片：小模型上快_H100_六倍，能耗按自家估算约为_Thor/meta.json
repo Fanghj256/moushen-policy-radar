@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-ee7b66b7",
+  "title": "Donut Robotics 发布离线机器人 AI 芯片：小模型上快 H100 六倍，能耗按自家估算约为 Thor 的二十分之一",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "端侧"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "东京人形机器人创业公司 Donut Robotics 展示了推理芯片原型，称搭载它的机器人将从 2027 年下半年起在建筑和护理现场离线工作。六倍速度来自 FPGA 上的小语言模型对比数据中心 H100；更有说服力的卖点，是一台不依赖网络的人形机器人。",
+  "source_url": "https://robrief.com/zh/articles/donut-robotics-gamma-chip-offline-robot-inference-h100-sixfold",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-02_Robrief·中文_Donut_Robotics_发布离线机器人_AI_芯片：小模型上快_H100_六倍，能耗按自家估算约为_Thor",
+  "path": "05_研究支持/行业/2026-12-02_Robrief·中文_Donut_Robotics_发布离线机器人_AI_芯片：小模型上快_H100_六倍，能耗按自家估算约为_Thor/content.md",
+  "original_path": "",
+  "hash": "ee7b66b7389ee6ed786fcf144b4d38e02f14ad14259235046c178f6e55119109",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/donut-robotics-gamma-chip-offline-robot-inference-h100-sixfold",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "东京人形机器人创业公司 Donut Robotics 展示了推理芯片原型，称搭载它的机器人将从 2027 年下半年起在建筑和护理现场离线工作。六倍速度来自 FPGA 上的小语言模型对比数据中心 H100；更有说服力的卖点，是一台不依赖网络的人形机器人。"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-596aab75",
+  "title": "韩国通过 3100 亿韩元公共机器人预算，约 1400 台，卖方先请公众包容故障",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "财政金融"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "韩国 2027 年预算为 AI 机器人公共采购安排 3100 亿韩元，可买约 1400 台，少于政府原先提出的约 3400 亿韩元、约 1700 台。八家经济团体表示欢迎，又在同一份声明里请公众接受故障和作业时间短等问题。",
+  "source_url": "https://robrief.com/zh/articles/korea-310-billion-won-public-robots-sellers-ask-patience",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_韩国通过_3100_亿韩元公共机器人预算，约_1400_台，卖方先请公众包容故障",
+  "path": "05_研究支持/行业/2026-12-03_Robrief·中文_韩国通过_3100_亿韩元公共机器人预算，约_1400_台，卖方先请公众包容故障/content.md",
+  "original_path": "",
+  "hash": "596aab754f5668eb7c50cfcffb0e2387b7e747693efb40afff57bf7815026a9f",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/korea-310-billion-won-public-robots-sellers-ask-patience",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "韩国 2027 年预算为 AI 机器人公共采购安排 3100 亿韩元，可买约 1400 台，少于政府原先提出的约 3400 亿韩元、约 1700 台。八家经济团体表示欢迎，又在同一份声明里请公众接受故障和作业时间短等问题。"
+  }
+}

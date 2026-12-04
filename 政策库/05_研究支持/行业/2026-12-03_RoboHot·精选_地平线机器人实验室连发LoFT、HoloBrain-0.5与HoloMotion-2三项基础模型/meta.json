@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-78744937",
+  "title": "地平线机器人实验室连发LoFT、HoloBrain-0.5与HoloMotion-2三项基础模型",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "地平线机器人实验室在三周内公布三项基础模型：视频几何基础模型LoFT、具身操作基座模型HoloBrain-0.5和全身控制模型HoloMotion-2，分别面向空间几何感知、跨本体操作与人形全身控制。🔗 阅读原文 via RoboHot · https://robohot.news/items/sirjpra0ij5y5kl02krep92z1。",
+  "source_url": "https://robohot.news/items/sirjpra0ij5y5kl02krep92z1",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_地平线机器人实验室连发LoFT、HoloBrain-0.5与HoloMotion-2三项基础模型",
+  "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_地平线机器人实验室连发LoFT、HoloBrain-0.5与HoloMotion-2三项基础模型/content.md",
+  "original_path": "",
+  "hash": "787449378ad653b635e001cde7498b9cf68d6177476f2c9df05cf2a7d0d314ae",
+  "version": "v1",
+  "first_seen": "2026-12-03",
+  "imported_at": "2026-12-03",
+  "updated_at": "2026-12-03",
+  "source_item": {
+    "source_url": "https://robohot.news/items/sirjpra0ij5y5kl02krep92z1",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "地平线机器人实验室在三周内公布三项基础模型：视频几何基础模型LoFT、具身操作基座模型HoloBrain-0.5和全身控制模型HoloMotion-2，分别面向空间几何感知、跨本体操作与人形全身控制。 🔗 阅读原文 via RoboHot · https://robohot.news/items/sirjpra0ij5y5kl02krep92z1"
+  }
+}
