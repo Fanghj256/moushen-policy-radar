@@ -5,6 +5,8 @@
 """
 from __future__ import annotations
 
+import re
+
 NEWS_HINTS = (
     "概念股", "股价", "走弱", "涨停", "跌停", "报道", "记者", "消息",
     "速递", "周报", "盘点", "榜单", "观察", "专访",
@@ -27,7 +29,7 @@ POLICY = (
 NOTICE = ("通知", "印发", "发布", "公告", "下达", "计划")
 EN_POLICY = (
     "export control", "export license", "export licence", "regulation",
-    "standard", "policy", "guideline", "ban ", "license", "act ",
+    "standard", "policy", "guideline", "ban", "license", "act",
 )
 
 
@@ -48,7 +50,9 @@ def classify_type(doc: dict) -> str:
         return "征求意见"
     if any(word in title for word in APPLICATION):
         return "申报"
-    if any(word in title for word in POLICY) or any(word in lower for word in EN_POLICY):
+    if any(word in title for word in POLICY) or any(
+        re.search(rf"\b{re.escape(word)}s?\b", lower) for word in EN_POLICY
+    ):
         return "政策"
     if any(word in title for word in NOTICE):
         return "通知"
