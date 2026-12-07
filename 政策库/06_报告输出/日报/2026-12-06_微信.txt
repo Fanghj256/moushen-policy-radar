@@ -1,0 +1,26 @@
+【每日政策看点 · 12-07】
+今日无新增申报/政策窗口。
+
+【每日行业热点 · 12-07】
+
+1. [新闻] 科技周报｜字节跳动回应国产芯片采用进度；特斯拉八成收入将来自机器人
+第一财经·科技 · 2026-12-06
+12月6日第一财经科技周报称，马斯克在12月3日特斯拉股东大会上表示，长期看机器人业务约占特斯拉收入80%，弗里蒙特产线规划年产100万台。报道称马斯克预计明年第四季度人形机器人实现规模化生产。
+https://www.yicai.com/news/103469611.html
+
+2. [新闻] 智元与澳门、横琴签署合作协议，长隆飞船乐园已部署约500台机器人
+Physical AI Wire · 2026-12-06
+智元（AGIBOT）与澳门、横琴相关部门签署合作协议，称目前在长隆飞船乐园运行约500台机器人。协议在智元扩大园区部署之后签署。
+https://physicalaiwire.com/article/agibot-macao-hengqin-cooperation-500-robot-park
+
+【每日国外动态 · 12-07】
+
+1. [新闻] 亚马逊发布620亿参数机器人基础模型FAR-1
+Physical AI Wire · 2026-12-06
+亚马逊FAR团队发布620亿参数FAR-1机器人基础模型的技术报告，模型覆盖文本、图像、深度、分割、相机几何和机器人动作。
+https://physicalaiwire.com/article/amazon-far-1-robotics-native-omni-model
+
+2. [新闻] Asylon获美国空军合同，将Agility的Digit人形机器人接入飞机检查
+Physical AI Wire · 2026-12-06
+Asylon获得美国空军一份为期18个月的SBIR Direct-to-Phase II合同，将把Agility的Digit人形机器人接入其在罗宾斯空军基地的空中与地面机器人巡检系统。
+https://physicalaiwire.com/article/agility-asylon-air-force-digit-inspection-contract
