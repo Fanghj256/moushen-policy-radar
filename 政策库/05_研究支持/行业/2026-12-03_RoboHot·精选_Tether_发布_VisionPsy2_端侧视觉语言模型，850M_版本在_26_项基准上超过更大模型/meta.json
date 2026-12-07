@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-0d86a763",
+  "title": "Tether 发布 VisionPsy2 端侧视觉语言模型，850M 版本在 26 项基准上超过更大模型",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "人工智能",
+    "算力/端侧"
+  ],
+  "business_line": [
+    "端侧"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Tether AI Research 发布第二代端侧视觉语言模型 VisionPsy2，含 490M 和 850M 两个版本，均以 Apache 2.0 开放权重供研究和教育用途。🔗 阅读原文 via RoboHot · https://robohot.news/items/cwq6lvjo2jf2ouxge8u0kdjuu。",
+  "source_url": "https://robohot.news/items/cwq6lvjo2jf2ouxge8u0kdjuu",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_Tether_发布_VisionPsy2_端侧视觉语言模型，850M_版本在_26_项基准上超过更大模型",
+  "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_Tether_发布_VisionPsy2_端侧视觉语言模型，850M_版本在_26_项基准上超过更大模型/content.md",
+  "original_path": "",
+  "hash": "0d86a763ed9bb3d7bf72467741b41b542047be9deafe4d467b56a93de17d1eff",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robohot.news/items/cwq6lvjo2jf2ouxge8u0kdjuu",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Tether AI Research 发布第二代端侧视觉语言模型 VisionPsy2，含 490M 和 850M 两个版本，均以 Apache 2.0 开放权重供研究和教育用途。 🔗 阅读原文 via RoboHot · https://robohot.news/items/cwq6lvjo2jf2ouxge8u0kdjuu"
+  }
+}

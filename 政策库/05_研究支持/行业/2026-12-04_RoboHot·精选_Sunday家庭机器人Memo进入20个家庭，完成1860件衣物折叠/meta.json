@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-27db4bca",
+  "title": "Sunday家庭机器人Memo进入20个家庭，完成1860件衣物折叠",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "美国具身智能公司Sunday公布家庭机器人Memo的首批真实家庭部署成果，今年秋天Memo进入20个此前未接触过的家庭，无需额外训练即可工作。数周内Memo累计执行121次衣物折叠任务、处理1860件衣物，99.8%的任务执行时间不需要人工遥操作，平均介入时长不足3分钟，且未出现硬件故障。部署使用Sunday自研的ACT-2模型，家庭成员的衣物分类偏好可直接作为模型输入，无需后训练或修改权重。",
+  "source_url": "https://robohot.news/items/gzlrk3las7lkfzz7zv2brh5hu",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-04_RoboHot·精选_Sunday家庭机器人Memo进入20个家庭，完成1860件衣物折叠",
+  "path": "05_研究支持/行业/2026-12-04_RoboHot·精选_Sunday家庭机器人Memo进入20个家庭，完成1860件衣物折叠/content.md",
+  "original_path": "",
+  "hash": "27db4bca085c5f00d122dc2b39b55a0e1063b1c4de0ac98ccc1db4f46132f85d",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robohot.news/items/gzlrk3las7lkfzz7zv2brh5hu",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "美国具身智能公司Sunday公布家庭机器人Memo的首批真实家庭部署成果，今年秋天Memo进入20个此前未接触过的家庭，无需额外训练即可工作。数周内Memo累计执行121次衣物折叠任务、处理1860件衣物，99.8%的任务执行时间不需要人工遥操作，平均介入时长不足3分钟，且未出现硬件故障。部署使用Sunday自研的ACT-2模型，家庭成员的衣物分类偏好可直接作为模型输入，无需后训练或修改权重。 🔗 阅读原文 via RoboHot · https://robohot.news/items/gzlrk3las7lkfzz7zv2brh5hu"
+  }
+}

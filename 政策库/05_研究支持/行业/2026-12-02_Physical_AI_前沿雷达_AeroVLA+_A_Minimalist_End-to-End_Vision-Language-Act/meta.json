@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-451b932d",
+  "title": "AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Vision-language navigation for unmanned aerial vehicles requires visual interpretation and continuous control in three-dimensional environments. Existing hierarchical approaches often rely on dense oracle guidance or auxiliary object detectors…",
+  "source_url": "https://arxiv.org/abs/2612.03001",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_AeroVLA+_A_Minimalist_End-to-End_Vision-Language-Act",
+  "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_AeroVLA+_A_Minimalist_End-to-End_Vision-Language-Act/content.md",
+  "original_path": "",
+  "hash": "451b932d4908fc6d66f3175ec95bf6a0e5ecd3946e537ee7db503cfb8572a761",
+  "version": "v1",
+  "first_seen": "2026-12-04",
+  "imported_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.03001",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Vision-language navigation for unmanned aerial vehicles requires visual interpretation and continuous control in three-dimensional environments. Existing hierarchical approaches often rely on dense oracle guidance or auxiliary object detectors, limiting navigation autonomy and potentially creating s"
+  }
+}

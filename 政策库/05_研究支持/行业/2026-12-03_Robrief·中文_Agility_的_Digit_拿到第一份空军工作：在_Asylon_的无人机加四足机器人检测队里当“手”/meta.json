@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-6ecec2e6",
+  "title": "Agility 的 Digit 拿到第一份空军工作：在 Asylon 的无人机加四足机器人检测队里当“手”",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Asylon Robotics 拿下美国空军一份数百万美元、为期 18 个月的 SBIR 合同，把 Agility 的 Digit 人形机器人加入佐治亚州罗宾斯空军基地的飞机检测。合同属于 Asylon，Digit 是作为 Asylon 软件调度的机队中的一员进入国防领域的。",
+  "source_url": "https://robrief.com/zh/articles/agility-digit-air-force-robins-inspections-through-asylon",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_Agility_的_Digit_拿到第一份空军工作：在_Asylon_的无人机加四足机器人检测队里当“手”",
+  "path": "05_研究支持/行业/2026-12-03_Robrief·中文_Agility_的_Digit_拿到第一份空军工作：在_Asylon_的无人机加四足机器人检测队里当“手”/content.md",
+  "original_path": "",
+  "hash": "6ecec2e6bb91885640f7eb9d8fb8780926d1b99dd03aa985cf96a0762372afa6",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/agility-digit-air-force-robins-inspections-through-asylon",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Asylon Robotics 拿下美国空军一份数百万美元、为期 18 个月的 SBIR 合同，把 Agility 的 Digit 人形机器人加入佐治亚州罗宾斯空军基地的飞机检测。合同属于 Asylon，Digit 是作为 Asylon 软件调度的机队中的一员进入国防领域的。"
+  }
+}

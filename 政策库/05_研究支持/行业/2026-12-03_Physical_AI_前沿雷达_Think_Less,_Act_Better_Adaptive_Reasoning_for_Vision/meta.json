@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-d156f7ef",
+  "title": "Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Robot chain-of-thought (CoT) reasoning can improve the performance and generalization of Vision-Language-Action (VLA) policies by generating intermediate reasoning before predicting actions. However, embodied CoT policies typically produce long, structured reasoning traces at every control step…",
+  "source_url": "https://arxiv.org/abs/2612.05733",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_Think_Less,_Act_Better_Adaptive_Reasoning_for_Vision",
+  "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_Think_Less,_Act_Better_Adaptive_Reasoning_for_Vision/content.md",
+  "original_path": "",
+  "hash": "d156f7ef6b14a97b47e4574f01726e304d41a0e593a2ff5ea1be2263a453793b",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.05733",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Robot chain-of-thought (CoT) reasoning can improve the performance and generalization of Vision-Language-Action (VLA) policies by generating intermediate reasoning before predicting actions. However, embodied CoT policies typically produce long, structured reasoning traces at every control step, sub"
+  }
+}

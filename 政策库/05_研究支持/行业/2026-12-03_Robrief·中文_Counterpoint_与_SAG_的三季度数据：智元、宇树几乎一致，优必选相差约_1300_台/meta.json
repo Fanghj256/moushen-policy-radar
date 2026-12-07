@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-7f20e8a2",
+  "title": "Counterpoint 与 SAG 的三季度数据：智元、宇树几乎一致，优必选相差约 1300 台",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Counterpoint 称三季度全球人形机器人出货超过 1.6 万台，智元占 28.8%、宇树 26.1%，优必选以 19.8% 排第三。Smart Analytics Global 此前算出优必选出货 4500 台、排第二。两家机构对头两名的估算只差约 300 台，对优必选的分歧是这个数的四倍。",
+  "source_url": "https://robrief.com/zh/articles/counterpoint-sag-q3-humanoid-shipments-ubtech-1300-gap",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_Counterpoint_与_SAG_的三季度数据：智元、宇树几乎一致，优必选相差约_1300_台",
+  "path": "05_研究支持/行业/2026-12-03_Robrief·中文_Counterpoint_与_SAG_的三季度数据：智元、宇树几乎一致，优必选相差约_1300_台/content.md",
+  "original_path": "",
+  "hash": "7f20e8a27561380545f3ed5875b5ce0eb4a2d6dbdc91b31b7dba72cabc889837",
+  "version": "v1",
+  "first_seen": "2026-12-04",
+  "imported_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/counterpoint-sag-q3-humanoid-shipments-ubtech-1300-gap",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "Counterpoint 称三季度全球人形机器人出货超过 1.6 万台，智元占 28.8%、宇树 26.1%，优必选以 19.8% 排第三。Smart Analytics Global 此前算出优必选出货 4500 台、排第二。两家机构对头两名的估算只差约 300 台，对优必选的分歧是这个数的四倍。"
+  }
+}

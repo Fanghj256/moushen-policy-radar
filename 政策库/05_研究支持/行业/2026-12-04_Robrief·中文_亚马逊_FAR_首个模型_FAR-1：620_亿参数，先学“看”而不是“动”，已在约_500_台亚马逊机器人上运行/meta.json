@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-df5df07b",
+  "title": "亚马逊 FAR 首个模型 FAR-1：620 亿参数，先学“看”而不是“动”，已在约 500 台亚马逊机器人上运行",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "亚马逊前沿 AI 与机器人实验室发布 620 亿参数的基础模型 FAR-1，开放词汇分割成绩超过 SAM 3，并已和 Amazon Robotics 一起部署到约 500 台生产机器人上。它没有公布任何动作结果：实验室押注机器人先败在感知上。",
+  "source_url": "https://robrief.com/zh/articles/amazon-far-1-62b-perception-model-500-robots",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-04_Robrief·中文_亚马逊_FAR_首个模型_FAR-1：620_亿参数，先学“看”而不是“动”，已在约_500_台亚马逊机器人上运行",
+  "path": "05_研究支持/行业/2026-12-04_Robrief·中文_亚马逊_FAR_首个模型_FAR-1：620_亿参数，先学“看”而不是“动”，已在约_500_台亚马逊机器人上运行/content.md",
+  "original_path": "",
+  "hash": "df5df07bd099e0d943279cd4230b9f95b669cecddddee94be05e0c613ec0bfc3",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/amazon-far-1-62b-perception-model-500-robots",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "亚马逊前沿 AI 与机器人实验室发布 620 亿参数的基础模型 FAR-1，开放词汇分割成绩超过 SAM 3，并已和 Amazon Robotics 一起部署到约 500 台生产机器人上。它没有公布任何动作结果：实验室押注机器人先败在感知上。"
+  }
+}

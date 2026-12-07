@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-d47de24c",
+  "title": "SageVLA-A2 发布：统一自回归推理实现零样本指令跟随",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "SageVLA-A2 是一个以统一任意到任意自回归推理为核心的具身基础模型，在单一自回归视觉-语言骨干内将长视觉历史、多模态具身推理与离散动作建模在共享 token 空间，并搭配轻量流匹配解码器实现低延迟连续控制。🔗 阅读原文 via RoboHot · https://robohot.news/items/kdq0xc61tderwy5o3n8ruib1s。",
+  "source_url": "https://robohot.news/items/kdq0xc61tderwy5o3n8ruib1s",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_SageVLA-A2_发布：统一自回归推理实现零样本指令跟随",
+  "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_SageVLA-A2_发布：统一自回归推理实现零样本指令跟随/content.md",
+  "original_path": "",
+  "hash": "d47de24cbed093cf1207ee025fbf2a51b9c300b9abf04836765b81b111e3caa7",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robohot.news/items/kdq0xc61tderwy5o3n8ruib1s",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "SageVLA-A2 是一个以统一任意到任意自回归推理为核心的具身基础模型，在单一自回归视觉-语言骨干内将长视觉历史、多模态具身推理与离散动作建模在共享 token 空间，并搭配轻量流匹配解码器实现低延迟连续控制。 🔗 阅读原文 via RoboHot · https://robohot.news/items/kdq0xc61tderwy5o3n8ruib1s"
+  }
+}

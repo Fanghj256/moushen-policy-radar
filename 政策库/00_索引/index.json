@@ -1,8 +1,1132 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04",
+  "generated_at": "2026-12-07",
   "library_root": "政策库",
   "documents": [
+    {
+      "doc_id": "RES-2026-ead9b8d8",
+      "title": "科技周报｜字节跳动回应国产芯片采用进度；特斯拉八成收入将来自机器人",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "本体",
+        "端侧"
+      ],
+      "publish_date": "2026-12-06",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "字节跳动回应国产芯片采用进度字节跳动Seed团队近日对外分享了模型研发路线：不依赖蒸馏快速追赶，而是坚持自研、扩大预训练规模，并通过数据和训练效率提升模型能力。字节在分享中披露，Seed-OSS系列模型的预训练已在国产芯片上完成，相关经验将为下一代国产卡上的更大规模训练提供基础。中信证券认为，国产模型与国产芯片正从单向适配走向相互促进，国产芯片有望从备选算力升级为模型迭代和商业化的基础设施。预计2027年国产芯片将能够满足更多大型模型的训练和推理需求。",
+      "source_url": "https://www.yicai.com/news/103469611.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-06_第一财经·科技_科技周报｜字节跳动回应国产芯片采用进度；特斯拉八成收入将来自机器人",
+      "path": "05_研究支持/行业/2026-12-06_第一财经·科技_科技周报｜字节跳动回应国产芯片采用进度；特斯拉八成收入将来自机器人/content.md",
+      "original_path": "05_研究支持/行业/2026-12-06_第一财经·科技_科技周报｜字节跳动回应国产芯片采用进度；特斯拉八成收入将来自机器人/original.html",
+      "hash": "ead9b8d80781d77df2a1976dc8b5d54eb8b252c2f8dd7f8ac87fdeb607dd2c4f",
+      "version": "v1",
+      "first_seen": "2026-12-06",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-80d8ac84",
+      "title": "AGIBOT signs Macao and Hengqin agreements after expanding park deployment",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-06",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "AGIBOT signed cooperation agreements with Macao and Hengqin authorities and says about 500 robots are now operating at Chimelong Spaceship Park.。",
+      "source_url": "https://physicalaiwire.com/article/agibot-macao-hengqin-cooperation-500-robot-park",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-06_Physical_AI_Wire_AGIBOT_signs_Macao_and_Hengqin_agreements_after_expa",
+      "path": "05_研究支持/行业/2026-12-06_Physical_AI_Wire_AGIBOT_signs_Macao_and_Hengqin_agreements_after_expa/content.md",
+      "original_path": "",
+      "hash": "80d8ac84ff05a20c8add5efb02ca503f87da0989fee22a99f1bdf7e0a4932382",
+      "version": "v1",
+      "first_seen": "2026-12-06",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-cc6d542b",
+      "title": "Amazon introduces 62-billion-parameter FAR-1 robotics foundation model",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-06",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Amazon’s FAR team released a technical report for a multimodal model spanning text, images, depth, segmentation, camera geometry and robot actions.。",
+      "source_url": "https://physicalaiwire.com/article/amazon-far-1-robotics-native-omni-model",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-06_Physical_AI_Wire_Amazon_introduces_62-billion-parameter_FAR-1_robotic",
+      "path": "05_研究支持/行业/2026-12-06_Physical_AI_Wire_Amazon_introduces_62-billion-parameter_FAR-1_robotic/content.md",
+      "original_path": "",
+      "hash": "cc6d542b772f5b8dc993a409f0b0fa0568faaf4ab6009b7250601f2b3b6c6ca1",
+      "version": "v1",
+      "first_seen": "2026-12-06",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-7c6298cb",
+      "title": "Asylon wins Air Force contract to integrate Digit into aircraft inspections",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-06",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "An 18-month SBIR Direct-to-Phase II effort will connect Agility’s Digit humanoid to Asylon’s aerial and ground robot inspection system at Robins Air Force Base.。",
+      "source_url": "https://physicalaiwire.com/article/agility-asylon-air-force-digit-inspection-contract",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-06_Physical_AI_Wire_Asylon_wins_Air_Force_contract_to_integrate_Digit_in",
+      "path": "05_研究支持/行业/2026-12-06_Physical_AI_Wire_Asylon_wins_Air_Force_contract_to_integrate_Digit_in/content.md",
+      "original_path": "",
+      "hash": "7c6298cb57f5d10fa67ac0e1c2ef88286f5b510813b223447db141cdadc73c90",
+      "version": "v1",
+      "first_seen": "2026-12-06",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-44d27833",
+      "title": "掘金不如卖水？人形机器人、灵巧手还与需求磨合，机器人电池已小批出货",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "本体",
+        "数据"
+      ],
+      "publish_date": "2026-12-05",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "12月4日，第一财经记者在2026全球智能制造与电子产品博览会（AIE电子展）的珠海展区了解到，一些做人形机器人、灵巧手的企业还在与客户需求磨合及探索落地应用场景，已有做具身智能机器人电池的企业实现相关产品的小批量出货。在具身智能的热潮中，做人形机器人、灵巧手的“掘金者”还在探索规模化生产与应用落地的过程中，而做上游相关电池的“卖水者”已开始尝到小批量出货的甜头。不过，业内人士认为，机器人电池还需不断迭代优化，市场竞争格局也会持续演变。",
+      "source_url": "https://www.yicai.com/news/103469514.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-05_第一财经·科技_掘金不如卖水？人形机器人、灵巧手还与需求磨合，机器人电池已小批出货",
+      "path": "05_研究支持/行业/2026-12-05_第一财经·科技_掘金不如卖水？人形机器人、灵巧手还与需求磨合，机器人电池已小批出货/content.md",
+      "original_path": "05_研究支持/行业/2026-12-05_第一财经·科技_掘金不如卖水？人形机器人、灵巧手还与需求磨合，机器人电池已小批出货/original.html",
+      "hash": "44d278339ce2404d69ec984185fd536255f8802eea9429dd638d039e0e8c9bd5",
+      "version": "v1",
+      "first_seen": "2026-12-05",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-afad742e",
+      "title": "给机器人算时薪、给skill建工厂，逐际动力又爆非共识了",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-05",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "机器的身体可以被丢进火炉，但本事得留下来。",
+      "source_url": "https://www.qbitai.com/2026/12/515122.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-05_量子位_给机器人算时薪、给skill建工厂，逐际动力又爆非共识了",
+      "path": "05_研究支持/行业/2026-12-05_量子位_给机器人算时薪、给skill建工厂，逐际动力又爆非共识了/content.md",
+      "original_path": "",
+      "hash": "afad742e55380cc63d3f990ef358dd5f4baebfb6d195bfd1d0dc7d6aa35feb8c",
+      "version": "v1",
+      "first_seen": "2026-12-05",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-7af5fb9f",
+      "title": "优必选向首尔市长表示想在首尔设韩国公司，比首尔自己的机器人园区早了好几年",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "产业"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-05",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "首尔市长吴世勋 12 月 4 日参观深圳优必选时得知，这家人形机器人公司正考虑在韩国设立公司、地点选在首尔。首尔水西的机器人风险城要到 2030 年 6 月才建成，中国机器人可能比韩国初创公司先进入首尔的测试场地。",
+      "source_url": "https://robrief.com/zh/articles/ubtech-seoul-company-suseo-robot-campus-2030",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-05_Robrief·中文_优必选向首尔市长表示想在首尔设韩国公司，比首尔自己的机器人园区早了好几年",
+      "path": "05_研究支持/行业/2026-12-05_Robrief·中文_优必选向首尔市长表示想在首尔设韩国公司，比首尔自己的机器人园区早了好几年/content.md",
+      "original_path": "",
+      "hash": "7af5fb9f3eec0cba95b60f99be589a9eec5f9f15110a843b26a9deb48174863b",
+      "version": "v1",
+      "first_seen": "2026-12-05",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-cb05a069",
+      "title": "Mitsubishi Estate discloses AGIBOT cargo-handling trial",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-05",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Mitsubishi Estate and TMIP disclosed an initial trial using AGIBOT’s bipedal A3 Ultra and wheeled G2 for transport, cart-pushing and object-handling tasks around offices and logistics facilities.。",
+      "source_url": "https://physicalaiwire.com/article/mitsubishi-estate-agibot-cargo-handling-trial",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-05_Physical_AI_Wire_Mitsubishi_Estate_discloses_AGIBOT_cargo-handling_tr",
+      "path": "05_研究支持/行业/2026-12-05_Physical_AI_Wire_Mitsubishi_Estate_discloses_AGIBOT_cargo-handling_tr/content.md",
+      "original_path": "",
+      "hash": "cb05a06974dd08d3f8d5b1dca73685e5197de3a70f6a81f80a798819c16af165",
+      "version": "v1",
+      "first_seen": "2026-12-05",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-b31f8b8c",
+      "title": "Xiaomi releases open robot-scene generator and editor U1",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-05",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Xiaomi Robotics released the 34-billion-parameter U1 model, weights and code for generating and editing synchronized head- and wrist-camera views used in robot learning.。",
+      "source_url": "https://physicalaiwire.com/article/xiaomi-robotics-u1-multiview-scene-editor",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-05_Physical_AI_Wire_Xiaomi_releases_open_robot-scene_generator_and_edito",
+      "path": "05_研究支持/行业/2026-12-05_Physical_AI_Wire_Xiaomi_releases_open_robot-scene_generator_and_edito/content.md",
+      "original_path": "",
+      "hash": "b31f8b8c64bf66f18476fe041371adfb9da5f2bc0edbdb6fe4460c5c8d48d324",
+      "version": "v1",
+      "first_seen": "2026-12-05",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RPT-2026-12-03",
+      "title": "每日政策看点（2026-12-04）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 47 条，去重后 44 条，补录（晚收录）14 条；与眸深相关 24 条（过滤 2 条），进入重点 16 条，国外动态 5 条（同事件合并 0 条），没有达到 A 级的必看项，建议只做常规浏览。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-12-03.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-12-03",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "MIN-2026-a6663da0",
+      "title": "工业和信息化部办公厅关于规范互联网数据中心业务计费管理工作的通知",
+      "issuer": "工信部·政策文件通知",
+      "doc_number": "工信厅信管函〔2026〕459号",
+      "level": "部委",
+      "type": "原文",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "数据"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 4,
+      "summary": "为贯彻落实工业和信息化部行风建设和纠风工作部署，进一步规范互联网数据中心业务（以下简称IDC业务）计费管理，提升计费准确性、透明度和规范性，优化行业发展环境，现就有关事项通知如下：一、总体要求以习近平新时代中国特色社会主义思想为指导，深入贯彻党的二十大和二十届历次全会精神，始终坚持以人民为中心的发展思想，立足IDC业务经营者计费管理工作实际，遵循“制度先行、标准引领、重点突出、责任明确”的原则，以构建与IDC等增值电信业务高质量发展相适应的计费管理体系为目标，做好云服务、算力服务等新兴业务计费合规治理，推动计费系统计费性能全面提升，切实维护用户合法权益，为推进制造强国和网络强国建设提供坚实支撑。",
+      "source_url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_251a00b61a8e40b89aca16012e059fed.html",
+      "source_name": "工信部·政策文件通知",
+      "source_tier": "L1",
+      "folder": "02_部委产业/原文/2026-12-04_工信部·政策文件通知_工业和信息化部办公厅关于规范互联网数据中心业务计费管理工作的通知",
+      "path": "02_部委产业/原文/2026-12-04_工信部·政策文件通知_工业和信息化部办公厅关于规范互联网数据中心业务计费管理工作的通知/content.md",
+      "original_path": "02_部委产业/原文/2026-12-04_工信部·政策文件通知_工业和信息化部办公厅关于规范互联网数据中心业务计费管理工作的通知/original.html",
+      "hash": "a6663da07b346ce4e2a5b36efe404d15146a57af3158dd5b1b8fe51d2fd0c7da",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "SH-2026-3f9bf009",
+      "title": "上海市知识产权局外聘法律顾问选聘公告",
+      "issuer": "上海市知识产权局",
+      "doc_number": "",
+      "level": "上海",
+      "type": "原文",
+      "subtype": "标准",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人才"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 3,
+      "summary": "为充分发挥外聘法律顾问在法治政府建设中的重要作用，根据《上海市人民政府关于推行政府法律顾问制度的指导意见》等有关规定，上海市知识产权局决定向社会公开选拔聘任外聘法律顾问，现就有关事项公告如下：一、外聘法律顾问人数及服务期限本次拟外聘法律顾问4名，外聘法律顾问服务期限为3年。工作范围主要包括： （一）对本市知识产权事业发展改革中的重大法律问题进行研究，提出制度建设的意见和建议。",
+      "source_url": "https://sipa.sh.gov.cn/tzgg/20261204/f7538f501aba4e1aabe5016cb993648d.html",
+      "source_name": "上海市知识产权局",
+      "source_tier": "L1",
+      "folder": "03_上海市/原文/2026-12-04_上海市知识产权局_上海市知识产权局外聘法律顾问选聘公告",
+      "path": "03_上海市/原文/2026-12-04_上海市知识产权局_上海市知识产权局外聘法律顾问选聘公告/content.md",
+      "original_path": "03_上海市/原文/2026-12-04_上海市知识产权局_上海市知识产权局外聘法律顾问选聘公告/original.html",
+      "hash": "3f9bf0099d2b9e66bc21b373c8af7843d9ce3021c8a786013e405caecf3e9c2d",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-c4b803bc",
+      "title": "马斯克：超级智能和人形机器人技术，或将带来“全民高收入”",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "本体",
+        "端侧"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "当地时间12月3日，特斯拉CEO埃隆·马斯克在股东大会的演讲中并未透露与SpaceX合并的相关情况，更多是分享关于自动驾驶、人工智能、机器人技术的进展与影响。马斯克表示，他们正在创造一个富足非凡的未来。“超级智能和机器人技术光明的一面令人兴奋，未来有可能带来全民高收入，任何人几乎想要什么都能拥有。”马斯克称，“同时要警惕技术不好的一面，不要《终结者》，我们要《星际迷航》。”他还认为，未来每个人都能享受到极好的医疗，超级智能和机器人能做到这一点，而且只有它们能做到。",
+      "source_url": "https://www.yicai.com/news/103467822.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-04_第一财经·科技_马斯克：超级智能和人形机器人技术，或将带来“全民高收入”",
+      "path": "05_研究支持/行业/2026-12-04_第一财经·科技_马斯克：超级智能和人形机器人技术，或将带来“全民高收入”/content.md",
+      "original_path": "05_研究支持/行业/2026-12-04_第一财经·科技_马斯克：超级智能和人形机器人技术，或将带来“全民高收入”/original.html",
+      "hash": "c4b803bc88a6d565223f93c648f8b9619d1b3e84d6dc07ce6a2f53b46fe14ceb",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-394c5b28",
+      "title": "面壁智能周树峰：密度定律推动智能从云端走向端侧",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "2026企业家博鳌论坛系列活动在海南博鳌举行。",
+      "source_url": "https://www.qbitai.com/2026/12/514935.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-04_量子位_面壁智能周树峰：密度定律推动智能从云端走向端侧",
+      "path": "05_研究支持/行业/2026-12-04_量子位_面壁智能周树峰：密度定律推动智能从云端走向端侧/content.md",
+      "original_path": "",
+      "hash": "394c5b2823f23230c207c3e58cc1623d0b5f2b55212b59693ee453d763841503",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-f7cd9c09",
+      "title": "登顶Robocurve具身模型实测榜，来自破壳机器人的Poke-Aurora",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "许华哲创业最新交卷。",
+      "source_url": "https://www.qbitai.com/2026/12/514914.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-04_量子位_登顶Robocurve具身模型实测榜，来自破壳机器人的Poke-Aurora",
+      "path": "05_研究支持/行业/2026-12-04_量子位_登顶Robocurve具身模型实测榜，来自破壳机器人的Poke-Aurora/content.md",
+      "original_path": "",
+      "hash": "f7cd9c09f7dc56c12d144538ca20836fa7666925f817ff216e807a6b75b75ea9",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-ac5f34d2",
+      "title": "认知成本降低74%，长程任务成功率达95%！腾讯具身智能最新成果Apexio-1.0发布",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "让认知与“感知行动”高效协作。",
+      "source_url": "https://www.qbitai.com/2026/12/514888.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-04_量子位_认知成本降低74%，长程任务成功率达95%！腾讯具身智能最新成果Apexio-1.0发布",
+      "path": "05_研究支持/行业/2026-12-04_量子位_认知成本降低74%，长程任务成功率达95%！腾讯具身智能最新成果Apexio-1.0发布/content.md",
+      "original_path": "",
+      "hash": "ac5f34d2d1b691bbeb49748a122233dc684a7c36d8f813f60a020f172b164cff",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-57b0132d",
+      "title": "维泛智能完成数亿元天使轮，做机器人“大小脑”融合芯片，第一个产品却跑在英伟达 Thor 上",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "算力/端侧"
+      ],
+      "business_line": [
+        "本体",
+        "端侧"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "孵化自北大类脑芯片实验室的维泛智能完成数亿元天使轮，距 5 月同等规模的种子轮约半年。自研 BiGPU 芯片预计 2027 年流片，眼下能卖给机器人厂商的，是一套基于英伟达 Thor 的参考设计。",
+      "source_url": "https://robrief.com/zh/articles/weifan-angel-round-robot-chip-thor-reference-design-first",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_Robrief·中文_维泛智能完成数亿元天使轮，做机器人“大小脑”融合芯片，第一个产品却跑在英伟达_Thor_上",
+      "path": "05_研究支持/行业/2026-12-04_Robrief·中文_维泛智能完成数亿元天使轮，做机器人“大小脑”融合芯片，第一个产品却跑在英伟达_Thor_上/content.md",
+      "original_path": "",
+      "hash": "57b0132d3df5febe892835a1523e9f54a1a59ff97eecfa6b091ca50f5da80f3d",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-09958822",
+      "title": "DeepSeek and Moonshot Are Moving Into Physical AI for Robots",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "China's leading AI labs are hiring for embodied AI and robot control…",
+      "source_url": "https://therobotdaily.com/deepseek-moonshot-physical-ai-robot-brains",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_The_Robot_Daily_DeepSeek_and_Moonshot_Are_Moving_Into_Physical_AI_for",
+      "path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_DeepSeek_and_Moonshot_Are_Moving_Into_Physical_AI_for/content_v2.md",
+      "original_path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_DeepSeek_and_Moonshot_Are_Moving_Into_Physical_AI_for/original_v2.html",
+      "hash": "78cfa1d8019dbc5dd9961171dc4fedb9d50ca80552e92b157d93fb0effffe146",
+      "version": "v2",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-d20006d7",
+      "title": "Geek+'s Warehouse Humanoid Gino 1 Starts Shipping in Volume",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Geek+ says its wheeled humanoid is shipping in volume to leading warehouse customers for full-scenario trials. Geek+ says its general-purpose humanoid Gino 1 is now shipping in volume and moving into live warehouses at several leading customers for full-scenario operation trials. Gasgoo reported the rollout on December 4…",
+      "source_url": "https://therobotdaily.com/geekplus-gino1-volume-shipments-warehouses",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Geek+'s_Warehouse_Humanoid_Gino_1_Starts_Shipping_in",
+      "path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Geek+'s_Warehouse_Humanoid_Gino_1_Starts_Shipping_in/content.md",
+      "original_path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Geek+'s_Warehouse_Humanoid_Gino_1_Starts_Shipping_in/original.html",
+      "hash": "d20006d712fc339ef5367685f225d9236d4b8e233c44a0b77ee1fe86017f66c8",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-5705fdab",
+      "title": "Fauna releases open-source locomotion training stack for Sprout",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The fauna-lab release includes reinforcement-learning environments, policy-training code and robot models for Sprout, with code under Apache 2.0 and models under CC BY 4.0.。",
+      "source_url": "https://physicalaiwire.com/article/fauna-lab-open-source-sprout-locomotion",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_Physical_AI_Wire_Fauna_releases_open-source_locomotion_training_stack",
+      "path": "05_研究支持/行业/2026-12-04_Physical_AI_Wire_Fauna_releases_open-source_locomotion_training_stack/content.md",
+      "original_path": "",
+      "hash": "5705fdab5daecf3c74ba0d2dd8e6380ead5266e19c275d1baa0860901c3846b2",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-3802f57a",
+      "title": "Cognex completes acquisition of RealSense",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The completed transaction adds RealSense depth cameras and robotic-perception technology to Cognex’s industrial machine-vision portfolio.。",
+      "source_url": "https://physicalaiwire.com/article/cognex-completes-realsense-acquisition",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_Physical_AI_Wire_Cognex_completes_acquisition_of_RealSense",
+      "path": "05_研究支持/行业/2026-12-04_Physical_AI_Wire_Cognex_completes_acquisition_of_RealSense/content.md",
+      "original_path": "",
+      "hash": "3802f57a8a2854a0fe42fc079e46c3dd89df3510ca139fbff5fda918315b2fd4",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-fe436542",
+      "title": "TerraFirma raises $290 million Series B for autonomous construction",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Felicis led the financing as TerraFirma expands earthworks operations built around retrofitted heavy equipment and remote robot pilots.。",
+      "source_url": "https://physicalaiwire.com/article/terrafirma-290m-series-b-autonomous-construction",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_Physical_AI_Wire_TerraFirma_raises_$290_million_Series_B_for_autonomo",
+      "path": "05_研究支持/行业/2026-12-04_Physical_AI_Wire_TerraFirma_raises_$290_million_Series_B_for_autonomo/content.md",
+      "original_path": "",
+      "hash": "fe436542c1c84df0ddba667cc2539eacec9f09dac4d7f5f818687f2da3451627",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-df5df07b",
+      "title": "亚马逊 FAR 首个模型 FAR-1：620 亿参数，先学“看”而不是“动”，已在约 500 台亚马逊机器人上运行",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "亚马逊前沿 AI 与机器人实验室发布 620 亿参数的基础模型 FAR-1，开放词汇分割成绩超过 SAM 3，并已和 Amazon Robotics 一起部署到约 500 台生产机器人上。它没有公布任何动作结果：实验室押注机器人先败在感知上。",
+      "source_url": "https://robrief.com/zh/articles/amazon-far-1-62b-perception-model-500-robots",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_Robrief·中文_亚马逊_FAR_首个模型_FAR-1：620_亿参数，先学“看”而不是“动”，已在约_500_台亚马逊机器人上运行",
+      "path": "05_研究支持/行业/2026-12-04_Robrief·中文_亚马逊_FAR_首个模型_FAR-1：620_亿参数，先学“看”而不是“动”，已在约_500_台亚马逊机器人上运行/content.md",
+      "original_path": "",
+      "hash": "df5df07bd099e0d943279cd4230b9f95b669cecddddee94be05e0c613ec0bfc3",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-54d77193",
+      "title": "鹿明机器人引入为 IPO 助力的新股东，但 99% 的工厂成绩仍来自它的最大外部股东",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "产业"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "深圳鹿明机器人完成数亿元 A+ 轮融资，投资方之一中泰资本表示将为其后续 IPO 提供支持。它拿得出的工业客户仍只有三菱电机，而三菱电机领投了它的前两轮。",
+      "source_url": "https://robrief.com/zh/articles/lumos-robotics-a-plus-round-mitsubishi-electric-proof",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_Robrief·中文_鹿明机器人引入为_IPO_助力的新股东，但_99%_的工厂成绩仍来自它的最大外部股东",
+      "path": "05_研究支持/行业/2026-12-04_Robrief·中文_鹿明机器人引入为_IPO_助力的新股东，但_99%_的工厂成绩仍来自它的最大外部股东/content.md",
+      "original_path": "",
+      "hash": "54d771931ea3a2c9893d191e6d0019c46370029501de9ac5fd5534a1b96208f3",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-b6a81d7d",
+      "title": "微亿智造港股首日：散户超购 2543 倍，股票几乎都被 10 家机构拿走",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "微亿智造以下调后区间的下限 12.07 港元定价，募资 4.499 亿港元，上市首日高开 90% 后回落，收涨 12.26%。公开发售超额认购 2543 倍，却仍只占 10% 的股份，其余部分的 98.5% 落在前 10 名承配人手里。",
+      "source_url": "https://robrief.com/zh/articles/microintelligence-hong-kong-debut-2543-times-retail-ten-placees",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_Robrief·中文_微亿智造港股首日：散户超购_2543_倍，股票几乎都被_10_家机构拿走",
+      "path": "05_研究支持/行业/2026-12-04_Robrief·中文_微亿智造港股首日：散户超购_2543_倍，股票几乎都被_10_家机构拿走/content.md",
+      "original_path": "",
+      "hash": "b6a81d7dd9e8bcf242a2e9adbfbd9136f87097cc941904fcbec0703a569c58a2",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-c9d70a00",
+      "title": "Defense Robotics VC Hits a Record $18.2 Billion as Drone Deals Surge",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Defense robotics startups raised a record $18.2 billion in the first nine months of 2026, over a third of all robotics and physical AI funding. Defense robotics startups raised a record $18.2 billion in the first nine months of 2026, more than a third of the venture funding across robotics and physical AI…",
+      "source_url": "https://therobotdaily.com/defense-robotics-vc-record-18-2-billion",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Defense_Robotics_VC_Hits_a_Record_$18.2_Billion_as_Dr",
+      "path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Defense_Robotics_VC_Hits_a_Record_$18.2_Billion_as_Dr/content.md",
+      "original_path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Defense_Robotics_VC_Hits_a_Record_$18.2_Billion_as_Dr/original.html",
+      "hash": "c9d70a0055497cdf38b1d76e097db7aa0a99152606ad893662e9db2270d108cc",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-1b8a5109",
+      "title": "Ant and Qwen Put an Embodied AI Hotel Assistant on Shift in Hangzhou",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Ant Group, Qwen Office and INFIFORCE put an embodied AI hotel assistant on shift in Hangzhou, covering check-in, laundry and delivery. Ant Group, Qwen Office and INFIFORCE have put an embodied AI hotel assistant to work at a Radisson hotel near the Yellow Dragon Sports Center in Hangzhou…",
+      "source_url": "https://therobotdaily.com/ant-qwen-infiforce-embodied-hotel-assistant",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Ant_and_Qwen_Put_an_Embodied_AI_Hotel_Assistant_on_Sh",
+      "path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Ant_and_Qwen_Put_an_Embodied_AI_Hotel_Assistant_on_Sh/content.md",
+      "original_path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_Ant_and_Qwen_Put_an_Embodied_AI_Hotel_Assistant_on_Sh/original.html",
+      "hash": "1b8a5109fc32d4eacd546c1908e043a6f1fa9dd6f2f4b0ab717532a0e91a6a7a",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-50732b32",
+      "title": "South Korea and LG Open a Robot Data Factory Targeting 60,000 Hours by 2030",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Seoul and LG opened a shared robot data factory, aiming to produce 60,000 hours of motion data by 2030 and share it free with the M.AX Alliance. South Korea's Ministry of Trade, Industry and Energy and LG Electronics have opened a shared robot data factory in Seoul, aiming to produce 60…",
+      "source_url": "https://therobotdaily.com/lg-korea-robot-data-factory-60000-hours",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-04_The_Robot_Daily_South_Korea_and_LG_Open_a_Robot_Data_Factory_Targetin",
+      "path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_South_Korea_and_LG_Open_a_Robot_Data_Factory_Targetin/content.md",
+      "original_path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_South_Korea_and_LG_Open_a_Robot_Data_Factory_Targetin/original.html",
+      "hash": "50732b32dfdf2a0e139b58fcfb8655bfb016a15247ace016c4419d7d5f359ca5",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-c99d3257",
+      "title": "Galbot 发布 RoboPSer 转笔操作研究，实机平均成功率达 98%",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "internal",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Galbot 发布动态灵巧操作研究 RoboPSer，在实机上完成 10 种转笔动作，平均成功率达 98%，而直接仿真到现实迁移的成功率为 0%。该方法结合人类引导的纠正优化、混合仿真与结构化残差真实世界强化学习，在 500 次实机评测中 6 项任务成功率达 100%，转笔速度接近此前工作的 3 倍，并可连续转笔超过 20 分钟。部署时仅依赖手部本体感知，不使用外部物体跟踪与触觉反馈。",
+      "source_url": "https://robohot.news/items/zuaw99e341o6lcbxbpn1yy8zf",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_RoboHot·精选_Galbot_发布_RoboPSer_转笔操作研究，实机平均成功率达_98%",
+      "path": "05_研究支持/行业/2026-12-04_RoboHot·精选_Galbot_发布_RoboPSer_转笔操作研究，实机平均成功率达_98%/content.md",
+      "original_path": "",
+      "hash": "c99d325754b8e7c32f80f8da63ae65e7ca666baaae3c3dfe6fa00559a564fb32",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-e078b65f",
+      "title": "Ai2开源视觉语言模型Molmo 3，8B版11项能力超GPT-6 Astra",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "美国艾伦人工智能研究所（Ai2）发布并开源视觉语言模型Molmo 3，提供4B和8B两个版本，新增3D感知与定位能力，可估算物体距离、判断表面朝向、跨视角定位同一点并按文字描述定位分割物体。🔗 阅读原文 via RoboHot · https://robohot.news/items/u7d7tstma3w0iq901ezdf8h64。",
+      "source_url": "https://robohot.news/items/u7d7tstma3w0iq901ezdf8h64",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_RoboHot·精选_Ai2开源视觉语言模型Molmo_3，8B版11项能力超GPT-6_Astra",
+      "path": "05_研究支持/行业/2026-12-04_RoboHot·精选_Ai2开源视觉语言模型Molmo_3，8B版11项能力超GPT-6_Astra/content.md",
+      "original_path": "",
+      "hash": "e078b65f5624fbcc1812bbc1677fc3850ed992eec55e474d98de9094bddaae7b",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-27db4bca",
+      "title": "Sunday家庭机器人Memo进入20个家庭，完成1860件衣物折叠",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "美国具身智能公司Sunday公布家庭机器人Memo的首批真实家庭部署成果，今年秋天Memo进入20个此前未接触过的家庭，无需额外训练即可工作。数周内Memo累计执行121次衣物折叠任务、处理1860件衣物，99.8%的任务执行时间不需要人工遥操作，平均介入时长不足3分钟，且未出现硬件故障。部署使用Sunday自研的ACT-2模型，家庭成员的衣物分类偏好可直接作为模型输入，无需后训练或修改权重。",
+      "source_url": "https://robohot.news/items/gzlrk3las7lkfzz7zv2brh5hu",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_RoboHot·精选_Sunday家庭机器人Memo进入20个家庭，完成1860件衣物折叠",
+      "path": "05_研究支持/行业/2026-12-04_RoboHot·精选_Sunday家庭机器人Memo进入20个家庭，完成1860件衣物折叠/content.md",
+      "original_path": "",
+      "hash": "27db4bca085c5f00d122dc2b39b55a0e1063b1c4de0ac98ccc1db4f46132f85d",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-cb6603cc",
+      "title": "腾讯Robotics X联合发布具身架构Apexio-1.0：长程任务成功率95%，认知成本降低74%",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "internal",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "腾讯Robotics X、福田实验室与混元团队联合发布分层具身架构Hy-Embodied-Apexio-1.0，由常驻感知行动层PerAction、按需介入的快慢认知层和反射式肢体执行层组成，并已开源代码与模型。🔗 阅读原文 via RoboHot · https://robohot.news/items/iwtf6wg1b0a870a78bekeo91d。",
+      "source_url": "https://robohot.news/items/iwtf6wg1b0a870a78bekeo91d",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-04_RoboHot·精选_腾讯Robotics_X联合发布具身架构Apexio-1.0：长程任务成功率95%，认知成本降低74%",
+      "path": "05_研究支持/行业/2026-12-04_RoboHot·精选_腾讯Robotics_X联合发布具身架构Apexio-1.0：长程任务成功率95%，认知成本降低74%/content.md",
+      "original_path": "",
+      "hash": "cb6603cca06fae9ba626413440d23f130a09a955b3e98c421c5b7ab49e71f4da",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-9cd48223",
+      "title": "Robot Talk Episode 173 – Self-organising robot teams, with David Garzón Ramos",
+      "issuer": "Robohub",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-04",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Claire chatted to David Garzón Ramos from University College Dublin about optimising individual robot behaviour to make useful robot swarms. David Garzón Ramos is Assistant Professor and Ad Astra Fellow at University College Dublin. His research is at the intersection of artificial intelligence, col。",
+      "source_url": "https://robohub.org/robot-talk-episode-173-self-organising-robot-teams-with-david-garzon-ramos/",
+      "source_name": "Robohub",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-04_Robohub_Robot_Talk_Episode_173_–_Self-organising_robot_teams,_with_Da",
+      "path": "05_研究支持/行业/2026-12-04_Robohub_Robot_Talk_Episode_173_–_Self-organising_robot_teams,_with_Da/content.md",
+      "original_path": "",
+      "hash": "9cd48223e5686b93e81baaa922e6f35239ae8ef0906c5a52a6ad5085bc92f879",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
     {
       "doc_id": "SH-2026-40a25689",
       "title": "2026年上海市“AI+制造”应用场景需求征集申报通知",
@@ -38,7 +1162,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-12-02",
@@ -102,7 +1226,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-447a9f8c",
@@ -215,6 +1339,77 @@
       "updated_at": "2026-12-03"
     },
     {
+      "doc_id": "SH-2026-5255fda5",
+      "title": "上海市人民政府办公厅关于印发《上海市强化跨部门协同管理推进知识产权全链条高质量发展行动方案》的通知",
+      "issuer": "上海市人民政府",
+      "doc_number": "",
+      "level": "上海",
+      "type": "原文",
+      "subtype": "标准",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "端侧"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 3,
+      "summary": "《上海市强化跨部门协同管理推进知识产权全链条高质量发展行动方案》已经市政府同意，现印发给你们，请认真按照执行。",
+      "source_url": "https://www.shanghai.gov.cn/nw12344/20261203/9d817fcc439a4a14bfdcbcd5a0c687aa.html",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "03_上海市/原文/2026-12-03_上海市人民政府_上海市人民政府办公厅关于印发《上海市强化跨部门协同管理推进知识产权全链条高质量发展行动方案》的通知",
+      "path": "03_上海市/原文/2026-12-03_上海市人民政府_上海市人民政府办公厅关于印发《上海市强化跨部门协同管理推进知识产权全链条高质量发展行动方案》的通知/content.md",
+      "original_path": "",
+      "hash": "5255fda5cc3c0611b4615417bef471635225404ad6e8446b153acb9a71d9de5c",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "SH-2026-2ef34674",
+      "title": "2026年度上海市微短剧发展专项经费拟支持项目公示",
+      "issuer": "上海市文化和旅游局",
+      "doc_number": "",
+      "level": "上海",
+      "type": "原文",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "标准"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 3,
+      "summary": "为推动上海市微短剧产业高质量发展，市文化旅游局根据《上海市加快推进人工智能赋能微短剧高质量发展的若干措施》和《2026年度上海市微短剧发展专项经费项目申报指南》，组织开展了2026年度上海市微短剧发展专项经费项目评审工作。现将2026年度拟支持项目予以公示，公示时间为2026年12月4日至2026年12月10日。公示期间如有异议，请提供相关材料并签署实名，报送至上海市文化和旅游局广播电视和网络视听节目管理处。",
+      "source_url": "https://whlyj.sh.gov.cn/wsgs/20261203/00d7814634024e96ac316a674217b489.html",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "03_上海市/原文/2026-12-03_上海市文化和旅游局_2026年度上海市微短剧发展专项经费拟支持项目公示",
+      "path": "03_上海市/原文/2026-12-03_上海市文化和旅游局_2026年度上海市微短剧发展专项经费拟支持项目公示/content.md",
+      "original_path": "",
+      "hash": "2ef3467489281a62142481ce49a04cb5915335f21fcb2a618c7980d2c522da0c",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
       "doc_id": "RES-2026-64bb5abd",
       "title": "小鹏用世界模型搭建了一座虚拟城市：有时空记忆",
       "issuer": "量子位",
@@ -247,7 +1442,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-596aab75",
@@ -283,7 +1478,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-baad734e",
@@ -385,7 +1580,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-78744937",
@@ -420,7 +1615,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-b589d55b",
@@ -453,7 +1648,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-dcf6bcde",
@@ -486,7 +1681,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-dd1aecec",
@@ -519,7 +1714,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-9b3d39b6",
@@ -588,6 +1783,764 @@
       "updated_at": "2026-12-03"
     },
     {
+      "doc_id": "RES-2026-a5745e52",
+      "title": "机器人黑客松：任务很“基础”，却连接着产业未来",
+      "issuer": "第一财经·科技",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "在自变量全球具身智能黑客松大赛现场，选手蔡怡帅紧盯着机械臂末端夹爪的动作，期待它们一起协作将托特包拉链合上。不料，拉链却被拉回到最初的位置。机器人在关键时刻发生了失误，蔡怡帅有些无奈。在近日举行的黑客松上，参赛选手在48小时内提交了近150个任务。机器人执行任务时暴露的一些情况，也正是具身智能从赛场走向产业现实的一个缩影。目前，具身智能技术仍然没有很好解决涉及“最后几毫米”的精细操作问题。",
+      "source_url": "https://www.yicai.com/news/103467165.html",
+      "source_name": "第一财经·科技",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_第一财经·科技_机器人黑客松：任务很“基础”，却连接着产业未来",
+      "path": "05_研究支持/行业/2026-12-03_第一财经·科技_机器人黑客松：任务很“基础”，却连接着产业未来/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_第一财经·科技_机器人黑客松：任务很“基础”，却连接着产业未来/original.html",
+      "hash": "a5745e52e8083eaa915d084dabb1aa4aedfbe356db90b3722d0442485febfb77",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-7f20e8a2",
+      "title": "Counterpoint 与 SAG 的三季度数据：智元、宇树几乎一致，优必选相差约 1300 台",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "本体",
+        "数据"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Counterpoint 称三季度全球人形机器人出货超过 1.6 万台，智元占 28.8%、宇树 26.1%，优必选以 19.8% 排第三。Smart Analytics Global 此前算出优必选出货 4500 台、排第二。两家机构对头两名的估算只差约 300 台，对优必选的分歧是这个数的四倍。",
+      "source_url": "https://robrief.com/zh/articles/counterpoint-sag-q3-humanoid-shipments-ubtech-1300-gap",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_Counterpoint_与_SAG_的三季度数据：智元、宇树几乎一致，优必选相差约_1300_台",
+      "path": "05_研究支持/行业/2026-12-03_Robrief·中文_Counterpoint_与_SAG_的三季度数据：智元、宇树几乎一致，优必选相差约_1300_台/content.md",
+      "original_path": "",
+      "hash": "7f20e8a27561380545f3ed5875b5ce0eb4a2d6dbdc91b31b7dba72cabc889837",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-81b85c0e",
+      "title": "马斯克称 Optimus 将占特斯拉未来营收八成，但按他自己给的时间表，2027 年卡住产量的是 AI5 芯片而不是弗里蒙特产线",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "在 12 月 3 日的特斯拉股东大会上，马斯克估计长期来看 Optimus 约占营收 80%，并说朋友大概一年后能买到。可年产百万台的弗里蒙特产线已经调试完成，他把 Optimus 和 AI5 芯片绑在一起，而 AI5 最早 2027 年第二季度才量产。",
+      "source_url": "https://robrief.com/zh/articles/tesla-optimus-80-percent-revenue-ai5-gates-fremont-line",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_马斯克称_Optimus_将占特斯拉未来营收八成，但按他自己给的时间表，2027_年卡住产量的是_AI5_芯片而不是",
+      "path": "05_研究支持/行业/2026-12-03_Robrief·中文_马斯克称_Optimus_将占特斯拉未来营收八成，但按他自己给的时间表，2027_年卡住产量的是_AI5_芯片而不是/content.md",
+      "original_path": "",
+      "hash": "81b85c0e2a510d7a7bb25b34d5d5a95896254f1715da44578ddf8ac3e91f8fd2",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-5c4b220f",
+      "title": "FF EAI's $89,000 Futurist Humanoid Takes a Walk Down Fifth Avenue",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "FF EAI Robotics walked its Futurist humanoid through Manhattan crowds, pitching the $89,000 machine as a parenting aide and hospitality host. A humanoid robot went for a walk down Fifth Avenue on Thursday, and Manhattan's lunch crowd stopped to watch. Futurist, a full-size humanoid from FF EAI Robotics, strolled the packed shopping street in Midtown…",
+      "source_url": "https://therobotdaily.com/ff-eai-futurist-fifth-avenue-walk",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_The_Robot_Daily_FF_EAI's_$89,000_Futurist_Humanoid_Takes_a_Walk_Down",
+      "path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_FF_EAI's_$89,000_Futurist_Humanoid_Takes_a_Walk_Down/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_FF_EAI's_$89,000_Futurist_Humanoid_Takes_a_Walk_Down/original.html",
+      "hash": "5c4b220f529d1dfa6b83007671480a2f506ea58bdfb39a139d5424a26f7ea104",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-bf30cdc4",
+      "title": "Mitsubishi Estate Is Testing AGIBOT Humanoids for Cargo Handling in Tokyo",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The developer is trialing AGIBOT's bipedal A3 Ultra and wheeled G2 on office errands first, with warehouse docks next and about 100 units planned. Mitsubishi Estate has begun testing AGIBOT humanoid robots for cargo handling, starting in its Tokyo head office. The trial, run with the Tokyo Marunouchi Innovation Platform…",
+      "source_url": "https://therobotdaily.com/mitsubishi-estate-agibot-humanoid-cargo-trial",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Mitsubishi_Estate_Is_Testing_AGIBOT_Humanoids_for_Car",
+      "path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Mitsubishi_Estate_Is_Testing_AGIBOT_Humanoids_for_Car/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Mitsubishi_Estate_Is_Testing_AGIBOT_Humanoids_for_Car/original.html",
+      "hash": "bf30cdc4ced9f127bdefe424c3e4ab2e95326428ef4355baf747f91daf915331",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-0b6e00b6",
+      "title": "Xiaomi Open-Sources a 34B Model That Rewrites What Its Robots See",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Xiaomi-Robotics-U1 edits a robot's head and wrist views in one pass。",
+      "source_url": "https://therobotdaily.com/xiaomi-robotics-u1-open-source-model",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Xiaomi_Open-Sources_a_34B_Model_That_Rewrites_What_It",
+      "path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Xiaomi_Open-Sources_a_34B_Model_That_Rewrites_What_It/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Xiaomi_Open-Sources_a_34B_Model_That_Rewrites_What_It/original.html",
+      "hash": "0b6e00b679b616389282e8191723adc9510aaad6d54ef30bb6d0becd6cc7bb7f",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-42426108",
+      "title": "Musk Says Tesla’s Robot Hands Are Still the Hard Problem, Holds to Late-2027 Optimus Deliveries",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Musk called Optimus’s metal hands a “super hard problem” at Tesla’s annual meeting, holding to first outside deliveries in late 2027. Tesla is still working out the kinks with Optimus, and its metal hands remain the persistent problem, chief executive Elon Musk said at the company’s annual shareholder meeting on December 3. “It’s a super hard problem…",
+      "source_url": "https://therobotdaily.com/tesla-optimus-hands-shareholder-meeting-2027",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Musk_Says_Tesla’s_Robot_Hands_Are_Still_the_Hard_Prob",
+      "path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Musk_Says_Tesla’s_Robot_Hands_Are_Still_the_Hard_Prob/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Musk_Says_Tesla’s_Robot_Hands_Are_Still_the_Hard_Prob/original.html",
+      "hash": "42426108d2015bb8f086989ca261f5dd049ad2fa33a3be498ac238cd6f1ba203",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-a193349a",
+      "title": "Polarity Surgical raises $10.5 million to take its robot inside the MRI scanner",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The seed round, led by Founders Fund, backs a hydraulic surgical robot that biopsies and ablates tumors under live MRI guidance. Polarity Surgical has raised $10.5 million in seed funding to advance a surgical robot designed to work inside an active MRI scanner. The round, announced on December 1, was led by Founders Fund, with participation from CIV…",
+      "source_url": "https://therobotdaily.com/polarity-surgical-10-5m-seed-mri-robot",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Polarity_Surgical_raises_$10.5_million_to_take_its_ro",
+      "path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Polarity_Surgical_raises_$10.5_million_to_take_its_ro/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_Polarity_Surgical_raises_$10.5_million_to_take_its_ro/original.html",
+      "hash": "a193349af655c1eaefd22068a0ae3232b15909c8d0900b2be206a58333e261e0",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-9c08ef97",
+      "title": "CTA Launches Robotics and Physical AI Working Group, Chaired by Boston Dynamics",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Agility, NVIDIA, LG, Siemens and Sony join the new industry group, which will shape robotics policy ahead of CES 2027. The Consumer Technology Association has launched a Robotics Working Group, giving the robotics industry a standing seat at the table of the organization that owns and produces CES. CTA announced the group on December 2…",
+      "source_url": "https://therobotdaily.com/cta-robotics-working-group-ces-2027",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_The_Robot_Daily_CTA_Launches_Robotics_and_Physical_AI_Working_Group,",
+      "path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_CTA_Launches_Robotics_and_Physical_AI_Working_Group,/content.md",
+      "original_path": "05_研究支持/行业/2026-12-03_The_Robot_Daily_CTA_Launches_Robotics_and_Physical_AI_Working_Group,/original.html",
+      "hash": "9c08ef97188e372ea8e088d6ca29b714f3467fa9d5219e842e18a82fc63404f7",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-826e77fd",
+      "title": "Olivaw raises seed round for cross-vendor robot orchestration",
+      "issuer": "Physical AI Wire",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "b2venture led the Munich company’s seed round alongside xdeck and DnA Ventures;the financing amount and valuation were not disclosed.。",
+      "source_url": "https://physicalaiwire.com/article/olivaw-undisclosed-seed-robot-fleet-orchestration",
+      "source_name": "Physical AI Wire",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_Wire_Olivaw_raises_seed_round_for_cross-vendor_robot_orch",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_Wire_Olivaw_raises_seed_round_for_cross-vendor_robot_orch/content.md",
+      "original_path": "",
+      "hash": "826e77fd2d1de5e2a7cf6f68432a923fb846509805f075264ffb2de5659fb208",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-4d944910",
+      "title": "车规级标准＋万台订单，上汽通用五菱智慧运力装备规模化提速",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "标准",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "端侧",
+        "数据"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "秉持“人民需要什么，五菱就造什么”的初心，上汽通用五菱四十余年深耕商用车，沉淀下超过2200万的用户基盘、技术底蕴与供应链优势。面对未来运力的新需求，企业并未止步，而是在天舆架构的技术积累之上，以车规级标准正向开发智慧运力平台与装备，为新时代奋斗者创富提供更可靠的运力支撑。天舆架构智慧运力平台，为未来运力而生依托天舆架构的架构底蕴与造车积累，上汽通用五菱面向未来运力正向开发专属智慧运力平台。",
+      "source_url": "https://www.leiphone.com/category/industrynews/7PFo9jeudvfkDh0H.html",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_车规级标准＋万台订单，上汽通用五菱智慧运力装备规模化提速",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_车规级标准＋万台订单，上汽通用五菱智慧运力装备规模化提速/content.md",
+      "original_path": "",
+      "hash": "4d94491089c221477a440c4a649c9a0eca21e698160cc907a0243e2bf248a076",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-1feb48eb",
+      "title": "U.S. Air Force to test Agility’s Digit humanoid in aircraft inspections",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Agility's Digit humanoid will be handling detailed, hands-on work to complement Asylon Robotics’ existing platforms.。",
+      "source_url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_U.S._Air_Force_to_test_Agility’s_Digit_humanoid_in_a",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_U.S._Air_Force_to_test_Agility’s_Digit_humanoid_in_a/content.md",
+      "original_path": "",
+      "hash": "1feb48eb1eded3c6748be9068439d86268c00f045b28b9f3cd482682ef6b4f6c",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-6ecec2e6",
+      "title": "Agility 的 Digit 拿到第一份空军工作：在 Asylon 的无人机加四足机器人检测队里当“手”",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Asylon Robotics 拿下美国空军一份数百万美元、为期 18 个月的 SBIR 合同，把 Agility 的 Digit 人形机器人加入佐治亚州罗宾斯空军基地的飞机检测。合同属于 Asylon，Digit 是作为 Asylon 软件调度的机队中的一员进入国防领域的。",
+      "source_url": "https://robrief.com/zh/articles/agility-digit-air-force-robins-inspections-through-asylon",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_Agility_的_Digit_拿到第一份空军工作：在_Asylon_的无人机加四足机器人检测队里当“手”",
+      "path": "05_研究支持/行业/2026-12-03_Robrief·中文_Agility_的_Digit_拿到第一份空军工作：在_Asylon_的无人机加四足机器人检测队里当“手”/content.md",
+      "original_path": "",
+      "hash": "6ecec2e6bb91885640f7eb9d8fb8780926d1b99dd03aa985cf96a0762372afa6",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-0d86a763",
+      "title": "Tether 发布 VisionPsy2 端侧视觉语言模型，850M 版本在 26 项基准上超过更大模型",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "人工智能",
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Tether AI Research 发布第二代端侧视觉语言模型 VisionPsy2，含 490M 和 850M 两个版本，均以 Apache 2.0 开放权重供研究和教育用途。🔗 阅读原文 via RoboHot · https://robohot.news/items/cwq6lvjo2jf2ouxge8u0kdjuu。",
+      "source_url": "https://robohot.news/items/cwq6lvjo2jf2ouxge8u0kdjuu",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_Tether_发布_VisionPsy2_端侧视觉语言模型，850M_版本在_26_项基准上超过更大模型",
+      "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_Tether_发布_VisionPsy2_端侧视觉语言模型，850M_版本在_26_项基准上超过更大模型/content.md",
+      "original_path": "",
+      "hash": "0d86a763ed9bb3d7bf72467741b41b542047be9deafe4d467b56a93de17d1eff",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-e5ceda52",
+      "title": "Zeta0提出人形全身世界动作模型框架，联合预测场景与本体未来",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [
+        "本体",
+        "场景"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "同济大学与上海创智学院联培博士生陈以致提出人形全身世界动作模型框架Zeta0，在预测未来场景的同时显式预测29个实测关节的本体轨迹。在HumanoidArena七任务联合策略上，ζ0（GR00T）平均成功率从70.48%提升到79.52%，ζ0（Ψ0）从44.76%提升到63.57%。🔗 阅读原文 via RoboHot · https://robohot.news/items/a3hxs9ivxu1d45dbmlaoawj0w。",
+      "source_url": "https://robohot.news/items/a3hxs9ivxu1d45dbmlaoawj0w",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_Zeta0提出人形全身世界动作模型框架，联合预测场景与本体未来",
+      "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_Zeta0提出人形全身世界动作模型框架，联合预测场景与本体未来/content.md",
+      "original_path": "",
+      "hash": "e5ceda52b758fa25a1daddb15093a142f8be3bac46366e6c1ef3cfedff6190e8",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-adbdf16f",
+      "title": "北大开源 Real2SimLab 真实到仿真统一评测与训练平台",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "数据要素"
+      ],
+      "business_line": [
+        "数据"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "北京大学开源 Real2SimLab，一个面向真实到仿真（Real2Sim）的统一评测与训练平台，把方法、基准、评分和训练数据放进同一套规则，并以程序作为方法与基准之间的唯一接口，将适配工作量从 N×M 降到 N+M。🔗 阅读原文 via RoboHot · https://robohot.news/items/bczxwf8ww7pd8blq7huzm0gpy。",
+      "source_url": "https://robohot.news/items/bczxwf8ww7pd8blq7huzm0gpy",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_北大开源_Real2SimLab_真实到仿真统一评测与训练平台",
+      "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_北大开源_Real2SimLab_真实到仿真统一评测与训练平台/content.md",
+      "original_path": "",
+      "hash": "adbdf16fe6de04b6dab5d9c6bd5b66d0c265aa86e9c9b4ec8f86bbc0d1235389",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-998993ae",
+      "title": "英伟达发布GR00T 2人形机器人动作模型与Alpamayo 2 Edge导航模型",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "英伟达在GTC大会上发布GR00T 2人形机器人动作模型和Alpamayo 2 Edge端侧导航模型。GR00T 2基于Cosmos世界模型，可从人类演示视频学习灵巧操作，仅需5次任务示范即可将目标任务成功率提升至95%。Alpamayo 2 Edge参数规模2B，把端到端感知导航能力迁移到人形、移动、四足机器人和工程车辆，面向矿山、工地、农田、仓储等非结构化环境。",
+      "source_url": "https://robohot.news/items/azklxyebmo1u5rnuw6gac95im",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_英伟达发布GR00T_2人形机器人动作模型与Alpamayo_2_Edge导航模型",
+      "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_英伟达发布GR00T_2人形机器人动作模型与Alpamayo_2_Edge导航模型/content.md",
+      "original_path": "",
+      "hash": "998993aedc8d325d7c6212cdd198c2baef3cc225015e6b74217b78128076d25b",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-d47de24c",
+      "title": "SageVLA-A2 发布：统一自回归推理实现零样本指令跟随",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "SageVLA-A2 是一个以统一任意到任意自回归推理为核心的具身基础模型，在单一自回归视觉-语言骨干内将长视觉历史、多模态具身推理与离散动作建模在共享 token 空间，并搭配轻量流匹配解码器实现低延迟连续控制。🔗 阅读原文 via RoboHot · https://robohot.news/items/kdq0xc61tderwy5o3n8ruib1s。",
+      "source_url": "https://robohot.news/items/kdq0xc61tderwy5o3n8ruib1s",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_SageVLA-A2_发布：统一自回归推理实现零样本指令跟随",
+      "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_SageVLA-A2_发布：统一自回归推理实现零样本指令跟随/content.md",
+      "original_path": "",
+      "hash": "d47de24cbed093cf1207ee025fbf2a51b9c300b9abf04836765b81b111e3caa7",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-ec8e07b2",
+      "title": "UniKey: Keypoints as a Unified Interface for Scalable Data Generation and Policy Learning",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Imitation learning policies are prone to compounding errors during rollout. Improving robustness typically requires multiple iterations of policy evaluation and human corrective demonstrations around failure regions, which is costly and difficult to scale. In this work…",
+      "source_url": "https://arxiv.org/abs/2612.05265",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_UniKey_Keypoints_as_a_Unified_Interface_for_Scalable",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_UniKey_Keypoints_as_a_Unified_Interface_for_Scalable/content.md",
+      "original_path": "",
+      "hash": "ec8e07b28840cf779db0f6f173bfc8883026f1fc53fc5cbadeb229e4b45b6376",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-0d5b1a8c",
+      "title": "Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "World Action Models (WAMs) scale well because their world model learns future prediction from large video corpora and an inverse dynamics action expert turns the imagined future into actions. Every action is decoded from the imagined future…",
+      "source_url": "https://arxiv.org/abs/2612.06153",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_Aligning_Imagination_to_Action_Self-Imagination_Post",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_Aligning_Imagination_to_Action_Self-Imagination_Post/content.md",
+      "original_path": "",
+      "hash": "0d5b1a8cd584abfef07e3e489b5bedb2e207d96a9b63693ebaa0dd8575fa471f",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-d156f7ef",
+      "title": "Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Robot chain-of-thought (CoT) reasoning can improve the performance and generalization of Vision-Language-Action (VLA) policies by generating intermediate reasoning before predicting actions. However, embodied CoT policies typically produce long, structured reasoning traces at every control step…",
+      "source_url": "https://arxiv.org/abs/2612.05733",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_Think_Less,_Act_Better_Adaptive_Reasoning_for_Vision",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_Think_Less,_Act_Better_Adaptive_Reasoning_for_Vision/content.md",
+      "original_path": "",
+      "hash": "d156f7ef6b14a97b47e4574f01726e304d41a0e593a2ff5ea1be2263a453793b",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-8ec5177f",
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-03",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback. We introduce EviPilot…",
+      "source_url": "https://arxiv.org/abs/2612.05163",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_From_Visual_Questions_to_Execution_Learning_Embodied",
+      "path": "05_研究支持/行业/2026-12-03_Physical_AI_前沿雷达_From_Visual_Questions_to_Execution_Learning_Embodied/content.md",
+      "original_path": "",
+      "hash": "8ec5177f28962ea8586e6075dd690871281671c27bec5aa7a6157a5c41668b81",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
       "doc_id": "RPT-2026-12-01",
       "title": "每日政策看点（2026-12-02）",
       "issuer": "内部",
@@ -643,13 +2596,13 @@
       "source_name": "上海市科委",
       "source_tier": "L1",
       "folder": "03_上海市/申报/2026-12-02_上海市科委_关于对上海高仙自动化科技发展股份有限公司等企业拟认定高新技术企业的公示",
-      "path": "03_上海市/申报/2026-12-02_上海市科委_关于对上海高仙自动化科技发展股份有限公司等企业拟认定高新技术企业的公示/content.md",
+      "path": "03_上海市/申报/2026-12-02_上海市科委_关于对上海高仙自动化科技发展股份有限公司等企业拟认定高新技术企业的公示/content_v2.md",
       "original_path": "03_上海市/申报/2026-12-02_上海市科委_关于对上海高仙自动化科技发展股份有限公司等企业拟认定高新技术企业的公示/original.html",
-      "hash": "7ce9bf8405aa43d414c8631a32236be21068a37b88aefcee18cb5aba014a1ea6",
-      "version": "v1",
+      "hash": "6956bae1cda1e7910f78e53aeeb1fa27016d52b307c01f7cb19192205130a462",
+      "version": "v2",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-8020d0f7",
@@ -680,13 +2633,13 @@
       "source_name": "工信部·政策文件通知",
       "source_tier": "L1",
       "folder": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知",
-      "path": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知/content.md",
+      "path": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知/content_v2.md",
       "original_path": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于开展“智赋万企”人工智能赋能中小企业全国行活动的通知/original.html",
-      "hash": "8020d0f7ece4d090a18d58ef1f06268a44bc99da5bdc57a78dfb8a1cfffa752b",
-      "version": "v1",
+      "hash": "2f3cce47f9e036e3989bd822a2175cf05b40a33ef0cef9252941c73f04d8ff7d",
+      "version": "v2",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-f46cf70b",
@@ -716,13 +2669,86 @@
       "source_name": "工信部·政策文件通知",
       "source_tier": "L1",
       "folder": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于发布中小企业数智化水平评测指标（2026年版）的通知",
-      "path": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于发布中小企业数智化水平评测指标（2026年版）的通知/content.md",
+      "path": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于发布中小企业数智化水平评测指标（2026年版）的通知/content_v2.md",
       "original_path": "02_部委产业/原文/2026-12-02_工信部·政策文件通知_工业和信息化部办公厅关于发布中小企业数智化水平评测指标（2026年版）的通知/original.html",
-      "hash": "f46cf70b91fa1d3de38147db007a95d6fdc0128607e0b6ee90b11a949db05b46",
-      "version": "v1",
+      "hash": "00a81ee0c2207b85229cb3f3f3ec42063934cbdf538d4b1c8a5321be6cdd8b01",
+      "version": "v2",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "CN-2026-6494ccd5",
+      "title": "工业和信息化部中小企业局关于印发《中小企业人工智能应用参考读本（2026年版）》的通知",
+      "issuer": "中华人民共和国国务院",
+      "doc_number": "工企业函〔2026〕383号",
+      "level": "国家",
+      "type": "原文",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "网信"
+      ],
+      "business_line": [
+        "场景"
+      ],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 4,
+      "summary": "为贯彻落实党中央、国务院关于促进中小企业发展、深入实施“人工智能＋”行动的决策部署，落实《中小企业数字化赋能专项行动方案（2025—2027年）》有关工作要求，帮助广大中小企业更好理解和应用人工智能，我部组织编制了《中小企业人工智能应用参考读本（2026年版）》（以下简称《读本》）。《读本》立足中小企业实际需求和实践基础，阐明人工智能应用价值，梳理中小企业应用人工智能的主要场景、实施路径和注意事项，为企业结合自身实际稳妥推进人工智能应用提供参考。",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/202612/content_7087894.htm",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "01_国家宏观/原文/2026-12-02_中华人民共和国国务院_工业和信息化部中小企业局关于印发《中小企业人工智能应用参考读本（2026年版）》的通知",
+      "path": "01_国家宏观/原文/2026-12-02_中华人民共和国国务院_工业和信息化部中小企业局关于印发《中小企业人工智能应用参考读本（2026年版）》的通知/content.md",
+      "original_path": "",
+      "hash": "6494ccd5fbf13ed5466a1891708405573b989abe66cb717094f8259552e80f5d",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "CN-2026-160bde10",
+      "title": "住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见",
+      "issuer": "中华人民共和国国务院",
+      "doc_number": "建办〔2026〕71号",
+      "level": "国家",
+      "type": "原文",
+      "subtype": "规划",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 4,
+      "summary": "住房城乡建设部等9部门关于实施“人工智能城市治理”行动的意见建办〔2026〕71号各省、自治区、直辖市住房城乡建设厅（委、管委）、发展改革委、网信部门、教育厅（委）、工业和信息化主管部门、财政厅（局）、交通运输厅（局、委）、应急管理厅（局）、数据管理部门，新疆生产建设兵团住房城乡建设局、发展改革委、网信办、教育局、工业和信息化局、财政局、交通运输局、应急管理局、数据局：为贯彻落实党中央、国务院关于深入实施“人工智能”行动的决策部署，积极探索面向未来的智慧城市管理模式，大力实施“人工智能城市治理”行动，加快建设便捷高效的智慧城市，提出以下意见。",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/202612/content_7087865.htm",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "01_国家宏观/原文/2026-12-02_中华人民共和国国务院_住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见",
+      "path": "01_国家宏观/原文/2026-12-02_中华人民共和国国务院_住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见/content.md",
+      "original_path": "",
+      "hash": "160bde1066097fb03a1e6c4deeda719eb91fe6b36dc0e19651e96ca770dda3ef",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-18e6237b",
@@ -828,7 +2854,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-ae94f75a",
@@ -863,7 +2889,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-7845630e",
@@ -899,7 +2925,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-7ffdfc35",
@@ -932,7 +2958,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-9beecf33",
@@ -967,7 +2993,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-4c4d58e6",
@@ -1070,7 +3096,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-7b91f658",
@@ -1103,7 +3129,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-606612fd",
@@ -1169,7 +3195,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-f9fb994e",
@@ -1511,7 +3537,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-4fb1665c",
@@ -1546,7 +3572,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-b64874f6",
@@ -1755,7 +3781,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-4d53bbf2",
@@ -1788,7 +3814,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-dbd3b18f",
@@ -1825,7 +3851,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-a41c1e08",
@@ -1891,7 +3917,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RES-2026-6712e1ca",
@@ -1928,6 +3954,214 @@
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
       "updated_at": "2026-12-03"
+    },
+    {
+      "doc_id": "RES-2026-451b932d",
+      "title": "AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Vision-language navigation for unmanned aerial vehicles requires visual interpretation and continuous control in three-dimensional environments. Existing hierarchical approaches often rely on dense oracle guidance or auxiliary object detectors…",
+      "source_url": "https://arxiv.org/abs/2612.03001",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_AeroVLA+_A_Minimalist_End-to-End_Vision-Language-Act",
+      "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_AeroVLA+_A_Minimalist_End-to-End_Vision-Language-Act/content.md",
+      "original_path": "",
+      "hash": "451b932d4908fc6d66f3175ec95bf6a0e5ecd3946e537ee7db503cfb8572a761",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-0b01223b",
+      "title": "MetricBridge: Metric State Readout from a Frozen Embodied Model for Multi-Embodiment Manipulation",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Robot manipulation depends on metric state: object and end-effector positions and orientations in physical units. Vision-language-action models encode this information in latent features, making state errors difficult to measure or link to failures. We present MetricBridge…",
+      "source_url": "https://arxiv.org/abs/2612.03290",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_MetricBridge_Metric_State_Readout_from_a_Frozen_Embo",
+      "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_MetricBridge_Metric_State_Readout_from_a_Frozen_Embo/content.md",
+      "original_path": "",
+      "hash": "0b01223b45482a26b3dfc503754954fcf6109990c961e96650e2a7103de810e7",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-11a95e3f",
+      "title": "LongContextVLA: Scaling Robot Memory to Hundreds of Images via Reasoning",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Many robot tasks require long-horizon memory, yet most vision-language-action (VLA) models condition only on current observations or a small set of past frames. We present LongContextVLA, a VLA model that reasons over hundreds of past images while maintaining real-time inference speed. Built on Qwen3.5-4B…",
+      "source_url": "https://arxiv.org/abs/2612.03534",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_LongContextVLA_Scaling_Robot_Memory_to_Hundreds_of_I",
+      "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_LongContextVLA_Scaling_Robot_Memory_to_Hundreds_of_I/content.md",
+      "original_path": "",
+      "hash": "11a95e3f94a8452478b27375598f53458c5405d1c9b6f36723db3c04c59f5abd",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-8693c56c",
+      "title": "75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。半个月前，美国奥斯汀的 CoRL 现场，Agentic Robotics 被单独列为一个展示单元。同一场会上，伯克利和英伟达展示了 GaP 框架，用多个智能体把独立技能组装成可执行的机器人程序；英伟达新发布的 GR00T 2 也开放了 API，专门供上层推理模型调度技能。图：CoRL 2026 官方博客头图“大模型编排＋技能库调用”，已经是巨头们的共同动作。",
+      "source_url": "https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_75.7%！清华系具身大脑公司拿下_LADDER-Lite_最高公开成绩",
+      "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_75.7%！清华系具身大脑公司拿下_LADDER-Lite_最高公开成绩/content.md",
+      "original_path": "",
+      "hash": "8693c56c230fc218854f0cf18d7729d82659e7eab756399bb01384501e96ff16",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-5c1e4271",
+      "title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid built with Agile Robots. “We have to actually […]。",
+      "source_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_NVIDIA’s_Rev_Lebaredian_America’s_Factory_Comeback_P",
+      "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_NVIDIA’s_Rev_Lebaredian_America’s_Factory_Comeback_P/content.md",
+      "original_path": "",
+      "hash": "5c1e4271748c4af2327f6a47f961c7d704bc1fb2b91a8a65b076a25937707ba0",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
+    },
+    {
+      "doc_id": "RES-2026-ed018d6c",
+      "title": "Asylon Robotics 获美国空军数百万美元合同，将 Agility 的 Digit 人形机器人用于飞机检查",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "具身智能"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-02",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Asylon Robotics 获得美国空军数百万美元 SBIR Direct-to-Phase II 合同，将把 Agility 的 Digit 人形机器人引入飞机检查，项目为期 18 个月，在佐治亚州 Robins 空军基地的 Warner Robins 航空后勤综合体（WR-ALC）执行。🔗 阅读原文 via RoboHot · https://robohot.news/items/ywt0lhgmris3b8fggsgfetqsl。",
+      "source_url": "https://robohot.news/items/ywt0lhgmris3b8fggsgfetqsl",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-02_RoboHot·精选_Asylon_Robotics_获美国空军数百万美元合同，将_Agility_的_Digit_人形机器人用于飞机检查",
+      "path": "05_研究支持/行业/2026-12-02_RoboHot·精选_Asylon_Robotics_获美国空军数百万美元合同，将_Agility_的_Digit_人形机器人用于飞机检查/content.md",
+      "original_path": "",
+      "hash": "ed018d6c632e517d457e653f4d7ba453457d7083ac6dcf07230359a972b05ba5",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-11-30",
@@ -1994,7 +4228,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-20901c3c",
@@ -2031,7 +4265,44 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "SH-2026-52bfed60",
+      "title": "关于印发《上海市加快细胞与基因治疗科技创新与产业发展行动方案》的通知",
+      "issuer": "上海市科学技术委员会",
+      "doc_number": "",
+      "level": "上海",
+      "type": "原文",
+      "subtype": "规划",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "数据",
+        "场景"
+      ],
+      "publish_date": "2026-12-01",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 3,
+      "summary": "经市政府同意，现将《上海市加快细胞与基因治疗科技创新与产业发展行动方案》印发给你们，请认真推进落实。特此通知。",
+      "source_url": "https://stcsm.sh.gov.cn/zwgk/ghjh/20261201/dd37de179fd74bcbaa5401b560eec25f.html",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "03_上海市/原文/2026-12-01_上海市科学技术委员会_关于印发《上海市加快细胞与基因治疗科技创新与产业发展行动方案》的通知",
+      "path": "03_上海市/原文/2026-12-01_上海市科学技术委员会_关于印发《上海市加快细胞与基因治疗科技创新与产业发展行动方案》的通知/content.md",
+      "original_path": "",
+      "hash": "52bfed6066d25aec4e2a26a3fae063792ac455cd0bf781fa6675228033227277",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-f291b987",
@@ -2820,7 +5091,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-1ee5c78b",
@@ -2853,7 +5124,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-97fa308a",
@@ -3260,7 +5531,40 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RES-2026-21917bf7",
+      "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-01",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks…",
+      "source_url": "https://arxiv.org/abs/2612.02557",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-01_Physical_AI_前沿雷达_Neso_Unlocking_Robot-Use_Capability_in_LLMs_Efficien",
+      "path": "05_研究支持/行业/2026-12-01_Physical_AI_前沿雷达_Neso_Unlocking_Robot-Use_Capability_in_LLMs_Efficien/content.md",
+      "original_path": "",
+      "hash": "21917bf725f5e3851b450e5b17586c1c174a2690641f736b7473c02ba2d95f4e",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "SH-2026-79c3628c",
@@ -3294,7 +5598,80 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "CN-2026-c597da6a",
+      "title": "工业和信息化部办公厅关于开展2026年制造业单项冠军企业遴选认定和复核评价工作的通知",
+      "issuer": "中华人民共和国工业和信息化部",
+      "doc_number": "工信部联政法〔2021〕70号",
+      "level": "国家",
+      "type": "申报",
+      "subtype": "申报",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "数据"
+      ],
+      "publish_date": "2026-11-30",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 5,
+      "summary": "根据《关于加快培育发展制造业优质企业的指导意见》（工信部联政法〔2021〕70号）和《制造业单项冠军企业认定管理办法》（工信部政法〔2023〕138号，以下简称《管理办法》），现组织开展2026年制造业单项冠军企业遴选认定和复核评价工作。有关事项通知如下：一、关于企业申请的工作要求（一）符合《管理办法》关于制造业单项冠军企业认定标准的企业，可自愿申请认定。",
+      "source_url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2026/art_bc127719c9b243f7b89f1c0e4e52a82e.html",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "01_国家宏观/申报/2026-11-30_中华人民共和国工业和信息化部_工业和信息化部办公厅关于开展2026年制造业单项冠军企业遴选认定和复核评价工作的通知",
+      "path": "01_国家宏观/申报/2026-11-30_中华人民共和国工业和信息化部_工业和信息化部办公厅关于开展2026年制造业单项冠军企业遴选认定和复核评价工作的通知/content.md",
+      "original_path": "",
+      "hash": "c597da6a76d2d07074c54373371301a5855dd1afd40f34c0ead033321ef67a5f",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "SH-2026-5442f00b",
+      "title": "上海市经济和信息化委员会关于开展第16批《上海市创新产品推荐目录》编制申报工作的通知",
+      "issuer": "上海市经济和信息化委员会",
+      "doc_number": "",
+      "level": "上海",
+      "type": "申报",
+      "subtype": "申报",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-11-30",
+      "effective_date": "",
+      "deadline": "2026-12-21",
+      "status": "待研判",
+      "priority": 5,
+      "summary": "为促进创新产品的市场化、产业化，强化高端产业引领功能，推动研发活动产业化，全力打响“上海制造”品牌，支撑上海产业高质量发展，根据《上海市经济信息化委、市科委、上海科创办关于印发〈上海市创新产品推荐目录编制办法〉的通知》要求，现就开展第16批《上海市创新产品推荐目录》编制申报工作的有关事项通知如下：一、申报条件申请列入《推荐目录》的产品，应当同时符合以下条件： （一）申请单位在本市依法从事生产经营活动；产品由申请单位研制，符合国家和本市战略性新兴产业发展导向。",
+      "source_url": "https://www.sheitc.sh.gov.cn/cyfz/20261130/ea4353384fd34aaaac40d462cdbda248.html",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "03_上海市/申报/2026-11-30_上海市经济和信息化委员会_上海市经济和信息化委员会关于开展第16批《上海市创新产品推荐目录》编制申报工作的通知",
+      "path": "03_上海市/申报/2026-11-30_上海市经济和信息化委员会_上海市经济和信息化委员会关于开展第16批《上海市创新产品推荐目录》编制申报工作的通知/content.md",
+      "original_path": "",
+      "hash": "5442f00b2575b295f8042e73c4815720393ae99b531f8274428bf10a7e4f641e",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-94f456d0",
@@ -3327,7 +5704,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-6bfdb6f5",
@@ -3357,7 +5734,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-8b84553c",
@@ -4342,7 +6719,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-11-29",
@@ -4815,7 +7192,7 @@
       "version": "v1",
       "first_seen": "2026-11-27",
       "imported_at": "2026-11-30",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-a9c1bfc9",
@@ -4845,7 +7222,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-11-30",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-152df6b8",
@@ -5150,7 +7527,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-11-26",
@@ -5216,7 +7593,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-999d1cf7",
@@ -5513,7 +7890,7 @@
       "version": "v1",
       "first_seen": "2026-11-25",
       "imported_at": "2026-11-25",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-a2e597b0",
@@ -5550,7 +7927,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-a62e3b7e",
@@ -5783,7 +8160,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-108252b5",
@@ -5816,7 +8193,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-11-24",
@@ -5882,7 +8259,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-995edd83",
@@ -5916,7 +8293,7 @@
       "version": "v1",
       "first_seen": "2026-11-25",
       "imported_at": "2026-11-25",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-23bb8655",
@@ -6150,7 +8527,41 @@
       "version": "v1",
       "first_seen": "2026-11-25",
       "imported_at": "2026-11-25",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "SH-2026-47899746",
+      "title": "关于公布2026年上海市知识产权集中托管项目评定结果的通知",
+      "issuer": "上海市知识产权局",
+      "doc_number": "",
+      "level": "上海",
+      "type": "原文",
+      "subtype": "标准",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "规划",
+        "标准"
+      ],
+      "business_line": [],
+      "publish_date": "2026-11-23",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 3,
+      "summary": "为落实《上海市知识产权高质量发展“十五五”规划》，支撑上海（长三角）科技创新中心建设，市知识产权局组织开展了2026年上海市知识产权集中托管项目申报与评定工作。经各区知识产权局初审推荐、市知识产权局组织专家评审、网上公示等程序，确定上海启迪创业孵化器有限公司等39家单位为2026年上海市知识产权集中托管项目单位，现予公布（具体名单见附件）。请各项目单位按照合同规定，落实工作方案，健全知识产权管理服务机制，促进中小企业创新发展。项目实施过程中如有重要情况和问题，请及时上报我局。",
+      "source_url": "https://sipa.sh.gov.cn/zwgk_zxxxgk/20261123/add28e2f2c68477980680dc136224f28.html",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "03_上海市/原文/2026-11-23_上海市知识产权局_关于公布2026年上海市知识产权集中托管项目评定结果的通知",
+      "path": "03_上海市/原文/2026-11-23_上海市知识产权局_关于公布2026年上海市知识产权集中托管项目评定结果的通知/content.md",
+      "original_path": "",
+      "hash": "478997467a58e2aa0671723d7e367efe0ab1af1ae80554d8012a08a1833c61e2",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-f9c22b36",
@@ -6316,7 +8727,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-92f4afee",
@@ -6415,7 +8826,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-66649989",
@@ -6446,7 +8857,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-a2a91249",
@@ -6480,7 +8891,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-7dbeee51",
@@ -6514,7 +8925,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-e770ca64",
@@ -6614,7 +9025,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-f6c3ef8b",
@@ -6647,7 +9058,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-371f648a",
@@ -6675,13 +9086,13 @@
       "source_name": "上海市科委",
       "source_tier": "L1",
       "folder": "03_上海市/申报/2026-11-19_上海市科委_关于公示朗根拜梅德科技（上海）有限公司等企业拟认定高新技术企业的通知",
-      "path": "03_上海市/申报/2026-11-19_上海市科委_关于公示朗根拜梅德科技（上海）有限公司等企业拟认定高新技术企业的通知/content_v10.md",
-      "original_path": "03_上海市/申报/2026-11-19_上海市科委_关于公示朗根拜梅德科技（上海）有限公司等企业拟认定高新技术企业的通知/original_v9.html",
+      "path": "03_上海市/申报/2026-11-19_上海市科委_关于公示朗根拜梅德科技（上海）有限公司等企业拟认定高新技术企业的通知/content_v12.md",
+      "original_path": "03_上海市/申报/2026-11-19_上海市科委_关于公示朗根拜梅德科技（上海）有限公司等企业拟认定高新技术企业的通知/original_v11.html",
       "hash": "6ec63be9838765ac529560b0063baca21964ed3f53d329247478b0ffbf4bf732",
-      "version": "v10",
+      "version": "v12",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-11-19",
@@ -6745,7 +9156,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-48dcbbc5",
@@ -6773,13 +9184,13 @@
       "source_name": "上海市科委",
       "source_tier": "L1",
       "folder": "03_上海市/原文/2026-11-19_上海市科委_关于公示上海市2026年第五批拟更名高新技术企业名单的通知",
-      "path": "03_上海市/原文/2026-11-19_上海市科委_关于公示上海市2026年第五批拟更名高新技术企业名单的通知/content_v10.md",
-      "original_path": "03_上海市/原文/2026-11-19_上海市科委_关于公示上海市2026年第五批拟更名高新技术企业名单的通知/original_v9.html",
+      "path": "03_上海市/原文/2026-11-19_上海市科委_关于公示上海市2026年第五批拟更名高新技术企业名单的通知/content_v12.md",
+      "original_path": "03_上海市/原文/2026-11-19_上海市科委_关于公示上海市2026年第五批拟更名高新技术企业名单的通知/original_v11.html",
       "hash": "7e90d435c40d77466a413966c38197b7ef6ed0f51b6d718db0496f8dfdddf647",
-      "version": "v10",
+      "version": "v12",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-f76f6db6",
@@ -6809,7 +9220,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-cc47c84a",
@@ -6876,7 +9287,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-82de8b7a",
@@ -6910,7 +9321,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RPT-2026-11-18",
@@ -6971,7 +9382,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-675610bb",
@@ -7004,7 +9415,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-3d7ef50e",
@@ -7037,7 +9448,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-99b54b17",
@@ -7071,7 +9482,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-b50856b6",
@@ -7206,7 +9617,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-c321f562",
@@ -7239,7 +9650,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-d4b74961",
@@ -7269,7 +9680,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-57b3d8c1",
@@ -7366,7 +9777,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-77b6858a",
@@ -7397,7 +9808,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-3ddba2ed",
@@ -7428,7 +9839,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-e76bfee3",
@@ -7461,7 +9872,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-996d2fa5",
@@ -7495,7 +9906,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-f831623b",
@@ -7526,7 +9937,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-1838217b",
@@ -7556,7 +9967,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-ba210841",
@@ -7621,7 +10032,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-37e8be51",
@@ -7721,7 +10132,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-873928f6",
@@ -7754,7 +10165,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-3bc70310",
@@ -7787,7 +10198,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-2826e514",
@@ -7888,7 +10299,7 @@
       "version": "v18",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-af20e6f7",
@@ -7922,7 +10333,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-165232f7",
@@ -7956,7 +10367,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-5a9464ef",
@@ -7989,7 +10400,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-11-30",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-3c52ecd7",
@@ -8023,7 +10434,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-58d78ebc",
@@ -8057,7 +10468,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-5fbca4a7",
@@ -8091,7 +10502,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-146872eb",
@@ -8222,7 +10633,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "RPT-2026-W46",
@@ -8284,7 +10695,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-809b7a22",
@@ -8314,7 +10725,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-56828f30",
@@ -8348,7 +10759,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-60460b01",
@@ -8382,7 +10793,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-11-30",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-148caa86",
@@ -8448,7 +10859,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-a1142258",
@@ -8479,7 +10890,7 @@
       "version": "v16",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-d85a4725",
@@ -8512,7 +10923,44 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "SH-2026-d051c689",
+      "title": "市市场监管局市发展改革委市经济信息化委市商务委市科委关于印发《标准支撑本市服务业扩能提质行动方案》的通知",
+      "issuer": "上海市市场监督管理局",
+      "doc_number": "",
+      "level": "上海",
+      "type": "原文",
+      "subtype": "监管",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-11-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 3,
+      "summary": "现将《标准支撑本市服务业扩能提质行动方案》印发给你们，请认真按照执行。特此通知。上海市市场监督管理局上海市发展和改革委员会上海市经济和信息化委员会上海市商务委员会上海市科学技术委员会 2026年11月9日标准支撑本市服务业扩能提质行动方案为深入贯彻《国务院关于推进服务业扩能提质的意见》《上海市服务业发展“十五五”规划》《上海市人民政府关于推进服务业扩能提质的实施意见》，充分发挥标准在服务业扩能提质和优质高效发展中的基础性、引领性作用，制定本行动方案。",
+      "source_url": "https://www.shanghai.gov.cn/gwk/search/content/2c984ad6a1202ab601a2115ee2d406b1",
+      "source_name": "上海市企业服务云·政策知识库",
+      "source_tier": "L1",
+      "folder": "03_上海市/原文/2026-11-09_上海市市场监督管理局_市市场监管局市发展改革委市经济信息化委市商务委市科委关于印发《标准支撑本市服务业扩能提质行动方案》的通知",
+      "path": "03_上海市/原文/2026-11-09_上海市市场监督管理局_市市场监管局市发展改革委市经济信息化委市商务委市科委关于印发《标准支撑本市服务业扩能提质行动方案》的通知/content.md",
+      "original_path": "",
+      "hash": "d051c6893b49371d1569b4714fe1f767bca92b857d61534474304c5adc3ef50d",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-9fbfa09e",
@@ -8545,7 +10993,81 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "DIST-2026-a21e07c3",
+      "title": "关于《徐汇区推进智能终端产业发展行动方案（征求意见稿）》的草案解读",
+      "issuer": "上海市徐汇区新型工业化推进办公室",
+      "doc_number": "",
+      "level": "区级园区",
+      "type": "解读",
+      "subtype": "规划",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "本体",
+        "端侧"
+      ],
+      "publish_date": "2026-11-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "《行动方案》分两个阶段明确发展目标。到 2027 年，智能终端产业综合实力显著增强，在智能芯片、端侧大模型等关键环节取得突破，集聚智能终端企业不少于 400 家，具有生态主导力的链主企业不少于 10 家。到 2028 年，建成智能终端概念验证中心和中试平台不少于 3 个，集聚智能终端企业不少于 600 家，链主企业不少于 15 家，在智能手机、智能眼镜、智能穿戴设备、具身智能等领域形成规模化应用，产业规模突破 500 亿元。",
+      "source_url": "https://www.xuhui.gov.cn/zhengwu/gkxx/wbj/xhqxxgyhtjbgs/zhzw/zcwj/bmwj/2026/338/543816.html",
+      "source_name": "徐汇区·新型工业化办",
+      "source_tier": "L1",
+      "folder": "04_区级园区/解读/2026-11-09_上海市徐汇区新型工业化推进办公室_关于《徐汇区推进智能终端产业发展行动方案（征求意见稿）》的草案解读",
+      "path": "04_区级园区/解读/2026-11-09_上海市徐汇区新型工业化推进办公室_关于《徐汇区推进智能终端产业发展行动方案（征求意见稿）》的草案解读/content.md",
+      "original_path": "04_区级园区/解读/2026-11-09_上海市徐汇区新型工业化推进办公室_关于《徐汇区推进智能终端产业发展行动方案（征求意见稿）》的草案解读/original.html",
+      "hash": "a21e07c35c7afdd391ffc13ad26efd92c297653c07d9fa5db03bd918d90df01f",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "DIST-2026-59f50ec3",
+      "title": "关于《徐汇区推进智能终端产业发展行动方案（征求意见稿》的起草说明",
+      "issuer": "上海市徐汇区新型工业化推进办公室",
+      "doc_number": "",
+      "level": "区级园区",
+      "type": "原文",
+      "subtype": "规划",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "端侧",
+        "数据"
+      ],
+      "publish_date": "2026-11-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 1,
+      "summary": "关于《徐汇区推进智能终端产业发展行动方案（征求意见稿） 》的起草说明一、制定背景智能终端是人工智能技术落地应用的关键载体，重塑人机交互范式，拓展服务消费边界，赋能千行百业。为深入贯彻落实国家“人工智能 +”行动，积极落实《上海市智能终端产业高质量发展行动方案》，发挥徐汇区人工智能发展优势，深化智能终端产业协同、技术攻关、产品供给，打响徐汇智能终端品牌，区新型工业化办组织编制了《徐汇区推进智能终端产业发展行动方案（征求意见稿） 》（以下简称《行动方案》）。",
+      "source_url": "https://www.xuhui.gov.cn/zhengwu/gkxx/wbj/xhqxxgyhtjbgs/zhzw/zcwj/bmwj/2026/338/543817.html",
+      "source_name": "徐汇区·新型工业化办",
+      "source_tier": "L1",
+      "folder": "04_区级园区/原文/2026-11-09_上海市徐汇区新型工业化推进办公室_关于《徐汇区推进智能终端产业发展行动方案（征求意见稿》的起草说明",
+      "path": "04_区级园区/原文/2026-11-09_上海市徐汇区新型工业化推进办公室_关于《徐汇区推进智能终端产业发展行动方案（征求意见稿》的起草说明/content.md",
+      "original_path": "04_区级园区/原文/2026-11-09_上海市徐汇区新型工业化推进办公室_关于《徐汇区推进智能终端产业发展行动方案（征求意见稿》的起草说明/original.html",
+      "hash": "59f50ec3a1626d086a16f46958b240e1fc834653a057bc2072ca92de8374a7f3",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-04",
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-348ffc10",
@@ -8576,7 +11098,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-494ac751",
@@ -8613,7 +11135,7 @@
       "version": "v23",
       "first_seen": "2026-11-06",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-78bab99a",
@@ -8680,7 +11202,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-11df2eaa",
@@ -8745,7 +11267,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-76155c36",
@@ -8846,7 +11368,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "RES-2026-774abca7",
@@ -8879,7 +11401,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-e93f1336",
@@ -9134,7 +11656,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-e98d2def",
@@ -9233,7 +11755,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-63fcaf15",
@@ -9264,7 +11786,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-4a808797",
@@ -9298,7 +11820,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-a7827022",
@@ -9364,7 +11886,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "CN-2026-c10fdb48",
@@ -9427,7 +11949,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-04"
     },
     {
       "doc_id": "SH-2026-afe1308d",
@@ -9563,7 +12085,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-59f19a85",
@@ -9724,7 +12246,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-6d3dad69",
@@ -10220,7 +12742,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-6eff24fd",
@@ -10250,7 +12772,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-47e7d9ae",
@@ -10280,7 +12802,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-2951b8a9",
@@ -10313,7 +12835,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-ad127322",
@@ -10381,7 +12903,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-6cf35908",
@@ -10415,7 +12937,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-b4c1c030",
@@ -10446,7 +12968,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-2638dec0",
@@ -10478,7 +13000,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-68757fc2",
@@ -10543,7 +13065,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-b8aa1496",
@@ -10576,7 +13098,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-d1410ab7",
@@ -10608,7 +13130,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-b32750f0",
@@ -10642,7 +13164,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-ddb1b474",
@@ -10674,7 +13196,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-213c4c58",
@@ -10707,7 +13229,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-6592982e",
@@ -10738,7 +13260,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-13a19d75",
@@ -10768,7 +13290,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-0e917c2e",
@@ -10798,7 +13320,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-8b30086f",
@@ -10832,7 +13354,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-75579a20",
@@ -10865,7 +13387,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-7adbae69",
@@ -10961,7 +13483,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-121b94a0",
@@ -10995,7 +13517,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "MIN-2026-10d1bbcf",
@@ -11027,7 +13549,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-79bfa942",
@@ -11058,7 +13580,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-a40b6579",
@@ -11089,7 +13611,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-1da0c839",
@@ -11122,7 +13644,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-6a2150f6",
@@ -11186,7 +13708,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-df66d6fe",
@@ -11250,7 +13772,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-7623a255",
@@ -11311,7 +13833,7 @@
       "version": "v2",
       "first_seen": "2026-01-01",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-6d16c343",
@@ -11374,7 +13896,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-7c7f401a",
@@ -11504,7 +14026,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-9ba153c2",
@@ -11601,7 +14123,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2026-acb3bca8",
@@ -11790,7 +14312,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-6fe8a2fc",
@@ -11823,7 +14345,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-15071f46",
@@ -11882,7 +14404,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2026-1e650f2b",
@@ -11913,7 +14435,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-2bdc099f",
@@ -12009,7 +14531,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2026-68682062",
@@ -12107,7 +14629,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2025-fb67eb6f",
@@ -12202,7 +14724,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2025-d7b4c21c",
@@ -12329,7 +14851,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-ef54ffab",
@@ -12362,7 +14884,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-a24fbecf",
@@ -12396,7 +14918,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-7368c9c9",
@@ -12430,7 +14952,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2025-86d5a667",
@@ -12493,7 +15015,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-2fc07dd5",
@@ -12526,7 +15048,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-3a15112e",
@@ -12556,7 +15078,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-0a1482cd",
@@ -12620,7 +15142,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-a208bc83",
@@ -12654,7 +15176,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-b169dc13",
@@ -12688,7 +15210,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2025-4e0ab089",
@@ -12722,7 +15244,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2025-ed19107a",
@@ -12753,7 +15275,7 @@
       "version": "v2",
       "first_seen": "2025-07-28",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "SH-2025-f9ea593a",
@@ -12787,7 +15309,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-ae6a4bd4",
@@ -12821,7 +15343,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "CN-2025-6c2cbe6f",
@@ -12950,7 +15472,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-a0b2b7ab",
@@ -12984,7 +15506,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-40dd3f4c",
@@ -13018,7 +15540,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-c7e21630",
@@ -13052,7 +15574,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2025-cce785b5",
@@ -13086,7 +15608,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-f32472da",
@@ -13120,7 +15642,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-5b118ca8",
@@ -13154,7 +15676,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-30f4fc9f",
@@ -13188,7 +15710,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-772e5dfc",
@@ -13222,7 +15744,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-46645394",
@@ -13256,7 +15778,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-f78eca8d",
@@ -13290,7 +15812,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-011edbab",
@@ -13324,7 +15846,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2024-fce8cfdb",
@@ -13358,7 +15880,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2023-7a89b3b5",
@@ -13388,7 +15910,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2022-476f3cde",
@@ -13421,7 +15943,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-03"
+      "updated_at": "2026-12-07"
     },
     {
       "doc_id": "DIST-2021-96582c14",
@@ -13455,36 +15977,6 @@
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
       "updated_at": "2026-11-18"
-    },
-    {
-      "doc_id": "RPT-2026-12-03",
-      "title": "每日政策看点（2026-12-04）",
-      "issuer": "内部",
-      "doc_number": "",
-      "level": "报告",
-      "type": "报告",
-      "subtype": "日报",
-      "theme": [
-        "政策监测"
-      ],
-      "business_line": [],
-      "publish_date": "2026-12-04",
-      "effective_date": "",
-      "deadline": "",
-      "status": "已完成",
-      "priority": 5,
-      "summary": "今天新增 47 条，去重后 44 条，补录（晚收录）14 条；与眸深相关 24 条（过滤 2 条），进入重点 16 条，国外动态 5 条（同事件合并 0 条），没有达到 A 级的必看项，建议只做常规浏览。",
-      "source_url": "",
-      "source_name": "内部",
-      "source_tier": "",
-      "folder": "06_报告输出/日报",
-      "path": "06_报告输出/日报/2026-12-03.md",
-      "original_path": "",
-      "hash": "",
-      "version": "v1",
-      "first_seen": "2026-12-03",
-      "imported_at": "2026-12-04",
-      "updated_at": "2026-12-04"
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-81b85c0e",
+  "title": "马斯克称 Optimus 将占特斯拉未来营收八成，但按他自己给的时间表，2027 年卡住产量的是 AI5 芯片而不是弗里蒙特产线",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "算力/端侧"
+  ],
+  "business_line": [
+    "端侧"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "在 12 月 3 日的特斯拉股东大会上，马斯克估计长期来看 Optimus 约占营收 80%，并说朋友大概一年后能买到。可年产百万台的弗里蒙特产线已经调试完成，他把 Optimus 和 AI5 芯片绑在一起，而 AI5 最早 2027 年第二季度才量产。",
+  "source_url": "https://robrief.com/zh/articles/tesla-optimus-80-percent-revenue-ai5-gates-fremont-line",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-03_Robrief·中文_马斯克称_Optimus_将占特斯拉未来营收八成，但按他自己给的时间表，2027_年卡住产量的是_AI5_芯片而不是",
+  "path": "05_研究支持/行业/2026-12-03_Robrief·中文_马斯克称_Optimus_将占特斯拉未来营收八成，但按他自己给的时间表，2027_年卡住产量的是_AI5_芯片而不是/content.md",
+  "original_path": "",
+  "hash": "81b85c0e2a510d7a7bb25b34d5d5a95896254f1715da44578ddf8ac3e91f8fd2",
+  "version": "v1",
+  "first_seen": "2026-12-04",
+  "imported_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/tesla-optimus-80-percent-revenue-ai5-gates-fremont-line",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "在 12 月 3 日的特斯拉股东大会上，马斯克估计长期来看 Optimus 约占营收 80%，并说朋友大概一年后能买到。可年产百万台的弗里蒙特产线已经调试完成，他把 Optimus 和 AI5 芯片绑在一起，而 AI5 最早 2027 年第二季度才量产。"
+  }
+}

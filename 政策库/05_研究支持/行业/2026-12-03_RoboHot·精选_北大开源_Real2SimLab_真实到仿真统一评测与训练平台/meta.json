@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-adbdf16f",
+  "title": "北大开源 Real2SimLab 真实到仿真统一评测与训练平台",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-03",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "北京大学开源 Real2SimLab，一个面向真实到仿真（Real2Sim）的统一评测与训练平台，把方法、基准、评分和训练数据放进同一套规则，并以程序作为方法与基准之间的唯一接口，将适配工作量从 N×M 降到 N+M。🔗 阅读原文 via RoboHot · https://robohot.news/items/bczxwf8ww7pd8blq7huzm0gpy。",
+  "source_url": "https://robohot.news/items/bczxwf8ww7pd8blq7huzm0gpy",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-03_RoboHot·精选_北大开源_Real2SimLab_真实到仿真统一评测与训练平台",
+  "path": "05_研究支持/行业/2026-12-03_RoboHot·精选_北大开源_Real2SimLab_真实到仿真统一评测与训练平台/content.md",
+  "original_path": "",
+  "hash": "adbdf16fe6de04b6dab5d9c6bd5b66d0c265aa86e9c9b4ec8f86bbc0d1235389",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robohot.news/items/bczxwf8ww7pd8blq7huzm0gpy",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-03",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "北京大学开源 Real2SimLab，一个面向真实到仿真（Real2Sim）的统一评测与训练平台，把方法、基准、评分和训练数据放进同一套规则，并以程序作为方法与基准之间的唯一接口，将适配工作量从 N×M 降到 N+M。 🔗 阅读原文 via RoboHot · https://robohot.news/items/bczxwf8ww7pd8blq7huzm0gpy"
+  }
+}

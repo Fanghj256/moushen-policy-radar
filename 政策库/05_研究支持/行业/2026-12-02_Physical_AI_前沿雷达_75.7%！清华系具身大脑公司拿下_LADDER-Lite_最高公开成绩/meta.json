@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-8693c56c",
+  "title": "75.7%！清华系具身大脑公司拿下 LADDER-Lite 最高公开成绩",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-02",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。半个月前，美国奥斯汀的 CoRL 现场，Agentic Robotics 被单独列为一个展示单元。同一场会上，伯克利和英伟达展示了 GaP 框架，用多个智能体把独立技能组装成可执行的机器人程序；英伟达新发布的 GR00T 2 也开放了 API，专门供上层推理模型调度技能。图：CoRL 2026 官方博客头图“大模型编排＋技能库调用”，已经是巨头们的共同动作。",
+  "source_url": "https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_75.7%！清华系具身大脑公司拿下_LADDER-Lite_最高公开成绩",
+  "path": "05_研究支持/行业/2026-12-02_Physical_AI_前沿雷达_75.7%！清华系具身大脑公司拿下_LADDER-Lite_最高公开成绩/content.md",
+  "original_path": "",
+  "hash": "8693c56c230fc218854f0cf18d7729d82659e7eab756399bb01384501e96ff16",
+  "version": "v1",
+  "first_seen": "2026-12-04",
+  "imported_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "source_item": {
+    "source_url": "https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-02",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "robot use agent的又一力作：千诀 PoliAct 登顶长程任务榜单，跑通具身第三条路。半个月前，美国奥斯汀的 CoRL 现场，Agentic Robotics 被单独列为一个展示单元。 同一场会上，伯克利和英伟达展示了 GaP 框架，用多个智能体把独立技能组装成可执行的机器人程序；英伟达新发布的 GR00T 2 也开放了 API，专门供上层推理模型调度技能。 图：CoRL 2026 官方博客头图 “大模型编排＋技能库调用”，已经是巨头们的共同动作。 榜单那边的变化更直接。 GPT-6 Astra 在具身领域小试牛刀，零训练冲上 RoboDojo，得分超过榜上全部 40 个专为机器"
+  }
+}

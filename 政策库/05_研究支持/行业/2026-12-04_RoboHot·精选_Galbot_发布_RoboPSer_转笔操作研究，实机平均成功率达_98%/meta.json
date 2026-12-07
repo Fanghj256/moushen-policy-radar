@@ -1,0 +1,47 @@
+{
+  "doc_id": "RES-2026-c99d3257",
+  "title": "Galbot 发布 RoboPSer 转笔操作研究，实机平均成功率达 98%",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "internal",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Galbot 发布动态灵巧操作研究 RoboPSer，在实机上完成 10 种转笔动作，平均成功率达 98%，而直接仿真到现实迁移的成功率为 0%。该方法结合人类引导的纠正优化、混合仿真与结构化残差真实世界强化学习，在 500 次实机评测中 6 项任务成功率达 100%，转笔速度接近此前工作的 3 倍，并可连续转笔超过 20 分钟。部署时仅依赖手部本体感知，不使用外部物体跟踪与触觉反馈。",
+  "source_url": "https://robohot.news/items/zuaw99e341o6lcbxbpn1yy8zf",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-04_RoboHot·精选_Galbot_发布_RoboPSer_转笔操作研究，实机平均成功率达_98%",
+  "path": "05_研究支持/行业/2026-12-04_RoboHot·精选_Galbot_发布_RoboPSer_转笔操作研究，实机平均成功率达_98%/content.md",
+  "original_path": "",
+  "hash": "c99d325754b8e7c32f80f8da63ae65e7ca666baaae3c3dfe6fa00559a564fb32",
+  "version": "v1",
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robohot.news/items/zuaw99e341o6lcbxbpn1yy8zf",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "Galbot 发布动态灵巧操作研究 RoboPSer，在实机上完成 10 种转笔动作，平均成功率达 98%，而直接仿真到现实迁移的成功率为 0%。该方法结合人类引导的纠正优化、混合仿真与结构化残差真实世界强化学习，在 500 次实机评测中 6 项任务成功率达 100%，转笔速度接近此前工作的 3 倍，并可连续转笔超过 20 分钟。部署时仅依赖手部本体感知，不使用外部物体跟踪与触觉反馈。 🔗 阅读原文 via RoboHot · https://robohot.news/items/zuaw99e341o6lcbxbpn1yy8zf"
+  }
+}

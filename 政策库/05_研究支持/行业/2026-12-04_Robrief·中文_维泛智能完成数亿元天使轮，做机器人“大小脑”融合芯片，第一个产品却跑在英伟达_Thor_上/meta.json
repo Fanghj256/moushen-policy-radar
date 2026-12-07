@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-57b0132d",
+  "title": "维泛智能完成数亿元天使轮，做机器人“大小脑”融合芯片，第一个产品却跑在英伟达 Thor 上",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "算力/端侧"
+  ],
+  "business_line": [
+    "本体",
+    "端侧"
+  ],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "孵化自北大类脑芯片实验室的维泛智能完成数亿元天使轮，距 5 月同等规模的种子轮约半年。自研 BiGPU 芯片预计 2027 年流片，眼下能卖给机器人厂商的，是一套基于英伟达 Thor 的参考设计。",
+  "source_url": "https://robrief.com/zh/articles/weifan-angel-round-robot-chip-thor-reference-design-first",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-04_Robrief·中文_维泛智能完成数亿元天使轮，做机器人“大小脑”融合芯片，第一个产品却跑在英伟达_Thor_上",
+  "path": "05_研究支持/行业/2026-12-04_Robrief·中文_维泛智能完成数亿元天使轮，做机器人“大小脑”融合芯片，第一个产品却跑在英伟达_Thor_上/content.md",
+  "original_path": "",
+  "hash": "57b0132d3df5febe892835a1523e9f54a1a59ff97eecfa6b091ca50f5da80f3d",
+  "version": "v1",
+  "first_seen": "2026-12-04",
+  "imported_at": "2026-12-04",
+  "updated_at": "2026-12-04",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/weifan-angel-round-robot-chip-thor-reference-design-first",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "孵化自北大类脑芯片实验室的维泛智能完成数亿元天使轮，距 5 月同等规模的种子轮约半年。自研 BiGPU 芯片预计 2027 年流片，眼下能卖给机器人厂商的，是一套基于英伟达 Thor 的参考设计。"
+  }
+}
