@@ -16007,6 +16007,66 @@
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
       "updated_at": "2026-11-18"
+    },
+    {
+      "doc_id": "RPT-2026-12-05",
+      "title": "每日政策看点（2026-12-06）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-06",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 5 条，去重后 5 条；与眸深相关 5 条（过滤 0 条），进入重点 5 条，没有达到 A 级的必看项，建议只做常规浏览。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-12-05.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-12-05",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
+    },
+    {
+      "doc_id": "RPT-2026-12-04",
+      "title": "每日政策看点（2026-12-05）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-05",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 34 条，去重后 33 条，补录（晚收录）6 条；与眸深相关 25 条（过滤 2 条），进入重点 24 条，国外动态 12 条（同事件合并 2 条），没有达到 A 级的必看项，建议只做常规浏览。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-12-04.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-12-04",
+      "imported_at": "2026-12-07",
+      "updated_at": "2026-12-07"
     }
   ]
 }

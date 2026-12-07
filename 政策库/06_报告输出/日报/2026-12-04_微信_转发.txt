@@ -1,0 +1,65 @@
+【每日政策看点 · 12-05】
+　
+1. [国务院] 住建部等9部门部署“人工智能+城市治理”行动
+中华人民共和国国务院 · 2026-12-02
+住建部等9部门印发《关于实施“人工智能+城市治理”行动的意见》（建办〔2026〕71号），提出探索面向未来的智慧城市管理模式。文件由国家层面部署，配套发改、工信、交通、应急、数据管理等部门共同推进。
+https://www.gov.cn/zhengce/zhengceku/202612/content_7087865.htm
+　
+2. [工信部] 工信部发布《中小企业人工智能应用参考读本（2026年版）》
+中华人民共和国国务院 · 2026-12-02
+工信部中小企业局印发《中小企业人工智能应用参考读本（2026年版）》，梳理中小企业应用人工智能的主要场景、实施路径和注意事项。读本依据《中小企业数字化赋能专项行动方案（2025—2027年）》编制。
+https://www.gov.cn/zhengce/zhengceku/202612/content_7087894.htm
+　
+【每日行业热点 · 12-05】
+　
+1. [新闻] 破壳机器人 Poke-Aurora 登顶 Robocurve 具身模型实测榜
+量子位 · 2026-12-04
+许华哲团队创业公司破壳机器人（Poke）的 Poke-Aurora 模型登上 Robocurve 具身模型实测榜首位。榜单为第三方实测，非厂商自评。
+https://www.qbitai.com/2026/12/514914.html
+　
+2. [新闻] 腾讯发布具身智能成果 Apexio-1.0，称认知成本降 74%
+量子位 · 2026-12-04
+腾讯发布具身智能成果 Apexio-1.0，称通过让认知与“感知-行动”分工协作，认知成本降低 74%。长程任务成功率达到 95%。
+https://www.qbitai.com/2026/12/514888.html
+　
+3. [新闻] DeepSeek 与月之暗面进军机器人物理 AI
+The Robot Daily · 2026-12-04
+The Robot Daily 12 月 4 日报道，DeepSeek 与月之暗面正在招聘具身智能和机器人控制方向岗位，把基础模型能力延伸到物理 AI。报道未提及具体产品形态与时间表。
+https://therobotdaily.com/deepseek-moonshot-physical-ai-robot-brains
+　
+4. [新闻] 48 小时近 150 个任务，机器人黑客松暴露“最后几毫米”瓶颈
+第一财经·科技 · 2026-12-03
+在自变量全球具身智能黑客松大赛上，选手 48 小时内提交近 150 个任务，现场出现拉链、精细抓取等关键动作失误。报道称具身智能仍未很好解决“最后几毫米”的精细操作问题。
+https://www.yicai.com/news/103467165.html
+　
+5. [新闻] 三菱地所在东京测试智元人形机器人搬运，计划约 100 台
+The Robot Daily · 2026-12-03
+三菱地所开始在东京总部测试智元双足 A3 Ultra 与轮式 G2，先做办公室内跑腿，后续进入仓库装卸，计划约 100 台。试点与东京丸之内创新平台（TMIP）合作推进。
+https://therobotdaily.com/mitsubishi-estate-agibot-humanoid-cargo-trial
+　
+6. [新闻] 小米开源 34B 机器人多视角场景模型 U1
+The Robot Daily · 2026-12-03
+小米机器人开源 34B 参数的 U1 模型，可一次性生成并编辑机器人头部与腕部相机的同步视角。该模型面向机器人学习的数据生产。
+https://therobotdaily.com/xiaomi-robotics-u1-open-source-model
+　
+7. [新闻] 千诀 PoliAct 在 LADDER-Lite 拿到 75.7% 最高公开成绩
+Physical AI 前沿雷达 · 2026-12-02
+清华系具身大脑公司千诀的 PoliAct 在长程任务基准 LADDER-Lite 上取得 75.7%，为当前最高公开成绩。其路线是以大模型做任务编排、调用技能库执行。
+https://www.leiphone.com/category/ai/mS9o3cNHf8D5m5Tb.html
+　
+【每日国外动态 · 12-05】
+　
+1. [新闻] 维泛智能完成数亿元天使轮，做“大小脑”融合芯片
+Robrief·中文 · 2026-12-04
+孵化自北大类脑芯片实验室的维泛智能完成数亿元天使轮，距 5 月同等规模种子轮约半年。其自研 BiGPU 芯片预计 2027 年流片，当前对机器人厂商交付的是基于英伟达 Thor 的参考设计。
+https://robrief.com/zh/articles/weifan-angel-round-robot-chip-thor-reference-design-first
+　
+2. [新闻] 极智嘉轮式人形 Gino 1 开始批量交付仓库客户
+The Robot Daily · 2026-12-04
+极智嘉称其通用轮式人形 Gino 1 已开始批量发货，进入多家头部仓储客户做全场景试运行。该进展由盖世汽车在 12 月 4 日报道。
+https://therobotdaily.com/geekplus-gino1-volume-shipments-warehouses
+　
+3. [新闻] FF EAI 以 8.9 万美元定价带人形机器人 Futurist 走上第五大道
+The Robot Daily · 2026-12-03
+FF EAI Robotics 让全尺寸人形机器人 Futurist 在纽约第五大道人群中公开行走，主打育儿助手与酒店接待场景。该机型定价 8.9 万美元。
+https://therobotdaily.com/ff-eai-futurist-fifth-avenue-walk
