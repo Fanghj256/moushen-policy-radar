@@ -33,7 +33,9 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-LIB = HERE.parent
+# POLICY_LIB 只给测试/演练用：指向另一份政策库（例如主检出），避免在 worktree 里
+# 复制整库。日常运行不设置，仍按脚本所在位置定位政策库。
+LIB = Path(os.environ.get("POLICY_LIB") or HERE.parent).resolve()
 INDEX_PATH = LIB / "00_索引" / "index.json"
 SOURCES_PATH = LIB / "00_索引" / "sources.yaml"
 SCHEDULE_PATH = HERE / "schedule.yaml"
@@ -348,6 +350,107 @@ def clean_filename(value: str) -> str:
     return value[:80].rstrip("_")
 
 
+# ---------------------------------------------------------------------------
+# 内容版本判定
+#
+# 同一篇原文常被多个源抓到（例：工信部栏目 + 上海企业服务云），不同源对正文的
+# 提取精度不一样：一份带“文号”前缀和“附件”尾注，另一份不带。若直接按原始正文
+# 哈希比对，每轮采集都会在两种写法之间判一次“更新”，version 无限增长
+# （2026-12-07 的 content_v2…v6 来回翻就是这么来的）。
+#
+# 写版本前先做三步判断：
+#   1) 去掉文号、附件尾注、落款、空白后再比正文，确认有没有实质变化；
+#   2) 新正文的哈希命中任一历史版本时，不再新建版本；
+#   3) 只有实质变化才 version+1 并写 changes.csv；仅“更完整”的元信息差异
+#      （多出文号/附件行）原地刷新当前版本，不新增版本。
+# ---------------------------------------------------------------------------
+
+_LEADING_DOC_NO = re.compile(
+    r"^[\s\u3000]*[\u4e00-\u9fa5]{1,12}〔\d{4}〕\d+号[\s\u3000]*"
+)
+_ATTACH_MARK = re.compile(r"(?:【相关附件】|附件[:：])")
+_SIGN_TAIL = re.compile(
+    r"[\u4e00-\u9fa5（）()·]{2,30}[\s\u3000]*20\d{2}年\d{1,2}月\d{1,2}日[\s\u3000]*$"
+)
+# 文末“附件：xxx”这类尾注一般不超过这么长；超过就当成正文/附件清单，不裁。
+_ATTACH_TAIL_LIMIT = 300
+
+
+def normalize_text(value: str) -> str:
+    """统一空白：全角空格、不换行空格、零宽字符、CRLF 都归一。"""
+    text = (value or "").replace("\u3000", " ").replace("\xa0", " ")
+    text = text.replace("\u200b", "").replace("\ufeff", "")
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    return re.sub(r"[ \t\f\v]+", " ", text)
+
+
+def content_core(value: str) -> str:
+    """去掉与正文无关的元信息，得到用于“是否实质变化”比较的骨架。"""
+    text = normalize_text(value).strip()
+    # 只把“开头的发文文号”当元信息；正文里引用的〔2016〕32号 要保留。
+    # 真文号后面紧跟主送单位（“各省、…：”），引用后面通常没有冒号。
+    head = _LEADING_DOC_NO.match(text)
+    if head and "：" in text[head.end():head.end() + 80]:
+        text = text[head.end():]
+    # 只在文末、且尾注很短时裁掉“附件/相关附件”，避免误删正文里的附件清单。
+    for match in reversed(list(_ATTACH_MARK.finditer(text))):
+        if len(text) - match.start() <= _ATTACH_TAIL_LIMIT:
+            text = text[: match.start()]
+            break
+    text = _SIGN_TAIL.sub("", text.strip())
+    return re.sub(r"\s+", "", text)
+
+
+def classify_content_update(old_text, old_hash, new_text, new_hash, history=()):
+    """判断这次抓取要不要动版本：skip / refresh（原地补全）/ update（新版本）。"""
+    known = {h for h in [old_hash, *history] if h}
+    if new_hash and new_hash in known:
+        return "skip"
+    core_old = content_core(old_text)
+    core_new = content_core(new_text)
+    if core_old == core_new:
+        # 正文没变，只是这次多抓到了文号/附件这类元信息：补全当前版本，不升版本。
+        # 只多了空白不算“更完整”，避免无意义的原地重写。
+        weight_old = len(re.sub(r"\s+", "", normalize_text(old_text)))
+        weight_new = len(re.sub(r"\s+", "", normalize_text(new_text)))
+        if weight_new > weight_old:
+            return "refresh"
+        return "skip"
+    return "update"
+
+
+def read_content_body(path: Path) -> str:
+    """读出 content*.md 里的正文（去掉标题和来源行）。"""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    match = re.search(r"^> 原文：.*\n", text, re.M)
+    body = text[match.end():] if match else text
+    return body.strip("\n")
+
+
+def content_history(doc) -> list:
+    """这篇文档历史上出现过的正文哈希：meta 里的记录 + 目录下的 content*.md。"""
+    hashes = []
+    current = str(doc.get("hash") or "")
+    if current:
+        hashes.append(current)
+    for value in doc.get("content_hashes") or []:
+        if value and value not in hashes:
+            hashes.append(value)
+    folder = LIB / str(doc.get("folder") or "")
+    if folder.is_dir():
+        for path in sorted(folder.glob("content*.md")):
+            body = read_content_body(path)
+            if not body:
+                continue
+            digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+            if digest not in hashes:
+                hashes.append(digest)
+    return hashes
+
+
 def build_doc(item, src, existing=None):
     title = str(item.get("title") or "").strip()
     content = str(item.get("content") or item.get("summary") or "").strip()
@@ -422,6 +525,9 @@ def build_doc(item, src, existing=None):
             version = 2
     folder = existing.get("folder") if existing else f"{type_folder(level, doc_type)}/{clean_filename(f'{publish_date}_{issuer}_{title}')}"
     priority = 5 if doc_type == "申报" else 4 if level in ("国家", "部委") and doc_type == "原文" else 3 if level == "上海" else 2 if doc_type in ("解读", "新闻") else 1
+    content_hashes = content_history(existing) if existing else []
+    if content_hash not in content_hashes:
+        content_hashes.append(content_hash)
     return {
         "doc_id": doc_id,
         "title": title,
@@ -449,6 +555,7 @@ def build_doc(item, src, existing=None):
         "original_path": existing.get("original_path", "") if existing else "",
         "hash": content_hash,
         "version": f"v{version}",
+        "content_hashes": content_hashes,
         "first_seen": existing.get("first_seen") if existing else today(),
         "imported_at": existing.get("imported_at") if existing else today(),
         "updated_at": today(),
@@ -568,7 +675,7 @@ def run_source(src, args, schedule) -> dict:
         key = (_norm_title(doc.get("title")), str(doc.get("publish_date") or "")[:10])
         by_title.setdefault(key, doc)
     changes = []
-    new_count = updated_count = skipped = 0
+    new_count = updated_count = refreshed_count = skipped = 0
 
     for item in items:
         url = str(item.get("source_url") or "")
@@ -578,9 +685,31 @@ def run_source(src, args, schedule) -> dict:
         existing = by_url.get(url)
         doc = build_doc(item, src, existing)
         if existing:
-            if existing.get("hash") == doc["hash"]:
+            history = content_history(existing)
+            decision = classify_content_update(
+                old_text=read_content_body(LIB / str(existing.get("path") or "")),
+                old_hash=str(existing.get("hash") or ""),
+                new_text=doc.get("_content") or "",
+                new_hash=doc["hash"],
+                history=history,
+            )
+            if decision == "skip":
                 existing["updated_at"] = today()
                 skipped += 1
+                continue
+            if decision == "refresh":
+                # 正文没变，只是这次抓到更完整的元信息（文号/附件行）：
+                # 原地补全当前版本，版本号与 changes.csv 都不动。
+                version = int(str(existing.get("version") or "v1").lstrip("v"))
+                doc["version"] = f"v{version}"
+                write_doc(doc, version)
+                for index_pos, old_doc in enumerate(documents):
+                    if old_doc.get("doc_id") == existing.get("doc_id"):
+                        documents[index_pos] = doc
+                        break
+                by_url[url] = doc
+                by_hash[doc["hash"]] = doc
+                refreshed_count += 1
                 continue
             write_doc(doc, int(str(doc["version"]).lstrip("v")))
             for index_pos, old_doc in enumerate(documents):
@@ -604,8 +733,8 @@ def run_source(src, args, schedule) -> dict:
 
     append_changes(changes)
     save_index(documents)
-    log(f"  new={new_count} updated={updated_count} skipped={skipped} total={len(documents)}")
-    return {"items": len(items), "new": new_count, "updated": updated_count, "skipped": skipped, "total": len(documents), "interval": interval}
+    log(f"  new={new_count} updated={updated_count} refreshed={refreshed_count} skipped={skipped} total={len(documents)}")
+    return {"items": len(items), "new": new_count, "updated": updated_count, "refreshed": refreshed_count, "skipped": skipped, "total": len(documents), "interval": interval}
 
 
 def run_due(args) -> int:

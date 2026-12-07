@@ -77,7 +77,11 @@ sources.yaml（怎么抓）
   → changes.csv（new / updated）
 ```
 
-- **原文不改**：同一 URL 内容变化时，写 `content_v2.md` / `original_v2.html`，旧版保留。
+- **原文不改**：同一 URL 正文真的变了，才写 `content_v2.md` / `original_v2.html`，旧版保留。
+  - 同一篇原文常被多个源抓到（工信部栏目 / 上海企业服务云），正文精度不同：一份带文号前缀和附件尾注，一份不带。写版本前先去文号、附件尾注、落款、空白再比对，只有实质变化才升版本。
+  - 新正文哈希命中任一历史版本（meta 的 `content_hashes` + 目录里的 `content*.md`）时，不再新增版本。
+  - 只是这次多抓到文号/附件行：原地补全当前版本，不升版本、不写 `changes.csv`。
+  - 回归测试：`python -m unittest discover -s 政策库/00_采集/tests`（`POLICY_LIB` 环境变量可让脚本指向别的政策库做演练）。
 - **摘要按完整句子生成**：`build_doc` 调用 `00_工具/summary.py`，不再截前 220 字；旧条目用 `python 00_工具/backfill_summaries.py --write` 回填。
 - **annotations.json 不碰**：你的摘要/判断/状态不会被采集覆盖。
 - **去重**：先按 `source_url`，再按内容 hash；同一内容不重复入库。
