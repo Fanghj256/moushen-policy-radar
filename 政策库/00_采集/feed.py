@@ -149,7 +149,7 @@ def parse_generic(html):
 def main():
     parser = argparse.ArgumentParser(description="投喂单篇文章进政策库")
     parser.add_argument("url")
-    parser.add_argument("--level", default="区级", help="区级 / 上海市 / 国家 / 部委 / 研究")
+    parser.add_argument("--level", default="区级", help="区级 / 上海市 / 国家 / 部委 / 研究 / 国际")
     parser.add_argument("--name", default="", help="来源名，默认按公众号名生成")
     parser.add_argument("--signal", default="政策", help="政策 / 媒体 / 同行")
     parser.add_argument("--dry-run", action="store_true")

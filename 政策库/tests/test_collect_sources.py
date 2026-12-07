@@ -172,6 +172,32 @@ class RegionDocTest(unittest.TestCase):
         self.assertEqual(doc["region"], "国内")
         self.assertEqual(doc["redistribute"], "public")
 
+    def test_foreign_origin_becomes_international(self):
+        doc = collect.build_doc(
+            {
+                "title": "Amazon introduces 62-billion-parameter FAR-1 robotics foundation model",
+                "source_url": "https://physicalaiwire.com/amazon-far-1",
+                "publish_date": "2026-12-06",
+                "summary": "Amazon's FAR team released a technical report for a multimodal model.",
+            },
+            {**self.SRC, "name": "Physical AI Wire"},
+        )
+        self.assertEqual(doc["level"], "国际")
+        self.assertEqual(doc["origin"], "国外")
+
+    def test_foreign_source_about_chinese_company_stays_research(self):
+        doc = collect.build_doc(
+            {
+                "title": "AGIBOT signs Macao and Hengqin agreements after expanding park deployment",
+                "source_url": "https://physicalaiwire.com/agibot-macao",
+                "publish_date": "2026-12-06",
+                "summary": "AGIBOT signed cooperation agreements with Macao and Hengqin authorities.",
+            },
+            {**self.SRC, "name": "Physical AI Wire"},
+        )
+        self.assertEqual(doc["level"], "研究")
+        self.assertEqual(doc["origin"], "国内")
+
 
 class RadarJsonTest(unittest.TestCase):
     """雷达 JSON：items_path=picked，日期是 YYYY-MM-DD，region 带到条目上。"""

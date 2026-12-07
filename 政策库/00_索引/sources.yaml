@@ -256,6 +256,7 @@ sources:
 
   # ================= 国外信源（2026-12 第二版：region=国外 → 日报“每日国外动态”） =================
   # 采集只做行业动态：signal=舆情 / level=研究（落 05_研究支持/行业），不替代政策源。
+  # 入库时按事件主体再分：origin=国外 → level=国际；origin=国内 → level=研究。两者互斥。
   # region: 国外 会被 collect.py 写进 index.json，daily_brief.py 据此单独成节。
   # filter_mode:
   #   none = 不做标题关键词硬过滤（中文标题常用公司名做主词，“优艾智合通过港交所聆讯”
