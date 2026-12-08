@@ -1,0 +1,46 @@
+【每日政策看点 · 12-08】
+今日无新增申报/政策窗口。
+　
+【每日行业热点 · 12-08】
+　
+1. [新闻] ROKAE 与 TermiTech 用 Helios 轮式人形机器人在中石油测试危化品取样
+Physical AI Wire · 2026-12-07
+ROKAE（珞石）与 TermiTech 称，其 Helios 轮式人形机器人和 GCWM1 世界模型在中石油（北京）数智研究院完成危化品取样作业测试。报道未给出测试时长、样本量和后续采购安排。
+https://physicalaiwire.com/article/rokae-termitech-petrochina-hazardous-sample-handling
+　
+2. [新闻] 北京机器人芯片公司 Weifan 完成数亿元天使轮融资
+TechNode · 2026-12-07
+北京机器人芯片开发商 Weifan 完成数亿元天使轮融资，投资方包括 Yanchuang Group、Crystal Stream Capital 以及乐聚机器人相关投资方。公司 2025 年 5 月成立，据科创板日报（STAR Market Daily）报道。
+https://technode.com/2026/12/07/robotics-chip-startup-weifan-raises-hundreds-of-millions-of-yuan-in-angel-funding/
+　
+3. [新闻] 小鹏 YOYO Robotaxi 本月向公众开放，已开展无驾驶员载客测试
+TechNode · 2026-12-07
+小鹏汽车董事长何小鹏在广州公司周年活动上宣布，YOYO Robotaxi 将于 2026 年 12 月向公众开放。公司目前已在无驾驶员情况下开展载客测试，并计划在选定城市启动示范运营。
+https://technode.com/2026/12/07/xpeng-to-open-yoyo-robotaxi-service-to-the-public-this-month/
+　
+4. [新闻] 成都人形机器人创新中心发布鸿鹄贰号：2.05 米、负载超 50 公斤
+Robrief·中文 · 2026-12-06
+成都人形机器人创新中心发布鸿鹄贰号，称其为全球最高的全尺寸双足人形机器人，自重 100 公斤、负载超 50 公斤、74 个自由度，主打重载作业。合作方为中国电建、蜀道集团等工程央国企。
+https://robrief.com/zh/articles/chengdu-honghu-2-humanoid-2-05-meters-50-kg-payload
+　
+5. [新闻] 蚂蚁、通义与 INFIFORCE 在杭州酒店上线具身智能服务员
+The Robot Daily · 2026-12-04
+蚂蚁集团、通义千问团队与 INFIFORCE 在杭州黄龙体育中心附近一家丽笙酒店上线具身智能服务员，覆盖入住、洗衣和送物。系统由数字员工对接酒店订单与业务系统，机器人执行搬送等实体任务。
+https://therobotdaily.com/ant-qwen-infiforce-embodied-hotel-assistant
+　
+6. [新闻] Epoch AI：全球已造 39,020 台人形机器人，97% 来自两家中国厂商
+The Robot Daily · 2026-12-04
+Epoch AI 统计，截至 2026 年 9 月全球共制造 39,020 台人形机器人，约为 2025 年底总量的 3.5 倍。其中 AgiBot 与宇树两家中国厂商合计占 97%。
+https://therobotdaily.com/epoch-ai-humanoid-robots-built-39020
+　
+【每日国外动态 · 12-08】
+　
+1. [新闻] DeepSeek 入股上海温宇瓦力 1.25%，为三家新股东中持股最少者
+Robrief·中文 · 2026-12-06
+DeepSeek 运营主体于 12 月 3 日通过工商变更成为上海温宇瓦力科技股东，持股 1.25%。同一次变更中 Ancient Spark 与 Centurium Capital 各持股 3.75%，温宇瓦力 8 月成立。
+https://robrief.com/zh/articles/deepseek-wenyu-wali-1-25-percent-smallest-new-holder
+　
+2. [新闻] 韩国军方首批机器狗招标 1 月发布，3 分加分规则偏向已试用机型
+Robrief·中文 · 2026-12-06
+韩国防卫事业厅本月召开投标说明会，计划 1 月前后发布首批军用足式机器人竞争招标。现代罗特姆 RB-01K 与 LIG D&A 旗下 Ghost Robotics 的 Vision 60 预计正面竞争，每台预算约 1 亿韩元。
+https://robrief.com/zh/articles/korea-army-robot-dog-tender-rotem-lig-bonus-points

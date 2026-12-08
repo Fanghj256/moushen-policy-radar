@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-08",
   "library_root": "政策库",
   "documents": [
     {
@@ -16605,6 +16605,36 @@
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
       "updated_at": "2026-11-18"
+    },
+    {
+      "doc_id": "RPT-2026-12-07",
+      "title": "每日政策看点（2026-12-08）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-08",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 43 条，去重后 42 条，补录（晚收录）16 条；与眸深相关 15 条（过滤 5 条），进入重点 14 条，国外动态 5 条（同事件合并 0 条），没有达到 A 级的必看项，建议只做常规浏览。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-12-07.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-12-07",
+      "imported_at": "2026-12-08",
+      "updated_at": "2026-12-08"
     }
   ]
 }
