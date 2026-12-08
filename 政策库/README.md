@@ -25,6 +25,7 @@
 - 索引字段 `redistribute`：`public`（默认）/ `internal`。`internal` 表示来源条款只允许组织内部使用（目前只有 RoboHot），微信文本与长图等对外版本会跳过它。
 - 定时采集见 `00_采集/README.md`；Windows 计划任务 `MoushenPolicyCollector` 每天 21:00 跑一遍全部源。
 - 每天 09:00 由 OpenChamber 定时任务生成“昨天”的日报；Agent 自动写判断，脚本生成两个文件并自动提交 Git。详见 `06_报告输出/日报/README.md`。
+- 飞书台账：`00_工具/sync_bitable.py` 每天把相关政策和申报增量写进多维表格「眸深政策与申报台账」（<https://hcn3xn7kc2br.feishu.cn/base/Rg8tbOaQ3aujYwsRbmjcHls5n7b>），申报进「申报台账」、其余进「政策台账」，按 `doc_id` upsert。只收 `level ∈ {国家,部委,上海,区级园区}`、`first_seen ≥ 2026-11-18` 且判定相关的条目；新闻/行业/国外不进表。人工列（状态/负责人/备注/我方是否申报/阶段）不会被脚本覆盖；`00_索引/ledger_notes.json` 存日报之外的政策/申报判断。
 
 ## 摘要规则
 
