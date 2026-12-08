@@ -37,6 +37,7 @@ CONFIG_PATH = LIB / "00_索引" / "bitable.json"
 INDEX_PATH = LIB / "00_索引" / "index.json"
 NOTES_DIR = LIB / "06_报告输出" / "日报" / "notes"
 LEDGER_NOTES_PATH = LIB / "00_索引" / "ledger_notes.json"
+EXCLUDE_PATH = LIB / "00_索引" / "bitable_exclude.json"
 
 POLICY_LEVELS = {"国家", "部委", "上海", "区级园区"}
 HUMAN_FIELDS = {"状态", "负责人", "备注", "我方是否申报", "阶段"}
@@ -201,10 +202,19 @@ def load_judgments() -> dict:
     return result
 
 
+def load_excluded(path: Path | None = None) -> dict[str, str]:
+    """人工确认与眸深无关、不放进台账的 doc_id（含原因）。"""
+    data = load_json(path or EXCLUDE_PATH, {})
+    excluded = data.get("excluded") if isinstance(data, dict) else None
+    return {k: str(v) for k, v in excluded.items()} if isinstance(excluded, dict) else {}
+
+
 def build_rows(cfg: dict, today: date, start: str) -> tuple[list[dict], list[dict]]:
     import daily_brief as brief  # 复用日报的相关性判定
 
     docs = load_json(INDEX_PATH, {}).get("documents") or []
+    excluded = load_excluded()
+    docs = [doc for doc in docs if doc.get("doc_id") not in excluded]
     return build_rows_from(docs, load_judgments(), today, start, lambda doc: brief.relevance(doc)[0])
 
 
@@ -403,9 +413,19 @@ def today_str() -> str:
 
 
 def sync_table(cfg: dict, table_id: str, rows: list[dict], dry_run: bool,
-               title_field: str = "", fuzzy: bool = False) -> tuple[int, int, int]:
+               title_field: str = "", fuzzy: bool = False,
+               exclude: set[str] | None = None) -> tuple[int, int, int, int]:
     records = fetch_records(cfg, table_id)
     existing = existing_map(records)
+    exclude = exclude or set()
+    stale = []
+    if exclude:
+        for candidate in records:
+            cells = candidate.get("cells") or {}
+            ids = {canonical("doc_id", cells.get("doc_id")), *merged_ids(cells)}
+            if ids & exclude:
+                stale.append(candidate.get("record_id") or "")
+        stale = [rid for rid in stale if rid]
     creates, updates = [], {}
     for row in rows:
         doc_id = row.get("doc_id") or ""
@@ -432,10 +452,23 @@ def sync_table(cfg: dict, table_id: str, rows: list[dict], dry_run: bool,
         else:
             updates[record["record_id"]] = payload
 
+    # 已按排除清单删除的记录不再更新，否则记录刚删掉又去写它会 not_found。
+    if stale:
+        stale_ids = set(stale)
+        updates = {rid: payload for rid, payload in updates.items() if rid not in stale_ids}
+    unchanged = len(rows) - len(creates) - len(updates)
     if dry_run:
-        return len(creates), len(updates), len(rows) - len(creates) - len(updates)
+        return len(creates), len(updates), unchanged, len(stale)
 
     chunk = 20
+    for start in range(0, len(stale), chunk):
+        batch = stale[start:start + chunk]
+        argv = ["base", "+record-delete",
+                "--base-token", cfg["base_token"],
+                "--table-id", table_id]
+        for record_id in batch:
+            argv += ["--record-id", record_id]
+        run_cli(cfg, argv + ["--yes"])
     for start in range(0, len(creates), chunk):
         batch = creates[start:start + chunk]
         run_cli(cfg, [
@@ -451,7 +484,7 @@ def sync_table(cfg: dict, table_id: str, rows: list[dict], dry_run: bool,
             "--base-token", cfg["base_token"],
             "--table-id", table_id,
         ], json_body={"update_records": batch})
-    return len(creates), len(updates), len(rows) - len(creates) - len(updates)
+    return len(creates), len(updates), unchanged, len(stale)
 
 
 def main() -> int:
@@ -473,14 +506,15 @@ def main() -> int:
     merged = raw_proj - len(proj_rows)
     print(f"候选：政策 {len(policy_rows)} 条，申报 {len(proj_rows)} 条（多源合并 {merged} 条，起点 {start}）")
 
+    excluded = set(load_excluded())
     if args.table in ("policy", "all"):
-        c, u, s = sync_table(cfg, cfg["tables"]["policy"], policy_rows, args.dry_run,
-                             title_field="政策名称")
-        print(f"政策台账：新增 {c}、更新 {u}、不变 {s}")
+        c, u, s, d = sync_table(cfg, cfg["tables"]["policy"], policy_rows, args.dry_run,
+                                title_field="政策名称", exclude=excluded)
+        print(f"政策台账：新增 {c}、更新 {u}、不变 {s}、按排除清单删除 {d}")
     if args.table in ("proj", "all"):
-        c, u, s = sync_table(cfg, cfg["tables"]["proj"], proj_rows, args.dry_run,
-                             title_field="项目名称", fuzzy=True)
-        print(f"申报台账：新增 {c}、更新 {u}、不变 {s}")
+        c, u, s, d = sync_table(cfg, cfg["tables"]["proj"], proj_rows, args.dry_run,
+                                title_field="项目名称", fuzzy=True, exclude=excluded)
+        print(f"申报台账：新增 {c}、更新 {u}、不变 {s}、按排除清单删除 {d}")
     if args.dry_run:
         print("dry-run：未写入飞书")
     return 0

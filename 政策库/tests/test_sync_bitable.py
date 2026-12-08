@@ -146,6 +146,20 @@ class PlanChangesTest(unittest.TestCase):
         self.assertEqual(sb.canonical("主题", ["人工智能", "数据要素"]), "人工智能|数据要素")
 
 
+class ExcludeTest(unittest.TestCase):
+    def test_load_excluded(self):
+        import tempfile
+        import json as _json
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bitable_exclude.json"
+            path.write_text(_json.dumps({"excluded": {"SH-1": "高企公示，与我们无关"}},
+                                        ensure_ascii=False), encoding="utf-8")
+            self.assertEqual(sb.load_excluded(path), {"SH-1": "高企公示，与我们无关"})
+
+    def test_missing_file_means_nothing_excluded(self):
+        self.assertEqual(sb.load_excluded(Path("no-such-file.json")), {})
+
+
 class MergeProjRowsTest(unittest.TestCase):
     def row(self, doc_id, title, deadline="2026-12-21", doc_number=""):
         return {"doc_id": doc_id, "项目名称": title, "截止日": deadline, "文号": doc_number}
