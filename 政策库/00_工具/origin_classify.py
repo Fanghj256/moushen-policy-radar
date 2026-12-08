@@ -45,6 +45,18 @@ DOMESTIC_COMPANIES = [
     # 2026-12-03：地平线（HoloBrain/HoloMotion）、千诀科技（PoliAct）被外媒报道时
     # 常用中文公司名，缺失会把中国公司错判成国外主体、混进「每日国外动态」。
     "地平线", "千诀",
+    # 2026-12-08：Robrief 中文把这几家写成“上海温宇瓦力 / 零差云控 / 维泛”，
+    # 标题里没有“市”也没有“中国”，只靠城市词命中不了，补公司名与外媒常用英文名。
+    "温宇瓦力", "零差云控", "维泛", "上汽", "五菱", "高仙", "擎朗", "普渡",
+    "云迹", "节卡", "珞石", "艾利特", "新松", "汇川", "绿的谐波", "三花智控",
+]
+# 中国城市/园区：标题常写“上海温宇瓦力”“深圳机器人公司”，不一定带“市”。
+# 判定顺序放在国外实体之后：特斯拉上海工厂、英伟达上海实验室仍算国外主体。
+DOMESTIC_CITIES = [
+    "上海", "北京", "深圳", "杭州", "广州", "苏州", "南京", "成都", "武汉",
+    "合肥", "无锡", "东莞", "佛山", "宁波", "青岛", "西安", "天津", "重庆",
+    "长沙", "厦门", "珠海", "常州", "昆山", "中关村", "张江", "临港",
+    "徐汇", "杨浦", "浦东", "漕河泾",
 ]
 # 中国相关的通用词（中文 + 英文）
 DOMESTIC_GENERIC = [
@@ -56,6 +68,8 @@ DOMESTIC_GENERIC = [
     "hesai", "ubt", "senseTime", "ubtrobot",
     "youibot", "rhos", "tensorworld", "tensororbit", "omnimind", "faraday future", "ffr",
     "sunrising", "narwal", "ant group", "guangxiang", "nanyang technological",
+    # 外媒常用英文名
+    "geek+", "weifan", "sgmw",
 ]
 # 国外公司 / 机构：只在没有中国主体信号时才用
 FOREIGN_ENTITIES = [
@@ -95,6 +109,9 @@ def classify_origin(title: str, summary: str = "", source_region: str = DOMESTIC
         return DOMESTIC
     if _any_hit(text, FOREIGN_ENTITIES):
         return FOREIGN
+    # 城市兜底放在国外实体之后：先认“英伟达/特斯拉/微软”这类主体，再认地点。
+    if _any_hit(text, DOMESTIC_CITIES):
+        return DOMESTIC
     return FOREIGN if str(source_region or "") == FOREIGN else DOMESTIC
 
 
