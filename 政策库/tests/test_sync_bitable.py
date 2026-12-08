@@ -146,5 +146,58 @@ class PlanChangesTest(unittest.TestCase):
         self.assertEqual(sb.canonical("主题", ["人工智能", "数据要素"]), "人工智能|数据要素")
 
 
+class MergeProjRowsTest(unittest.TestCase):
+    def row(self, doc_id, title, deadline="2026-12-21", doc_number=""):
+        return {"doc_id": doc_id, "项目名称": title, "截止日": deadline, "文号": doc_number}
+
+    def test_merges_same_notice_from_two_sources(self):
+        rows = [
+            self.row("SH-1", "2026年上海市经济和信息化委员会关于开展第16批上海市创新产品推荐目录编制申报通知",
+                     doc_number="沪经信技〔2026〕9号"),
+            self.row("SH-2", "上海市经济和信息化委员会关于开展第16批《上海市创新产品推荐目录》编制申报工作的通知"),
+        ]
+        merged = sb.merge_proj_rows(rows)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["doc_id"], "SH-1")
+        self.assertIn("SH-2", merged[0]["合并来源"])
+
+    def test_merges_city_and_district_versions(self):
+        rows = [
+            self.row("SH-A", "2026年度上海市新一代智能制造服务商申报通知", deadline=""),
+            self.row("SH-B", "上海市经济信息化委关于开展2026年度上海市新一代智能制造服务商申报工作的通知",
+                     deadline=""),
+            self.row("DIST-C", "徐汇区关于开展2026年度上海市新一代智能制造服务商申报工作的通知",
+                     deadline="2026-12-06"),
+        ]
+        merged = sb.merge_proj_rows(rows)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["doc_id"], "DIST-C")  # 有截止日/标题更长的那条为主
+        self.assertIn("SH-A", merged[0]["合并来源"])
+        self.assertIn("SH-B", merged[0]["合并来源"])
+
+    def test_does_not_merge_different_programs(self):
+        rows = [
+            self.row("A", "上海市2026年度关键技术研发计划“空天海洋”项目立项申报通知", deadline=""),
+            self.row("B", "上海市2026年度关键技术研发计划“先进核能技术攻关”项目立项申报通知", deadline=""),
+            self.row("C", "上海市2026年度关键技术研发计划“超导”项目立项申报通知", deadline=""),
+        ]
+        self.assertEqual(len(sb.merge_proj_rows(rows)), 3)
+
+    def test_single_row_has_no_merged_sources(self):
+        merged = sb.merge_proj_rows([self.row("SH-X", "关于组织开展2026年度上海市专利运营支撑服务平台项目申报工作的通知")])
+        self.assertNotIn("合并来源", merged[0])
+
+    def test_does_not_merge_different_deadlines(self):
+        rows = [
+            self.row("A", "关于组织申报新一代人工智能国家科技重大专项2027年度第一批公开项目的通知", "2026-12-31"),
+            self.row("B", "关于发布新一代人工智能国家科技重大专项2027年度第一批公开项目申报指南的通知", "2027-01-15"),
+        ]
+        self.assertEqual(len(sb.merge_proj_rows(rows)), 2)
+
+    def test_canonical_merged_sources(self):
+        self.assertEqual(sb.canonical("合并来源", "SH-2, SH-1"), "SH-1,SH-2")
+        self.assertEqual(sb.canonical("合并来源", None), "")
+
+
 if __name__ == "__main__":
     unittest.main()
