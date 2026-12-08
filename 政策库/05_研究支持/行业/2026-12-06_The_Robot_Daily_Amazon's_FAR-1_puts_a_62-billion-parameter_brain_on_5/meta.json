@@ -1,0 +1,48 @@
+{
+  "doc_id": "INT-2026-7a37ffa0",
+  "title": "Amazon's FAR-1 puts a 62-billion-parameter brain on 500 warehouse robots",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "国际",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-06",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Amazon says its new robotics foundation model already runs on about 500 production robots, with a tenfold expansion planned for next year. Amazon's Frontier AI & Robotics team has published FAR-1, a 62-billion-parameter foundation model built for robots, and says it already powers about 500 robots in production. The technical report…",
+  "source_url": "https://therobotdaily.com/amazon-far-1-robotics-foundation-model",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-06_The_Robot_Daily_Amazon's_FAR-1_puts_a_62-billion-parameter_brain_on_5",
+  "path": "05_研究支持/行业/2026-12-06_The_Robot_Daily_Amazon's_FAR-1_puts_a_62-billion-parameter_brain_on_5/content.md",
+  "original_path": "05_研究支持/行业/2026-12-06_The_Robot_Daily_Amazon's_FAR-1_puts_a_62-billion-parameter_brain_on_5/original.html",
+  "hash": "7a37ffa074824e4372a89a5735612d3d98fe3189a423148d31e5fd9f64cf2b67",
+  "version": "v1",
+  "content_hashes": [
+    "7a37ffa074824e4372a89a5735612d3d98fe3189a423148d31e5fd9f64cf2b67"
+  ],
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/amazon-far-1-robotics-foundation-model",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-06",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Amazon says its new robotics foundation model already runs on about 500 production robots, with a tenfold expansion planned for next year. Amazon's Frontier AI & Robotics team has published FAR-1, a 62-billion-parameter foundation model built for robots, and says it already powers about 500 robots i"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "INT-2026-04d8240c",
+  "title": "韩国军方首批机器狗招标，可能在两款机器人上场之前就被 3 分加分定了大半",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "国际",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "财政金融"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-06",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "韩国防卫事业厅本月召开投标说明会，计划 1 月前后发布首批军用足式机器人的竞争招标，现代罗特姆的 RB-01K 和 LIG D&A 旗下 Ghost Robotics 的 Vision 60 预计正面竞争。一条值 3 分的加分规则，加上每台约 1 亿韩元的预算，都对军方已经试用过的那一款有利。",
+  "source_url": "https://robrief.com/zh/articles/korea-army-robot-dog-tender-rotem-lig-bonus-points",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-06_Robrief·中文_韩国军方首批机器狗招标，可能在两款机器人上场之前就被_3_分加分定了大半",
+  "path": "05_研究支持/行业/2026-12-06_Robrief·中文_韩国军方首批机器狗招标，可能在两款机器人上场之前就被_3_分加分定了大半/content.md",
+  "original_path": "",
+  "hash": "04d8240cc0c2d215134cf12390c49ca90e16e613cd7668a6f642ffecde6dd32d",
+  "version": "v1",
+  "content_hashes": [
+    "04d8240cc0c2d215134cf12390c49ca90e16e613cd7668a6f642ffecde6dd32d"
+  ],
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/korea-army-robot-dog-tender-rotem-lig-bonus-points",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-06",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "韩国防卫事业厅本月召开投标说明会，计划 1 月前后发布首批军用足式机器人的竞争招标，现代罗特姆的 RB-01K 和 LIG D&A 旗下 Ghost Robotics 的 Vision 60 预计正面竞争。一条值 3 分的加分规则，加上每台约 1 亿韩元的预算，都对军方已经试用过的那一款有利。"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-74ed6335",
+  "title": "评测，正在成为端侧AI的“最后一公里”",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "算力/端侧",
+    "科技创新"
+  ],
+  "business_line": [
+    "端侧"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "评测已经从研发流程末端的一道工序，变成与算力、模型并列的第三种产能。",
+  "source_url": "https://www.qbitai.com/2026/12/515814.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_量子位_评测，正在成为端侧AI的“最后一公里”",
+  "path": "05_研究支持/行业/2026-12-07_量子位_评测，正在成为端侧AI的“最后一公里”/content.md",
+  "original_path": "",
+  "hash": "74ed633528d4478053e6013b00d3f89e0d2e6124523d5e14ce24853388e1eb9a",
+  "version": "v1",
+  "content_hashes": [
+    "74ed633528d4478053e6013b00d3f89e0d2e6124523d5e14ce24853388e1eb9a"
+  ],
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/515814.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "评测已经从研发流程末端的一道工序，变成与算力、模型并列的第三种产能"
+  }
+}

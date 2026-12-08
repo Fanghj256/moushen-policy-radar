@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-fa55d79e",
+  "title": "39,020 Humanoids Built So Far — and 97% Came From Two Chinese Makers",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Epoch AI counts 39,020 humanoid robots built as of September 2026, about 3.5 times the end-2025 total, with AgiBot and Unitree making 97% of them. Four manufacturers report having built at least 39,020 humanoid robots as of September 2026, about 3.5 times the total at the end of 2025…",
+  "source_url": "https://therobotdaily.com/epoch-ai-humanoid-robots-built-39020",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-04_The_Robot_Daily_39,020_Humanoids_Built_So_Far_—_and_97%_Came_From_Two",
+  "path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_39,020_Humanoids_Built_So_Far_—_and_97%_Came_From_Two/content.md",
+  "original_path": "05_研究支持/行业/2026-12-04_The_Robot_Daily_39,020_Humanoids_Built_So_Far_—_and_97%_Came_From_Two/original.html",
+  "hash": "fa55d79e7db0c9e10956a6652f1c2f511b45ffd5842e88735538c0df6577fa78",
+  "version": "v1",
+  "content_hashes": [
+    "fa55d79e7db0c9e10956a6652f1c2f511b45ffd5842e88735538c0df6577fa78"
+  ],
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/epoch-ai-humanoid-robots-built-39020",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "Epoch AI counts 39,020 humanoid robots built as of September 2026, about 3.5 times the end-2025 total, with AgiBot and Unitree making 97% of them. Four manufacturers report having built at least 39,020 humanoid robots as of September 2026, about 3.5 times the total at the end of 2025, research insti"
+  }
+}

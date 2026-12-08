@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-b0655d3e",
+  "title": "百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "标准",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "人工智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "模型、数据、训练框架都开源了。",
+  "source_url": "https://www.qbitai.com/2026/12/515669.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_量子位_百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利",
+  "path": "05_研究支持/行业/2026-12-07_量子位_百万美金“掀翻”大模型牌桌！这家AI初创让搞模型不再是大厂专利/content.md",
+  "original_path": "",
+  "hash": "b0655d3e571b00030a9d1ab0b492ed546cd84572664056b09625e1b96e7186ff",
+  "version": "v1",
+  "content_hashes": [
+    "b0655d3e571b00030a9d1ab0b492ed546cd84572664056b09625e1b96e7186ff"
+  ],
+  "first_seen": "2026-12-07",
+  "imported_at": "2026-12-07",
+  "updated_at": "2026-12-07",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/515669.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "标准",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "模型、数据、训练框架都开源了"
+  }
+}
