@@ -290,9 +290,45 @@ _WINDOW_WORDS = (
     "征集时间", "截止时间", "截止日期",
 )
 _WINDOW_PREFIX = "(?:" + "|".join(_WINDOW_WORDS) + r")(?:时间|日期|期限|期|起止)?\s*[：:为]?\s*"
+# 只写月日、不写年份：12月31日 / 10月20日
+_MD_RE = r"\d{1,2}\s*月\s*\d{1,2}\s*日"
+_DATE_ANY = rf"(?:{_DATE_RE}|{_MD_RE})"
 
 
-def extract_deadline(text):
+def _date_fragment_to_iso(fragment, reference=""):
+    """把“2026年12月5日”或“12月5日”统一成 YYYY-MM-DD。
+
+    只写月日时按 reference（通常是发布日期）推年份；推算结果比参考日早
+    30 天以上，视为跨年（12 月发文写“1 月 29 日”）。
+    """
+    if not fragment:
+        return ""
+    full = re.search(_DATE_RE, fragment)
+    if full:
+        return parse_date(full.group(0))
+    month_day = re.search(r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", fragment)
+    if not month_day:
+        return ""
+    month, day = int(month_day.group(1)), int(month_day.group(2))
+    ref = None
+    if reference:
+        try:
+            ref = dt.date.fromisoformat(str(reference)[:10])
+        except ValueError:
+            ref = None
+    year = ref.year if ref else dt.date.today().year
+    try:
+        candidate = dt.date(year, month, day)
+    except ValueError:
+        return ""
+    if ref and candidate < ref - dt.timedelta(days=30):
+        # 比发布日期还早一个多月，说明是别的年份的窗口（或是回看的旧通知），
+        # 不猜年份，直接放弃，交给人工。
+        return ""
+    return candidate.isoformat()
+
+
+def extract_deadline(text, reference=""):
     """从正文里提取申报截止日；拿不准就返回空串。
 
     规则（保守，宁可空也不猜）：
@@ -327,28 +363,31 @@ def extract_deadline(text):
 
     # 2) 显式截止日：截止时间 / 截止到 / 申报截止……
     explicit = re.search(
-        rf"(?:截止(?:时间|日期|日|期限)?|申报截止|报名截止|受理截止|提交截止|报送截止|填报截止)"
-        rf"\s*(?:[：:]|为|是|至|到|于)?\s*({_DATE_RE})",
+        rf"(?:截止(?:时间|日期|日|期限)?|申报截止|报名截止|受理截止|提交截止|报送截止|填报截止|发送截止)"
+        rf"\s*(?:[：:]|为|是|至|到|于)?\s*({_DATE_ANY})",
         body,
     )
     if explicit:
-        return parse_date(explicit.group(1))
+        return _date_fragment_to_iso(explicit.group(1), reference)
 
-    # 3) “请于 X 前” / “X 前提交”
-    before = re.search(rf"请(?:于|在)\s*({_DATE_RE}){_TIME_RE}\s*之?前", body)
+    # 3) “请于 X 前” / “请申请企业于 X 前完成线上填报” / “X 前提交”
+    before = re.search(
+        rf"请[^。；\n]{{0,15}}?(?:于|在)\s*({_DATE_ANY}){_TIME_RE}\s*之?前",
+        body,
+    )
     if before:
-        return parse_date(before.group(1))
+        return _date_fragment_to_iso(before.group(1), reference)
     before_action = re.search(
-        rf"({_DATE_RE}){_TIME_RE}\s*之?前\s*(?:完成)?(?:提交|报送|上报|申报|反馈|填报)",
+        rf"({_DATE_ANY}){_TIME_RE}\s*之?前\s*(?:完成)?(?:线上)?(?:提交|报送|上报|申报|反馈|填报|发送|上传)",
         body,
     )
     if before_action:
-        return parse_date(before_action.group(1))
+        return _date_fragment_to_iso(before_action.group(1), reference)
 
     # 4) “X 截止 / X 为止”
-    tail = re.search(rf"({_DATE_RE}){_TIME_RE}\s*(?:截止|为止)", body)
+    tail = re.search(rf"({_DATE_ANY}){_TIME_RE}\s*(?:截止|为止)", body)
     if tail:
-        return parse_date(tail.group(1))
+        return _date_fragment_to_iso(tail.group(1), reference)
     return ""
 
 
@@ -403,7 +442,7 @@ def item_from(title, url, date, src, summary="", detail=None):
         "department": src.get("department", "") or src.get("name", ""),
         "doc_no": detail.get("doc_no", "") or src.get("doc_no", ""),
         "publish_date": publish_date,
-        "deadline": extract_deadline(text),
+        "deadline": extract_deadline(text, publish_date),
         "policy_type": cls["policy_type"],
         "business_lines": cls["business_lines"],
         "match": cls["match"],
