@@ -1,0 +1,10 @@
+{
+  "base_token": "Rg8tbOaQ3aujYwsRbmjcHls5n7b",
+  "base_url": "https://hcn3xn7kc2br.feishu.cn/base/Rg8tbOaQ3aujYwsRbmjcHls5n7b",
+  "tables": {
+    "policy": "tbl2Yk2WnZc6TPM5",
+    "proj": "tblnIAs9cbQqizCu"
+  },
+  "start_date": "2026-11-18",
+  "cli_run_js": "D:\\dev\\npm-global\\node_modules\\@larksuite\\cli\\scripts\\run.js"
+}
