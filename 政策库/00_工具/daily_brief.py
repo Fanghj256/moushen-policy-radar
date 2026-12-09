@@ -652,7 +652,11 @@ def foreign_event_similarity(a: dict, b: dict) -> float:
     if entities_a & entities_b:
         if foreign_actions(a) & foreign_actions(b):
             return max(ratio, 0.85)
-        # 同一家公司、同一天：轻量版按同事件处理，另一条作为“另见”保留，信息不丢。
+        # 同一家公司、同一天：只有两侧提到的公司完全一致才轻量合并。
+        # 否则“A 公司向三星重工供货”会和“LG 与三星在 CES 的供应链”并成一条，
+        # 两家公司只共享一个 Samsung 就丢了另一件事。
+        if entities_a != entities_b:
+            return ratio
         same_day = clean(a.get("publish_date")) == clean(b.get("publish_date"))
         return max(ratio, 0.72 if same_day else 0.55)
 

@@ -29,6 +29,19 @@ class ClassifyOriginTest(unittest.TestCase):
         self.check("Weifan raises hundreds of millions of yuan in an angel round", "", DOMESTIC)
         self.check("Geek+ unveils Gino 1 humanoid for warehouse picking", "", DOMESTIC)
 
+    def test_chinese_warehouse_robot_company(self):
+        # 海柔创新（Hai Robotics，深圳）：标题只写公司名，缺关键词会按信源默认判成国外
+        self.check("海柔创新 HaiPick Climb 签约机器人 8 月以来翻倍到 2 万台", "", DOMESTIC)
+        self.check("Hai Robotics signs 20,000-unit HaiPick Climb order", "", DOMESTIC)
+
+    def test_foreign_story_with_china_comparison(self):
+        # 摘要里一句“对中国的追赶”不能把国外主体新闻拉回国内段
+        self.check(
+            "LG and Samsung take a Korean humanoid supply chain to CES 2027",
+            "Korea's answer to China's humanoid lead.",
+            FOREIGN,
+        )
+
     def test_foreign_company_in_chinese_city_stays_foreign(self):
         self.check("特斯拉上海工厂下线第 100 万台 Optimus", "", FOREIGN)
         self.check("英伟达在上海设立机器人实验室", "", FOREIGN)

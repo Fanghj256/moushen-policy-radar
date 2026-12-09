@@ -678,6 +678,18 @@ class ForeignMergeTest(unittest.TestCase):
         b = self.doc("B", "Robrief·中文", "LG 将在 CES 2027 首次展示双足 CLOiD")
         self.assertFalse(daily_brief.same_foreign_event(a, b))
 
+    def test_partial_entity_overlap_same_day_does_not_merge(self):
+        # 只共享 Samsung：一条是 Big Wave 给三星重工供货，一条是 LG/三星的 CES 供应链
+        a = self.doc(
+            "A", "Robrief·中文",
+            "Big Wave Robotics 宣布向三星重工供应人形机器人，没说台数，股价涨停",
+        )
+        b = self.doc(
+            "B", "The Robot Daily",
+            "LG and Samsung take a Korean humanoid supply chain to CES 2027",
+        )
+        self.assertFalse(daily_brief.same_foreign_event(a, b))
+
     def test_entity_alias_aligns_unitree(self):
         a = self.doc("A", "Robrief·中文", "宇树完成股改，量产节奏加快", summary="宇树科技")
         b = self.doc("B", "The Robot Daily", "Unitree completes share reform ahead of production ramp")
