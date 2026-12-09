@@ -1,15 +1,15 @@
 {
   "schema": "qualification-registry/v1",
-  "revision": 15,
-  "updated_at": "2026-11-26",
+  "revision": 17,
+  "updated_at": "2026-12-09",
   "source_doc": "项目申报/申报工作台账/02-资质路线图.md",
   "xmind": {
     "path": "政府事务/2026-11-政策监测工作台/out/qualification-map.xmind",
     "title": "资质路线图 · 2026-11",
-    "generated_at": "2026-11-17",
+    "generated_at": "2026-12-09",
     "builder": "xmind-cli",
     "recipe": "recipe/knowledge-synthesis",
-    "source_revision": 14
+    "source_revision": 17
   },
   "items": [
     {
@@ -384,9 +384,14 @@
       "requires": [],
       "conditions": [
         {
-          "text": "前置：有效高新技术企业 + 注册年限 + 非上市",
+          "text": "前置：有效期内国家高新技术企业",
           "tag": "程序",
-          "source_id": "s1"
+          "source_id": "s2"
+        },
+        {
+          "text": "前置：本市非上市企业，注册满 3 年",
+          "tag": "年限",
+          "source_id": "s2"
         },
         {
           "text": "营收 3000 万–1 亿",
@@ -402,6 +407,11 @@
           "text": "研发人员占比 ≥ 10%（软件/科技服务 ≥ 30%）",
           "tag": "人员",
           "source_id": "s1"
+        },
+        {
+          "text": "前三年营收或净利润复合增长率 ≥ 20%，或累计股权融资 ≥ 5000 万",
+          "tag": "规模",
+          "source_id": "s1"
         }
       ],
       "sources": [
@@ -409,14 +419,22 @@
           "id": "s1",
           "kind": "url",
           "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20250903/004afb8307c04624aaecfb1175c56e45.html",
-          "label": "市科技小巨人（含培育）申报通知",
+          "label": "2025 年度科技小巨人工程申报指南（最近一次申报）",
           "doc_number": "沪科指南〔2025〕31 号",
           "date": "2025-09-03"
+        },
+        {
+          "id": "s2",
+          "kind": "url",
+          "url": "https://stcsm.sh.gov.cn/zwgk/kjzc/zcwj/kwzcxwj/20210831/848d42ec229c49c7adb9e6fcff810af3.html",
+          "label": "上海市科技小巨人工程实施办法",
+          "doc_number": "沪科规〔2021〕12 号",
+          "date": "2021-08-31"
         }
       ],
-      "notes": "",
-      "updated_at": "2026-11-17",
-      "updated_by": "human",
+      "notes": "依据沪科规〔2021〕12号（有效期至2026-08-31，已到期）和沪科指南〔2025〕31号（最近一次申报）。截至2026-12-09，市科委未发布新办法或2026年度申报指南，2026年公开的小巨人事项为综合绩效评价；2029年申报前按新办法/当年指南复核。高企为硬门槛，不要求专精特新。",
+      "updated_at": "2026-12-09",
+      "updated_by": "agent",
       "sync": {
         "feishu_record_id": null,
         "pending_sync": false,
@@ -445,9 +463,14 @@
       "requires": [],
       "conditions": [
         {
-          "text": "前置：有效高新技术企业 + 注册年限 + 非上市",
+          "text": "前置：有效期内国家高新技术企业",
           "tag": "程序",
-          "source_id": "s1"
+          "source_id": "s2"
+        },
+        {
+          "text": "前置：本市非上市企业，注册满 3 年",
+          "tag": "年限",
+          "source_id": "s2"
         },
         {
           "text": "营收 1–10 亿",
@@ -460,8 +483,18 @@
           "source_id": "s1"
         },
         {
-          "text": "研发人员 ≥ 20%（软件 ≥ 50%）",
+          "text": "研发人员 ≥ 20%（软件/科技服务 ≥ 50%）",
           "tag": "人员",
+          "source_id": "s1"
+        },
+        {
+          "text": "前三年营收或净利润复合增长率 ≥ 20%，或累计股权融资 ≥ 8000 万",
+          "tag": "规模",
+          "source_id": "s1"
+        },
+        {
+          "text": "有研发机构（技术中心/实验室/测试平台等）及研发计划、知识产权与人才培养机制",
+          "tag": "其他",
           "source_id": "s1"
         }
       ],
@@ -470,14 +503,22 @@
           "id": "s1",
           "kind": "url",
           "url": "https://stcsm.sh.gov.cn/zwgk/kyjhxm/xmsb/20250903/004afb8307c04624aaecfb1175c56e45.html",
-          "label": "市科技小巨人（含培育）申报通知",
+          "label": "2025 年度科技小巨人工程申报指南（最近一次申报）",
           "doc_number": "沪科指南〔2025〕31 号",
           "date": "2025-09-03"
+        },
+        {
+          "id": "s2",
+          "kind": "url",
+          "url": "https://stcsm.sh.gov.cn/zwgk/kjzc/zcwj/kwzcxwj/20210831/848d42ec229c49c7adb9e6fcff810af3.html",
+          "label": "上海市科技小巨人工程实施办法",
+          "doc_number": "沪科规〔2021〕12 号",
+          "date": "2021-08-31"
         }
       ],
-      "notes": "",
-      "updated_at": "2026-11-17",
-      "updated_by": "human",
+      "notes": "依据沪科规〔2021〕12号（有效期至2026-08-31，已到期）和沪科指南〔2025〕31号（最近一次申报）。截至2026-12-09，市科委未发布新办法或2026年度申报指南，2029+申报前按新办法/当年指南复核。高企为硬门槛，不要求专精特新；正式还要求研发机构。",
+      "updated_at": "2026-12-09",
+      "updated_by": "agent",
       "sync": {
         "feishu_record_id": null,
         "pending_sync": false,
