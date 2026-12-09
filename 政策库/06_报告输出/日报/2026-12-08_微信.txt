@@ -1,0 +1,56 @@
+【每日政策看点 · 12-09】
+今日无新增申报/政策窗口。
+
+【每日行业热点 · 12-09】
+
+1. [新闻] 优艾智合通过港交所聆讯，移动机器人已进入半导体工厂
+TechNode · 2026-12-08
+优艾智合于 11 月 29 日通过港交所上市聆讯，公司 2017 年由西安交通大学团队创立，做工厂与仓储场景的移动机器人。报道称其机器人已进入半导体工厂，厂内自动化业务由此更接近公开市场。
+https://technode.com/2026/12/08/youibot-hong-kong-ipo-semiconductor-robots/
+
+2. [新闻] DeepSeek 以约 1.25% 入股上海温宇瓦力，赶在天使轮进场
+TechNode · 2026-12-08
+据《新京报》引述工商资料，DeepSeek 以约 1.25% 的持股入股上海机器人创业公司温宇瓦力，该笔投资计入 12 月 3 日完成的天使轮。温宇瓦力注册成立于 8 月 31 日。
+https://technode.com/2026/12/08/deepseek-takes-stake-in-shanghai-robotics-startup/
+
+3. [新闻] 海柔创新爬架机器人签约量 8 月以来翻倍到 2 万台，六个大项目各超 1000 台
+Robrief·中文 · 2026-12-07
+海柔创新称，截至 11 月底客户已签约超过 2 万台 HaiClimber 爬架机器人，是 8 月的两倍。其中六个项目各超过 1000 台，合计至少 6000 台。
+https://robrief.com/zh/articles/hai-robotics-haipick-climb-20000-robots-six-big-projects
+
+4. [新闻] 华威科完成数亿元 B 轮，电子皮肤已配套超 4 万台灵巧手
+Robrief·中文 · 2026-12-07
+武汉触觉传感器公司华威科完成数亿元 B 轮融资，由国科投资领投，灵巧手厂商因时机器人追加投资。其电子皮肤已配套超过 4 万台灵巧手，仅 2025 年一年汽车行业就用掉超过 100 万片。
+https://robrief.com/zh/articles/huaweike-b-round-car-skin-volume-robot-hands
+
+5. [新闻] 千寻智能开源 Spirit v1.8：用 1/10 预训练数据，Moz1 零样本成功率 40.4%
+Robrief·中文 · 2026-12-07
+千寻智能开源具身基础模型 Spirit v1.8，称用十分之一的预训练数据就超过上一代，在自研 Moz1 机器人上零样本成功率 40.4%，同期 π0.5 为 12.0%。换到 Franka 机械臂做跨本体测试，领先幅度缩小到 15 个百分点。
+https://robrief.com/zh/articles/spirit-ai-v1-8-open-model-moz1-lead-narrows-on-franka
+
+6. [新闻] 北大孵化的机器人芯片公司 Weifan 完成数亿元天使轮，年内第三笔融资
+The Robot Daily · 2026-12-07
+北京机器人芯片公司 Weifan（北京大学孵化）于 12 月 4 日宣布完成数亿元天使轮融资，具体金额未披露，这是公司 2026 年第三笔融资。其 BiGPU 架构基于 RISC-V，目标是在一颗芯片上同时运行脉冲神经网络、卷积与 Transformer 模型。
+https://therobotdaily.com/weifan-angel-round-robot-brain-chip
+
+7. [新闻] 高交会观察：具身数采从买设备变成买平台，模型公司成了主角
+Physical AI 前沿雷达 · 2026-12-07
+雷峰网在高交会现场观察到，数据采集设备正在快速普及，模型公司与灵巧手公司都在自研数采硬件，各家形态与参数尚未统一。报道以墨奇智能的 MORPHI Sense Kit 为例，该方案包含 Ego 与 UMI 设备、管理平台和数据处理平台。
+https://www.leiphone.com/category/robot/vJOlLDfAcNzIM8i2.html
+
+【每日国外动态 · 12-09】
+
+1. [新闻] 韩国 Big Wave Robotics 向三星重工供人形机器人，股价涨停
+Robrief·中文 · 2026-12-07
+韩国机器人自动化公司 Big Wave Robotics 宣布向三星重工供应人形机器人和自研的数据与训练平台 Hyper Foundry，公告后股价涨至 30% 的涨停板。公司未披露具体机型与供货数量。
+https://robrief.com/zh/articles/big-wave-robotics-samsung-heavy-humanoids-hyper-foundry
+
+2. [新闻] AMD 收购华沙仿真公司 Robotec.ai，把机器人仿真绑到自家芯片上
+The Robot Daily · 2026-12-07
+AMD 于 12 月 7 日宣布收购华沙机器人仿真公司 Robotec.ai，交易金额未披露。Robotec.ai 的 RoSi 平台可构建机器与工位的数字孪生、做物理仿真和硬件在环测试，让开发者先在 AMD 处理器上跑通机器人软件。
+https://therobotdaily.com/amd-acquires-robotec-ai-robotics-simulation
+
+3. [新闻] LG 与三星把人形机器人供应链带到 CES 2027：卖执行器、传感器和电池
+The Robot Daily · 2026-12-07
+LG 集团将在 CES 2027 设立“Pan-LG Hall”，集中展示并对外销售人形机器人部件，包括 LG 电子的执行器、LG Innotek 的传感器与微型执行器、LG Energy Solution 的电池。三星电子则将在展会上首次展出自己制造的人形机器人。
+https://therobotdaily.com/lg-samsung-humanoid-supply-chain-ces-2027
