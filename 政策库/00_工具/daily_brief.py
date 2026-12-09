@@ -546,6 +546,126 @@ def dedupe(docs: list) -> tuple[list, int]:
     return kept, len(docs) - len(kept)
 
 
+# 跨天去重：同一条新闻第二天被另一个源再抓一遍，first_seen 变成新日期，
+# 只在当天去重是挡不住的（DeepSeek 入股温宇瓦力、Weifan 天使轮都重复出现过）。
+CROSS_DAY_LOOKBACK_DAYS = 7
+_CROSS_DAY_ACTIONS = (
+    "入股", "融资", "上市", "聆讯", "收购", "并购", "合并", "签约", "中标",
+    "发布", "开源", "量产", "交付", "下线", "清算", "裁员", "起诉", "合作",
+    "落地", "部署", "获批", "备案", "投产", "扩产", "涨停", "跌停",
+    "acquire", "acquisition", "funding", "raises", "raise", "ipo", "launch",
+    "unveils", "unveil", "partnership", "merger", "layoffs",
+)
+
+
+def _cross_titles(doc: dict) -> list:
+    """标题的几种写法：原标题 + 日报里写的中文译名。"""
+    note = doc.get("_note") or {}
+    titles = [
+        clean(doc.get("title")),
+        clean(note.get("title_zh")),
+        clean(note.get("wx_title")),
+    ]
+    return [title for title in titles if title]
+
+
+def _cross_text(doc: dict) -> str:
+    parts = _cross_titles(doc) + [clean(doc.get("summary"))[:160]]
+    return " ".join(part for part in parts if part)
+
+
+def _cross_view(doc: dict) -> dict:
+    return {"title": _cross_text(doc), "summary": "", "doc_id": doc.get("doc_id")}
+
+
+def _cross_entities(doc: dict) -> set[str]:
+    text = _cross_text(doc).lower()
+    entities = set(_proper_nouns({"title": _cross_text(doc)}))
+    entities |= {name.lower() for name in DOMESTIC_COMPANIES if name.lower() in text}
+    entities |= {hit.lower() for hit in foreign_entity_hits(text)}
+    return entities
+
+
+def _cross_actions(doc: dict) -> set[str]:
+    text = _cross_text(doc).lower()
+    return {word.lower() for word in _CROSS_DAY_ACTIONS if word.lower() in text}
+
+
+def _cross_numbers(doc: dict) -> set[str]:
+    return set(re.findall(r"\d+", _cross_text(doc)))
+
+
+def same_news_event(a: dict, b: dict) -> bool:
+    """两条不同日期的条目是不是同一件事（不同源、标题改写、中英译名都算）。"""
+    if is_roundup(a) or is_roundup(b):
+        return False
+    if different_entities(_cross_view(a), _cross_view(b)):
+        return False
+    keys_a = [norm_title(title) for title in _cross_titles(a)]
+    keys_b = [norm_title(title) for title in _cross_titles(b)]
+    best = 0
+    for key_a in keys_a:
+        for key_b in keys_b:
+            if not key_a or not key_b:
+                continue
+            if key_a in key_b or key_b in key_a:
+                return True
+            size = difflib.SequenceMatcher(None, key_a, key_b).find_longest_match(
+                0, len(key_a), 0, len(key_b)).size
+            best = max(best, size)
+    # 标题改写幅度大时，靠“同一主体 + 同一动作 + 关键数字一致”兜底。
+    # 数字是关键：挡住“优艾智合上市跟进稿”“Motional 相隔多日的两个节点”这类
+    # 同一家公司、同一动作，但确实是新事件的条目；两边都没写数字时只靠主体+动作。
+    numbers_a, numbers_b = _cross_numbers(a), _cross_numbers(b)
+    numbers_ok = (not numbers_a and not numbers_b) or bool(numbers_a & numbers_b)
+    if (best >= 6 and numbers_ok
+            and (_cross_entities(a) & _cross_entities(b))
+            and (_cross_actions(a) & _cross_actions(b))):
+        return True
+    return False
+
+
+def recently_reported(documents: list, report_date: str,
+                      lookback: int = CROSS_DAY_LOOKBACK_DAYS) -> list:
+    """近 N 天日报里写过判断、且没被 drop 的条目（带上当天的判断，供译名比对）。"""
+    by_id = {str(doc.get("doc_id")): doc for doc in documents}
+    try:
+        cutoff = datetime.strptime(report_date, "%Y-%m-%d").date()
+    except ValueError:
+        return []
+    reported = []
+    for path in sorted(NOTES_DIR.glob("*.json")):
+        try:
+            day = datetime.strptime(path.stem, "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if day >= cutoff or (cutoff - day).days > lookback:
+            continue
+        notes = load_json(path, {})
+        if not isinstance(notes, dict):
+            continue
+        for doc_id, note in notes.items():
+            if isinstance(note, dict) and note.get("drop"):
+                continue
+            doc = by_id.get(str(doc_id))
+            if doc:
+                view = dict(doc)
+                view["_note"] = note if isinstance(note, dict) else {}
+                reported.append(view)
+    return reported
+
+
+def filter_repeated(docs: list, reported: list) -> tuple[list, list]:
+    """把与近 N 天已报事件重复的条目挑出来。"""
+    kept, repeated = [], []
+    for doc in docs:
+        if any(same_news_event(doc, prior) for prior in reported):
+            repeated.append(doc)
+        else:
+            kept.append(doc)
+    return kept, repeated
+
+
 def is_foreign(doc: dict) -> bool:
     """是不是国外动态：看事件主体，不只看信源。
 
@@ -1043,6 +1163,10 @@ def main() -> int:
         and not str(doc.get("doc_id", "")).startswith("RPT-")
     ]
     deduped, duplicate_count = dedupe(raw)
+    # 跨天去重：近 7 天日报里已经报过的同一事件，换个源再抓进来也不再计入。
+    reported_before = recently_reported(documents, report_date)
+    deduped = [dict(doc, _note=notes.get(doc.get("doc_id"), {})) for doc in deduped]
+    deduped, repeated_docs = filter_repeated(deduped, reported_before)
     # 候选仍按 first_seen 选；发布日期早于统计日 7 天以上的单列“补录”，不进主列表。
     deduped_main, deduped_late = split_late_entries(deduped, report_date)
 
@@ -1097,6 +1221,10 @@ def main() -> int:
     b_count = sum(1 for _, grade, _ in scored if grade == "B")
 
     late_note = f"，补录（晚收录）{len(late_relevant)} 条" if late_relevant else ""
+    repeated_note = (
+        f"，与近 {CROSS_DAY_LOOKBACK_DAYS} 天已报重复剔除 {len(repeated_docs)} 条"
+        if repeated_docs else ""
+    )
     foreign_note = (
         f"，国外动态 {len(foreign_groups)} 条（同事件合并 {foreign_merged} 条）"
         if foreign_groups else ""
@@ -1107,7 +1235,7 @@ def main() -> int:
     top_rows = sorted(domestic_highlights + foreign_highlights, key=lambda row: -row[0])
     if a_count:
         conclusion = (
-            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
+            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}{repeated_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
             f"进入重点 {kept_total} 条，其中 {a_count} 条必看、{b_count} 条可关注，"
             f"{len(deadlines)} 条带未来截止{foreign_note}。"
@@ -1115,7 +1243,7 @@ def main() -> int:
         )
     else:
         conclusion = (
-            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}；"
+            f"今天新增 {len(raw)} 条，去重后 {len(deduped)} 条{late_note}{repeated_note}；"
             f"与眸深相关 {len(relevant_docs)} 条（过滤 {len(excluded_docs)} 条），"
             f"进入重点 {kept_total} 条{foreign_note}，"
             "没有达到 A 级的必看项，建议只做常规浏览。"
@@ -1156,7 +1284,7 @@ def main() -> int:
         f"## 本期数据（数据日期 {report_date}）",
         "",
         f"- 新增：{len(raw)} 条",
-        f"- 去重后：{len(deduped)} 条（合并重复 {duplicate_count} 条）",
+        f"- 去重后：{len(deduped)} 条（同日合并 {duplicate_count} 条，近 {CROSS_DAY_LOOKBACK_DAYS} 天已报剔除 {len(repeated_docs)} 条）",
         f"- 与眸深相关：{len(relevant_docs)} 条（过滤掉 {len(excluded_docs)} 条非相关）",
         f"- 进入重点：{kept_total} 条（政策 {len(policy_highlights)} / 行业 {len(industry_highlights)} / 国外 {len(foreign_highlights)}）",
         f"- 国外动态：{len(foreign_groups)} 条（原始 {len(foreign_highlights)} 条，同事件合并 {foreign_merged} 条）",
