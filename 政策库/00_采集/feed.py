@@ -61,16 +61,33 @@ def norm_date(text):
 
 
 def text_block(node):
+    """正文转纯文本。
+
+    微信公众号常把数字、标点包在 <span> 里（“2026年12月18日”会被拆成
+    2026 / 12 / 18），按元素换行会把日期拆散。这里优先按 <p> 段落取文本、
+    段内不插换行，段落数够多就用它；否则退回按元素换行。
+    """
     if not node:
         return ""
-    lines = []
-    for line in node.get_text("\n").splitlines():
-        line = clean(line)
-        if len(line) < 2:
+    paragraphs = []
+    for para in node.find_all("p"):
+        text = clean(para.get_text(""))
+        if len(text) < 2:
             continue
-        if any(noise in line for noise in NOISE):
+        if any(noise in text for noise in NOISE):
             continue
-        lines.append(line)
+        paragraphs.append(text)
+    if len(paragraphs) >= 3:
+        lines = paragraphs
+    else:
+        lines = []
+        for line in node.get_text("\n").splitlines():
+            line = clean(line)
+            if len(line) < 2:
+                continue
+            if any(noise in line for noise in NOISE):
+                continue
+            lines.append(line)
     # 去掉连续重复行
     deduped = []
     for line in lines:
