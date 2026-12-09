@@ -491,6 +491,8 @@ def build_doc(item, src, existing=None):
     )
     deadline = str(
         item.get("deadline")
+        # 人工投喂/公众号正文里常只写申报窗口，采集端没算截止日时在这里补一次。
+        or fetch_core.extract_deadline(content, publish_date)
         or (existing.get("deadline") if preserve else "")
         or ""
     )
