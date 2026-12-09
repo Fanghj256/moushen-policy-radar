@@ -339,7 +339,13 @@ def _content_text(doc: dict) -> str:
 
 
 def relevance(doc: dict) -> tuple[bool, str]:
-    """按眸深选题标准判断是否进入日报；返回 (是否相关, 原因)。"""
+    """按眸深选题标准判断是否进入日报；返回 (是否相关, 原因)。
+
+    人工投喂/点名要跟的条目可以在索引里标 ``force_include: true``，
+    直接算相关，不再跑关键词判定（用于关键词表还没覆盖到的政策/申报）。
+    """
+    if doc.get("force_include"):
+        return True, "人工指定（force_include）"
     title = clean(doc.get("title"))
     summary = clean(doc.get("summary"))
     text = f"{title} {summary}"
