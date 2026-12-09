@@ -49,6 +49,9 @@ DOMESTIC_COMPANIES = [
     # 标题里没有“市”也没有“中国”，只靠城市词命中不了，补公司名与外媒常用英文名。
     "温宇瓦力", "零差云控", "维泛", "上汽", "五菱", "高仙", "擎朗", "普渡",
     "云迹", "节卡", "珞石", "艾利特", "新松", "汇川", "绿的谐波", "三花智控",
+    # 2026-12-09：海柔创新（Hai Robotics）是深圳仓储机器人公司，标题只写
+    # “海柔创新 HaiPick Climb”，缺关键词会被信源默认判成国外主体。
+    "海柔创新", "海柔",
 ]
 # 中国城市/园区：标题常写“上海温宇瓦力”“深圳机器人公司”，不一定带“市”。
 # 判定顺序放在国外实体之后：特斯拉上海工厂、英伟达上海实验室仍算国外主体。
@@ -69,7 +72,7 @@ DOMESTIC_GENERIC = [
     "youibot", "rhos", "tensorworld", "tensororbit", "omnimind", "faraday future", "ffr",
     "sunrising", "narwal", "ant group", "guangxiang", "nanyang technological",
     # 外媒常用英文名
-    "geek+", "weifan", "sgmw",
+    "geek+", "weifan", "sgmw", "hai robotics",
 ]
 # 国外公司 / 机构：只在没有中国主体信号时才用
 FOREIGN_ENTITIES = [
@@ -100,11 +103,18 @@ def _any_hit(text: str, words) -> bool:
 
 def classify_origin(title: str, summary: str = "", source_region: str = DOMESTIC) -> str:
     """返回 国内 / 国外。国内信号优先，其次国外实体，最后信源默认。"""
-    text = f"{str(title or '')} {str(summary or '')[:240]}".lower()
+    title_text = str(title or "").lower()
+    text = f"{title_text} {str(summary or '')[:240]}".lower()
     if _any_hit(text, DOMESTIC_INSTITUTIONS):
         return DOMESTIC
     if _any_hit(text, DOMESTIC_COMPANIES):
         return DOMESTIC
+    # 标题主词就是外国公司、标题里又没有中国主体信号：按国外主体处理。
+    # 否则摘要里一句“韩国版对中国的追赶”（LG/三星那类）会把国外新闻判成国内。
+    if _any_hit(title_text, FOREIGN_ENTITIES) and not (
+        _any_hit(title_text, DOMESTIC_GENERIC) or _any_hit(title_text, DOMESTIC_CITIES)
+    ):
+        return FOREIGN
     if _any_hit(text, DOMESTIC_GENERIC):
         return DOMESTIC
     if _any_hit(text, FOREIGN_ENTITIES):
