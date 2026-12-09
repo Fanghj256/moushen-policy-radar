@@ -4,6 +4,36 @@
   "library_root": "政策库",
   "documents": [
     {
+      "doc_id": "RPT-2026-12-08",
+      "title": "每日政策看点（2026-12-09）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 26 条，去重后 23 条，补录（晚收录）5 条，与近 7 天已报重复剔除 3 条；与眸深相关 15 条（过滤 2 条），进入重点 10 条，国外动态 6 条（同事件合并 0 条），没有达到 A 级的必看项，建议只做常规浏览。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-12-08.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-12-08",
+      "imported_at": "2026-12-09",
+      "updated_at": "2026-12-09"
+    },
+    {
       "doc_id": "RPT-2026-12-07",
       "title": "每日政策看点（2026-12-08）",
       "issuer": "内部",
@@ -32,6 +62,44 @@
       "first_seen": "2026-12-07",
       "imported_at": "2026-12-08",
       "updated_at": "2026-12-08"
+    },
+    {
+      "doc_id": "SH-2026-8d9005b0",
+      "title": "关于做好工信部主责国家重点研发计划重点专项2026年度项目申报工作的通知",
+      "issuer": "公众号·上海经信委",
+      "doc_number": "",
+      "level": "上海",
+      "type": "申报",
+      "subtype": "",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "网信",
+        "科技创新"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-08",
+      "effective_date": "",
+      "deadline": "2027-01-05",
+      "status": "待研判",
+      "priority": 5,
+      "summary": "各有关单位：根据《工业和信息化部关于发布国家重点研发计划“高端科研仪器研制”等9个重点专项2026年度项目申报指南的通知》，扎实推动科技创新和产业创新深度融合，助力发展新质生产力，推进本市产业创新发展，现将有关事项通知如下。",
+      "source_url": "https://mp.weixin.qq.com/s/3XyDGlPv-Lse9pzoP2JCaw",
+      "source_name": "公众号·上海经信委",
+      "source_tier": "L1",
+      "folder": "03_上海市/申报/2026-12-08_公众号·上海经信委_关于做好工信部主责国家重点研发计划重点专项2026年度项目申报工作的通知",
+      "path": "03_上海市/申报/2026-12-08_公众号·上海经信委_关于做好工信部主责国家重点研发计划重点专项2026年度项目申报工作的通知/content.md",
+      "original_path": "03_上海市/申报/2026-12-08_公众号·上海经信委_关于做好工信部主责国家重点研发计划重点专项2026年度项目申报工作的通知/original.html",
+      "hash": "8d9005b0adadd1f9b3caabff46143df9a74010f1c90ea85b477235b40d963206",
+      "version": "v1",
+      "content_hashes": [
+        "8d9005b0adadd1f9b3caabff46143df9a74010f1c90ea85b477235b40d963206"
+      ],
+      "first_seen": "2026-12-08",
+      "imported_at": "2026-12-09",
+      "updated_at": "2026-12-09",
+      "force_include": true
     },
     {
       "doc_id": "RES-2026-9b356b04",
@@ -8769,7 +8837,7 @@
       ],
       "publish_date": "2026-11-27",
       "effective_date": "",
-      "deadline": "",
+      "deadline": "2026-12-27",
       "status": "待研判",
       "priority": 5,
       "summary": "为加快实施新一代人工智能国家科技重大专项（以下简称“重大专项”），根据重大专项阶段性实施计划部署，现将2027年度第一批公开项目申报指南予以公布。请按照指南要求组织项目申报工作，有关事项通知如下。1. 申报单位根据指南支持方向的研究内容，以项目为单元整体申报。申报项目须覆盖相应指南方向的全部考核指标；项目设1名负责人，每个课题设1名负责人，项目负责人可担任其中1个课题的负责人。项目下设课题数一般不超过5个，项目参与单位总数一般不超过10家，具体要求以指南为准。",
@@ -17599,36 +17667,6 @@
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
       "updated_at": "2026-11-18"
-    },
-    {
-      "doc_id": "RPT-2026-12-08",
-      "title": "每日政策看点（2026-12-09）",
-      "issuer": "内部",
-      "doc_number": "",
-      "level": "报告",
-      "type": "报告",
-      "subtype": "日报",
-      "theme": [
-        "政策监测"
-      ],
-      "business_line": [],
-      "publish_date": "2026-12-09",
-      "effective_date": "",
-      "deadline": "",
-      "status": "已完成",
-      "priority": 5,
-      "summary": "今天新增 26 条，去重后 23 条，补录（晚收录）5 条，与近 7 天已报重复剔除 3 条；与眸深相关 15 条（过滤 2 条），进入重点 10 条，国外动态 6 条（同事件合并 0 条），没有达到 A 级的必看项，建议只做常规浏览。",
-      "source_url": "",
-      "source_name": "内部",
-      "source_tier": "",
-      "folder": "06_报告输出/日报",
-      "path": "06_报告输出/日报/2026-12-08.md",
-      "original_path": "",
-      "hash": "",
-      "version": "v1",
-      "first_seen": "2026-12-08",
-      "imported_at": "2026-12-09",
-      "updated_at": "2026-12-09"
     }
   ]
 }
