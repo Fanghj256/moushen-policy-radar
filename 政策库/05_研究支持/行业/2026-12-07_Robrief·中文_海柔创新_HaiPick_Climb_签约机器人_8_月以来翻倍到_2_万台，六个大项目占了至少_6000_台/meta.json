@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-04785f8c",
+  "title": "海柔创新 HaiPick Climb 签约机器人 8 月以来翻倍到 2 万台，六个大项目占了至少 6000 台",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "科技创新"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "海柔创新称，截至 11 月底客户已签约超过 2 万台 HaiClimber 爬架机器人，是 8 月的两倍。其中六个项目各超过 1000 台，合计至少 6000 台。",
+  "source_url": "https://robrief.com/zh/articles/hai-robotics-haipick-climb-20000-robots-six-big-projects",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-07_Robrief·中文_海柔创新_HaiPick_Climb_签约机器人_8_月以来翻倍到_2_万台，六个大项目占了至少_6000_台",
+  "path": "05_研究支持/行业/2026-12-07_Robrief·中文_海柔创新_HaiPick_Climb_签约机器人_8_月以来翻倍到_2_万台，六个大项目占了至少_6000_台/content.md",
+  "original_path": "",
+  "hash": "04785f8c6761e8f4f69d136ebb786510ff00625673d675328d78425c1afa503d",
+  "version": "v1",
+  "content_hashes": [
+    "04785f8c6761e8f4f69d136ebb786510ff00625673d675328d78425c1afa503d"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/hai-robotics-haipick-climb-20000-robots-six-big-projects",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "海柔创新称，截至 11 月底客户已签约超过 2 万台 HaiClimber 爬架机器人，是 8 月的两倍。其中六个项目各超过 1000 台，合计至少 6000 台。"
+  }
+}

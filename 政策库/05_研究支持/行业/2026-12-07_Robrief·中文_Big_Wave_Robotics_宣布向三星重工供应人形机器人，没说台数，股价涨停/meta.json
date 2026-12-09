@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-a7737ab2",
+  "title": "Big Wave Robotics 宣布向三星重工供应人形机器人，没说台数，股价涨停",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "韩国机器人自动化公司 Big Wave Robotics 将向三星重工供应人形机器人和自研的数据与训练平台 Hyper Foundry，股价涨到 30% 的涨停板，但公司既没说是哪款机器人，也没说数量。",
+  "source_url": "https://robrief.com/zh/articles/big-wave-robotics-samsung-heavy-humanoids-hyper-foundry",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-07_Robrief·中文_Big_Wave_Robotics_宣布向三星重工供应人形机器人，没说台数，股价涨停",
+  "path": "05_研究支持/行业/2026-12-07_Robrief·中文_Big_Wave_Robotics_宣布向三星重工供应人形机器人，没说台数，股价涨停/content.md",
+  "original_path": "",
+  "hash": "a7737ab204100f7efbce8c2923e150424c718304c0f6048fc9c8f782b959b330",
+  "version": "v1",
+  "content_hashes": [
+    "a7737ab204100f7efbce8c2923e150424c718304c0f6048fc9c8f782b959b330"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/big-wave-robotics-samsung-heavy-humanoids-hyper-foundry",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "韩国机器人自动化公司 Big Wave Robotics 将向三星重工供应人形机器人和自研的数据与训练平台 Hyper Foundry，股价涨到 30% 的涨停板，但公司既没说是哪款机器人，也没说数量。"
+  }
+}

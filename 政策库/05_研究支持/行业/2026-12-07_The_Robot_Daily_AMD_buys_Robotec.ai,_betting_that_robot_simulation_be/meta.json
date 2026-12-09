@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-a8b6f543",
+  "title": "AMD buys Robotec.ai, betting that robot simulation belongs on its hardware",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "AMD has acquired Warsaw-based Robotec.ai, adding digital-twin and hardware-in-the-loop simulation to its physical AI push. AMD announced on December 7 that it has acquired Robotec.ai, a Warsaw-based developer of end-to-end robotics simulation software. Financial terms were not disclosed. Robotec.ai's flagship platform, RoSi…",
+  "source_url": "https://therobotdaily.com/amd-acquires-robotec-ai-robotics-simulation",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-07_The_Robot_Daily_AMD_buys_Robotec.ai,_betting_that_robot_simulation_be",
+  "path": "05_研究支持/行业/2026-12-07_The_Robot_Daily_AMD_buys_Robotec.ai,_betting_that_robot_simulation_be/content.md",
+  "original_path": "05_研究支持/行业/2026-12-07_The_Robot_Daily_AMD_buys_Robotec.ai,_betting_that_robot_simulation_be/original.html",
+  "hash": "a8b6f54386e29b261b6c940c9f159c9c2235bfde506fb4aee67536d4851b93de",
+  "version": "v1",
+  "content_hashes": [
+    "a8b6f54386e29b261b6c940c9f159c9c2235bfde506fb4aee67536d4851b93de"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/amd-acquires-robotec-ai-robotics-simulation",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "AMD has acquired Warsaw-based Robotec.ai, adding digital-twin and hardware-in-the-loop simulation to its physical AI push. AMD announced on December 7 that it has acquired Robotec.ai, a Warsaw-based developer of end-to-end robotics simulation software. Financial terms were not disclosed. Robotec.ai'"
+  }
+}

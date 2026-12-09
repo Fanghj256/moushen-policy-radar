@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-9b356b04",
+  "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "算力/端侧"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "端侧"
+  ],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "OmAI联汇正式发布全新端侧原生多模态模型——VLX-Decide。",
+  "source_url": "https://www.qbitai.com/2026/12/515914.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-08_量子位_OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+  "path": "05_研究支持/行业/2026-12-08_量子位_OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座/content.md",
+  "original_path": "",
+  "hash": "9b356b04320a2450e6f37818e95aa425273d0f0ce241a0872defeb54e4b9f143",
+  "version": "v1",
+  "content_hashes": [
+    "9b356b04320a2450e6f37818e95aa425273d0f0ce241a0872defeb54e4b9f143"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/515914.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "OmAI联汇正式发布全新端侧原生多模态模型——VLX-Decide"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-e4166b63",
+  "title": "American Manufacturing Needs You, NVIDIA’s Suppliers Say",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel hits the dirt. Robotics working alongside people on factory floors are making everything from cars to supercomputers as safely and efficiently as possible. But […",
+  "source_url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_American_Manufacturing_Needs_You,_NVIDIA’s_Suppliers",
+  "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_American_Manufacturing_Needs_You,_NVIDIA’s_Suppliers/content.md",
+  "original_path": "",
+  "hash": "e4166b6321576738144d01c664ad06875a3804c4bed5d0a4fa7152212e24f664",
+  "version": "v1",
+  "content_hashes": [
+    "e4166b6321576738144d01c664ad06875a3804c4bed5d0a4fa7152212e24f664"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://blogs.nvidia.com/blog/reindustrializing-america-advanced-semiconductors-supply-chains/",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "In many ways, the new industrial revolution underway can seem like something from a distant future. Detailed simulations show how to build and operate a factory before the first construction shovel hits the dirt. Robotics working alongside people on factory floors are making everything from cars to"
+  }
+}

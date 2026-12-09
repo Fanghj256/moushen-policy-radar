@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-24f20122",
+  "title": "AMD acquires robotics simulation developer Robotec.ai",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The deal comes three weeks after AMD bought Fei-Fei Li’s World Labs for about $8.2 billion.。",
+  "source_url": "https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_AMD_acquires_robotics_simulation_developer_Robotec.a",
+  "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_AMD_acquires_robotics_simulation_developer_Robotec.a/content.md",
+  "original_path": "",
+  "hash": "24f20122f6812567120e57688c34e15f1347199493fd59301a61b20cc4678191",
+  "version": "v1",
+  "content_hashes": [
+    "24f20122f6812567120e57688c34e15f1347199493fd59301a61b20cc4678191"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://www.therobotreport.com/amd-acquires-robotics-simulation-developer-robotec-ai/",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The deal comes three weeks after AMD bought Fei-Fei Li’s World Labs for about $8.2 billion."
+  }
+}

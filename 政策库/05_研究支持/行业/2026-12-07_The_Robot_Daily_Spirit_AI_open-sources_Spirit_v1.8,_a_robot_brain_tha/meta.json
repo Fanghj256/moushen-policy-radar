@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-68b26c16",
+  "title": "Spirit AI open-sources Spirit v1.8, a robot brain that learns more from less data",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The open-weight model beats its predecessor's accuracy with one-tenth the pretraining data, and scores 40.4% zero-shot on the Moz1 humanoid. Spirit AI, a Beijing startup building general-purpose robot brains, has released its latest foundation model, Spirit v1.8…",
+  "source_url": "https://therobotdaily.com/spirit-ai-spirit-v1-8-open-source-embodied-model",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-07_The_Robot_Daily_Spirit_AI_open-sources_Spirit_v1.8,_a_robot_brain_tha",
+  "path": "05_研究支持/行业/2026-12-07_The_Robot_Daily_Spirit_AI_open-sources_Spirit_v1.8,_a_robot_brain_tha/content.md",
+  "original_path": "05_研究支持/行业/2026-12-07_The_Robot_Daily_Spirit_AI_open-sources_Spirit_v1.8,_a_robot_brain_tha/original.html",
+  "hash": "68b26c163cf2e1c7114fb5c29034f68c5b076e1bcfd3e79a3d4a368d08f0d978",
+  "version": "v1",
+  "content_hashes": [
+    "68b26c163cf2e1c7114fb5c29034f68c5b076e1bcfd3e79a3d4a368d08f0d978"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/spirit-ai-spirit-v1-8-open-source-embodied-model",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "The open-weight model beats its predecessor's accuracy with one-tenth the pretraining data, and scores 40.4% zero-shot on the Moz1 humanoid. Spirit AI, a Beijing startup building general-purpose robot brains, has released its latest foundation model, Spirit v1.8, as open source. The model is built a"
+  }
+}

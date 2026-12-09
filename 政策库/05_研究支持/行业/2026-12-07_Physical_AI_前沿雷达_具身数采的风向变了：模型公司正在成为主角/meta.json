@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-5a7c06f9",
+  "title": "具身数采的风向变了：模型公司正在成为主角",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "端侧"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "用数据的人，才最懂数据。又是一年高交会到来。距离上次国内的大型机器人展会（WRC）已过去三个月有余，以具身智能的迭代速度之快，三个月足以发生让人眼前一亮的新变化。那么当下具身行业出现了哪些有意思的新趋势？雷峰网·AI科技评论来到了高交会现场，试图一看究竟。其中最令我们印象深刻的是，数据采集这件事越来越普及了。无论是模型公司，还是灵巧手公司，都开始推出自研的数采设备。但同时，每家的数采设备又形态各异，在外观设计、功能取舍、参数高低上都没有达成共识。",
+  "source_url": "https://www.leiphone.com/category/robot/vJOlLDfAcNzIM8i2.html",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_具身数采的风向变了：模型公司正在成为主角",
+  "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_具身数采的风向变了：模型公司正在成为主角/content.md",
+  "original_path": "",
+  "hash": "5a7c06f9b81db4cc2f15512d179e3071893ba33fa45646f2e39cb0888ad0a08d",
+  "version": "v1",
+  "content_hashes": [
+    "5a7c06f9b81db4cc2f15512d179e3071893ba33fa45646f2e39cb0888ad0a08d"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://www.leiphone.com/category/robot/vJOlLDfAcNzIM8i2.html",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "用数据的人，才最懂数据。又是一年高交会到来。 距离上次国内的大型机器人展会（WRC）已过去三个月有余，以具身智能的迭代速度之快，三个月足以发生让人眼前一亮的新变化。 那么当下具身行业出现了哪些有意思的新趋势？雷峰网·AI科技评论来到了高交会现场，试图一看究竟。 其中最令我们印象深刻的是，数据采集这件事越来越普及了。无论是模型公司，还是灵巧手公司，都开始推出自研的数采设备。 但同时，每家的数采设备又形态各异，在外观设计、功能取舍、参数高低上都没有达成共识。这就带来了一个问题： 究竟什么样的设备才能满足具身数采需要？ 如果把这个问题进一步展开，又会得到一个更关键的问题：数采这件事只要有设备就行了吗"
+  }
+}

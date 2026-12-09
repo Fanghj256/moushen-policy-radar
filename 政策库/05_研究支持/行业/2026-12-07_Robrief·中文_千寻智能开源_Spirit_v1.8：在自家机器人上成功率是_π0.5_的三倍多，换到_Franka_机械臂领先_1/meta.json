@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-c4e76cce",
+  "title": "千寻智能开源 Spirit v1.8：在自家机器人上成功率是 π0.5 的三倍多，换到 Franka 机械臂领先 15 个百分点",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "千寻智能开源具身基础模型 Spirit v1.8，称其用十分之一的预训练数据就超过上一代，在自家 Moz1 机器人上零样本成功率 40.4%，π0.5 为 12.0%。换到 Franka 机械臂的跨本体测试，差距明显缩小。",
+  "source_url": "https://robrief.com/zh/articles/spirit-ai-v1-8-open-model-moz1-lead-narrows-on-franka",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-07_Robrief·中文_千寻智能开源_Spirit_v1.8：在自家机器人上成功率是_π0.5_的三倍多，换到_Franka_机械臂领先_1",
+  "path": "05_研究支持/行业/2026-12-07_Robrief·中文_千寻智能开源_Spirit_v1.8：在自家机器人上成功率是_π0.5_的三倍多，换到_Franka_机械臂领先_1/content.md",
+  "original_path": "",
+  "hash": "c4e76cce53adb934d0978d94ee4264032a22775d19aff165340ea3a14870be06",
+  "version": "v1",
+  "content_hashes": [
+    "c4e76cce53adb934d0978d94ee4264032a22775d19aff165340ea3a14870be06"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/spirit-ai-v1-8-open-model-moz1-lead-narrows-on-franka",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "千寻智能开源具身基础模型 Spirit v1.8，称其用十分之一的预训练数据就超过上一代，在自家 Moz1 机器人上零样本成功率 40.4%，π0.5 为 12.0%。换到 Franka 机械臂的跨本体测试，差距明显缩小。"
+  }
+}

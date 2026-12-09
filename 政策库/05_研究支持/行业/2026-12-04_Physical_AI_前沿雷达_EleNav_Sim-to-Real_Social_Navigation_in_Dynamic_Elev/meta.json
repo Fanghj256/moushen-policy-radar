@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-1d884174",
+  "title": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Embodied agents are moving from the laboratory into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a narrow doorway and a fleeting time window…",
+  "source_url": "https://arxiv.org/abs/2612.07016",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-04_Physical_AI_前沿雷达_EleNav_Sim-to-Real_Social_Navigation_in_Dynamic_Elev",
+  "path": "05_研究支持/行业/2026-12-04_Physical_AI_前沿雷达_EleNav_Sim-to-Real_Social_Navigation_in_Dynamic_Elev/content.md",
+  "original_path": "",
+  "hash": "1d8841743cb4343559e76689b4f92aa429935d9af278e1cad07cb1cd5610d6b9",
+  "version": "v1",
+  "content_hashes": [
+    "1d8841743cb4343559e76689b4f92aa429935d9af278e1cad07cb1cd5610d6b9"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.07016",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Embodied agents are moving from the laboratory into the open human world, making courteous navigation among people a defining requirement for human-robot coexistence. Elevators, which robots must share with people to serve multi-floor buildings, pose this requirement at its most demanding: within a"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-33efbbeb",
+  "title": "Spirit AI 开源具身基础模型 Spirit v1.8",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Spirit AI 发布开源具身基础模型 Spirit v1.8，称在同等模型实验中用 500 小时预训练数据取得的预测误差低于 Spirit v1.5 用 5000 小时的结果。🔗 阅读原文 via RoboHot · https://robohot.news/items/zx6jppywx525a2800pacon42i。",
+  "source_url": "https://robohot.news/items/zx6jppywx525a2800pacon42i",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-07_RoboHot·精选_Spirit_AI_开源具身基础模型_Spirit_v1.8",
+  "path": "05_研究支持/行业/2026-12-07_RoboHot·精选_Spirit_AI_开源具身基础模型_Spirit_v1.8/content.md",
+  "original_path": "",
+  "hash": "33efbbeb35d9746cf21b830e0b4f43fb68ba22549669de19c2b84d0471edbed6",
+  "version": "v1",
+  "content_hashes": [
+    "33efbbeb35d9746cf21b830e0b4f43fb68ba22549669de19c2b84d0471edbed6"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://robohot.news/items/zx6jppywx525a2800pacon42i",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Spirit AI 发布开源具身基础模型 Spirit v1.8，称在同等模型实验中用 500 小时预训练数据取得的预测误差低于 Spirit v1.5 用 5000 小时的结果。 🔗 阅读原文 via RoboHot · https://robohot.news/items/zx6jppywx525a2800pacon42i"
+  }
+}

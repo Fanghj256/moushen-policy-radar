@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-e454ec23",
+  "title": "NVIDIA 在 NeurIPS 开放 Nemotron、Cosmos、Alpamayo 2 Edge 与 GR00T 2 等模型",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "NVIDIA 在 NeurIPS 上展示并开放多类模型，包括面向机器人的 20 亿参数视觉-语言-动作模型 Alpamayo 2 Edge 和世界动作模型 GR00T 2。🔗 阅读原文 via RoboHot · https://robohot.news/items/n35tn5rrlh5xag7s74e7xi83g。",
+  "source_url": "https://robohot.news/items/n35tn5rrlh5xag7s74e7xi83g",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-07_RoboHot·精选_NVIDIA_在_NeurIPS_开放_Nemotron、Cosmos、Alpamayo_2_Edge_与_GR00",
+  "path": "05_研究支持/行业/2026-12-07_RoboHot·精选_NVIDIA_在_NeurIPS_开放_Nemotron、Cosmos、Alpamayo_2_Edge_与_GR00/content.md",
+  "original_path": "",
+  "hash": "e454ec23f19dde6a282dc6093cec35e79b2a9977c711431cc316192ab603d12b",
+  "version": "v1",
+  "content_hashes": [
+    "e454ec23f19dde6a282dc6093cec35e79b2a9977c711431cc316192ab603d12b"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://robohot.news/items/n35tn5rrlh5xag7s74e7xi83g",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "NVIDIA 在 NeurIPS 上展示并开放多类模型，包括面向机器人的 20 亿参数视觉-语言-动作模型 Alpamayo 2 Edge 和世界动作模型 GR00T 2。 🔗 阅读原文 via RoboHot · https://robohot.news/items/n35tn5rrlh5xag7s74e7xi83g"
+  }
+}

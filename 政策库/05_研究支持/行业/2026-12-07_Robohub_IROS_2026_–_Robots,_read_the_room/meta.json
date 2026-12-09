@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-7e69c3bd",
+  "title": "IROS 2026 – Robots, read the room",
+  "issuer": "Robohub",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "This year, the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) took place in Pittsburgh. Set against a backdrop of yellow steel bridges and leafy streets, the city felt like steelworks being slowly overtaken by forest. As an old industrial powerhouse, it was an apt place t。",
+  "source_url": "https://robohub.org/iros-2026-robots-read-the-room/",
+  "source_name": "Robohub",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_Robohub_IROS_2026_–_Robots,_read_the_room",
+  "path": "05_研究支持/行业/2026-12-07_Robohub_IROS_2026_–_Robots,_read_the_room/content.md",
+  "original_path": "",
+  "hash": "7e69c3bd3d65442d94e7990269a8be68b8a2fef59cbc4cfc4d34adf4a5342e1c",
+  "version": "v1",
+  "content_hashes": [
+    "7e69c3bd3d65442d94e7990269a8be68b8a2fef59cbc4cfc4d34adf4a5342e1c"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://robohub.org/iros-2026-robots-read-the-room/",
+    "source_name": "Robohub",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "This year, the IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) took place in Pittsburgh. Set against a backdrop of yellow steel bridges and leafy streets, the city felt like steelworks being slowly overtaken by forest. As an old industrial powerhouse, it was an apt place t"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-fb56c8ce",
+  "title": "LG and Samsung take a Korean humanoid supply chain to CES 2027",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "LG will sell robot parts from a “Pan-LG Hall” while Samsung shows a factory-built hand — Korea’s answer to China’s humanoid lead. LG Group will set up a Pan-LG Hall at CES 2027, gathering robot products from across its affiliates in one place and opening sales of the components inside humanoid robots. The group plans to sell actuators from LG Electronics…",
+  "source_url": "https://therobotdaily.com/lg-samsung-humanoid-supply-chain-ces-2027",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-07_The_Robot_Daily_LG_and_Samsung_take_a_Korean_humanoid_supply_chain_to",
+  "path": "05_研究支持/行业/2026-12-07_The_Robot_Daily_LG_and_Samsung_take_a_Korean_humanoid_supply_chain_to/content.md",
+  "original_path": "05_研究支持/行业/2026-12-07_The_Robot_Daily_LG_and_Samsung_take_a_Korean_humanoid_supply_chain_to/original.html",
+  "hash": "fb56c8ce3ac3fdaa98e0625b21b3597a26291a76e344cd4fe8da52326a515f12",
+  "version": "v1",
+  "content_hashes": [
+    "fb56c8ce3ac3fdaa98e0625b21b3597a26291a76e344cd4fe8da52326a515f12"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/lg-samsung-humanoid-supply-chain-ces-2027",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "LG will sell robot parts from a “Pan-LG Hall” while Samsung shows a factory-built hand — Korea’s answer to China’s humanoid lead. LG Group will set up a Pan-LG Hall at CES 2027, gathering robot products from across its affiliates in one place and opening sales of the components inside humanoid robot"
+  }
+}

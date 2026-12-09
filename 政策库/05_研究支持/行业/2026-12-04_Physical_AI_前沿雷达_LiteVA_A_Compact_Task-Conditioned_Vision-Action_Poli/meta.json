@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-512a0557",
+  "title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task…",
+  "source_url": "https://arxiv.org/abs/2612.07734",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-04_Physical_AI_前沿雷达_LiteVA_A_Compact_Task-Conditioned_Vision-Action_Poli",
+  "path": "05_研究支持/行业/2026-12-04_Physical_AI_前沿雷达_LiteVA_A_Compact_Task-Conditioned_Vision-Action_Poli/content.md",
+  "original_path": "",
+  "hash": "512a05575c774939b3dba39a380dea78ee60c42da4e1801f3386d955778290ba",
+  "version": "v1",
+  "content_hashes": [
+    "512a05575c774939b3dba39a380dea78ee60c42da4e1801f3386d955778290ba"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.07734",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Generalist vision-language-action (VLA) models scale to billions of parameters to support open-ended language grounding and cross-task transfer. In industrial workcells, however, an upstream scheduler already specifies the task, so this grounding is redundant and the controller only needs to map vis"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-6b8d2ebf",
+  "title": "TRACE: Tracking Intra- and Inter-Chunk Evolution via Action-to-Action Attention for VLA Failure Detection",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-04",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Vision-language-action (VLA) policies enable language-conditioned robotic manipulation, yet may still fail silently during closed-loop execution, where mis-grasps, stagnation, or collisions lead to unpredictable consequences and call for reliable online failure detection. Existing detectors commonly rely on external vision-language models…",
+  "source_url": "https://arxiv.org/abs/2612.06941",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-04_Physical_AI_前沿雷达_TRACE_Tracking_Intra-_and_Inter-Chunk_Evolution_via",
+  "path": "05_研究支持/行业/2026-12-04_Physical_AI_前沿雷达_TRACE_Tracking_Intra-_and_Inter-Chunk_Evolution_via/content.md",
+  "original_path": "",
+  "hash": "6b8d2ebf067420dbb491dcae80fe1c3710fc398b775c3545bc228ceb8f6bab5b",
+  "version": "v1",
+  "content_hashes": [
+    "6b8d2ebf067420dbb491dcae80fe1c3710fc398b775c3545bc228ceb8f6bab5b"
+  ],
+  "first_seen": "2026-12-08",
+  "imported_at": "2026-12-08",
+  "updated_at": "2026-12-08",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.06941",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-04",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Vision-language-action (VLA) policies enable language-conditioned robotic manipulation, yet may still fail silently during closed-loop execution, where mis-grasps, stagnation, or collisions lead to unpredictable consequences and call for reliable online failure detection. Existing detectors commonly"
+  }
+}
