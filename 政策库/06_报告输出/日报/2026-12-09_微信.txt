@@ -1,0 +1,40 @@
+【每日政策看点 · 12-10】
+
+1. [国家标准委] 具身智能有了国家标准：智能化分级列入 65 项指导性技术文件
+国家标准委·通知公告 · 2026-12-09
+国家市场监督管理总局（国家标准委）12 月 9 日公告，批准《人工智能 具身智能智能化分级》等 65 项国家标准化指导性技术文件。这是具身智能首次以“智能化分级”的名义进入国家标准化指导性技术文件清单。
+https://www.sac.gov.cn/xw/tzgg/art/2026/art_92ca4fc579f04690853f8d0a22fa6e53.html
+
+【每日行业热点 · 12-10】
+
+1. [新闻] 大晓开源开悟 3.2：20 万小时人类视频，宇树 G1 成功率提到 75%
+Robrief·中文 · 2026-12-09
+大晓机器人开源世界模型开悟 3.2（Kairos 3.2），预训练人类视频从 5 万小时扩到 20 万小时。宇树 G1 的少样本成功率由 46.4% 升到 75.0%，发布时热炒的单样本倒咖啡只是其中一项任务。
+https://robrief.com/zh/articles/ace-robotics-kairos-3-2-human-video-75-percent-g1
+
+2. [新闻] 普渡在 GITEX 发布升级版 D9 人形机器人，演示多机协同“智慧商场”
+The Robot Daily · 2026-12-08
+普渡科技在迪拜 GITEX Global 2026 发布升级版全尺寸双足人形机器人 PUDU D9，搭载自研 PuduFM 基础模型。现场以多台机器人协同演示“智慧商场”场景，是该机型海外首次亮相。
+https://therobotdaily.com/pudu-d9-upgraded-humanoid-gitex-2026
+
+3. [新闻] Lumos Robotics 完成数亿元 A+ 轮，工业人形已在工厂产线干活
+The Robot Daily · 2026-12-08
+由小米 Cyberdog 团队创始人创办的 Lumos Robotics 完成数亿元 A+ 轮融资，中泰资本等参与。公司称资金用于技能生产系统与机器人本体量产，主打工厂场景而非家庭。
+https://therobotdaily.com/lumos-robotics-series-a-plus-industrial-humanoids
+
+【每日国外动态 · 12-10】
+
+1. [新闻] Mecka 两个月再融 1.26 亿美元，转做替客户运营机器人
+Robrief·中文 · 2026-12-08
+Lightspeed 领投机器人数据公司 Mecka 1.26 亿美元 C 轮，估值 14 亿美元，距红杉领投的 6000 万美元 B 轮约两个月。新计划是派团队进驻客户、替客户部署机器人，而不只是向 AI 实验室卖数据。
+https://robrief.com/zh/articles/mecka-126m-series-c-lightspeed-integrator-turn
+
+2. [新闻] 亚马逊在奥斯汀街头测试 RIVR 轮足配送机器人，距 Scout 停摆四年
+The Robot Daily · 2026-12-08
+亚马逊确认在得州奥斯汀居民区测试 RIVR 轮足配送机器人，由司机把包裹从车送到门口、机器人在旁协同。这是 Scout 项目结束四年后，亚马逊再次试水末端配送机器人。
+https://therobotdaily.com/amazon-rivr-delivery-robots-austin-field-test
+
+3. [新闻] 三星把 AI RAN 接入四足机器人，在韩国船厂与石化厂上岗
+The Robot Daily · 2026-12-08
+三星电子把 AI 无线接入网从试验转入工业现场运营，首批用户是 HD 现代三湖船厂的 AI 焊接四足机器人和 SK 仁川石化厂的巡检四足机器人。网络负责低时延回传，机器人执行焊接与巡检。
+https://therobotdaily.com/samsung-ai-ran-quadruped-robots-shipyard-petrochemical
