@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-5df77e10",
+  "title": "Multimodal Physical Intelligence for AWS Smart Machines: Autonomous Diagnosis and Safety Monitoring",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "In today’s competitive industrial landscape, providers of industrial machines, such as construction and mining equipment, or robots and factory machinery, look for new ways to maximize the service quality for their customers while reducing costs, automating tasks, dealing with workforce challenges…",
+  "source_url": "https://aws.amazon.com/blogs/physical-ai/aws-smart-machines-autonomous-diagnosis-for-industrial-fleets/",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_Multimodal_Physical_Intelligence_for_AWS_Smart_Machi",
+  "path": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_Multimodal_Physical_Intelligence_for_AWS_Smart_Machi/content.md",
+  "original_path": "",
+  "hash": "5df77e1069793afd1b800c6d07552e830621af6170073f78b167e5d5f1159d56",
+  "version": "v1",
+  "content_hashes": [
+    "5df77e1069793afd1b800c6d07552e830621af6170073f78b167e5d5f1159d56"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://aws.amazon.com/blogs/physical-ai/aws-smart-machines-autonomous-diagnosis-for-industrial-fleets/",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "In today’s competitive industrial landscape, providers of industrial machines, such as construction and mining equipment, or robots and factory machinery, look for new ways to maximize the service quality for their customers while reducing costs, automating tasks, dealing with workforce challenges,"
+  }
+}

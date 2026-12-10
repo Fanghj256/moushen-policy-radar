@@ -1,0 +1,49 @@
+{
+  "doc_id": "RES-2026-38d0ccc2",
+  "title": "中国信通院全球大模型测试结果公布 榜单前十中MiniMax M4为“国模独苗”",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "人工智能",
+    "科技创新"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "代码能力专项TOP10 国模仅剩MiniMax M4。",
+  "source_url": "https://www.qbitai.com/2026/12/516144.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-09_量子位_中国信通院全球大模型测试结果公布_榜单前十中MiniMax_M4为“国模独苗”",
+  "path": "05_研究支持/行业/2026-12-09_量子位_中国信通院全球大模型测试结果公布_榜单前十中MiniMax_M4为“国模独苗”/content.md",
+  "original_path": "",
+  "hash": "38d0ccc22bec10f5694c85360a0fa2c81a5662fc7df058048488652e966c329f",
+  "version": "v1",
+  "content_hashes": [
+    "38d0ccc22bec10f5694c85360a0fa2c81a5662fc7df058048488652e966c329f"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/516144.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "代码能力专项TOP10 国模仅剩MiniMax M4"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-5754a9cb",
+  "title": "OpenWAM：可组合世界-动作模型的开源框架",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "OpenWAM 是一个开源世界-动作建模框架，基于 Wan2.2-5B 在超过 1 万小时视频上做因果机器人视频预训练，再通过共享 Mixture-of-Transformers 架构接入动作专家，支持联合、先视频后动作、先动作后视频与解耦四种生成方式。🔗 阅读原文 via RoboHot · https://robohot.news/items/at0z41kponvseus39sb84px1g。",
+  "source_url": "https://robohot.news/items/at0z41kponvseus39sb84px1g",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_OpenWAM：可组合世界-动作模型的开源框架",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_OpenWAM：可组合世界-动作模型的开源框架/content.md",
+  "original_path": "",
+  "hash": "5754a9cbe75843d856ce1948b6b55727f08298c7baaea6e128319caba94b99c6",
+  "version": "v1",
+  "content_hashes": [
+    "5754a9cbe75843d856ce1948b6b55727f08298c7baaea6e128319caba94b99c6"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robohot.news/items/at0z41kponvseus39sb84px1g",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "OpenWAM 是一个开源世界-动作建模框架，基于 Wan2.2-5B 在超过 1 万小时视频上做因果机器人视频预训练，再通过共享 Mixture-of-Transformers 架构接入动作专家，支持联合、先视频后动作、先动作后视频与解耦四种生成方式。 🔗 阅读原文 via RoboHot · https://robohot.news/items/at0z41kponvseus39sb84px1g"
+  }
+}

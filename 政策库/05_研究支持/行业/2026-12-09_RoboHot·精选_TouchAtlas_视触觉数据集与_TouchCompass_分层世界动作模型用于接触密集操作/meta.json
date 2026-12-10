@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-ce7d5392",
+  "title": "TouchAtlas 视触觉数据集与 TouchCompass 分层世界动作模型用于接触密集操作",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "作者提出 TouchAtlas 大规模视触觉-语言-动作数据集，包含 105 个任务、26 种接触行为共 32,081 条多模态轨迹。基于该数据，作者提出 TouchCompass 分层视触觉世界动作建模方法，在执行与预测两个层面闭合触觉反馈回路。🔗 阅读原文 via RoboHot · https://robohot.news/items/kssgq9su253okyti26v2atugc。",
+  "source_url": "https://robohot.news/items/kssgq9su253okyti26v2atugc",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_TouchAtlas_视触觉数据集与_TouchCompass_分层世界动作模型用于接触密集操作",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_TouchAtlas_视触觉数据集与_TouchCompass_分层世界动作模型用于接触密集操作/content.md",
+  "original_path": "",
+  "hash": "ce7d53923beeed0dc205d2bd90934a46831b51407279956795de659c8904159f",
+  "version": "v1",
+  "content_hashes": [
+    "ce7d53923beeed0dc205d2bd90934a46831b51407279956795de659c8904159f"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robohot.news/items/kssgq9su253okyti26v2atugc",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "作者提出 TouchAtlas 大规模视触觉-语言-动作数据集，包含 105 个任务、26 种接触行为共 32,081 条多模态轨迹。基于该数据，作者提出 TouchCompass 分层视触觉世界动作建模方法，在执行与预测两个层面闭合触觉反馈回路。 🔗 阅读原文 via RoboHot · https://robohot.news/items/kssgq9su253okyti26v2atugc"
+  }
+}

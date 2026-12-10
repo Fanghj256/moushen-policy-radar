@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-ff0d0bb2",
+  "title": "大晓机器人开源开悟 3.2：20 万小时人类视频把宇树 G1 成功率推到 75%，倒咖啡 70% 只是一项任务",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "大晓机器人开源开悟世界模型 3.2（Kairos 3.2），用 20 万小时第一视角人类视频预训练。人类视频从 5 万小时增加到 20 万小时，宇树 G1 少样本成功率从 46.4% 升到 75.0%；发布时最受关注的单样本倒咖啡，只是一项任务的结果。",
+  "source_url": "https://robrief.com/zh/articles/ace-robotics-kairos-3-2-human-video-75-percent-g1",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_Robrief·中文_大晓机器人开源开悟_3.2：20_万小时人类视频把宇树_G1_成功率推到_75%，倒咖啡_70%_只是一项任务",
+  "path": "05_研究支持/行业/2026-12-09_Robrief·中文_大晓机器人开源开悟_3.2：20_万小时人类视频把宇树_G1_成功率推到_75%，倒咖啡_70%_只是一项任务/content.md",
+  "original_path": "",
+  "hash": "ff0d0bb23cd5667e3d37d8c90b75daede5ecb8fa93358b04606de5c64d9a6b02",
+  "version": "v1",
+  "content_hashes": [
+    "ff0d0bb23cd5667e3d37d8c90b75daede5ecb8fa93358b04606de5c64d9a6b02"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/ace-robotics-kairos-3-2-human-video-75-percent-g1",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "大晓机器人开源开悟世界模型 3.2（Kairos 3.2），用 20 万小时第一视角人类视频预训练。人类视频从 5 万小时增加到 20 万小时，宇树 G1 少样本成功率从 46.4% 升到 75.0%；发布时最受关注的单样本倒咖啡，只是一项任务的结果。"
+  }
+}

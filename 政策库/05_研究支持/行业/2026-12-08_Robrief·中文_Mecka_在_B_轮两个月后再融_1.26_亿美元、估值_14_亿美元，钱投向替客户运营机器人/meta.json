@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-c62fafb5",
+  "title": "Mecka 在 B 轮两个月后再融 1.26 亿美元、估值 14 亿美元，钱投向替客户运营机器人",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Lightspeed 领投机器人数据公司 Mecka 1.26 亿美元 C 轮，估值 14 亿美元，距红杉领投的 6000 万美元 B 轮约两个月。新计划不止向 AI 实验室卖数据：Mecka 要派团队进驻客户，替客户部署机器人。",
+  "source_url": "https://robrief.com/zh/articles/mecka-126m-series-c-lightspeed-integrator-turn",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_Robrief·中文_Mecka_在_B_轮两个月后再融_1.26_亿美元、估值_14_亿美元，钱投向替客户运营机器人",
+  "path": "05_研究支持/行业/2026-12-08_Robrief·中文_Mecka_在_B_轮两个月后再融_1.26_亿美元、估值_14_亿美元，钱投向替客户运营机器人/content.md",
+  "original_path": "",
+  "hash": "c62fafb50b222c250e5af1ef36a345e95ed8eda81185f2a211ed188af39e6937",
+  "version": "v1",
+  "content_hashes": [
+    "c62fafb50b222c250e5af1ef36a345e95ed8eda81185f2a211ed188af39e6937"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/mecka-126m-series-c-lightspeed-integrator-turn",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Lightspeed 领投机器人数据公司 Mecka 1.26 亿美元 C 轮，估值 14 亿美元，距红杉领投的 6000 万美元 B 轮约两个月。新计划不止向 AI 实验室卖数据：Mecka 要派团队进驻客户，替客户部署机器人。"
+  }
+}

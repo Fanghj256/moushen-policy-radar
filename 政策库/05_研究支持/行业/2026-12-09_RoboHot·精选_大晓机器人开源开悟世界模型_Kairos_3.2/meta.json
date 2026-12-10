@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-a0adeffc",
+  "title": "大晓机器人开源开悟世界模型 Kairos 3.2",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "大晓机器人发布并开源开悟世界模型 3.2（Kairos 3.2），称其为具身行业首个为物理智能体原生设计的世界动作基础模型，作为双脑协同中的 System 1 在端侧实时闭环运行。🔗 阅读原文 via RoboHot · https://robohot.news/items/vqg3t0few3vkp8cvso3yziel1。",
+  "source_url": "https://robohot.news/items/vqg3t0few3vkp8cvso3yziel1",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_大晓机器人开源开悟世界模型_Kairos_3.2",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_大晓机器人开源开悟世界模型_Kairos_3.2/content.md",
+  "original_path": "",
+  "hash": "a0adeffcd59b7e1fd9dee50811868cd23247801c3ec7b6eb75ced10279154087",
+  "version": "v1",
+  "content_hashes": [
+    "a0adeffcd59b7e1fd9dee50811868cd23247801c3ec7b6eb75ced10279154087"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robohot.news/items/vqg3t0few3vkp8cvso3yziel1",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "大晓机器人发布并开源开悟世界模型 3.2（Kairos 3.2），称其为具身行业首个为物理智能体原生设计的世界动作基础模型，作为双脑协同中的 System 1 在端侧实时闭环运行。 🔗 阅读原文 via RoboHot · https://robohot.news/items/vqg3t0few3vkp8cvso3yziel1"
+  }
+}

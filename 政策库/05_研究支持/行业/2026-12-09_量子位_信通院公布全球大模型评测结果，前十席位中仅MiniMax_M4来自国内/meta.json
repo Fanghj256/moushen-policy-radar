@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-dc1b9a30",
+  "title": "信通院公布全球大模型评测结果，前十席位中仅MiniMax M4来自国内",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "全球大模型代码能力强弱分化明显。",
+  "source_url": "https://www.qbitai.com/2026/12/516148.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-09_量子位_信通院公布全球大模型评测结果，前十席位中仅MiniMax_M4来自国内",
+  "path": "05_研究支持/行业/2026-12-09_量子位_信通院公布全球大模型评测结果，前十席位中仅MiniMax_M4来自国内/content.md",
+  "original_path": "",
+  "hash": "dc1b9a304d3876de0eae13ec74c48d5b3ba576ff29c34a57fc023601837056b9",
+  "version": "v1",
+  "content_hashes": [
+    "dc1b9a304d3876de0eae13ec74c48d5b3ba576ff29c34a57fc023601837056b9"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/516148.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "全球大模型代码能力强弱分化明显"
+  }
+}

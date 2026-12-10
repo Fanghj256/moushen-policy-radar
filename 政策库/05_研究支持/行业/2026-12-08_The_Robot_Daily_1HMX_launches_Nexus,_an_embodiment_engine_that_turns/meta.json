@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-33a54319",
+  "title": "1HMX launches Nexus, an embodiment engine that turns a few human demos into vast humanoid training data",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Nexus builds biomechanically accurate digital humans, then uses AI pilots to turn small batches of demonstrations into large training datasets. 1HMX has introduced Nexus Engine, a simulation platform that turns a small number of human demonstrations into large…",
+  "source_url": "https://therobotdaily.com/1hmx-nexus-embodiment-engine-humanoid-training",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_The_Robot_Daily_1HMX_launches_Nexus,_an_embodiment_engine_that_turns",
+  "path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_1HMX_launches_Nexus,_an_embodiment_engine_that_turns/content.md",
+  "original_path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_1HMX_launches_Nexus,_an_embodiment_engine_that_turns/original.html",
+  "hash": "33a5431945fdc20b2a7e32b84ead3858159f5ed9498a6b29f78357f900c8e47e",
+  "version": "v1",
+  "content_hashes": [
+    "33a5431945fdc20b2a7e32b84ead3858159f5ed9498a6b29f78357f900c8e47e"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/1hmx-nexus-embodiment-engine-humanoid-training",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Nexus builds biomechanically accurate digital humans, then uses AI pilots to turn small batches of demonstrations into large training datasets. 1HMX has introduced Nexus Engine, a simulation platform that turns a small number of human demonstrations into large, multimodal training datasets for human"
+  }
+}

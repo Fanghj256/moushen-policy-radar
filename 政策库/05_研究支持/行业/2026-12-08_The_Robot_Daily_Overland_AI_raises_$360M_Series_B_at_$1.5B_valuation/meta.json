@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-336362e5",
+  "title": "Overland AI raises $360M Series B at $1.5B valuation to build a factory for military ground robots",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Benchmark leads the round, including $60M in venture debt, as the Seattle startup moves from battlefield deployments to high-volume production. Overland AI has raised $360 million in Series B financing led by Benchmark, valuing the Seattle ground-autonomy company at $1.5 billion…",
+  "source_url": "https://therobotdaily.com/overland-ai-360m-series-b-1-5b-valuation",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Overland_AI_raises_$360M_Series_B_at_$1.5B_valuation",
+  "path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Overland_AI_raises_$360M_Series_B_at_$1.5B_valuation/content.md",
+  "original_path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Overland_AI_raises_$360M_Series_B_at_$1.5B_valuation/original.html",
+  "hash": "336362e55d05d08c9f29c085f83392d2ea015f8163f6cdb2f7e9aa1daa000f26",
+  "version": "v1",
+  "content_hashes": [
+    "336362e55d05d08c9f29c085f83392d2ea015f8163f6cdb2f7e9aa1daa000f26"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/overland-ai-360m-series-b-1-5b-valuation",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Benchmark leads the round, including $60M in venture debt, as the Seattle startup moves from battlefield deployments to high-volume production. Overland AI has raised $360 million in Series B financing led by Benchmark, valuing the Seattle ground-autonomy company at $1.5 billion, the company announc"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-b23cb961",
+  "title": "SharpSurg 在 Toumai 手术机器人上完成全自主长程活体手术",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "研究团队提出 SharpSurg，这是首个在商用 Toumai 多臂手术机器人上自主执行长程活体腹腔镜流程的基础模型系统。该系统结合由手术结构先验引导的任务规划器、基于置信度量化的异常管理模块和相位条件视觉-语言-动作模型，在活体数据占比不足 2% 的训练集下，于三头未见过的活猪上完成 25 个子任务的胆囊切除流程。🔗 阅读原文 via RoboHot · https://robohot.news/items/yiqad1t3vf15xsh9xbg3xo8qa。",
+  "source_url": "https://robohot.news/items/yiqad1t3vf15xsh9xbg3xo8qa",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-08_RoboHot·精选_SharpSurg_在_Toumai_手术机器人上完成全自主长程活体手术",
+  "path": "05_研究支持/行业/2026-12-08_RoboHot·精选_SharpSurg_在_Toumai_手术机器人上完成全自主长程活体手术/content.md",
+  "original_path": "",
+  "hash": "b23cb9614c4d395dc9c510178f90c6b31ddb918187c74d3082299d8bfa753776",
+  "version": "v1",
+  "content_hashes": [
+    "b23cb9614c4d395dc9c510178f90c6b31ddb918187c74d3082299d8bfa753776"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robohot.news/items/yiqad1t3vf15xsh9xbg3xo8qa",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "研究团队提出 SharpSurg，这是首个在商用 Toumai 多臂手术机器人上自主执行长程活体腹腔镜流程的基础模型系统。该系统结合由手术结构先验引导的任务规划器、基于置信度量化的异常管理模块和相位条件视觉-语言-动作模型，在活体数据占比不足 2% 的训练集下，于三头未见过的活猪上完成 25 个子任务的胆囊切除流程。 🔗 阅读原文 via RoboHot · https://robohot.news/items/yiqad1t3vf15xsh9xbg3xo8qa"
+  }
+}

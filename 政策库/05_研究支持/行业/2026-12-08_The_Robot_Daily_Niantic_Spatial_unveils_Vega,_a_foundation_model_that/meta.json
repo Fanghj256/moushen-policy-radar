@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-b5b52a24",
+  "title": "Niantic Spatial unveils Vega, a foundation model that maps the real world for robots",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before. Niantic Spatial has introduced Vega, a foundation model for physical AI that turns ordinary imagery into photorealistic…",
+  "source_url": "https://therobotdaily.com/niantic-spatial-vega-foundation-model-physical-ai",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Niantic_Spatial_unveils_Vega,_a_foundation_model_that",
+  "path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Niantic_Spatial_unveils_Vega,_a_foundation_model_that/content.md",
+  "original_path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Niantic_Spatial_unveils_Vega,_a_foundation_model_that/original.html",
+  "hash": "b5b52a2480bbf7e9411ef4cd17432cf5d43ef4f9ad5cce6450ed08a22afed8dd",
+  "version": "v1",
+  "content_hashes": [
+    "b5b52a2480bbf7e9411ef4cd17432cf5d43ef4f9ad5cce6450ed08a22afed8dd"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/niantic-spatial-vega-foundation-model-physical-ai",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before. Niantic Spatial has introduced Vega, a foundation model for physical AI that turns ordinary imagery into photorealistic, metric-scale 3D reconstructions of the real wo"
+  }
+}

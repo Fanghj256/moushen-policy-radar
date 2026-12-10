@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-21325b56",
+  "title": "Physical AI at AWS re:Invent 2026: the recap",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "AWS re:Invent 2026 ran from November 30 to December 4 in Las Vegas, and Physical AI was on the keynote stage. Odyssey showed a world model trained on AWS Trainium3 that adapts to robot arms, humanoids and cars. AWS CEO Matt Garman named NEURA Robotics, RLWRLD featured in a customer video, and DoorDash CEO Tony […]。",
+  "source_url": "https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_Physical_AI_at_AWS_re_Invent_2026_the_recap",
+  "path": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_Physical_AI_at_AWS_re_Invent_2026_the_recap/content.md",
+  "original_path": "",
+  "hash": "21325b56ec8a739af6cdf2128103c19dda1347b4c4f4577b8b90b94e2adff62a",
+  "version": "v1",
+  "content_hashes": [
+    "21325b56ec8a739af6cdf2128103c19dda1347b4c4f4577b8b90b94e2adff62a"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://aws.amazon.com/blogs/physical-ai/physical-ai-at-aws-reinvent-2026-the-recap/",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "AWS re:Invent 2026 ran from November 30 to December 4 in Las Vegas, and Physical AI was on the keynote stage. Odyssey showed a world model trained on AWS Trainium3 that adapts to robot arms, humanoids and cars. AWS CEO Matt Garman named NEURA Robotics, RLWRLD featured in a customer video, and DoorDa"
+  }
+}

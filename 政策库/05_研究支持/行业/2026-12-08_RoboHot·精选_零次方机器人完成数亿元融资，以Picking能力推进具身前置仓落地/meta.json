@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-2e3d0204",
+  "title": "零次方机器人完成数亿元融资，以Picking能力推进具身前置仓落地",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "数据要素"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "零次方机器人近日完成新一轮数亿元融资，投资方包括清科产投、锡洲国际、卓源亚洲等，老股东同创伟业、力合基金、接力天使继续超额加注。公司已开源具身动作模型ZERITH-V2.5、Agentic框架ESI和千小时级真机数据集ZERITH-H1-1K，其中ZERITH-V2.5在LIBERO任务成功率达98.95%。🔗 阅读原文 via RoboHot · https://robohot.news/items/w6uesf45mmy0isk69kwtyoqmy。",
+  "source_url": "https://robohot.news/items/w6uesf45mmy0isk69kwtyoqmy",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-08_RoboHot·精选_零次方机器人完成数亿元融资，以Picking能力推进具身前置仓落地",
+  "path": "05_研究支持/行业/2026-12-08_RoboHot·精选_零次方机器人完成数亿元融资，以Picking能力推进具身前置仓落地/content.md",
+  "original_path": "",
+  "hash": "2e3d02040d3acca7ab58728127406c95831510b75b2fdc833d25785c738de185",
+  "version": "v1",
+  "content_hashes": [
+    "2e3d02040d3acca7ab58728127406c95831510b75b2fdc833d25785c738de185"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robohot.news/items/w6uesf45mmy0isk69kwtyoqmy",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "零次方机器人近日完成新一轮数亿元融资，投资方包括清科产投、锡洲国际、卓源亚洲等，老股东同创伟业、力合基金、接力天使继续超额加注。公司已开源具身动作模型ZERITH-V2.5、Agentic框架ESI和千小时级真机数据集ZERITH-H1-1K，其中ZERITH-V2.5在LIBERO任务成功率达98.95%。 🔗 阅读原文 via RoboHot · https://robohot.news/items/w6uesf45mmy0isk69kwtyoqmy"
+  }
+}

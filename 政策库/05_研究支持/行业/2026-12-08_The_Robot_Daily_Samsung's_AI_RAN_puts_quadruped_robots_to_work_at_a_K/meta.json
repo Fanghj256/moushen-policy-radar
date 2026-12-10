@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-78794f18",
+  "title": "Samsung's AI RAN puts quadruped robots to work at a Korean shipyard and a petrochemical plant",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Samsung's networks now connect an AI welding quadruped at HD Hyundai Samho and a patrol quadruped at SK Incheon Petrochem. Samsung Electronics has moved its AI-powered radio access networks from trials into live industrial operation, and robots are the first users. In Korea…",
+  "source_url": "https://therobotdaily.com/samsung-ai-ran-quadruped-robots-shipyard-petrochemical",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Samsung's_AI_RAN_puts_quadruped_robots_to_work_at_a_K",
+  "path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Samsung's_AI_RAN_puts_quadruped_robots_to_work_at_a_K/content.md",
+  "original_path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Samsung's_AI_RAN_puts_quadruped_robots_to_work_at_a_K/original.html",
+  "hash": "78794f1820b085cbc4320783e42fd28339f250d6bf8716d8bd7e9f7537713269",
+  "version": "v1",
+  "content_hashes": [
+    "78794f1820b085cbc4320783e42fd28339f250d6bf8716d8bd7e9f7537713269"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/samsung-ai-ran-quadruped-robots-shipyard-petrochemical",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Samsung's networks now connect an AI welding quadruped at HD Hyundai Samho and a patrol quadruped at SK Incheon Petrochem. Samsung Electronics has moved its AI-powered radio access networks from trials into live industrial operation, and robots are the first users. In Korea, the company's networks n"
+  }
+}

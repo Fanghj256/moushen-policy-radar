@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-d0b8efec",
+  "title": "Amazon tests RIVR delivery robots on Austin streets, four years after Scout",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "RIVR's wheel-legged robots carry packages from van to doorstep while drivers handle parallel drop-offs. Amazon said on Monday that it is testing collaborative delivery robots on residential streets in Austin, Texas…",
+  "source_url": "https://therobotdaily.com/amazon-rivr-delivery-robots-austin-field-test",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Amazon_tests_RIVR_delivery_robots_on_Austin_streets,",
+  "path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Amazon_tests_RIVR_delivery_robots_on_Austin_streets,/content.md",
+  "original_path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Amazon_tests_RIVR_delivery_robots_on_Austin_streets,/original.html",
+  "hash": "d0b8efec8f80c0a3ff239fbb4b056dc380b5ea432b2c918ef70d5de8c6b30be6",
+  "version": "v1",
+  "content_hashes": [
+    "d0b8efec8f80c0a3ff239fbb4b056dc380b5ea432b2c918ef70d5de8c6b30be6"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/amazon-rivr-delivery-robots-austin-field-test",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "RIVR's wheel-legged robots carry packages from van to doorstep while drivers handle parallel drop-offs. Amazon said on Monday that it is testing collaborative delivery robots on residential streets in Austin, Texas, its first home delivery robot trial since it shut down the Scout program in 2022. Th"
+  }
+}

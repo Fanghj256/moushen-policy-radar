@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-3456bf2c",
+  "title": "Pudu unveils an upgraded D9 humanoid at GITEX, with a Smart Mall of robots working together",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The upgraded full-size bipedal humanoid runs on Pudu's PuduFM foundation model, shown with a multi-robot Smart Mall demo in Dubai. Pudu Robotics has unveiled an upgraded version of its full-size bipedal humanoid robot, the PUDU D9, at GITEX Global 2026 in Dubai. The unveiling on Monday is the upgraded D9's international debut…",
+  "source_url": "https://therobotdaily.com/pudu-d9-upgraded-humanoid-gitex-2026",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Pudu_unveils_an_upgraded_D9_humanoid_at_GITEX,_with_a",
+  "path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Pudu_unveils_an_upgraded_D9_humanoid_at_GITEX,_with_a/content.md",
+  "original_path": "05_研究支持/行业/2026-12-08_The_Robot_Daily_Pudu_unveils_an_upgraded_D9_humanoid_at_GITEX,_with_a/original.html",
+  "hash": "3456bf2c7c8636cb31c27942dbf62785f2b38e36e4ef8e59afd07e0991003c38",
+  "version": "v1",
+  "content_hashes": [
+    "3456bf2c7c8636cb31c27942dbf62785f2b38e36e4ef8e59afd07e0991003c38"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/pudu-d9-upgraded-humanoid-gitex-2026",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The upgraded full-size bipedal humanoid runs on Pudu's PuduFM foundation model, shown with a multi-robot Smart Mall demo in Dubai. Pudu Robotics has unveiled an upgraded version of its full-size bipedal humanoid robot, the PUDU D9, at GITEX Global 2026 in Dubai. The unveiling on Monday is the upgrad"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-e6240552",
+  "title": "钛虎高性能关节模组 Core-1 系列：整机降本，从关节开始",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体",
+    "端侧"
+  ],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "人形机器人正在从“造得出来”走向“用得起来”。全球出货量快速增长，行业进入量产爬坡期；但出货增长并不等于持续有效运营——中国信通院、清华大学等机构 10 月发布的《具身智能发展报告（2026 年）》中指出，多数落地项目仍停留在试点示范与样机验证阶段。整机要走进真实场景、批量落地，前提是能以更低的成本、更快的节奏量产交付。整机成本的大头，落在关节上。",
+  "source_url": "https://www.leiphone.com/category/industrynews/IKCJ5MArr0i1YTw0.html",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_钛虎高性能关节模组_Core-1_系列：整机降本，从关节开始",
+  "path": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_钛虎高性能关节模组_Core-1_系列：整机降本，从关节开始/content.md",
+  "original_path": "",
+  "hash": "e6240552f96e8b319df4e96f170520c651e2fbad1a5d3f6e687403c56078fcb7",
+  "version": "v1",
+  "content_hashes": [
+    "e6240552f96e8b319df4e96f170520c651e2fbad1a5d3f6e687403c56078fcb7"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://www.leiphone.com/category/industrynews/IKCJ5MArr0i1YTw0.html",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "人形机器人正在从“造得出来”走向“用得起来”。全球出货量快速增长，行业进入量产爬坡期；但出货增长并不等于持续有效运营——中国信通院、清华大学等机构 10 月发布的《具身智能发展报告（2026 年）》中指出，多数落地项目仍停留在试点示范与样机验证阶段。整机要走进真实场景、批量落地，前提是能以更低的成本、更快的节奏量产交付。 整机成本的大头，落在关节上。麦肯锡 2026 年 4 月发布的人形机器人供应链分析指出，在整机核心硬件中，关节模组占物料清单（BOM）成本的 40% 至 60%，是最大的成本来源，也是拉开性能差距的首要因素。关节模组的成本，很大程度上决定了整机价格能降到哪里。 整机降本，从关"
+  }
+}

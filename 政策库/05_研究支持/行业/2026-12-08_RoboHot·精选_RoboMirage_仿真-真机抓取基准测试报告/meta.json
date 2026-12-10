@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-c4f3afdf",
+  "title": "RoboMirage 仿真-真机抓取基准测试报告",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "RoboMirage 在 xArm 7 开环抓取重放测试中仿真-真机匹配率最高：柔性 TPU 指尖 410 次抓取达 89.0%，硬质 PLA 指尖 458 次达 95.9%，Pearson 相关系数分别为 0.975 和 0.985。🔗 阅读原文 via RoboHot · https://robohot.news/items/jvwye8ji8dqen152j4nlcq6a5。",
+  "source_url": "https://robohot.news/items/jvwye8ji8dqen152j4nlcq6a5",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-08_RoboHot·精选_RoboMirage_仿真-真机抓取基准测试报告",
+  "path": "05_研究支持/行业/2026-12-08_RoboHot·精选_RoboMirage_仿真-真机抓取基准测试报告/content.md",
+  "original_path": "",
+  "hash": "c4f3afdf79ed6fafdb96a378c57b756dc60923a27aec095325771e897c171b56",
+  "version": "v1",
+  "content_hashes": [
+    "c4f3afdf79ed6fafdb96a378c57b756dc60923a27aec095325771e897c171b56"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://robohot.news/items/jvwye8ji8dqen152j4nlcq6a5",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "RoboMirage 在 xArm 7 开环抓取重放测试中仿真-真机匹配率最高：柔性 TPU 指尖 410 次抓取达 89.0%，硬质 PLA 指尖 458 次达 95.9%，Pearson 相关系数分别为 0.975 和 0.985。 🔗 阅读原文 via RoboHot · https://robohot.news/items/jvwye8ji8dqen152j4nlcq6a5"
+  }
+}

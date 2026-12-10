@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-1e2b7ee7",
+  "title": "Ego2Multi: Zero-Shot Transfer from Human Egocentric Demonstrations to Multi-View Robot Manipulation",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-06",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Single-camera egocentric human videos capture rich manipulation skills without robot hardware, yet policies deployed on a single static camera suffer from arm self-occlusion and depth ambiguity. Recording humans with calibrated external cameras resolves occlusion but sacrifices wearable portability. We present Ego2Multi…",
+  "source_url": "https://arxiv.org/abs/2612.09895",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-06_Physical_AI_前沿雷达_Ego2Multi_Zero-Shot_Transfer_from_Human_Egocentric_D",
+  "path": "05_研究支持/行业/2026-12-06_Physical_AI_前沿雷达_Ego2Multi_Zero-Shot_Transfer_from_Human_Egocentric_D/content.md",
+  "original_path": "",
+  "hash": "1e2b7ee701fbd0201c12a71948c3cf0181638682e774fc20d45203d23a16ae05",
+  "version": "v1",
+  "content_hashes": [
+    "1e2b7ee701fbd0201c12a71948c3cf0181638682e774fc20d45203d23a16ae05"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.09895",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-06",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Single-camera egocentric human videos capture rich manipulation skills without robot hardware, yet policies deployed on a single static camera suffer from arm self-occlusion and depth ambiguity. Recording humans with calibrated external cameras resolves occlusion but sacrifices wearable portability."
+  }
+}

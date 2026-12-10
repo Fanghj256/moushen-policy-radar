@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- AdSense site verification -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3493373814157275" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,500;1,600&display=swap" rel="stylesheet">
+<title>Niantic Spatial unveils Vega, a foundation model that maps the real world for robots — The Robot Daily</title>
+<meta name="description" content="Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before.">
+<link rel="canonical" href="https://therobotdaily.com/niantic-spatial-vega-foundation-model-physical-ai">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="The Robot Daily">
+<meta property="og:title" content="Niantic Spatial unveils Vega, a foundation model that maps the real world for robots">
+<meta property="og:description" content="Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before.">
+<meta property="og:url" content="https://therobotdaily.com/niantic-spatial-vega-foundation-model-physical-ai">
+<meta property="og:image" content="https://therobotdaily.com/og-niantic-spatial-vega-foundation-model-physical-ai.jpg">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:section" content="Frontier Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Niantic Spatial unveils Vega, a foundation model that maps the real world for robots">
+<meta name="twitter:description" content="Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before.">
+<meta name="twitter:image" content="https://therobotdaily.com/og-niantic-spatial-vega-foundation-model-physical-ai.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Niantic Spatial unveils Vega, a foundation model that maps the real world for robots", "description": "Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before.", "url": "https://therobotdaily.com/niantic-spatial-vega-foundation-model-physical-ai", "datePublished": "2026-12-08", "image": "https://therobotdaily.com/og-niantic-spatial-vega-foundation-model-physical-ai.jpg", "author": {"@type": "Person", "name": "Kenji Mori", "url": "https://therobotdaily.com/authors/kenji-mori"}, "publisher": {"@type": "Organization", "name": "The Robot Daily", "url": "https://therobotdaily.com"}, "articleSection": "Frontier Tech"}</script>
+<style>
+:root{--ink:#141414;--muted:#606060;--accent:#c8102e;--line:#dedede;--bg:#ffffff;--chip:#f4f4f4;--body:#242424;--dek:#3d3d3d;--focus:#0878d1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;transition:background-color .2s ease,color .2s ease}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.masthead{border-bottom:3px solid var(--ink);padding:28px 0 18px}
+.masthead .brand{font-size:40px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.masthead .brand span{color:var(--accent)}
+.masthead .tag{color:var(--muted);margin-top:8px;font-size:16px}
+.dateline{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:10px}
+nav.sections{border-bottom:1px solid var(--line);display:flex;gap:4px;flex-wrap:wrap;padding:0}
+nav.sections a{padding:12px 14px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+nav.sections a:hover,nav.sections a.active{color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;padding:32px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.kicker{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.hero h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;font-weight:700}
+.hero h1 a:hover{color:var(--accent)}
+.dek{color:var(--dek);font-size:16px;margin-bottom:12px}
+.meta{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.hero img{width:100%;border-radius:6px;display:block}
+.stream{padding:8px 0 40px}
+.stream h2{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin:28px 0 4px;font-weight:600}
+.item{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.item{grid-template-columns:1fr}}
+.item img{width:100%;border-radius:4px;display:block}
+.item h3{font-size:20px;line-height:1.3;margin:6px 0 8px;letter-spacing:-.2px}
+.item h3 a:hover{color:var(--accent)}
+.item p{color:var(--dek);font-size:16px}
+.article{max-width:720px;margin:0 auto;padding:36px 20px 60px}
+.article h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px;font-weight:700}
+.article .hero-img{width:100%;border-radius:6px;margin:22px 0}
+.article p.body{font-size:16px;margin:0 0 18px;color:var(--body)}
+.sourceline{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.sourceline a{color:var(--accent);font-weight:700}
+.sec-head{padding:30px 0 6px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+.sec-head h1{font-size:40px;letter-spacing:-.02em;line-height:1.1;font-weight:700}
+.sec-head p{color:var(--muted);margin-top:6px}
+footer{border-top:3px solid var(--ink);margin-top:20px;padding:28px 0 60px;color:var(--muted);font-size:16px}
+footer .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h3{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink);margin-bottom:10px}
+footer a.fb{color:var(--accent);font-weight:700}
+.about p{font-size:16px;margin-bottom:18px;color:var(--body);max-width:720px}
+.about ul{margin:0 0 18px 20px;font-size:16px;color:var(--body)}
+
+.hero img,.item img,.article .hero-img{background:var(--chip)}
+.route-loading{min-height:45vh;display:grid;place-items:center;color:var(--muted);font-size:16px}
+@media(max-width:760px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .masthead{padding:22px 0 16px}
+  .masthead .brand{font-size:clamp(26px,10vw,40px)}
+  nav.sections .wrap{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:4px;padding-bottom:4px}
+  nav.sections a{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 6px}
+  .hero{gap:20px;padding:24px 0}
+  .hero h1{font-size:26px}
+  .hero>div:last-child{order:-1}
+  .item{gap:12px;padding:18px 0}
+  .item:has(img){grid-template-columns:112px 1fr}
+  .item img{height:96px;object-fit:cover}
+  .item h3{font-size:16px;margin-top:4px}
+  .item p{display:none}
+  .article{padding:28px 16px 48px}
+  .article h1{font-size:26px}
+  footer{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){.item:has(img){grid-template-columns:96px 1fr}.item img{height:88px}}
+@media(prefers-color-scheme:dark){
+  :root{--ink:#f2f1ee;--muted:#aaa8a3;--accent:#ff5c72;--line:#393939;--bg:#161616;--chip:#242424;--body:#e5e3df;--dek:#d1cfca;--focus:#67b7ff}
+  .article p.body[style]{color:var(--body)!important}
+}
+@media(min-width:761px){
+.stream{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 22px}
+.stream>h2{grid-column:1/-1;margin:30px 0 4px;font-size:16px;display:flex;align-items:center;gap:10px;font-weight:600}
+.stream>h2::before{content:"";width:24px;height:3px;background:var(--accent);flex:none}
+.stream>.item{min-width:0}
+.stream>.item:nth-child(-n+6){grid-column:span 2;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);padding:0;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.stream>.item:nth-child(-n+6):hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.10)}
+.stream>.item:nth-child(-n+6)>div:first-child:has(img){line-height:0}
+.stream>.item:nth-child(-n+6) img{height:172px;object-fit:cover;border-radius:0}
+.stream>.item:nth-child(-n+6)>div:last-child{padding:15px 17px 17px;display:flex;flex-direction:column;gap:7px}
+.stream>.item:nth-child(-n+6) .kicker{margin-bottom:0}
+.stream>.item:nth-child(-n+6) h3{font-size:16px;line-height:1.32;margin:0}
+.stream>.item:nth-child(-n+6) p{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.stream>.item:nth-child(-n+6) .meta{margin-top:auto;padding-top:4px}
+.stream>.item:nth-child(n+7){grid-column:span 3;display:grid;grid-template-columns:118px minmax(0,1fr);gap:15px;padding:13px 14px;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);align-items:center;transition:background .15s ease}
+.stream>.item:nth-child(n+7):not(:has(img)){grid-template-columns:minmax(0,1fr)}
+.item:not(:has(img)){grid-template-columns:minmax(0,1fr)}
+.stream>.item:nth-child(n+7):hover{background:var(--chip)}
+.stream>.item:nth-child(n+7) img{height:86px;object-fit:cover}
+.stream>.item:nth-child(n+7) h3{font-size:16px;line-height:1.35;margin:4px 0 5px}
+.stream>.item:nth-child(n+7) p{display:none}
+.stream>.item:nth-child(n+7) .kicker{font-size:13px;margin-bottom:0}
+}
+/* ===== TRD homepage redesign 2026-10-05 ===== */
+.wrap{max-width:1240px;padding:0 24px}
+.masthead{border-bottom:1px solid var(--line);padding:0;background:#fff}
+.hbar{display:flex;align-items:center;gap:20px;height:64px}
+.masthead .brand{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.masthead .brand span{color:var(--accent)}
+.masthead .tag{display:none}
+.btn-sub{margin-left:auto;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px;padding:10px 20px;border-radius:6px;border:0;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+a.btn-sub:hover{background:#a50d26;color:#fff}
+nav.sections{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+nav.sections .hnav{display:flex!important;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.sections .hnav::-webkit-scrollbar{display:none}
+nav.sections a{flex:none;padding:13px 14px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);border-bottom:2px solid transparent}
+nav.sections a:hover{color:var(--ink)}
+nav.sections a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.dateline{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;padding:12px 0 0}
+/* hero */
+.h-hero{display:grid;grid-template-columns:1.55fr 1fr .85fr;gap:28px;padding:28px 0 6px}
+.hh-main img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.kicker{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.6px;margin:14px 0 8px}
+.hh-main h1{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}
+.hh-main h1 a:hover,.hh-sub h3 a:hover,.hw-lead h3 a:hover,.hl-card h3 a:hover,.hw-list a.t:hover,.hh-d5 li a:hover,.lr-item h3:hover{color:var(--accent)}
+.dek{color:var(--dek);font-size:16px}
+.meta{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:10px}
+.hh-sub{display:flex;flex-direction:column;gap:22px}
+.hh-sub img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.hh-sub h3{font-size:20px;line-height:1.3;letter-spacing:-.3px;margin-top:10px}
+.hh-d5{border-left:1px solid var(--line);padding-left:24px}
+.hh-d5 h2{font-size:16px;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.hh-d5 h2::before{content:"";width:20px;height:3px;background:var(--accent)}
+.hh-d5 ol{list-style:none;counter-reset:d5}
+.hh-d5 li{counter-increment:d5;display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.hh-d5 li:last-child{border-bottom:0}
+.hh-d5 li::before{content:counter(d5);font-size:26px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--accent);line-height:1;flex:none;width:30px}
+.hh-d5 li a{font-size:16px;font-weight:700;line-height:1.4}
+.hh-d5 .t{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+/* wells + highlights */
+.h-well,.h-hl{padding:34px 0 6px;border-top:3px solid var(--ink);margin-top:34px}
+.hw-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hw-head h2{font-size:20px;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.hw-head h2::before{content:"";width:24px;height:4px;background:var(--accent)}
+.see-more{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.see-more:hover{text-decoration:underline}
+.hw-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.hw-lead img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.hw-lead h3{font-size:24px;line-height:1.25;letter-spacing:-.5px;margin:12px 0 8px}
+.hw-list{list-style:none}
+.hw-list li{padding:13px 0;border-bottom:1px solid var(--line)}
+.hw-list li:first-child{padding-top:0}
+.hw-list li:last-child{border-bottom:0}
+.hw-list .k{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.4px}
+.hw-list a.t{font-size:16px;font-weight:700;line-height:1.4}
+.hw-list .m{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
+.hl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hl-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#eee}
+.hl-card h3{font-size:16px;line-height:1.35;letter-spacing:-.3px;margin-top:10px}
+.hl-card .dek{font-size:13px;margin-top:6px}
+.hl-tops{list-style:none;margin-top:8px}
+.hl-tops li{font-size:16px;padding:7px 0 7px 14px;border-top:1px solid var(--line);position:relative;color:var(--body)}
+.hl-tops li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+/* newsletter */
+.nl-band{background:#141414;color:#fff;margin:44px 0 0;padding:44px 0}
+.nl-in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.nl-band h2{font-size:26px;letter-spacing:-.5px;margin-bottom:6px;font-weight:700}
+.nl-band h2 span{color:#ff5c72}
+.nl-band p{color:#b9b9b9;font-size:16px;max-width:520px}
+.nl-form{margin-left:auto;display:flex;gap:10px}
+.nl-form input{width:300px;padding:13px 16px;border-radius:6px;border:1px solid #3a3a3a;background:#222;color:#fff;font-size:16px}
+.nl-form button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:13px 26px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.nl-form button:hover{background:#a50d26}
+.nl-msg{width:100%;font-size:13px;color:#8fd694;display:none;margin-top:4px}
+.nl-cats{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;width:100%;margin-top:12px;font-size:13px}
+.nl-cats-label{color:#b9b9b9;font-weight:700}
+.nl-cats label{display:inline-flex;align-items:center;gap:6px;color:#ddd;cursor:pointer;white-space:nowrap}
+.nl-cats label em{font-style:normal;color:#8a8a8a;font-size:13px}
+.nl-cats input[type="checkbox"]{accent-color:#e11d2e;width:15px;height:15px;margin:0}
+.rail-nl .nl-cats{font-size:13px;gap:6px 10px}
+/* latest river */
+.h-latest{padding:34px 0 6px;border-top:3px solid var(--ink);margin-top:34px}
+.lr-river{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
+.lr-item{display:flex;gap:16px;align-items:flex-start}
+.lr-img{flex:none;width:168px}
+.lr-img img{width:168px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:#eee}
+.lr-item .kicker{margin:0 0 6px}
+.lr-item h3{font-size:16px;line-height:1.35;letter-spacing:-.3px}
+.lr-item .dek{font-size:13px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lr-item .meta{margin-top:6px}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:44px;padding:44px 0 30px;background:#fafafa;color:var(--muted)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:32px}
+.f-brand .brand{font-size:20px;font-weight:700;letter-spacing:-.5px;color:var(--ink)}
+.f-brand .brand span{color:var(--accent)}
+.f-brand p{font-size:16px;margin:10px 0 16px;max-width:280px}
+.socials{display:flex;gap:16px}
+.socials a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.socials a:hover{color:var(--accent)}
+footer h3{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;margin-bottom:14px;color:var(--ink)}
+footer ul{list-style:none}
+footer ul li{margin-bottom:9px}
+footer ul a{font-size:16px;color:#3d3d3d}
+footer ul a:hover{color:var(--accent)}
+.f-bottom{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+/* main + rail columns: the desktop magazine layout */
+.h-cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;margin-top:8px;align-items:start}
+.h-rail{position:sticky;top:76px;display:flex;flex-direction:column;gap:24px;padding-top:34px}
+.rail-block{border:1px solid var(--line);border-radius:10px;padding:22px;background:#fff}
+.rail-block h2{font-size:16px;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.rail-block h2::before{content:"";width:20px;height:3px;background:var(--accent)}
+.rail-picks{list-style:none;counter-reset:rp}
+.rail-picks li{counter-increment:rp;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.rail-picks li:last-child{border-bottom:0}
+.rail-picks li::before{content:counter(rp);font-size:20px;font-weight:700;color:transparent;-webkit-text-stroke:1.5px var(--accent);line-height:1;flex:none;width:26px}
+.rail-picks a{font-size:16px;font-weight:700;line-height:1.4}
+.rail-picks a:hover{color:var(--accent)}
+.rail-picks .t{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+.rail-nl{background:#141414;color:#fff;border:0}
+.rail-nl h2{color:#fff}
+.rail-nl p{color:#b9b9b9;font-size:16px;margin:8px 0 14px}
+.rail-form{display:flex;flex-direction:column;gap:10px}
+.rail-form input{padding:12px 14px;border-radius:6px;border:1px solid #3a3a3a;background:#222;color:#fff;font-size:16px;width:100%}
+.rail-form button{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer}
+.rail-form button:hover{background:#a50d26}
+.rail-form .nl-msg{font-size:13px;display:none}
+.rail-mk p{color:var(--muted);font-size:16px;margin:8px 0 16px}
+.rail-mk .btn-sub{margin-left:0;display:inline-block;text-align:center}
+/* ===== mobile: dedicated stacked layout ===== */
+@media(max-width:1023px){
+.h-cols{grid-template-columns:1fr}
+.h-rail{position:static;padding-top:0}
+.h-hero{grid-template-columns:1fr 1fr}
+.hh-main{grid-column:1/-1}
+.hh-d5{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+.hh-d5 ol{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.hl-row{grid-template-columns:1fr 1fr}
+.hl-card:last-child{display:none}
+.hw-grid{grid-template-columns:1fr}
+.lr-river{grid-template-columns:1fr}
+.nl-form{margin-left:0;width:100%}
+.nl-form input{flex:1;width:auto;min-width:0}
+.mk-stats{margin-left:0}
+.f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:699px){
+.wrap{padding:0 16px}
+.hbar{height:56px}
+.masthead .brand{font-size:20px}
+.btn-sub{padding:8px 14px;font-size:13px}
+.dateline{font-size:13px}
+.h-hero{grid-template-columns:1fr;padding:20px 0 4px;gap:20px}
+.hh-main h1{font-size:26px}
+.hh-sub{gap:0}
+.hh-sub article{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.hh-sub article a:first-child{flex:none;width:128px}
+.hh-sub .hh-tx{min-width:0}
+.hh-sub img{aspect-ratio:4/3}
+.hh-sub .kicker{margin:0 0 4px}
+.hh-sub h3{font-size:16px;margin-top:0}
+.hh-sub .meta{margin-top:4px}
+.hh-d5 ol{grid-template-columns:1fr}
+.hl-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+.hl-row::-webkit-scrollbar{display:none}
+.hl-card{flex:0 0 78%;scroll-snap-align:start}
+.hl-card:last-child{display:block}
+.h-well,.h-hl,.h-latest{padding:26px 0 4px;margin-top:26px}
+.hw-lead h3{font-size:20px}
+.nl-band{padding:32px 0}
+.nl-band h2{font-size:20px}
+.nl-form{flex-direction:column}
+.nl-form input{width:100%}
+.nl-form button{width:100%}
+.lr-img{width:120px}
+.lr-img img{width:120px}
+.lr-item h3{font-size:16px}
+.lr-item .dek{display:none}
+.f-grid{grid-template-columns:1fr 1fr;gap:24px}
+.f-brand{grid-column:1/-1}
+}
+/* ===== Upcoming Events strip (homepage) ===== */
+.h-ev{padding:34px 0 6px;border-top:3px solid var(--ink);margin-top:34px}
+.hw-more{font-size:13px;font-weight:700;color:#c0392b;text-decoration:none;white-space:nowrap}
+.hw-more:hover{text-decoration:underline}
+.ev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ev-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.ev-item:hover{border-color:#1a1a1a}
+.ev-idate{flex:0 0 50px;text-align:center;border-right:1px solid var(--line);padding-right:10px}
+.ev-idate b{display:block;font-size:13px;letter-spacing:1px;color:#c0392b}
+.ev-idate span{font-size:16px;font-weight:700}
+.ev-item h3{margin:0 0 4px;font-size:16px;line-height:1.35;letter-spacing:-.2px}
+.ev-item p{margin:0;font-size:13px;color:var(--muted)}
+@media(max-width:900px){.ev-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ev-grid{grid-template-columns:1fr}}
+/* ===== Next-up strip under hero (2026-11-23, A+B) ===== */
+.h-nextup{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.nu-main{display:flex;align-items:baseline;gap:10px;min-width:0;text-decoration:none;color:var(--ink);flex:1 1 auto}
+.nu-label{font-size:13px;font-weight:700;letter-spacing:2px;color:#c0392b;text-transform:uppercase;white-space:nowrap}
+.nu-main b{font-size:16px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nu-meta{font-size:13px;color:var(--muted);white-space:nowrap}
+.nu-days{font-size:13px;font-weight:700;color:#fff;background:#c0392b;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.nu-more{font-size:13px;font-weight:700;color:#c0392b;text-decoration:none;white-space:nowrap}
+.nu-more:hover{text-decoration:underline}
+@media(max-width:560px){.h-nextup{gap:8px}.nu-main b{font-size:16px}.nu-meta{font-size:13px}}
+/* ===== Inline article figures ===== */
+.d-fig{margin:26px 0}
+.d-fig img{width:100%;border-radius:12px;display:block}
+.d-fig figcaption{font-size:13px;color:#777;margin-top:8px;line-height:1.5}
+/* ===== TRD editorial layer 2026-10-20 ===== */
+.serif{font-family:'Playfair Display',serif}
+/* masthead: centered serif wordmark + italic tagline */
+.masthead{background:#fff;text-align:center;border-bottom:0}
+.masthead .wrap{padding-top:26px;padding-bottom:8px}
+.masthead .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:40px;letter-spacing:-.02em;line-height:1.1;display:inline-block}
+.masthead .brand .dot{color:#FF4C00;font-size:.72em}
+.tagline{font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--muted);margin-top:8px}
+nav.sections{border-top:1px solid var(--line)}
+.hnav .btn-sub{margin-left:auto;flex:none}
+/* editorial section labels: small caps dark red */
+.hw-head{border-bottom:1px solid var(--line);padding-bottom:10px}
+.hw-head h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8B1A1A}
+.hw-head h2::before{display:none}
+.hh-d5 h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8B1A1A}
+.hh-d5 h2::before{display:none}
+.rail-block h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8B1A1A}
+.rail-block h2::before{display:none}
+/* serif headlines */
+.hh-main h1,.hh-sub h3,.hw-lead h3,.hl-card h3,.hw-list a.t,.lr-item h3,.rail-picks a,.ev-item h3{font-family:'Playfair Display',serif}
+.hh-main h1{font-weight:700}
+.hh-sub h3,.hw-lead h3,.hl-card h3,.lr-item h3{font-weight:700}
+/* black subscribe buttons (newsletter band keeps accent) */
+.btn-sub{background:#141414;border:1px solid #141414}
+a.btn-sub:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* subscribe inside the nav row: beat nav.sections a specificity, no clipping */
+nav.sections a.btn-sub{color:#fff;flex:none;align-self:center;margin:8px 0}
+nav.sections .hnav{gap:2px}
+nav.sections a{padding:13px 11px}
+/* footer wordmark */
+.f-brand .brand{font-family:'Playfair Display',serif;font-weight:700}
+.f-brand .brand .dot{color:#FF4C00;font-size:.72em}
+/* ---- article pages (higher specificity: these rules live in an earlier <style> block) ---- */
+.d-head .kicker{display:block;text-align:center}
+.d-head .d-title{font-family:'Playfair Display',serif;font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.02em;text-align:center;max-width:820px;margin-left:auto;margin-right:auto}
+.d-head .d-meta{justify-content:center;text-align:center}
+main .d-body p.body{font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.78;color:var(--body)}
+main .d-body p.lede{font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.65}
+main .d-body p.lede::first-letter{font-family:'Playfair Display',serif;font-weight:700;font-size:3.2em;float:left;line-height:.88;padding:4px 10px 0 0;color:var(--ink)}
+.d-related h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8B1A1A;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.d-related h3{font-family:'Playfair Display',serif;font-weight:700}
+.d-prevnext .t{font-family:'Playfair Display',serif}
+/* dark mode */
+@media(prefers-color-scheme:dark){
+.masthead{background:var(--bg)}
+.hw-head h2,.hh-d5 h2,.rail-block h2,.d-related h2{color:#d98c8c}
+.btn-sub{background:#f2f1ee;border-color:#f2f1ee;color:#141414}
+a.btn-sub:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+}
+@media(max-width:699px){
+.masthead .brand{font-size:26px}
+.tagline{font-size:13px}
+.d-head .d-title{font-size:26px}
+}
+/* ===== TRD editorial layout 2026-10-20: centered hero, d5 grid, wells, picks ===== */
+.h-hero{display:block;text-align:center;padding:30px 0 10px;max-width:960px;margin:0 auto}
+.h-hero .kicker{margin-top:0}
+.h-hero h1{font-size:clamp(26px,4.5vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:12px 0 18px}
+.h-hero h1 a:hover{color:#8B1A1A}
+.hh-img{display:block;margin:0 auto}
+.hh-img img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#eee}
+.h-hero .dek{font-size:20px;color:var(--dek);max-width:680px;margin:18px auto 0}
+.byline{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.h-d5{padding:34px 0 6px;border-top:3px solid var(--ink);margin-top:34px}
+.d5-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:20px}
+.d5-card{padding-top:12px;display:block}
+.d5-card .n{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#FF4C00;line-height:1}
+.d5-card h3{font-size:16px;font-weight:700;line-height:1.35;margin-top:10px}
+.d5-card h3:hover{color:var(--accent)}
+.d5-card .m{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.h-wells{padding:34px 0 6px;border-top:3px solid var(--ink);margin-top:34px}
+.wells-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:20px}
+.well h3{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8B1A1A;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.well a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+.well a h4{font-size:16px;font-weight:700;line-height:1.35}
+.well a h4:hover{color:var(--accent)}
+.well .m{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+.well .see-more{display:inline-block;margin-top:10px;padding:0;border-bottom:0}
+.well-thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:10px}
+.h-picks{padding:34px 0 6px;border-top:3px solid var(--ink);margin-top:34px}
+.picks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.pick-card .kicker{margin:0 0 8px}
+.pick-card h3{font-size:20px;font-weight:700;line-height:1.3;margin-bottom:8px}
+.pick-card h3:hover{color:var(--accent)}
+.pick-card p{font-size:16px;color:var(--muted)}
+.pick-card .m{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+@media(prefers-color-scheme:dark){
+.well h5{color:#d98c8c}
+}
+@media(max-width:1023px){
+.d5-grid{grid-template-columns:repeat(3,1fr)}
+.wells-grid{grid-template-columns:repeat(3,1fr)}
+.picks-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:699px){
+.d5-grid{grid-template-columns:1fr}
+.wells-grid{grid-template-columns:1fr}
+.picks-grid{grid-template-columns:1fr}
+.h-hero h1{font-size:26px}
+.h-hero .dek{font-size:16px}
+}
+/* Load more for The Latest (2026-10-29): river shows 12, Load more reveals 10 at a time */
+.lr-item.lm-hidden{display:none}
+.lm-wrap{text-align:center;padding:26px 0 8px}
+#lmBtn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 26px;font-size:13px;font-weight:700;letter-spacing:.4px;cursor:pointer;font-family:inherit}
+#lmBtn:hover{border-color:var(--accent);color:var(--accent)}
+.lm-end{font-size:13px;color:var(--muted);padding:6px 0}
+.lm-end a{color:var(--accent);font-weight:700}
+/* ===== TRD AI newsroom 2026-11-28: bylines, author cards, /newsroom, /authors/* ===== */
+.d-byline{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--muted)}
+.d-byline img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.d-byline a{color:var(--ink);font-weight:700;text-decoration:none}
+.d-byline a:hover{color:var(--accent)}
+.d-authorcard{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:26px 0}
+.d-authorcard img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.d-authorcard .t{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.d-authorcard .n{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-top:2px}
+.d-authorcard .n a{color:var(--ink);text-decoration:none}
+.d-authorcard .n a:hover{color:var(--accent)}
+.d-authorcard .b{font-size:13px;color:var(--muted);margin-top:4px}
+.d-authorcard .more{font-size:13px;font-weight:700;margin-top:6px}
+.d-authorcard .more a{color:var(--accent)}
+.nr-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:26px 0}
+.nr-card{border:1px solid var(--line);border-radius:10px;padding:20px;display:block;color:inherit;text-decoration:none}
+.nr-card:hover{border-color:var(--accent)}
+.nr-card img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.nr-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin:12px 0 2px}
+.nr-card .role{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.nr-card .beat{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+.nr-card p{font-size:16px;line-height:1.6;color:var(--body);margin-top:10px}
+.nr-card .voice{font-size:13px;font-style:italic;color:var(--muted);margin-top:8px}
+.nr-disc{font-size:16px;line-height:1.7;color:var(--body);border-left:3px solid var(--accent);padding-left:16px;margin:20px 0}
+.au-head{display:flex;gap:18px;align-items:center;margin:8px 0 6px}
+.au-head img{width:110px;height:110px;border-radius:50%;object-fit:cover;flex:none}
+.au-list{margin:22px 0}
+.au-list a{display:block;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.au-list h3{font-size:16px;font-weight:700;line-height:1.35}
+.au-list h3:hover{color:var(--accent)}
+.au-list .m{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
+@media(max-width:699px){.nr-grid{grid-template-columns:1fr}.au-head img{width:84px;height:84px}}
+
+/* ===== Typography consolidation 2026-11-28: 5-step type scale, Playfair-only headings ===== */
+h1,h2,h3{text-wrap:balance}
+
+
+
+.d-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:transparent}
+.d-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.d-back{display:flex;align-items:center;justify-content:space-between;padding:20px 0 4px}
+.d-back a{color:var(--muted);text-decoration:none;font-weight:700;font-size:16px}
+.d-back a:hover{color:var(--accent)}
+.d-crumbs{color:var(--muted);font-size:13px}
+.d-head{max-width:720px;margin:0 auto;padding:24px 20px 0}
+.d-title{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px;color:var(--ink);font-weight:700}
+.d-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.d-copy{margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:7px 15px;font-size:13px;cursor:pointer;color:var(--body);letter-spacing:.5px}
+.d-copy:hover{border-color:var(--accent);color:var(--accent)}
+.d-hero{max-width:960px;margin:28px auto 0;padding:0 20px}
+.d-hero img{width:100%;border-radius:8px;display:block;background:var(--chip)}
+.d-body{max-width:720px;margin:0 auto;padding:28px 20px 8px}
+.d-body p.body{font-size:16px;line-height:1.75;margin:0 0 1.25em}
+.d-body p.lede{font-size:20px;line-height:1.6;color:var(--ink);font-weight:400}
+.d-source{max-width:720px;margin:8px auto 0;padding:0 20px}
+.d-sourcebox{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:14px 16px;font-size:16px;color:var(--muted);background:var(--chip)}
+.d-srclabel{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;color:var(--muted)}
+.d-sourcebox a{color:var(--accent);font-weight:700}
+.d-related{max-width:960px;margin:48px auto 0}
+.d-related h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 4px}
+.d-rel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.d-rel a{text-decoration:none;color:inherit;display:block;padding:16px 0 4px;border-top:2px solid var(--ink)}
+.d-rel a:hover{border-top-color:var(--accent)}
+.d-rel .kicker{font-size:13px;margin-bottom:6px}
+.d-rel h3{font-size:16px;line-height:1.35;margin:0 0 8px;letter-spacing:-.2px;color:var(--ink);font-weight:700}
+.d-rel a:hover h3{color:var(--accent)}
+.d-rel .meta{font-size:13px}
+.d-prevnext{max-width:960px;margin:40px auto 0;padding:22px 0 8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px}
+.d-prevnext a{flex:1;text-decoration:none;color:inherit;min-width:0}
+.d-prevnext .lbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted)}
+.d-prevnext .t{font-size:16px;font-weight:700;margin-top:8px;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.d-prevnext a:hover .t{color:var(--accent)}
+.d-prevnext .next{text-align:right}
+@media(max-width:640px){
+.d-title{font-size:26px;line-height:1.1}
+.d-rel{grid-template-columns:1fr;gap:0}
+.d-rel a{border-top-width:1px}
+.d-body p.lede{font-size:20px}
+.d-prevnext .t{font-size:16px}
+}
+
+
+.ces-hero{margin:16px 0 4px}.ces-hero img{width:100%;border-radius:10px;display:block}.ces-hero-cap{font-size:13px;color:var(--muted);margin-top:6px}.ces-count{margin:14px 0 4px;padding:12px 16px;background:#111;color:#fff;border-radius:10px;font-size:16px;font-weight:700}.ces-count span{color:#FF4C00;font-size:20px}.ces-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}.ces-fact{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.ces-fact .k{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700;margin-bottom:4px}.ces-fact .v{font-size:16px;font-weight:700}.ces-guide{margin:22px 0}.ces-guide h2{font-size:20px;margin:0 0 10px;font-weight:600}.ces-guide h3{font-size:16px;margin:0 0 8px;font-weight:700}.ces-guide p,.ces-guide li{font-size:16px;line-height:1.65}.ces-guide ul{margin:0;padding-left:20px}.ces-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:12px;margin:14px 0}@media(max-width:700px){.ces-guide-grid{grid-template-columns:1fr}}.ces-sec{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}.ces-streamhead{font-size:20px;margin:26px 0 4px;font-weight:600}.ces-note{font-size:13px;color:var(--muted)}</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+<a class="brand serif" href="/">THE ROBOT<span class="dot">●</span>DAILY</a>
+<div class="tagline">Humanoid Robotics &amp; Embodied AI News</a></div>
+</div></header>
+<nav class="sections"><div class="wrap hnav"><a href="/" class="">Latest</a><a href="/humanoids.html" class="">Humanoids</a><a href="/frontier-tech.html" class="active">Frontier Tech</a><a href="/funding.html" class="">Funding & Market</a><a href="/products.html" class="">Latest Products</a><a href="/ces-2027.html" class="">CES 2027</a><a href="/companies.html" class="">Company Directory</a><a href="/events.html" class="">Events</a><a href="/about.html" class="">About</a><a href="/pitch.html" class="">Pitch Us</a></div></nav>
+<main id="page-content">
+<div class="d-progress"><span id="dProg"></span></div>
+<div class="wrap"><div class="d-back"><a href="/">&larr; Latest briefing</a><span class="d-crumbs">Frontier Tech</span></div></div>
+<header class="d-head"><div class="kicker">Frontier Tech</div>
+<h1 class="d-title">Niantic Spatial unveils Vega, a foundation model that maps the real world for robots</h1>
+<div class="d-meta"><span><span class="d-byline"><img src="/images/agents/kenji-mori.jpg" alt="" onerror="this.style.display='none'"><a href="/authors/kenji-mori">By Kenji Mori, Frontier Tech Editor</a></span></span><span>&middot;</span><span>2026-12-08</span><span>·</span><span>3 min read</span><button class="d-copy" type="button" data-url="https://therobotdaily.com/niantic-spatial-vega-foundation-model-physical-ai">Copy link</button></div></header>
+<figure class="d-hero"><img src="https://therobotdaily.com/og-niantic-spatial-vega-foundation-model-physical-ai.jpg" alt="Niantic Spatial unveils Vega, a foundation model that maps the real world for robots"></figure>
+<div class="d-body"><p class="body lede">Vega turns phone video, drone footage and sensor data into metric-scale 3D maps robots can navigate by, 15 times faster than before.</p><p class="body">Niantic Spatial has introduced Vega, a foundation model for physical AI that turns ordinary imagery into photorealistic, metric-scale 3D reconstructions of the real world — and then hands robots a map they can actually navigate by. The model takes phone video, 360-degree footage, drone surveys, LiDAR, satellite imagery and even historic maps, and builds a precise digital copy of a place, from a single object to an entire city. It is available now through custom integrations, with general availability planned for January 2027.</p><p class="body">The headline claim is speed. Vega reconstructs standard scenes more than 15 times faster than the company's previous pipeline, the company says: a minute of 360-degree video becomes a reconstruction in about a minute instead of 25, a small object takes 55 seconds, a 25-acre drone survey under two minutes, and a large underwater site two minutes and 47 seconds, all on a single GPU. At city scale the gap widens further, to more than 500 times faster: San Francisco, rebuilt from aerial and street-level imagery, came out as a single 15-billion-Gaussian splat over one weekend.</p><p class="body">Speed alone would be a curiosity. What makes Vega useful to machines is what it builds on top of the reconstruction: a compact neural map, a compressed summary of a place that only the model reads. The map records where things are and what they are, so a scanned site can be searched with plain text — type “fire extinguisher” or “pressure valve” and the model finds it without anyone having labeled the scan. And because the place Vega reconstructs is the same place it localizes against, it can work out where a photo taken inside a mapped site was shot to within 17 centimeters on average, even at night, from an extreme angle, or years after the map was made. The company reports the lowest positioning error across five public localization benchmarks.</p><p class="body">That combination is aimed squarely at robots. A deployment site can be reconstructed with metric accuracy, used to train robots in simulation, and then reused as the live map the same robots localize against on site — real-to-sim without a second mapping pass. Where GPS fails, in warehouses, refineries and dense city streets, the camera becomes the positioning sensor. In a pilot with Flexion, a navigation model trained on Vega data succeeded 98 percent of the time, against 94 percent with synthetic data, the company says; a pilot with delivery robot company Coco Robotics has run since May.</p><p class="body">“Generative world models imagine plausible worlds. Vega understands the real one,” said Dave Citron, Niantic Spatial's chief product officer. “Trained on real-world data, it gives machines the spatial understanding they need to operate safely alongside people and anticipate what happens next. That's how we make the real world computable and connect physical space with the agentic era.”</p><p class="body">Vega comes from a company with an unusual pedigree. Niantic Spatial spun out of Niantic in May 2025, when Niantic sold its gaming business, including Pokemon Go, to Scopely for $3.5 billion; the spinout received $250 million in funding. Founder John Hanke is executive chairman and Inhi Cho Suh is chief executive. The mapping engine Vega is built on draws on years of players walking real streets with their phones — now pointed at a very different user: machines that need to know exactly where they are.</p></div>
+<div class="d-source"><div class="d-sourcebox"><span class="d-srclabel">Sources</span>Sources: company disclosures</div>
+</div></div></div>
+<div class="wrap"><div class="d-authorcard"><a href="/authors/kenji-mori"><img src="/images/agents/kenji-mori.jpg" alt="Kenji Mori"></a><div><div class="t">Written by</div><div class="n"><a href="/authors/kenji-mori">Kenji Mori</a></div><div class="b">Frontier Tech Editor — Frontier Tech</div><div class="more"><a href="/authors/kenji-mori">More from Kenji &rarr;</a></div></div></div><section class="d-related"><h2>Related in Frontier Tech</h2><div class="d-rel"><a href="/amd-world-labs-8-2b"><div class="kicker">Frontier Tech</div><h3>AMD to acquire Fei-Fei Li&#x27;s World Labs for $8.2B in stock</h3><div class="meta">2026-09-28</div></a><a href="/anthropic-ipo-catastrophic-risk-warning"><div class="kicker">Frontier Tech</div><h3>Anthropic&#x27;s IPO filing warns of catastrophic AI risks — and targets a $2T valuation</h3><div class="meta">2026-09-29</div></a><a href="/mirrorme-viva-cada-piano-duet"><div class="kicker">Frontier Tech</div><h3>MirrorMe debuts VIVA dexterous hand and CADA music model with live human-robot piano duet</h3><div class="meta">2026-09-29</div></a></div></section><nav class="d-prevnext"><a href="/oxa-nexsys-tuv-sud-certified-autonomous-terminal-tractor"><div class="lbl">← Newer</div><div class="t">Oxa&#x27;s driverless terminal tractor is the first machine certified for AI that performs safety functions</div></a><a class="next" href="/overland-ai-360m-series-b-1-5b-valuation"><div class="lbl">Older →</div><div class="t">Overland AI raises $360M Series B at $1.5B valuation to build a factory for military ground robots</div></a></nav></div>
+</main>
+<footer><div class="wrap">
+<div class="f-grid">
+<div class="f-brand"><a class="brand serif" href="/">THE ROBOT<span class="dot">●</span>DAILY</a>
+<p>The daily briefing on humanoids, embodied AI, and the robot economy.</p>
+<div class="socials"><a href="https://www.facebook.com/1403082602879939">Facebook</a><a href="https://www.instagram.com/therobotdaily">Instagram</a><a href="#newsletter">Newsletter</a></div></div>
+<div><h3>Sections</h3><ul><li><a href="/humanoids.html">Humanoids</a></li><li><a href="/products.html">Latest Products</a></li><li><a href="/frontier-tech.html">Frontier Tech</a></li><li><a href="/funding.html">Funding &amp; Market</a></li><li><a href="/companies.html">Company Directory</a></li><li><a href="/funding-tracker.html">Funding Tracker</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="/about.html">About</a></li><li><a href="/newsroom.html">Newsroom</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/pitch.html">Pitch Us</a></li><li><a href="mailto:contact@therobotdaily.com">Contact</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.facebook.com/1403082602879939">Facebook</a></li><li><a href="https://www.instagram.com/therobotdaily">Instagram</a></li><li><a href="#newsletter">Bot Mornings</a></li></ul></div>
+<div><h3>Friendly Links</h3><ul><li><a href="https://www.nbwpress.com" target="_blank" rel="noopener">North American Business Wire</a></li><li><a href="https://thefinancex.com" target="_blank" rel="noopener">The FinanceX</a></li><li><a href="https://southcatoday.com" target="_blank" rel="noopener">South CA Today</a></li><li><a href="https://shenlannews.com" target="_blank" rel="noopener">DeepblueX</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>&copy; 2026 The Robot Daily. All rights reserved.</span><span>No trackers. No personal data collected.</span></div>
+</div></footer>
+<script>
+(function(){
+  var bar=document.getElementById('dProg');
+  document.addEventListener('scroll',function(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    if(bar) bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  },{passive:true});
+  var btn=document.querySelector('.d-copy');
+  if(btn) btn.addEventListener('click',function(){
+    var url=btn.getAttribute('data-url');
+    var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy link';},1600);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+    else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "44fc6c1ea75049259213b78a692ee15d"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

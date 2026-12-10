@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-545ed6a8",
+  "title": "RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-06",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Generalist manipulation policies -- vision-language-action models (VLAs), world action models (WAMs) and, increasingly, vision-language models (VLMs) acting as policies -- are now ranked on purely simulated benchmarks. Two questions are left open: do these simulated scores transfer to the real robot…",
+  "source_url": "https://arxiv.org/abs/2612.09980",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-06_Physical_AI_前沿雷达_RoboShadow_Benchmarking_Bimanual_Manipulation_Polici",
+  "path": "05_研究支持/行业/2026-12-06_Physical_AI_前沿雷达_RoboShadow_Benchmarking_Bimanual_Manipulation_Polici/content.md",
+  "original_path": "",
+  "hash": "545ed6a81c975797030ec04bbfe6e3263230bcbc0a90d621e41a8c83bc3274ee",
+  "version": "v1",
+  "content_hashes": [
+    "545ed6a81c975797030ec04bbfe6e3263230bcbc0a90d621e41a8c83bc3274ee"
+  ],
+  "first_seen": "2026-12-09",
+  "imported_at": "2026-12-09",
+  "updated_at": "2026-12-09",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.09980",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-06",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Generalist manipulation policies -- vision-language-action models (VLAs), world action models (WAMs) and, increasingly, vision-language models (VLMs) acting as policies -- are now ranked on purely simulated benchmarks. Two questions are left open: do these simulated scores transfer to the real robot"
+  }
+}
