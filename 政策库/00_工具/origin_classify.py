@@ -52,6 +52,9 @@ DOMESTIC_COMPANIES = [
     # 2026-12-09：海柔创新（Hai Robotics）是深圳仓储机器人公司，标题只写
     # “海柔创新 HaiPick Climb”，缺关键词会被信源默认判成国外主体。
     "海柔创新", "海柔",
+    # 2026-12-10：零次方（上海）的融资与开源消息由 RoboHot 转述，标题里既没有
+    # 城市也没有“中国”，缺关键词会被判成国外主体、混进「每日国外动态」。
+    "零次方",
 ]
 # 中国城市/园区：标题常写“上海温宇瓦力”“深圳机器人公司”，不一定带“市”。
 # 判定顺序放在国外实体之后：特斯拉上海工厂、英伟达上海实验室仍算国外主体。
@@ -73,6 +76,9 @@ DOMESTIC_GENERIC = [
     "sunrising", "narwal", "ant group", "guangxiang", "nanyang technological",
     # 外媒常用英文名
     "geek+", "weifan", "sgmw", "hai robotics",
+    # 2026-12-10：普渡在 The Robot Daily 用英文标题（Pudu / PUDU D9），
+    # 中文名“普渡”已在公司表里，补英文名，避免外媒报道被判成国外主体。
+    "pudu",
 ]
 # 国外公司 / 机构：只在没有中国主体信号时才用
 FOREIGN_ENTITIES = [
