@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-45f9e7f2",
+  "title": "银河通用工业机器人全自主作业 100 万小时，2028 年 1 万台的部署要交给客户自己做",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "本体"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "银河通用称其工业机器人累计全自主作业 100 万小时，落地 500 个工业场景，客户包括宁德时代和西门子。创始人王鹤预计 2028 年自主部署 1 万台，靠的是客户用智能体工具自己部署，而不是银河通用派人。",
+  "source_url": "https://robrief.com/zh/articles/galbot-million-autonomous-hours-customers-deploy-2028",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_Robrief·中文_银河通用工业机器人全自主作业_100_万小时，2028_年_1_万台的部署要交给客户自己做",
+  "path": "05_研究支持/行业/2026-12-09_Robrief·中文_银河通用工业机器人全自主作业_100_万小时，2028_年_1_万台的部署要交给客户自己做/content.md",
+  "original_path": "",
+  "hash": "45f9e7f2cd60fd4468fc15f7690733a99c722298fc91e924e95bdff5510e57e9",
+  "version": "v1",
+  "content_hashes": [
+    "45f9e7f2cd60fd4468fc15f7690733a99c722298fc91e924e95bdff5510e57e9"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/galbot-million-autonomous-hours-customers-deploy-2028",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "银河通用称其工业机器人累计全自主作业 100 万小时，落地 500 个工业场景，客户包括宁德时代和西门子。创始人王鹤预计 2028 年自主部署 1 万台，靠的是客户用智能体工具自己部署，而不是银河通用派人。"
+  }
+}

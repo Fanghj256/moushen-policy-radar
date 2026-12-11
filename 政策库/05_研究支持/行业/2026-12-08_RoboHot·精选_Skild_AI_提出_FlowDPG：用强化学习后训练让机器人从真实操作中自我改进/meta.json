@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-f7f24a16",
+  "title": "Skild AI 提出 FlowDPG：用强化学习后训练让机器人从真实操作中自我改进",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Skild AI 提出 FlowDPG，一种面向流匹配策略的强化学习后训练方法，让机器人在真实操作中持续改进。在 AirPods 装配任务上，双臂 Franka 连续处理 25 个充电盒、共 50 只耳机且无需人工干预，成功率从行为克隆基线的 64% 提升到在线 RL 的 92%；炒蛋任务中 14 个阶段得分占比从 64.2% 提升到 85.8%。",
+  "source_url": "https://robohot.news/items/k6a3xihp5cgfowy0lbql9i5ju",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-08_RoboHot·精选_Skild_AI_提出_FlowDPG：用强化学习后训练让机器人从真实操作中自我改进",
+  "path": "05_研究支持/行业/2026-12-08_RoboHot·精选_Skild_AI_提出_FlowDPG：用强化学习后训练让机器人从真实操作中自我改进/content.md",
+  "original_path": "",
+  "hash": "f7f24a16ed1f775951de9d903519de91aa66d742c10da82e2c2f508f3e1c6feb",
+  "version": "v1",
+  "content_hashes": [
+    "f7f24a16ed1f775951de9d903519de91aa66d742c10da82e2c2f508f3e1c6feb"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://robohot.news/items/k6a3xihp5cgfowy0lbql9i5ju",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Skild AI 提出 FlowDPG，一种面向流匹配策略的强化学习后训练方法，让机器人在真实操作中持续改进。在 AirPods 装配任务上，双臂 Franka 连续处理 25 个充电盒、共 50 只耳机且无需人工干预，成功率从行为克隆基线的 64% 提升到在线 RL 的 92%；炒蛋任务中 14 个阶段得分占比从 64.2% 提升到 85.8%。 🔗 阅读原文 via RoboHot · https://robohot.news/items/k6a3xihp5cgfowy0lbql9i5ju"
+  }
+}

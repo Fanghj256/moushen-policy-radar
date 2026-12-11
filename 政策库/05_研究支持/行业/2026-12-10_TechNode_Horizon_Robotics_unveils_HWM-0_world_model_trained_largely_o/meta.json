@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-10048700",
+  "title": "Horizon Robotics unveils HWM-0 world model trained largely on human video",
+  "issuer": "TechNode",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Horizon Robotics has introduced HWM-0, a robot foundation world model that combines task understanding, prediction of physical changes and action generation. The system learns from approximately 107,000 hours of physical interaction data, most of it first-person video of people performing everyday a。",
+  "source_url": "https://technode.com/2026/12/10/horizon-robotics-unveils-hwm-0-world-model-trained-largely-on-human-video/",
+  "source_name": "TechNode",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-10_TechNode_Horizon_Robotics_unveils_HWM-0_world_model_trained_largely_o",
+  "path": "05_研究支持/行业/2026-12-10_TechNode_Horizon_Robotics_unveils_HWM-0_world_model_trained_largely_o/content.md",
+  "original_path": "",
+  "hash": "100487002e37b304a70a7dcd4f94e36dbd49a8510956fd084e0a112637e5fd83",
+  "version": "v1",
+  "content_hashes": [
+    "100487002e37b304a70a7dcd4f94e36dbd49a8510956fd084e0a112637e5fd83"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://technode.com/2026/12/10/horizon-robotics-unveils-hwm-0-world-model-trained-largely-on-human-video/",
+    "source_name": "TechNode",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Horizon Robotics has introduced HWM-0, a robot foundation world model that combines task understanding, prediction of physical changes and action generation. The system learns from approximately 107,000 hours of physical interaction data, most of it first-person video of people performing everyday a"
+  }
+}

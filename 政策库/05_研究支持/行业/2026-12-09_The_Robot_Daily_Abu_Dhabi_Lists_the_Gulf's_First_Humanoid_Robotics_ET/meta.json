@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-f5b814f0",
+  "title": "Abu Dhabi Lists the Gulf's First Humanoid Robotics ETF",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Lunate's Boreas VettaFi Humanoid Robots ETF, ticker ROBOTS, gives ADX investors one-ticket access to 41 companies across the humanoid supply chain. The Abu Dhabi Securities Exchange has listed the Gulf's first humanoid robotics exchange-traded fund…",
+  "source_url": "https://therobotdaily.com/abu-dhabi-humanoid-robotics-etf-robots-listing",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Abu_Dhabi_Lists_the_Gulf's_First_Humanoid_Robotics_ET",
+  "path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Abu_Dhabi_Lists_the_Gulf's_First_Humanoid_Robotics_ET/content.md",
+  "original_path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Abu_Dhabi_Lists_the_Gulf's_First_Humanoid_Robotics_ET/original.html",
+  "hash": "f5b814f08b2416413136f52ea0265328afab75537fda8f64e313369971612021",
+  "version": "v1",
+  "content_hashes": [
+    "f5b814f08b2416413136f52ea0265328afab75537fda8f64e313369971612021"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/abu-dhabi-humanoid-robotics-etf-robots-listing",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Lunate's Boreas VettaFi Humanoid Robots ETF, ticker ROBOTS, gives ADX investors one-ticket access to 41 companies across the humanoid supply chain. The Abu Dhabi Securities Exchange has listed the Gulf's first humanoid robotics exchange-traded fund, giving investors in the emirate a single AED-trade"
+  }
+}

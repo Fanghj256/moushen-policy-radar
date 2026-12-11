@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-c1e97254",
+  "title": "AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Aerial vision-language navigation opens new opportunities for greater UAV autonomy. However, existing methods focus largely on short-horizon instructions in open spaces and perform poorly on long-horizon instructions, especially in confined and cluttered environments. We propose AeroWAM…",
+  "source_url": "https://arxiv.org/abs/2612.12981",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_AeroWAM_Progress-Aware_World_Action_Model_for_Long-H",
+  "path": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_AeroWAM_Progress-Aware_World_Action_Model_for_Long-H/content.md",
+  "original_path": "",
+  "hash": "c1e97254b2a97682ac1f73d4e0c6f5a291568865d7a46459a289ea25278a4a3d",
+  "version": "v1",
+  "content_hashes": [
+    "c1e97254b2a97682ac1f73d4e0c6f5a291568865d7a46459a289ea25278a4a3d"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.12981",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Aerial vision-language navigation opens new opportunities for greater UAV autonomy. However, existing methods focus largely on short-horizon instructions in open spaces and perform poorly on long-horizon instructions, especially in confined and cluttered environments. We propose AeroWAM, a world act"
+  }
+}

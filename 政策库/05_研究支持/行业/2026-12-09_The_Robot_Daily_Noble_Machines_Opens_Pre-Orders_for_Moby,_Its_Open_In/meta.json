@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-f0ebfa36",
+  "title": "Noble Machines Opens Pre-Orders for Moby, Its Open Industrial Robot",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The Sunnyvale startup's next-generation general-purpose robot ships to first customers in Q2 2027 and debuts publicly at CES in January. Noble Machines has opened early-access pre-orders for Moby, the next generation of its general-purpose industrial robot…",
+  "source_url": "https://therobotdaily.com/noble-machines-moby-general-purpose-industrial-robot",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Noble_Machines_Opens_Pre-Orders_for_Moby,_Its_Open_In",
+  "path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Noble_Machines_Opens_Pre-Orders_for_Moby,_Its_Open_In/content.md",
+  "original_path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Noble_Machines_Opens_Pre-Orders_for_Moby,_Its_Open_In/original.html",
+  "hash": "f0ebfa3698decc5c6e88fd6432488afe6b859c2db0d1109f33f440db70cdf443",
+  "version": "v1",
+  "content_hashes": [
+    "f0ebfa3698decc5c6e88fd6432488afe6b859c2db0d1109f33f440db70cdf443"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/noble-machines-moby-general-purpose-industrial-robot",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The Sunnyvale startup's next-generation general-purpose robot ships to first customers in Q2 2027 and debuts publicly at CES in January. Noble Machines has opened early-access pre-orders for Moby, the next generation of its general-purpose industrial robot, with first commercial shipments set to beg"
+  }
+}

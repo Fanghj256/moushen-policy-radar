@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-f3abaaa0",
+  "title": "WeRide launches GENESIS 2.0 to train autonomous vehicles in controllable parallel worlds",
+  "issuer": "TechNode",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "WeRide has introduced GENESIS 2.0, a world model that generates driving scenarios and simulates different outcomes from the same starting conditions. The system supports both robotaxi development and advanced driver-assistance testing, allowing engineers to vary road layouts, weather, traffic behavi。",
+  "source_url": "https://technode.com/2026/12/10/weride-launches-genesis-2-0-to-train-autonomous-vehicles-in-controllable-parallel-worlds/",
+  "source_name": "TechNode",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-10_TechNode_WeRide_launches_GENESIS_2.0_to_train_autonomous_vehicles_in",
+  "path": "05_研究支持/行业/2026-12-10_TechNode_WeRide_launches_GENESIS_2.0_to_train_autonomous_vehicles_in/content.md",
+  "original_path": "",
+  "hash": "f3abaaa051c3352456a4fd768f949c1845ad402dd27b113d595d11a0d3df9b9e",
+  "version": "v1",
+  "content_hashes": [
+    "f3abaaa051c3352456a4fd768f949c1845ad402dd27b113d595d11a0d3df9b9e"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://technode.com/2026/12/10/weride-launches-genesis-2-0-to-train-autonomous-vehicles-in-controllable-parallel-worlds/",
+    "source_name": "TechNode",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "WeRide has introduced GENESIS 2.0, a world model that generates driving scenarios and simulates different outcomes from the same starting conditions. The system supports both robotaxi development and advanced driver-assistance testing, allowing engineers to vary road layouts, weather, traffic behavi"
+  }
+}

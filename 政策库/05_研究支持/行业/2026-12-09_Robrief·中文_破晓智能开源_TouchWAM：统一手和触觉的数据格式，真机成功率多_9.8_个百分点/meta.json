@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-8d52e41e",
+  "title": "破晓智能开源 TouchWAM：统一手和触觉的数据格式，真机成功率多 9.8 个百分点",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "破晓智能与哈工大（深圳）团队开源触觉灵巧世界动作模型 TouchWAM，用来自 29 个来源的 8048 小时数据预训练。十项双手真机任务成功率 60.1%，其中 9.8 个百分点来自把所有数据写成同一种格式。",
+  "source_url": "https://robrief.com/zh/articles/phanes-ai-touchwam-shared-format-9-8-points",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_Robrief·中文_破晓智能开源_TouchWAM：统一手和触觉的数据格式，真机成功率多_9.8_个百分点",
+  "path": "05_研究支持/行业/2026-12-09_Robrief·中文_破晓智能开源_TouchWAM：统一手和触觉的数据格式，真机成功率多_9.8_个百分点/content.md",
+  "original_path": "",
+  "hash": "8d52e41e659c72a1e94aa736e69ae2303daeac30fe1194a047fc1a7fa71a0c45",
+  "version": "v1",
+  "content_hashes": [
+    "8d52e41e659c72a1e94aa736e69ae2303daeac30fe1194a047fc1a7fa71a0c45"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/phanes-ai-touchwam-shared-format-9-8-points",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "破晓智能与哈工大（深圳）团队开源触觉灵巧世界动作模型 TouchWAM，用来自 29 个来源的 8048 小时数据预训练。十项双手真机任务成功率 60.1%，其中 9.8 个百分点来自把所有数据写成同一种格式。"
+  }
+}

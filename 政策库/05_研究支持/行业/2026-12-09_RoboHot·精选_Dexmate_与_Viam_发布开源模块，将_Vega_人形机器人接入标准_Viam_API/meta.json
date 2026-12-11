@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-297174af",
+  "title": "Dexmate 与 Viam 发布开源模块，将 Vega 人形机器人接入标准 Viam API",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "标准",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "标准"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Dexmate 与 Viam 发布开源 Viam 模块，把 Vega 人形机器人的双臂、头部、躯干、夹爪、底盘、相机、激光雷达、力/扭矩传感器和 IMU 映射为 Viam 标准组件，运行在真实硬件上。🔗 阅读原文 via RoboHot · https://robohot.news/items/htr01pk2fedljf8s874pr8oqb。",
+  "source_url": "https://robohot.news/items/htr01pk2fedljf8s874pr8oqb",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_Dexmate_与_Viam_发布开源模块，将_Vega_人形机器人接入标准_Viam_API",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_Dexmate_与_Viam_发布开源模块，将_Vega_人形机器人接入标准_Viam_API/content.md",
+  "original_path": "",
+  "hash": "297174af57126a8abf1836644f02b4e4b7d4db7116ac9bdd1dceb4609fe7b970",
+  "version": "v1",
+  "content_hashes": [
+    "297174af57126a8abf1836644f02b4e4b7d4db7116ac9bdd1dceb4609fe7b970"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://robohot.news/items/htr01pk2fedljf8s874pr8oqb",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "标准",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Dexmate 与 Viam 发布开源 Viam 模块，把 Vega 人形机器人的双臂、头部、躯干、夹爪、底盘、相机、激光雷达、力/扭矩传感器和 IMU 映射为 Viam 标准组件，运行在真实硬件上。 🔗 阅读原文 via RoboHot · https://robohot.news/items/htr01pk2fedljf8s874pr8oqb"
+  }
+}

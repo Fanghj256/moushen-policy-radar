@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-7027a0e6",
+  "title": "OmAI联汇正式发布VLX-X1 智算模组，完善端侧AI通用大脑底座布局！",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "算力/端侧"
+  ],
+  "business_line": [
+    "大脑/世界模型",
+    "端侧"
+  ],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Om AI 联汇于今日正式推出端侧多模态智算底座——VLX-X1 智算模组。",
+  "source_url": "https://www.qbitai.com/2026/12/516326.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-10_量子位_OmAI联汇正式发布VLX-X1_智算模组，完善端侧AI通用大脑底座布局！",
+  "path": "05_研究支持/行业/2026-12-10_量子位_OmAI联汇正式发布VLX-X1_智算模组，完善端侧AI通用大脑底座布局！/content.md",
+  "original_path": "",
+  "hash": "7027a0e6c1dc458a5cf41c0647ac371b192708cd65d4fdaf3389166fe257f93a",
+  "version": "v1",
+  "content_hashes": [
+    "7027a0e6c1dc458a5cf41c0647ac371b192708cd65d4fdaf3389166fe257f93a"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/516326.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "Om AI 联汇于今日正式推出端侧多模态智算底座——VLX-X1 智算模组"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-c5d10acb",
+  "title": "Reflection Robotics' RM-1 Teaches Factory Arms New Jobs From a Single Demo",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The Seattle startup's first foundation model aims to bring precise electronics assembly to millions of robot arms already on factory floors. Reflection Robotics has revealed RM-1, its first foundation model for factory work…",
+  "source_url": "https://therobotdaily.com/reflection-robotics-rm-1-foundation-model-factory-arms",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Reflection_Robotics'_RM-1_Teaches_Factory_Arms_New_Jo",
+  "path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Reflection_Robotics'_RM-1_Teaches_Factory_Arms_New_Jo/content.md",
+  "original_path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Reflection_Robotics'_RM-1_Teaches_Factory_Arms_New_Jo/original.html",
+  "hash": "c5d10acbd2bc9bc5e36a72eff2db760d953593a671d672319c2d7f1f8041a5af",
+  "version": "v1",
+  "content_hashes": [
+    "c5d10acbd2bc9bc5e36a72eff2db760d953593a671d672319c2d7f1f8041a5af"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/reflection-robotics-rm-1-foundation-model-factory-arms",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The Seattle startup's first foundation model aims to bring precise electronics assembly to millions of robot arms already on factory floors. Reflection Robotics has revealed RM-1, its first foundation model for factory work, designed to teach robot arms already installed on production lines to perfo"
+  }
+}

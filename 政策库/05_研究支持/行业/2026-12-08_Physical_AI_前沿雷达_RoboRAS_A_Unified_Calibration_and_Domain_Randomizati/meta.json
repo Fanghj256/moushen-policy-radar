@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-e84c7066",
+  "title": "RoboRAS: A Unified Calibration and Domain Randomization System for Zero-Shot Sim-to-Real",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-08",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Collecting real-world interaction data is expensive, limiting the scalability of robotic manipulation policies。",
+  "source_url": "https://arxiv.org/abs/2612.12589",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_RoboRAS_A_Unified_Calibration_and_Domain_Randomizati",
+  "path": "05_研究支持/行业/2026-12-08_Physical_AI_前沿雷达_RoboRAS_A_Unified_Calibration_and_Domain_Randomizati/content.md",
+  "original_path": "",
+  "hash": "e84c70661751a8d415aebb0f5217e88d0b6bf9f45ac112b20dda5acd3c0f05ce",
+  "version": "v1",
+  "content_hashes": [
+    "e84c70661751a8d415aebb0f5217e88d0b6bf9f45ac112b20dda5acd3c0f05ce"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.12589",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-08",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Collecting real-world interaction data is expensive, limiting the scalability of robotic manipulation policies; synthesizing data at scale in simulation for zero-shot real-world transfer is a key path to overcoming this bottleneck. However, real robots and simulators suffer from simultaneous kinemat"
+  }
+}

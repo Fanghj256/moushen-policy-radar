@@ -1,0 +1,52 @@
+{
+  "doc_id": "RES-2026-c04d79aa",
+  "title": "破晓智能与哈工大（深圳）联合开源触觉灵巧操作模型TouchWAM",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "internal",
+  "theme": [
+    "数据要素",
+    "产业"
+  ],
+  "business_line": [
+    "本体",
+    "数据"
+  ],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "破晓智能与哈尔滨工业大学（深圳）杨朔教授团队联合发布并全栈开源触觉灵巧操作模型TouchWAM，基于8,048小时跨本体统一数据预训练。该模型在HandsOn（43.0%）、Bench2Dex（69.3%）、UniVTAC（93.0%）和DexJoCo（80.4%）四项仿真基准位列第一，并在双臂22自由度灵巧手平台的十项真机任务上取得60.1%平均成功率。",
+  "source_url": "https://robohot.news/items/s241c3azdqpt7eyp6trvv42m7",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-10_RoboHot·精选_破晓智能与哈工大（深圳）联合开源触觉灵巧操作模型TouchWAM",
+  "path": "05_研究支持/行业/2026-12-10_RoboHot·精选_破晓智能与哈工大（深圳）联合开源触觉灵巧操作模型TouchWAM/content.md",
+  "original_path": "",
+  "hash": "c04d79aa84799af52145250867a2114c110c2af24da5f79296d85df642345896",
+  "version": "v1",
+  "content_hashes": [
+    "c04d79aa84799af52145250867a2114c110c2af24da5f79296d85df642345896"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://robohot.news/items/s241c3azdqpt7eyp6trvv42m7",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "破晓智能与哈尔滨工业大学（深圳）杨朔教授团队联合发布并全栈开源触觉灵巧操作模型TouchWAM，基于8,048小时跨本体统一数据预训练。该模型在HandsOn（43.0%）、Bench2Dex（69.3%）、UniVTAC（93.0%）和DexJoCo（80.4%）四项仿真基准位列第一，并在双臂22自由度灵巧手平台的十项真机任务上取得60.1%平均成功率。 🔗 阅读原文 via RoboHot · https://robohot.news/items/s241c3azdqpt7eyp6trvv42m7"
+  }
+}

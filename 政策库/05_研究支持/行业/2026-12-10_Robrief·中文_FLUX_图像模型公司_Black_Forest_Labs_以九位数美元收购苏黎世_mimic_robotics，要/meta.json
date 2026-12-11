@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-3e248249",
+  "title": "FLUX 图像模型公司 Black Forest Labs 以九位数美元收购苏黎世 mimic robotics，要自己在工厂里跑机器人",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Black Forest Labs 以九位数美元收购了此前融资仅 2000 多万美元的苏黎世灵巧操作创业公司 mimic robotics。它本来就有开源机器人模型，这次买到的是灵巧手、60 多人的团队，以及在奥迪和宝马的工厂项目。",
+  "source_url": "https://robrief.com/zh/articles/black-forest-labs-buys-mimic-robotics-factory-integrator",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_Robrief·中文_FLUX_图像模型公司_Black_Forest_Labs_以九位数美元收购苏黎世_mimic_robotics，要",
+  "path": "05_研究支持/行业/2026-12-10_Robrief·中文_FLUX_图像模型公司_Black_Forest_Labs_以九位数美元收购苏黎世_mimic_robotics，要/content.md",
+  "original_path": "",
+  "hash": "3e248249c4fc1acd35060c128557d7156110297bb99f819d2843c2d2119c99e8",
+  "version": "v1",
+  "content_hashes": [
+    "3e248249c4fc1acd35060c128557d7156110297bb99f819d2843c2d2119c99e8"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/black-forest-labs-buys-mimic-robotics-factory-integrator",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Black Forest Labs 以九位数美元收购了此前融资仅 2000 多万美元的苏黎世灵巧操作创业公司 mimic robotics。它本来就有开源机器人模型，这次买到的是灵巧手、60 多人的团队，以及在奥迪和宝马的工厂项目。"
+  }
+}

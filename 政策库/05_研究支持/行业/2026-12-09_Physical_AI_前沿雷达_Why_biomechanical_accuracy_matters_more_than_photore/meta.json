@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-ba23ff0b",
+  "title": "Why biomechanical accuracy matters more than photorealism in humanoid training",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "1HMX’s Nexus turns small batches of biomechanically accurate human demonstrations into scalable, multimodal training data for humanoid robots.。",
+  "source_url": "https://www.therobotreport.com/why-biomechanical-accuracy-matters-more-than-photorealism-in-humanoid-training/",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Why_biomechanical_accuracy_matters_more_than_photore",
+  "path": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Why_biomechanical_accuracy_matters_more_than_photore/content.md",
+  "original_path": "",
+  "hash": "ba23ff0b4d412038ea42680a5481fa86351cfea24ac3a73b7a4a9ff382e87b08",
+  "version": "v1",
+  "content_hashes": [
+    "ba23ff0b4d412038ea42680a5481fa86351cfea24ac3a73b7a4a9ff382e87b08"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://www.therobotreport.com/why-biomechanical-accuracy-matters-more-than-photorealism-in-humanoid-training/",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "1HMX’s Nexus turns small batches of biomechanically accurate human demonstrations into scalable, multimodal training data for humanoid robots."
+  }
+}

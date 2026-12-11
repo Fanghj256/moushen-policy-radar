@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-aaf4680f",
+  "title": "Samsung's Humanoid Gets a Solid-State Battery Option in the Same Slot",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "HR's battery slot takes either a 756 Wh lithium-ion pack or an 821 Wh solid-state pack, once Samsung SDI's SolidStack cells reach mass production. Samsung's factory humanoid HR will be able to run on either a conventional lithium-ion battery or a solid-state one, with both packs fitting the same slot. The lithium-ion pack holds 756 watt-hours。",
+  "source_url": "https://therobotdaily.com/samsung-hr-solid-state-battery-option",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Samsung's_Humanoid_Gets_a_Solid-State_Battery_Option",
+  "path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Samsung's_Humanoid_Gets_a_Solid-State_Battery_Option/content.md",
+  "original_path": "05_研究支持/行业/2026-12-09_The_Robot_Daily_Samsung's_Humanoid_Gets_a_Solid-State_Battery_Option/original.html",
+  "hash": "aaf4680f3b0ff11dcafc20d2a4c3a52068c3b07caece8f951372b06818ec8fd7",
+  "version": "v1",
+  "content_hashes": [
+    "aaf4680f3b0ff11dcafc20d2a4c3a52068c3b07caece8f951372b06818ec8fd7"
+  ],
+  "first_seen": "2026-12-10",
+  "imported_at": "2026-12-10",
+  "updated_at": "2026-12-10",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/samsung-hr-solid-state-battery-option",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "HR's battery slot takes either a 756 Wh lithium-ion pack or an 821 Wh solid-state pack, once Samsung SDI's SolidStack cells reach mass production. Samsung's factory humanoid HR will be able to run on either a conventional lithium-ion battery or a solid-state one, with both packs fitting the same slo"
+  }
+}

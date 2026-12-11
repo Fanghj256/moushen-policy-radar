@@ -18,21 +18,22 @@
   "deadline": "",
   "status": "待研判",
   "priority": 4,
-  "summary": "//www.cac.gov.cn/pdf/web/viewer.html?file=//www.cac.gov.cn/rootimages/uploadimg/1798575514293769/1798575514293769.pdf //www.cac.gov.cn/rootimages/uploadimg/1798575514293769/1798575514293769.pdf。",
+  "summary": "//www.cac.gov.cn/pdf/web/viewer.html?file=//www.cac.gov.cn/rootimages/uploadimg/1798662463266162/1798662463266162.pdf //www.cac.gov.cn/rootimages/uploadimg/1798662463266162/1798662463266162.pdf。",
   "source_url": "https://www.cac.gov.cn/2026-12/09/c_1798575514011407.htm",
   "source_name": "中央网信办·网信要闻",
   "source_tier": "L1",
   "folder": "02_部委产业/原文/2026-12-09_中央网信办·网信要闻_互联网新闻信息稿源单位名单",
-  "path": "02_部委产业/原文/2026-12-09_中央网信办·网信要闻_互联网新闻信息稿源单位名单/content.md",
-  "original_path": "02_部委产业/原文/2026-12-09_中央网信办·网信要闻_互联网新闻信息稿源单位名单/original.html",
-  "hash": "183821ebcffa4407a3fe66b41ca303eef54d565a7f4cad1a50a7bc08ff7ac132",
-  "version": "v1",
+  "path": "02_部委产业/原文/2026-12-09_中央网信办·网信要闻_互联网新闻信息稿源单位名单/content_v2.md",
+  "original_path": "02_部委产业/原文/2026-12-09_中央网信办·网信要闻_互联网新闻信息稿源单位名单/original_v2.html",
+  "hash": "62bc485874a4ff5277e7646fce393163b6a41620e383a0c85c437aadb657cdd8",
+  "version": "v2",
   "content_hashes": [
-    "183821ebcffa4407a3fe66b41ca303eef54d565a7f4cad1a50a7bc08ff7ac132"
+    "183821ebcffa4407a3fe66b41ca303eef54d565a7f4cad1a50a7bc08ff7ac132",
+    "62bc485874a4ff5277e7646fce393163b6a41620e383a0c85c437aadb657cdd8"
   ],
   "first_seen": "2026-12-09",
   "imported_at": "2026-12-09",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "source_item": {
     "source_url": "https://www.cac.gov.cn/2026-12/09/c_1798575514011407.htm",
     "source_name": "中央网信办·网信要闻",
@@ -43,6 +44,6 @@
     "source_tier": "L1",
     "region": "国内",
     "origin": "国内",
-    "summary": "互联网新闻信息稿源单位名单 //www.cac.gov.cn/pdf/web/viewer.html?file=//www.cac.gov.cn/rootimages/uploadimg/1798575514293769/1798575514293769.pdf //www.cac.gov.cn/rootimages/uploadimg/1798575514293769/1798575514293769.pdf"
+    "summary": "互联网新闻信息稿源单位名单 //www.cac.gov.cn/pdf/web/viewer.html?file=//www.cac.gov.cn/rootimages/uploadimg/1798662463266162/1798662463266162.pdf //www.cac.gov.cn/rootimages/uploadimg/1798662463266162/1798662463266162.pdf"
   }
 }
