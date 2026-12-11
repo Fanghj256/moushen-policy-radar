@@ -1,0 +1,51 @@
+【每日政策看点 · 12-11】
+今日无新增申报/政策窗口。
+
+【每日行业热点 · 12-11】
+
+1. [新闻] 千诀 PoliAct-CA1 登顶 RoboMME-Plus：49.81% 记忆泛化第一
+量子位 · 2026-12-10
+千诀科技的机器人操作智能体 PoliAct-CA1 在 12 月 9 日登顶密歇根大学与斯坦福联合推出的 RoboMME-Plus 记忆泛化评测官网总榜，综合成绩 49.81%。它在时间记忆、物体记忆、动作模仿三类拿下第一，16 项任务 14 项进前三，一周前还以 75.7% 拿下英伟达与 INSAIT 的 LADDER-Lite 最高公开成绩。
+https://www.qbitai.com/2026/12/516244.html
+
+2. [新闻] 银河通用工业机器人累计全自主作业 100 万小时
+Robrief·中文 · 2026-12-09
+银河通用称其工业机器人累计全自主作业已达 100 万小时，落地 500 个工业场景，客户包括宁德时代和西门子。创始人王鹤预计 2028 年自主部署 1 万台，路径是让客户用智能体工具自己完成部署，而不是由银河通用派人驻场。
+https://robrief.com/zh/articles/galbot-million-autonomous-hours-customers-deploy-2028
+
+3. [新闻] 物原科技 TensorOrbit：四场盲测压过英伟达与谷歌
+Physical AI 前沿雷达 · 2026-12-09
+成立五个月的物原科技发布物理世界模拟器 TensorOrbit，从真实观测出发构建可交互世界，并在四场盲测中成绩超过英伟达与谷歌的方案。公司称其同时解决物理真实性、训练闭环与具身 Scaling 三个问题，一个月内已连续完成两轮过亿美元融资。
+https://www.leiphone.com/category/academic/PpFHBRiUw8hJPraP.html
+
+【每日国外动态 · 12-11】
+
+1. [新闻] 地平线发布 HWM-0 世界模型：约 10.7 万小时数据，主体是人类第一视角视频
+TechNode · 2026-12-10
+地平线（Horizon Robotics）发布机器人基础世界模型 HWM-0，把任务理解、物理变化预测与动作生成合在一个模型里。该系统用约 10.7 万小时物理交互数据训练，其中大部分是人类日常活动的第一视角视频。
+https://technode.com/2026/12/10/horizon-robotics-unveils-hwm-0-world-model-trained-largely-on-human-video/
+
+2. [新闻] RoboTruck 完成 59 亿日元 A 轮，保险与通信方入股
+Robrief·中文 · 2026-12-09
+东京自动驾驶卡车创业公司 RoboTruck 完成 59 亿日元 A 轮：东京海上日动、NTT Docomo Ventures、电通风投与 DBJ Capital 提供约 7 亿日元股权融资，另有约 15 亿日元银行贷款。新股东提供的正是物流公司自己运营无人卡车所需的保险与通信能力。
+https://robrief.com/zh/articles/robotruck-series-a-5-9-billion-yen-insurer-docomo
+
+3. [新闻] 富士通发布 Kozuchi 物理 OS V1.0：多机协同加 VLA 安全防护
+The Robot Daily · 2026-12-10
+富士通 12 月 9 日在川崎发布 Kozuchi Physical OS V1.0，把 3D 数字孪生、多机协同与 VLA 安全防护合为一体，面向机器人与人在同一现场作业的工厂。公司称搭配 Physical Intelligence 的 pi0.5 模型时机器人动作平均快 2.4 倍，异常条件下安全完成任务的比例约为传统方法的 3 倍。
+https://therobotdaily.com/fujitsu-kozuchi-physical-os-v1
+
+4. [新闻] 三星工厂人形 HR 同一电池仓兼容 756Wh 锂电与 821Wh 固态电池
+The Robot Daily · 2026-12-09
+三星的工厂人形机器人 HR 将能在同一个电池仓里装 756Wh 锂离子电池或 821Wh 固态电池，后者来自三星 SDI，能量多约 9% 且无需改动设计。锂电版随 HR 在 CES 2027 亮相、2027 年下半年进三星家电与芯片产线，固态版要等 SolidStack 量产后跟进。
+https://therobotdaily.com/samsung-hr-solid-state-battery-option
+
+5. [新闻] Noble Machines 开放 Moby 预订：演示即改任务，2027 年二季度首批交付
+The Robot Daily · 2026-12-09
+Sunnyvale 创业公司 Noble Machines 12 月 9 日开放下一代通用工业机器人 Moby 的早期预订，首批商用交付定在 2027 年二季度，2027 年 1 月 CES 首次公开亮相。Moby 面向工地、物流与工厂，靠演示一遍就能改任务，并在全身控制、技能与任务编排各层开放接口与数据。
+https://therobotdaily.com/noble-machines-moby-general-purpose-industrial-robot
+
+6. [新闻] Reflection Robotics 发布 RM-1：看一次演示就能给存量机械臂换活
+The Robot Daily · 2026-12-09
+西雅图创业公司 Reflection Robotics 12 月 9 日发布首个工厂作业基础模型 RM-1，机械臂看一段短演示即可完成元件分拣、拧螺丝等精密装配。公司自研随臂相机称可达亚毫米精度，模型用数万小时视频训练。
+https://therobotdaily.com/reflection-robotics-rm-1-foundation-model-factory-arms
