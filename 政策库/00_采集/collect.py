@@ -74,6 +74,7 @@ LEVEL_FOLDER = {
     "部委": "02_部委产业",
     "上海": "03_上海市",
     "区级园区": "04_区级园区",
+    "国际": "05_研究支持",
     "研究": "05_研究支持",
 }
 LEVEL_CODE = {
@@ -81,6 +82,7 @@ LEVEL_CODE = {
     "部委": "MIN",
     "上海": "SH",
     "区级园区": "DIST",
+    "国际": "INT",
     "研究": "RES",
 }
 
@@ -285,6 +287,13 @@ def map_type(src, item) -> str:
 
 
 def type_folder(level: str, doc_type: str) -> str:
+    if level == "国际":
+        # 国际条目仍归 05_研究支持 下的既有子目录，避免搬动已有文件；level 是唯一分类字段。
+        if doc_type == "竞品":
+            return "05_研究支持/竞品"
+        if doc_type == "数据":
+            return "05_研究支持/数据"
+        return "05_研究支持/行业"
     if level == "研究":
         if doc_type == "竞品":
             return "05_研究支持/竞品"
@@ -457,7 +466,7 @@ def build_doc(item, src, existing=None):
     summary = make_summary(content, title)
     publish_date = str(item.get("publish_date") or today())
     hint = str(item.get("level_hint") or "")
-    level_map = {"区级": "区级园区", "上海市": "上海", "国家": "国家"}
+    level_map = {"区级": "区级园区", "上海市": "上海", "国家": "国家", "国际": "国际"}
     level = level_map.get(hint) or map_level(src)
     doc_type = map_type(src, item)
     department = str(item.get("department") or "").strip()
@@ -515,6 +524,10 @@ def build_doc(item, src, existing=None):
     origin = classify_origin(
         title, content or summary, src.get("region") or "国内"
     )
+    # 层级与来源范围互斥：事件主体在国外 → 国际；外媒报道中国公司仍归研究。
+    # 手工传入 level_hint 时以人工为准，避免自动分类覆盖人工判断。
+    if not hint and origin == "国外" and level == "研究":
+        level = "国际"
     content_hash = hashlib.sha256(content.encode("utf-8")).hexdigest()
     year = publish_date[:4] if re.match(r"\d{4}", publish_date) else str(date.today().year)
     code = LEVEL_CODE.get(level, "DOC")

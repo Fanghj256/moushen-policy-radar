@@ -55,6 +55,7 @@ const LEVELS = [
   { id: '部委', label: '部委' },
   { id: '上海', label: '上海' },
   { id: '区级园区', label: '区级园区' },
+  { id: '国际', label: '国际' },
   { id: '研究', label: '研究' },
 ];
 

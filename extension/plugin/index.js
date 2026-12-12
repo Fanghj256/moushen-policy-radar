@@ -229,7 +229,7 @@ export default {
           type: 'object',
           properties: {
             query: { type: 'string', description: 'Keyword in title, issuer, doc number, theme, business line or summary.' },
-            level: { type: 'string', enum: ['国家', '部委', '上海', '区级园区', '研究', '报告'], description: 'Optional level filter.' },
+            level: { type: 'string', enum: ['国家', '部委', '上海', '区级园区', '国际', '研究', '报告'], description: 'Optional level filter.' },
             type: { type: 'string', enum: ['原文', '新闻', '解读', '数据', '申报', '竞品', '报告'], description: 'Optional type filter.' },
             limit: { type: 'integer', minimum: 1, maximum: 50, description: 'Maximum results, default 10.' },
           },
