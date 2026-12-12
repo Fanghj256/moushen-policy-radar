@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-d98db316",
+  "title": "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Robot policy learning requires extensive interaction, yet exploration on physical hardware is costly and poses safety risks. A substantial sim-to-real gap limits the transfer of policies trained in physics-based simulators. To address these challenges, we introduce LinearEWM, a video world model that acts as a fast…",
+  "source_url": "https://arxiv.org/abs/2612.10559",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_LinearEWM_Linear-Time_Action-Conditioned_Embodied_Wo",
+  "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_LinearEWM_Linear-Time_Action-Conditioned_Embodied_Wo/content.md",
+  "original_path": "",
+  "hash": "d98db316e61ac5bdccfcdb7e59de8e3062dc078d0cbc638419e56d8907473d33",
+  "version": "v1",
+  "content_hashes": [
+    "d98db316e61ac5bdccfcdb7e59de8e3062dc078d0cbc638419e56d8907473d33"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.10559",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Robot policy learning requires extensive interaction, yet exploration on physical hardware is costly and poses safety risks. A substantial sim-to-real gap limits the transfer of policies trained in physics-based simulators. To address these challenges, we introduce LinearEWM, a video world model tha"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-5c587e9a",
+  "title": "无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地",
+  "issuer": "量子位",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国内",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "算力/端侧"
+  ],
+  "business_line": [
+    "端侧"
+  ],
+  "publish_date": "2026-12-11",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "攻坚整机推理、端云协同与内生安全三道关。",
+  "source_url": "https://www.qbitai.com/2026/12/516549.html",
+  "source_name": "量子位",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-11_量子位_无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地",
+  "path": "05_研究支持/行业/2026-12-11_量子位_无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地/content.md",
+  "original_path": "",
+  "hash": "5c587e9a94aa4f2da7c5d1295a855fc00a4b7b25cf7dfa46b07f70c834255192",
+  "version": "v1",
+  "content_hashes": [
+    "5c587e9a94aa4f2da7c5d1295a855fc00a4b7b25cf7dfa46b07f70c834255192"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://www.qbitai.com/2026/12/516549.html",
+    "source_name": "量子位",
+    "publish_date": "2026-12-11",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国内",
+    "origin": "国内",
+    "summary": "攻坚整机推理、端云协同与内生安全三道关"
+  }
+}

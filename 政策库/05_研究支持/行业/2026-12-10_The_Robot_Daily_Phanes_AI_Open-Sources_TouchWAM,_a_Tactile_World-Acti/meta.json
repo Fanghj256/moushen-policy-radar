@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-a1f61721",
+  "title": "Phanes AI Open-Sources TouchWAM, a Tactile World-Action Model for Dexterous Hands",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Trained on 8,048 hours of cross-embodiment data, it hit 60.1% on 10 real-robot dexterous tasks. Its weights, data and code are now public. Phanes AI has released TouchWAM, a tactile dexterous world-action model, and open-sourced the full stack behind it. The Chinese embodied-AI company developed the model with researchers at Harbin Institute of Technology…",
+  "source_url": "https://therobotdaily.com/phanes-ai-touchwam-tactile-world-action-model",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Phanes_AI_Open-Sources_TouchWAM,_a_Tactile_World-Acti",
+  "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Phanes_AI_Open-Sources_TouchWAM,_a_Tactile_World-Acti/content.md",
+  "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Phanes_AI_Open-Sources_TouchWAM,_a_Tactile_World-Acti/original.html",
+  "hash": "a1f61721f49ef9bcb0fd8342561f7854c35ae2083cf7550d0eb81230fb5fd63f",
+  "version": "v1",
+  "content_hashes": [
+    "a1f61721f49ef9bcb0fd8342561f7854c35ae2083cf7550d0eb81230fb5fd63f"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/phanes-ai-touchwam-tactile-world-action-model",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Trained on 8,048 hours of cross-embodiment data, it hit 60.1% on 10 real-robot dexterous tasks. Its weights, data and code are now public. Phanes AI has released TouchWAM, a tactile dexterous world-action model, and open-sourced the full stack behind it. The Chinese embodied-AI company developed the"
+  }
+}

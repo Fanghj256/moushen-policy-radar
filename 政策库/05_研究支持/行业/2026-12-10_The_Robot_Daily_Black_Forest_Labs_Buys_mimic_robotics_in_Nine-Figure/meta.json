@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-8e9eaaeb",
+  "title": "Black Forest Labs Buys mimic robotics in Nine-Figure Deal",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The FLUX maker is turning its Zurich acquisition into a robotics division, with 60-plus staff and factory-tested video-action models. Black Forest Labs has acquired mimic robotics, the Zurich-based robot-learning company…",
+  "source_url": "https://therobotdaily.com/black-forest-labs-acquires-mimic-robotics",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Black_Forest_Labs_Buys_mimic_robotics_in_Nine-Figure",
+  "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Black_Forest_Labs_Buys_mimic_robotics_in_Nine-Figure/content.md",
+  "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Black_Forest_Labs_Buys_mimic_robotics_in_Nine-Figure/original.html",
+  "hash": "8e9eaaebbb4a2155ecca58d592dd622c0c6b58959bfe433faa5728bfa5ecb5cb",
+  "version": "v1",
+  "content_hashes": [
+    "8e9eaaebbb4a2155ecca58d592dd622c0c6b58959bfe433faa5728bfa5ecb5cb"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/black-forest-labs-acquires-mimic-robotics",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The FLUX maker is turning its Zurich acquisition into a robotics division, with 60-plus staff and factory-tested video-action models. Black Forest Labs has acquired mimic robotics, the Zurich-based robot-learning company, in a nine-figure deal the companies describe as the largest acquisition of a r"
+  }
+}

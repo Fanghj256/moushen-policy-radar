@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-2544b218",
+  "title": "Black Forest Labs 以九位数收购苏黎世机器人学习公司 mimic robotics",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "具身智能",
+    "产业"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Black Forest Labs 宣布以九位数金额收购苏黎世全栈机器人学习公司 mimic robotics，新团队将作为 Black Forest Labs Robotics 部门运营，专注通用机器人基础模型与面向工业部署的机器人。🔗 阅读原文 via RoboHot · https://robohot.news/items/zwgpdmidh2rvovf2yxhyrev6t。",
+  "source_url": "https://robohot.news/items/zwgpdmidh2rvovf2yxhyrev6t",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-10_RoboHot·精选_Black_Forest_Labs_以九位数收购苏黎世机器人学习公司_mimic_robotics",
+  "path": "05_研究支持/行业/2026-12-10_RoboHot·精选_Black_Forest_Labs_以九位数收购苏黎世机器人学习公司_mimic_robotics/content.md",
+  "original_path": "",
+  "hash": "2544b218e4228a30eccfee0727db499f5ae499a5f9004b35df3fbe2e7221f266",
+  "version": "v1",
+  "content_hashes": [
+    "2544b218e4228a30eccfee0727db499f5ae499a5f9004b35df3fbe2e7221f266"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://robohot.news/items/zwgpdmidh2rvovf2yxhyrev6t",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Black Forest Labs 宣布以九位数金额收购苏黎世全栈机器人学习公司 mimic robotics，新团队将作为 Black Forest Labs Robotics 部门运营，专注通用机器人基础模型与面向工业部署的机器人。 🔗 阅读原文 via RoboHot · https://robohot.news/items/zwgpdmidh2rvovf2yxhyrev6t"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-fbefe9d0",
+  "title": "Efficient Real-World RL Post-Training in OOD Environments",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "人工智能"
+  ],
+  "business_line": [
+    "大脑/世界模型"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment…",
+  "source_url": "https://arxiv.org/abs/2612.15351",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Efficient_Real-World_RL_Post-Training_in_OOD_Environ",
+  "path": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Efficient_Real-World_RL_Post-Training_in_OOD_Environ/content.md",
+  "original_path": "",
+  "hash": "fbefe9d0f737b21de7f2ea75948e1fbadd84d5d86cc27264ae2721d32d25c782",
+  "version": "v1",
+  "content_hashes": [
+    "fbefe9d0f737b21de7f2ea75948e1fbadd84d5d86cc27264ae2721d32d25c782"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.15351",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in"
+  }
+}

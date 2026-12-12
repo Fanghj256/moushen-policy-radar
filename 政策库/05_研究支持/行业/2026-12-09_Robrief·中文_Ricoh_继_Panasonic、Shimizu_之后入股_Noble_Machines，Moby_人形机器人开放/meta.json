@@ -1,0 +1,51 @@
+{
+  "doc_id": "RES-2026-4aba0f21",
+  "title": "Ricoh 继 Panasonic、Shimizu 之后入股 Noble Machines，Moby 人形机器人开放预订、2027 年二季度交付",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "具身智能",
+    "财政金融"
+  ],
+  "business_line": [
+    "本体"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Ricoh 旗下风投基金投资了这家硅谷人形机器人公司，并表示将研究机器人的导入、运营和维护服务。Noble 点名的四家新战略投资方中有三家来自日本：施工测试方、探索用途的家电企业和服务网络，都在 Moby 出货前就位。",
+  "source_url": "https://robrief.com/zh/articles/noble-machines-moby-q2-2027-ricoh-panasonic-japan-backers",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-09_Robrief·中文_Ricoh_继_Panasonic、Shimizu_之后入股_Noble_Machines，Moby_人形机器人开放",
+  "path": "05_研究支持/行业/2026-12-09_Robrief·中文_Ricoh_继_Panasonic、Shimizu_之后入股_Noble_Machines，Moby_人形机器人开放/content.md",
+  "original_path": "",
+  "hash": "4aba0f21adbcc408988d98433bda6f35ce1f2b89e8ae89f583b9ad39136bad6a",
+  "version": "v1",
+  "content_hashes": [
+    "4aba0f21adbcc408988d98433bda6f35ce1f2b89e8ae89f583b9ad39136bad6a"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/noble-machines-moby-q2-2027-ricoh-panasonic-japan-backers",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Ricoh 旗下风投基金投资了这家硅谷人形机器人公司，并表示将研究机器人的导入、运营和维护服务。Noble 点名的四家新战略投资方中有三家来自日本：施工测试方、探索用途的家电企业和服务网络，都在 Moby 出货前就位。"
+  }
+}

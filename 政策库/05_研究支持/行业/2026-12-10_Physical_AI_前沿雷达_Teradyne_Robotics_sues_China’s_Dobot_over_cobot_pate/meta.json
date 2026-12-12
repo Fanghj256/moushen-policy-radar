@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-c2e87538",
+  "title": "Teradyne Robotics sues China’s Dobot over cobot patents",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The lawsuit names Shenzhen Dobot and its German subsidiary, Dobot Europe, as well as distributors Diatom, LW Learningwellsw, and Dobotnu.。",
+  "source_url": "https://www.therobotreport.com/teradyne-robotics-sues-chinas-dobot-over-cobot-patents/",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-10_Physical_AI_前沿雷达_Teradyne_Robotics_sues_China’s_Dobot_over_cobot_pate",
+  "path": "05_研究支持/行业/2026-12-10_Physical_AI_前沿雷达_Teradyne_Robotics_sues_China’s_Dobot_over_cobot_pate/content.md",
+  "original_path": "",
+  "hash": "c2e875381b1e6253e379ed27c3c07cca1fae98d1b07d66f0376af10b75a03c46",
+  "version": "v1",
+  "content_hashes": [
+    "c2e875381b1e6253e379ed27c3c07cca1fae98d1b07d66f0376af10b75a03c46"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://www.therobotreport.com/teradyne-robotics-sues-chinas-dobot-over-cobot-patents/",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "The lawsuit names Shenzhen Dobot and its German subsidiary, Dobot Europe, as well as distributors Diatom, LW Learningwellsw, and Dobotnu."
+  }
+}

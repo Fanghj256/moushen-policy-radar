@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-36e9e4a8",
+  "title": "Galbot Unveils AstraBrain Model Stack and a New Full-Size Humanoid, Targeting 10,000 Robots by 2028",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The Beijing event paired a world-action model with a reinforcement-learning tuner and a dexterous hand, plus a new bipedal humanoid. Galaxy General Robotics, known as Galbot…",
+  "source_url": "https://therobotdaily.com/galbot-astrabrain-wam-humanoid",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Galbot_Unveils_AstraBrain_Model_Stack_and_a_New_Full-",
+  "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Galbot_Unveils_AstraBrain_Model_Stack_and_a_New_Full-/content.md",
+  "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Galbot_Unveils_AstraBrain_Model_Stack_and_a_New_Full-/original.html",
+  "hash": "36e9e4a8e8d9fc48cdf239e556051adad2edef32286056f99bd2bbb66483236e",
+  "version": "v1",
+  "content_hashes": [
+    "36e9e4a8e8d9fc48cdf239e556051adad2edef32286056f99bd2bbb66483236e"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/galbot-astrabrain-wam-humanoid",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "The Beijing event paired a world-action model with a reinforcement-learning tuner and a dexterous hand, plus a new bipedal humanoid. Galaxy General Robotics, known as Galbot, has unveiled a full upgrade of its AstraBrain embodied AI model and a new full-size bipedal humanoid at its 2026 Global Ecosy"
+  }
+}

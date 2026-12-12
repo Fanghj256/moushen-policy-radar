@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-39766e66",
+  "title": "DEEPX to debut DX-Newton robotics platform and physical AI demos at CES 2027",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The Korean chipmaker’s booth pairs a welding cobot and a voice-commanded robot with its low-power NPU, plus a 5W generative AI chip. DEEPX will exhibit at CES 2027 in Las Vegas, January 6 to 9…",
+  "source_url": "https://therobotdaily.com/deepx-dx-newton-ces-2027",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_DEEPX_to_debut_DX-Newton_robotics_platform_and_physic",
+  "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_DEEPX_to_debut_DX-Newton_robotics_platform_and_physic/content.md",
+  "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_DEEPX_to_debut_DX-Newton_robotics_platform_and_physic/original.html",
+  "hash": "39766e666b3925d3aa4707492df3f6aa0c8a369d70cabe0517d2a27f5184f149",
+  "version": "v1",
+  "content_hashes": [
+    "39766e666b3925d3aa4707492df3f6aa0c8a369d70cabe0517d2a27f5184f149"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/deepx-dx-newton-ces-2027",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The Korean chipmaker’s booth pairs a welding cobot and a voice-commanded robot with its low-power NPU, plus a 5W generative AI chip. DEEPX will exhibit at CES 2027 in Las Vegas, January 6 to 9, with a booth one and a half times larger than last year’s and organized into six themed zones under the ba"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-e517a368",
+  "title": "Deleted Job Listing Reveals Anthropic Is Building Robots In-House",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-11",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "A posting for a robotics security researcher cited 'our in-house robot builds' — then vanished after Business Insider asked about it. A job posting Anthropic published — and then pulled — has revealed the clearest public sign yet that the AI lab is building its own robot hardware. The listing…",
+  "source_url": "https://therobotdaily.com/anthropic-building-robots-in-house-deleted-job-listing",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-11_The_Robot_Daily_Deleted_Job_Listing_Reveals_Anthropic_Is_Building_Rob",
+  "path": "05_研究支持/行业/2026-12-11_The_Robot_Daily_Deleted_Job_Listing_Reveals_Anthropic_Is_Building_Rob/content.md",
+  "original_path": "05_研究支持/行业/2026-12-11_The_Robot_Daily_Deleted_Job_Listing_Reveals_Anthropic_Is_Building_Rob/original.html",
+  "hash": "e517a36861abd1345dd2e21de23bb51b5e70b6a2b4a796504e755e40e4e7ed1c",
+  "version": "v1",
+  "content_hashes": [
+    "e517a36861abd1345dd2e21de23bb51b5e70b6a2b4a796504e755e40e4e7ed1c"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/anthropic-building-robots-in-house-deleted-job-listing",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-11",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "A posting for a robotics security researcher cited 'our in-house robot builds' — then vanished after Business Insider asked about it. A job posting Anthropic published — and then pulled — has revealed the clearest public sign yet that the AI lab is building its own robot hardware. The listing, for a"
+  }
+}

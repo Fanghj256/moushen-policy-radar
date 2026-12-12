@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-acbd52f6",
+  "title": "SpatialRT：面向具身仿真的纯 CUDA 渲染引擎，加速超过 200 倍",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [
+    "场景"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "SpatialRT 是一个独立的纯 CUDA 渲染引擎，将物理与视觉渲染完全解耦，并配套城市级交互世界 SpatialWorld。它可编译静态几何与全局光照为共享的 O(1) GPU 场景缓存，支持 65,535 个并发世界、1.01M FPS，在多 GPU 集群上实现 342x-1,427x 的写实仿真加速。🔗 阅读原文 via RoboHot · https://robohot.news/items/y0mq6s17rts9zmo8ozhiv0636。",
+  "source_url": "https://robohot.news/items/y0mq6s17rts9zmo8ozhiv0636",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_SpatialRT：面向具身仿真的纯_CUDA_渲染引擎，加速超过_200_倍",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_SpatialRT：面向具身仿真的纯_CUDA_渲染引擎，加速超过_200_倍/content.md",
+  "original_path": "",
+  "hash": "acbd52f67994ee40f3b5a9f070f366d418e4e0b75af6df2f69344d11a2b800a3",
+  "version": "v1",
+  "content_hashes": [
+    "acbd52f67994ee40f3b5a9f070f366d418e4e0b75af6df2f69344d11a2b800a3"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://robohot.news/items/y0mq6s17rts9zmo8ozhiv0636",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "SpatialRT 是一个独立的纯 CUDA 渲染引擎，将物理与视觉渲染完全解耦，并配套城市级交互世界 SpatialWorld。它可编译静态几何与全局光照为共享的 O(1) GPU 场景缓存，支持 65,535 个并发世界、1.01M FPS，在多 GPU 集群上实现 342x-1,427x 的写实仿真加速。 🔗 阅读原文 via RoboHot · https://robohot.news/items/y0mq6s17rts9zmo8ozhiv0636"
+  }
+}

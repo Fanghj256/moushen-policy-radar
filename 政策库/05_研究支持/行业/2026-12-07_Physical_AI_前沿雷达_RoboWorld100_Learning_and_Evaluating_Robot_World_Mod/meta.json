@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-3d454def",
+  "title": "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play",
+  "issuer": "Physical AI 前沿雷达",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-07",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Action-conditioned world models promise learned simulators for robot policy evaluation and reinforcement learning, but must capture physical interactions beyond the execution patterns of individual tasks. Task-relevant play broadens interaction coverage beyond prescribed solutions, yet existing play datasets remain limited in task, robot platform…",
+  "source_url": "https://arxiv.org/abs/2612.11069",
+  "source_name": "Physical AI 前沿雷达",
+  "source_tier": "L3",
+  "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_RoboWorld100_Learning_and_Evaluating_Robot_World_Mod",
+  "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_RoboWorld100_Learning_and_Evaluating_Robot_World_Mod/content.md",
+  "original_path": "",
+  "hash": "3d454def052bf37b09a7b062d41314c1f933245074ecf7ffe129693784953407",
+  "version": "v1",
+  "content_hashes": [
+    "3d454def052bf37b09a7b062d41314c1f933245074ecf7ffe129693784953407"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://arxiv.org/abs/2612.11069",
+    "source_name": "Physical AI 前沿雷达",
+    "publish_date": "2026-12-07",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L3",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Action-conditioned world models promise learned simulators for robot policy evaluation and reinforcement learning, but must capture physical interactions beyond the execution patterns of individual tasks. Task-relevant play broadens interaction coverage beyond prescribed solutions, yet existing play"
+  }
+}

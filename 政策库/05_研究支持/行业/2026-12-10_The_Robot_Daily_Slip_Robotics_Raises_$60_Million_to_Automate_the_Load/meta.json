@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-ce02ff68",
+  "title": "Slip Robotics Raises $60 Million to Automate the Loading Dock",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "The Atlanta startup's robots move 20,000-pound flatbed loads in a single move, and the round brings its total funding to $105 million. Slip Robotics has raised a $60 million Series C led by Event Horizon Capital, bringing its total funding to $105 million. The Atlanta company builds autonomous robots that move the heaviest loads in industry…",
+  "source_url": "https://therobotdaily.com/slip-robotics-60m-series-c",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Slip_Robotics_Raises_$60_Million_to_Automate_the_Load",
+  "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Slip_Robotics_Raises_$60_Million_to_Automate_the_Load/content.md",
+  "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Slip_Robotics_Raises_$60_Million_to_Automate_the_Load/original.html",
+  "hash": "ce02ff68364543f5304857f3e2069b8e989f877edf9d0e95ab6bffc77d642f1b",
+  "version": "v1",
+  "content_hashes": [
+    "ce02ff68364543f5304857f3e2069b8e989f877edf9d0e95ab6bffc77d642f1b"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/slip-robotics-60m-series-c",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "The Atlanta startup's robots move 20,000-pound flatbed loads in a single move, and the round brings its total funding to $105 million. Slip Robotics has raised a $60 million Series C led by Event Horizon Capital, bringing its total funding to $105 million. The Atlanta company builds autonomous robot"
+  }
+}

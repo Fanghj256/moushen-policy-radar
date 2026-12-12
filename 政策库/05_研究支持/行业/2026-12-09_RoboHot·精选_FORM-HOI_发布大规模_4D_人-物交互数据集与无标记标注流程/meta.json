@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-7cfe6596",
+  "title": "FORM-HOI 发布大规模 4D 人-物交互数据集与无标记标注流程",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "FORM-HOI 是一个大规模 4D 人-物交互数据集，包含 50 名受试者与 96 件日常物品交互的 43.6 小时多视角立体视频，采集过程不使用标记或可穿戴传感器。🔗 阅读原文 via RoboHot · https://robohot.news/items/didtdbaozu4shlp8af9jrgw0t。",
+  "source_url": "https://robohot.news/items/didtdbaozu4shlp8af9jrgw0t",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_FORM-HOI_发布大规模_4D_人-物交互数据集与无标记标注流程",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_FORM-HOI_发布大规模_4D_人-物交互数据集与无标记标注流程/content.md",
+  "original_path": "",
+  "hash": "7cfe65968bf850bf34e2f7c76b879b0544c0b4b6885f9fd9fe16d6311ac37d22",
+  "version": "v1",
+  "content_hashes": [
+    "7cfe65968bf850bf34e2f7c76b879b0544c0b4b6885f9fd9fe16d6311ac37d22"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://robohot.news/items/didtdbaozu4shlp8af9jrgw0t",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "FORM-HOI 是一个大规模 4D 人-物交互数据集，包含 50 名受试者与 96 件日常物品交互的 43.6 小时多视角立体视频，采集过程不使用标记或可穿戴传感器。 🔗 阅读原文 via RoboHot · https://robohot.news/items/didtdbaozu4shlp8af9jrgw0t"
+  }
+}

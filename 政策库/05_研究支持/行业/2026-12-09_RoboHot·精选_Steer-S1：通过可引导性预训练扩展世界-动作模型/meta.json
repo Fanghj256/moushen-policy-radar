@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-ea19f7aa",
+  "title": "Steer-S1：通过可引导性预训练扩展世界-动作模型",
+  "issuer": "RoboHot·精选",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "internal",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-09",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Steer-S1 是一个可引导的世界-动作模型（WAM），由外部视觉语言模型（VLM）指定做什么、操作哪个物体以及如何移动，再将其转化为精确动作。研究团队用 6500 小时的 SteerData 语料做可引导性预训练，并提出 Guidance Progress Modeling（GPM）联合预测动作与未来视觉状态。🔗 阅读原文 via RoboHot · https://robohot.news/items/keclwfcbenxpt8q8wo7gx0pol。",
+  "source_url": "https://robohot.news/items/keclwfcbenxpt8q8wo7gx0pol",
+  "source_name": "RoboHot·精选",
+  "source_tier": "L2",
+  "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_Steer-S1：通过可引导性预训练扩展世界-动作模型",
+  "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_Steer-S1：通过可引导性预训练扩展世界-动作模型/content.md",
+  "original_path": "",
+  "hash": "ea19f7aa669d1cddc2080bd394224b9b131fa2b18ee4069836b31a32000a37d8",
+  "version": "v1",
+  "content_hashes": [
+    "ea19f7aa669d1cddc2080bd394224b9b131fa2b18ee4069836b31a32000a37d8"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://robohot.news/items/keclwfcbenxpt8q8wo7gx0pol",
+    "source_name": "RoboHot·精选",
+    "publish_date": "2026-12-09",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L2",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "Steer-S1 是一个可引导的世界-动作模型（WAM），由外部视觉语言模型（VLM）指定做什么、操作哪个物体以及如何移动，再将其转化为精确动作。研究团队用 6500 小时的 SteerData 语料做可引导性预训练，并提出 Guidance Progress Modeling（GPM）联合预测动作与未来视觉状态。 🔗 阅读原文 via RoboHot · https://robohot.news/items/keclwfcbenxpt8q8wo7gx0pol"
+  }
+}

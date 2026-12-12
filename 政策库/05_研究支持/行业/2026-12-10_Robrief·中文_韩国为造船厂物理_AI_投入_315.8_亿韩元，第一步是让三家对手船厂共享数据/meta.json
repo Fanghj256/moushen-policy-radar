@@ -1,0 +1,50 @@
+{
+  "doc_id": "RES-2026-d85c133d",
+  "title": "韩国为造船厂物理 AI 投入 315.8 亿韩元，第一步是让三家对手船厂共享数据",
+  "issuer": "Robrief·中文",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国外",
+  "redistribute": "public",
+  "theme": [
+    "数据要素"
+  ],
+  "business_line": [
+    "数据"
+  ],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "蔚山市、韩国电子通信研究院（ETRI）与 HD Hyundai Heavy Industries、Samsung Heavy Industries、HJ Shipbuilding & Construction 签约，启动为期 51 个月的焊接、曲面加工和涂装自主作业项目。船厂出资只占约 12%，它们真正投入的是数据和试验场地。",
+  "source_url": "https://robrief.com/zh/articles/ulsan-etri-three-shipyards-physical-ai-31-6-billion-won",
+  "source_name": "Robrief·中文",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_Robrief·中文_韩国为造船厂物理_AI_投入_315.8_亿韩元，第一步是让三家对手船厂共享数据",
+  "path": "05_研究支持/行业/2026-12-10_Robrief·中文_韩国为造船厂物理_AI_投入_315.8_亿韩元，第一步是让三家对手船厂共享数据/content.md",
+  "original_path": "",
+  "hash": "d85c133da7885ef91983a5ae14e054977e3e535f147c295a68941197d370d99b",
+  "version": "v1",
+  "content_hashes": [
+    "d85c133da7885ef91983a5ae14e054977e3e535f147c295a68941197d370d99b"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://robrief.com/zh/articles/ulsan-etri-three-shipyards-physical-ai-31-6-billion-won",
+    "source_name": "Robrief·中文",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国外",
+    "summary": "蔚山市、韩国电子通信研究院（ETRI）与 HD Hyundai Heavy Industries、Samsung Heavy Industries、HJ Shipbuilding & Construction 签约，启动为期 51 个月的焊接、曲面加工和涂装自主作业项目。船厂出资只占约 12%，它们真正投入的是数据和试验场地。"
+  }
+}

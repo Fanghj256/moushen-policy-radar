@@ -1,0 +1,48 @@
+{
+  "doc_id": "RES-2026-07795a6c",
+  "title": "Horizon Robotics' HWM-0 Learns Robot Skills From 98,000 Hours of Human Video",
+  "issuer": "The Robot Daily",
+  "doc_number": "",
+  "level": "研究",
+  "type": "新闻",
+  "subtype": "其他",
+  "region": "国外",
+  "origin": "国内",
+  "redistribute": "public",
+  "theme": [
+    "综合"
+  ],
+  "business_line": [],
+  "publish_date": "2026-12-10",
+  "effective_date": "",
+  "deadline": "",
+  "status": "待研判",
+  "priority": 2,
+  "summary": "Trained mostly on first-person video of people, it scored 75.75% task progress on eight real-robot tasks — completing only about a third outright. Horizon Robotics has introduced HWM-0…",
+  "source_url": "https://therobotdaily.com/horizon-robotics-hwm-0-world-model-human-video",
+  "source_name": "The Robot Daily",
+  "source_tier": "L1",
+  "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Horizon_Robotics'_HWM-0_Learns_Robot_Skills_From_98,0",
+  "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Horizon_Robotics'_HWM-0_Learns_Robot_Skills_From_98,0/content.md",
+  "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Horizon_Robotics'_HWM-0_Learns_Robot_Skills_From_98,0/original.html",
+  "hash": "07795a6c4458d0b0245d3370b2deff7278067eed270b21aeec53ee9c1bb255fd",
+  "version": "v1",
+  "content_hashes": [
+    "07795a6c4458d0b0245d3370b2deff7278067eed270b21aeec53ee9c1bb255fd"
+  ],
+  "first_seen": "2026-12-11",
+  "imported_at": "2026-12-11",
+  "updated_at": "2026-12-11",
+  "source_item": {
+    "source_url": "https://therobotdaily.com/horizon-robotics-hwm-0-world-model-human-video",
+    "source_name": "The Robot Daily",
+    "publish_date": "2026-12-10",
+    "doc_no": "",
+    "policy_type": "其他",
+    "signal": "舆情",
+    "source_tier": "L1",
+    "region": "国外",
+    "origin": "国内",
+    "summary": "Trained mostly on first-person video of people, it scored 75.75% task progress on eight real-robot tasks — completing only about a third outright. Horizon Robotics has introduced HWM-0, a robot foundation world model that learns mostly from watching people. The model combines three jobs in one netwo"
+  }
+}
