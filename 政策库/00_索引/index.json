@@ -1,8 +1,151 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-12",
   "library_root": "政策库",
   "documents": [
+    {
+      "doc_id": "RPT-2026-12-10",
+      "title": "每日政策看点（2026-12-11）",
+      "issuer": "内部",
+      "doc_number": "",
+      "level": "报告",
+      "type": "报告",
+      "subtype": "日报",
+      "theme": [
+        "政策监测"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-11",
+      "effective_date": "",
+      "deadline": "",
+      "status": "已完成",
+      "priority": 5,
+      "summary": "今天新增 28 条，去重后 27 条，补录（晚收录）5 条，与近 7 天已报重复剔除 1 条；与眸深相关 18 条（过滤 3 条），进入重点 17 条，其中 1 条必看、13 条可关注，0 条带未来截止，国外动态 12 条（同事件合并 0 条）。重点：千诀 PoliAct-CA1 登顶 RoboMME-Plus：49.81。",
+      "source_url": "",
+      "source_name": "内部",
+      "source_tier": "",
+      "folder": "06_报告输出/日报",
+      "path": "06_报告输出/日报/2026-12-10.md",
+      "original_path": "",
+      "hash": "",
+      "version": "v1",
+      "first_seen": "2026-12-10",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-5c587e9a",
+      "title": "无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "算力/端侧"
+      ],
+      "business_line": [
+        "端侧"
+      ],
+      "publish_date": "2026-12-11",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "攻坚整机推理、端云协同与内生安全三道关。",
+      "source_url": "https://www.qbitai.com/2026/12/516549.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-11_量子位_无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地",
+      "path": "05_研究支持/行业/2026-12-11_量子位_无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地/content.md",
+      "original_path": "",
+      "hash": "5c587e9a94aa4f2da7c5d1295a855fc00a4b7b25cf7dfa46b07f70c834255192",
+      "version": "v1",
+      "content_hashes": [
+        "5c587e9a94aa4f2da7c5d1295a855fc00a4b7b25cf7dfa46b07f70c834255192"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-45dfea8e",
+      "title": "OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027",
+      "issuer": "量子位",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "算力/端侧"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "端侧"
+      ],
+      "publish_date": "2026-12-11",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "通用智能正在从屏幕走向物理世界。",
+      "source_url": "https://www.qbitai.com/2026/12/516452.html",
+      "source_name": "量子位",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-11_量子位_OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027",
+      "path": "05_研究支持/行业/2026-12-11_量子位_OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027/content.md",
+      "original_path": "",
+      "hash": "45dfea8e0f6a7c711deef888284f270b2d679e0ba989cd9dff4c1b4a3881b71c",
+      "version": "v1",
+      "content_hashes": [
+        "45dfea8e0f6a7c711deef888284f270b2d679e0ba989cd9dff4c1b4a3881b71c"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-e517a368",
+      "title": "Deleted Job Listing Reveals Anthropic Is Building Robots In-House",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-11",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "A posting for a robotics security researcher cited 'our in-house robot builds' — then vanished after Business Insider asked about it. A job posting Anthropic published — and then pulled — has revealed the clearest public sign yet that the AI lab is building its own robot hardware. The listing…",
+      "source_url": "https://therobotdaily.com/anthropic-building-robots-in-house-deleted-job-listing",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-11_The_Robot_Daily_Deleted_Job_Listing_Reveals_Anthropic_Is_Building_Rob",
+      "path": "05_研究支持/行业/2026-12-11_The_Robot_Daily_Deleted_Job_Listing_Reveals_Anthropic_Is_Building_Rob/content.md",
+      "original_path": "05_研究支持/行业/2026-12-11_The_Robot_Daily_Deleted_Job_Listing_Reveals_Anthropic_Is_Building_Rob/original.html",
+      "hash": "e517a36861abd1345dd2e21de23bb51b5e70b6a2b4a796504e755e40e4e7ed1c",
+      "version": "v1",
+      "content_hashes": [
+        "e517a36861abd1345dd2e21de23bb51b5e70b6a2b4a796504e755e40e4e7ed1c"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
     {
       "doc_id": "RPT-2026-12-09",
       "title": "每日政策看点（2026-12-10）",
@@ -70,7 +213,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-7027a0e6",
@@ -109,7 +252,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-c85b6be8",
@@ -149,7 +292,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-3e248249",
@@ -187,7 +330,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-e4a72b36",
@@ -225,7 +368,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-c04d79aa",
@@ -265,7 +408,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-1e74f129",
@@ -376,6 +519,595 @@
       "updated_at": "2026-12-10"
     },
     {
+      "doc_id": "RES-2026-ddb14783",
+      "title": "Teradyne 起诉越疆科技及其欧洲经销商，涉案两项 Universal Robots 专利明年 3 月到期",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "标准",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "科技创新"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Universal Robots 的母公司把越疆科技和三家欧洲经销商告上了统一专利法院哥本哈根地方分院。两项专利都将在 2027 年 3 月 2 日到期，真正能持续施压的对象是经销商，而不是专利本身。",
+      "source_url": "https://robrief.com/zh/articles/teradyne-sues-dobot-distributors-patents-expire-march-2027",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_Robrief·中文_Teradyne_起诉越疆科技及其欧洲经销商，涉案两项_Universal_Robots_专利明年_3_月到期",
+      "path": "05_研究支持/行业/2026-12-10_Robrief·中文_Teradyne_起诉越疆科技及其欧洲经销商，涉案两项_Universal_Robots_专利明年_3_月到期/content.md",
+      "original_path": "",
+      "hash": "ddb147838272d700dac5f7aa9c34e770de924a7d24f7c00ac99f83f0761ad610",
+      "version": "v1",
+      "content_hashes": [
+        "ddb147838272d700dac5f7aa9c34e770de924a7d24f7c00ac99f83f0761ad610"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-d85c133d",
+      "title": "韩国为造船厂物理 AI 投入 315.8 亿韩元，第一步是让三家对手船厂共享数据",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "数据要素"
+      ],
+      "business_line": [
+        "数据"
+      ],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "蔚山市、韩国电子通信研究院（ETRI）与 HD Hyundai Heavy Industries、Samsung Heavy Industries、HJ Shipbuilding & Construction 签约，启动为期 51 个月的焊接、曲面加工和涂装自主作业项目。船厂出资只占约 12%，它们真正投入的是数据和试验场地。",
+      "source_url": "https://robrief.com/zh/articles/ulsan-etri-three-shipyards-physical-ai-31-6-billion-won",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_Robrief·中文_韩国为造船厂物理_AI_投入_315.8_亿韩元，第一步是让三家对手船厂共享数据",
+      "path": "05_研究支持/行业/2026-12-10_Robrief·中文_韩国为造船厂物理_AI_投入_315.8_亿韩元，第一步是让三家对手船厂共享数据/content.md",
+      "original_path": "",
+      "hash": "d85c133da7885ef91983a5ae14e054977e3e535f147c295a68941197d370d99b",
+      "version": "v1",
+      "content_hashes": [
+        "d85c133da7885ef91983a5ae14e054977e3e535f147c295a68941197d370d99b"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-07795a6c",
+      "title": "Horizon Robotics' HWM-0 Learns Robot Skills From 98,000 Hours of Human Video",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Trained mostly on first-person video of people, it scored 75.75% task progress on eight real-robot tasks — completing only about a third outright. Horizon Robotics has introduced HWM-0…",
+      "source_url": "https://therobotdaily.com/horizon-robotics-hwm-0-world-model-human-video",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Horizon_Robotics'_HWM-0_Learns_Robot_Skills_From_98,0",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Horizon_Robotics'_HWM-0_Learns_Robot_Skills_From_98,0/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Horizon_Robotics'_HWM-0_Learns_Robot_Skills_From_98,0/original.html",
+      "hash": "07795a6c4458d0b0245d3370b2deff7278067eed270b21aeec53ee9c1bb255fd",
+      "version": "v1",
+      "content_hashes": [
+        "07795a6c4458d0b0245d3370b2deff7278067eed270b21aeec53ee9c1bb255fd"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-a1f61721",
+      "title": "Phanes AI Open-Sources TouchWAM, a Tactile World-Action Model for Dexterous Hands",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Trained on 8,048 hours of cross-embodiment data, it hit 60.1% on 10 real-robot dexterous tasks. Its weights, data and code are now public. Phanes AI has released TouchWAM, a tactile dexterous world-action model, and open-sourced the full stack behind it. The Chinese embodied-AI company developed the model with researchers at Harbin Institute of Technology…",
+      "source_url": "https://therobotdaily.com/phanes-ai-touchwam-tactile-world-action-model",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Phanes_AI_Open-Sources_TouchWAM,_a_Tactile_World-Acti",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Phanes_AI_Open-Sources_TouchWAM,_a_Tactile_World-Acti/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Phanes_AI_Open-Sources_TouchWAM,_a_Tactile_World-Acti/original.html",
+      "hash": "a1f61721f49ef9bcb0fd8342561f7854c35ae2083cf7550d0eb81230fb5fd63f",
+      "version": "v1",
+      "content_hashes": [
+        "a1f61721f49ef9bcb0fd8342561f7854c35ae2083cf7550d0eb81230fb5fd63f"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-d04803fd",
+      "title": "SHAREBOT Launches Worken, a Metric for the Work Robots Actually Do",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The framework counts active robots, autonomous hours and output value, and SHAREBOT is building a service network around it across 200 cities. SHAREBOT has launched Worken, a measurement framework for robot productivity, and a service network built around it, at a forum in Hangzhou. The framework was proposed by AGIBOT…",
+      "source_url": "https://therobotdaily.com/sharebot-worken-robot-productivity",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_SHAREBOT_Launches_Worken,_a_Metric_for_the_Work_Robot",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_SHAREBOT_Launches_Worken,_a_Metric_for_the_Work_Robot/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_SHAREBOT_Launches_Worken,_a_Metric_for_the_Work_Robot/original.html",
+      "hash": "d04803fdde66f30baedd2d4971f387358f2e5d9b7998f0baa0e1cd093aa0a5b0",
+      "version": "v1",
+      "content_hashes": [
+        "d04803fdde66f30baedd2d4971f387358f2e5d9b7998f0baa0e1cd093aa0a5b0"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-5eebb685",
+      "title": "HYPRLABS Unveils Roobot!, a Transformer Delivery Robot From Zoox's Co-Founder",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Roobot!drives at up to 25 mph, climbs curbs and rolls into restaurants — and HYPRLABS says it made its first paid delivery at launch. HYPRLABS has unveiled Roobot!",
+      "source_url": "https://therobotdaily.com/hyprlabs-roobot-delivery-robot",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_HYPRLABS_Unveils_Roobot!,_a_Transformer_Delivery_Robo",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_HYPRLABS_Unveils_Roobot!,_a_Transformer_Delivery_Robo/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_HYPRLABS_Unveils_Roobot!,_a_Transformer_Delivery_Robo/original.html",
+      "hash": "5eebb685be6eebf333862f8ac18475fe10b28f0857a2504e846e69d7cf1e3d19",
+      "version": "v1",
+      "content_hashes": [
+        "5eebb685be6eebf333862f8ac18475fe10b28f0857a2504e846e69d7cf1e3d19"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-8e9eaaeb",
+      "title": "Black Forest Labs Buys mimic robotics in Nine-Figure Deal",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The FLUX maker is turning its Zurich acquisition into a robotics division, with 60-plus staff and factory-tested video-action models. Black Forest Labs has acquired mimic robotics, the Zurich-based robot-learning company…",
+      "source_url": "https://therobotdaily.com/black-forest-labs-acquires-mimic-robotics",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Black_Forest_Labs_Buys_mimic_robotics_in_Nine-Figure",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Black_Forest_Labs_Buys_mimic_robotics_in_Nine-Figure/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Black_Forest_Labs_Buys_mimic_robotics_in_Nine-Figure/original.html",
+      "hash": "8e9eaaebbb4a2155ecca58d592dd622c0c6b58959bfe433faa5728bfa5ecb5cb",
+      "version": "v1",
+      "content_hashes": [
+        "8e9eaaebbb4a2155ecca58d592dd622c0c6b58959bfe433faa5728bfa5ecb5cb"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-39766e66",
+      "title": "DEEPX to debut DX-Newton robotics platform and physical AI demos at CES 2027",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The Korean chipmaker’s booth pairs a welding cobot and a voice-commanded robot with its low-power NPU, plus a 5W generative AI chip. DEEPX will exhibit at CES 2027 in Las Vegas, January 6 to 9…",
+      "source_url": "https://therobotdaily.com/deepx-dx-newton-ces-2027",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_DEEPX_to_debut_DX-Newton_robotics_platform_and_physic",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_DEEPX_to_debut_DX-Newton_robotics_platform_and_physic/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_DEEPX_to_debut_DX-Newton_robotics_platform_and_physic/original.html",
+      "hash": "39766e666b3925d3aa4707492df3f6aa0c8a369d70cabe0517d2a27f5184f149",
+      "version": "v1",
+      "content_hashes": [
+        "39766e666b3925d3aa4707492df3f6aa0c8a369d70cabe0517d2a27f5184f149"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-36e9e4a8",
+      "title": "Galbot Unveils AstraBrain Model Stack and a New Full-Size Humanoid, Targeting 10,000 Robots by 2028",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The Beijing event paired a world-action model with a reinforcement-learning tuner and a dexterous hand, plus a new bipedal humanoid. Galaxy General Robotics, known as Galbot…",
+      "source_url": "https://therobotdaily.com/galbot-astrabrain-wam-humanoid",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Galbot_Unveils_AstraBrain_Model_Stack_and_a_New_Full-",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Galbot_Unveils_AstraBrain_Model_Stack_and_a_New_Full-/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Galbot_Unveils_AstraBrain_Model_Stack_and_a_New_Full-/original.html",
+      "hash": "36e9e4a8e8d9fc48cdf239e556051adad2edef32286056f99bd2bbb66483236e",
+      "version": "v1",
+      "content_hashes": [
+        "36e9e4a8e8d9fc48cdf239e556051adad2edef32286056f99bd2bbb66483236e"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-a807f7fa",
+      "title": "FF Robotics Delivers Its First Futurist Ultra Humanoid to an Industrial Buyer in Georgia",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Hodge Industrial Technologies bought the flagship humanoid in FFR's first industrial order…",
+      "source_url": "https://therobotdaily.com/ffr-futurist-ultra-hodge-delivery",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_FF_Robotics_Delivers_Its_First_Futurist_Ultra_Humanoi",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_FF_Robotics_Delivers_Its_First_Futurist_Ultra_Humanoi/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_FF_Robotics_Delivers_Its_First_Futurist_Ultra_Humanoi/original.html",
+      "hash": "a807f7facfe9c9315d916677dd141e6383c85c4e0e6e58f65fd0213dc0c9181e",
+      "version": "v1",
+      "content_hashes": [
+        "a807f7facfe9c9315d916677dd141e6383c85c4e0e6e58f65fd0213dc0c9181e"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-1afc65f5",
+      "title": "WE-Dream Turns 10,000 Hours of Human Video Into Humanoid Chores",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The world-action model from WorldEngine AI and USC beat its strongest baseline on a real Unitree G1 and runs on a single RTX 5090. Researchers at WorldEngine AI and the University of Southern California have released WE-Dream, a 16-billion-parameter humanoid world-action model that learns from up to 10…",
+      "source_url": "https://therobotdaily.com/we-dream-humanoid-world-action-model",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_WE-Dream_Turns_10,000_Hours_of_Human_Video_Into_Human",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_WE-Dream_Turns_10,000_Hours_of_Human_Video_Into_Human/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_WE-Dream_Turns_10,000_Hours_of_Human_Video_Into_Human/original.html",
+      "hash": "1afc65f539e846c9d9c6b01c17c873570bd50c73764ce090198bd846b0ab17c9",
+      "version": "v1",
+      "content_hashes": [
+        "1afc65f539e846c9d9c6b01c17c873570bd50c73764ce090198bd846b0ab17c9"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-ce02ff68",
+      "title": "Slip Robotics Raises $60 Million to Automate the Loading Dock",
+      "issuer": "The Robot Daily",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The Atlanta startup's robots move 20,000-pound flatbed loads in a single move, and the round brings its total funding to $105 million. Slip Robotics has raised a $60 million Series C led by Event Horizon Capital, bringing its total funding to $105 million. The Atlanta company builds autonomous robots that move the heaviest loads in industry…",
+      "source_url": "https://therobotdaily.com/slip-robotics-60m-series-c",
+      "source_name": "The Robot Daily",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Slip_Robotics_Raises_$60_Million_to_Automate_the_Load",
+      "path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Slip_Robotics_Raises_$60_Million_to_Automate_the_Load/content.md",
+      "original_path": "05_研究支持/行业/2026-12-10_The_Robot_Daily_Slip_Robotics_Raises_$60_Million_to_Automate_the_Load/original.html",
+      "hash": "ce02ff68364543f5304857f3e2069b8e989f877edf9d0e95ab6bffc77d642f1b",
+      "version": "v1",
+      "content_hashes": [
+        "ce02ff68364543f5304857f3e2069b8e989f877edf9d0e95ab6bffc77d642f1b"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-2544b218",
+      "title": "Black Forest Labs 以九位数收购苏黎世机器人学习公司 mimic robotics",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "具身智能",
+        "产业"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Black Forest Labs 宣布以九位数金额收购苏黎世全栈机器人学习公司 mimic robotics，新团队将作为 Black Forest Labs Robotics 部门运营，专注通用机器人基础模型与面向工业部署的机器人。🔗 阅读原文 via RoboHot · https://robohot.news/items/zwgpdmidh2rvovf2yxhyrev6t。",
+      "source_url": "https://robohot.news/items/zwgpdmidh2rvovf2yxhyrev6t",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-10_RoboHot·精选_Black_Forest_Labs_以九位数收购苏黎世机器人学习公司_mimic_robotics",
+      "path": "05_研究支持/行业/2026-12-10_RoboHot·精选_Black_Forest_Labs_以九位数收购苏黎世机器人学习公司_mimic_robotics/content.md",
+      "original_path": "",
+      "hash": "2544b218e4228a30eccfee0727db499f5ae499a5f9004b35df3fbe2e7221f266",
+      "version": "v1",
+      "content_hashes": [
+        "2544b218e4228a30eccfee0727db499f5ae499a5f9004b35df3fbe2e7221f266"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-ebac3e5b",
+      "title": "PyRUA-Coder 1.0：面向实时开放世界机器人操作的智能体模型",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "PyRUA-Coder 1.0 是一个 27B 的开放机器人操作智能体，完全在仿真中通过残差上下文蒸馏与强化学习训练。它用可执行代码统一动作、推理与记忆，在五个仿真基准上相比同等规模推理智能体 token 消耗降低 18-45 倍，单次推理约 1 秒。🔗 阅读原文 via RoboHot · https://robohot.news/items/jf6k3kst2l2ojexuaukex9lfu。",
+      "source_url": "https://robohot.news/items/jf6k3kst2l2ojexuaukex9lfu",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-10_RoboHot·精选_PyRUA-Coder_1.0：面向实时开放世界机器人操作的智能体模型",
+      "path": "05_研究支持/行业/2026-12-10_RoboHot·精选_PyRUA-Coder_1.0：面向实时开放世界机器人操作的智能体模型/content.md",
+      "original_path": "",
+      "hash": "ebac3e5be8d6b2872c5a077e8acafc0f2b28f71fe907335644c17e5de28f244e",
+      "version": "v1",
+      "content_hashes": [
+        "ebac3e5be8d6b2872c5a077e8acafc0f2b28f71fe907335644c17e5de28f244e"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-c2e87538",
+      "title": "Teradyne Robotics sues China’s Dobot over cobot patents",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "The lawsuit names Shenzhen Dobot and its German subsidiary, Dobot Europe, as well as distributors Diatom, LW Learningwellsw, and Dobotnu.。",
+      "source_url": "https://www.therobotreport.com/teradyne-robotics-sues-chinas-dobot-over-cobot-patents/",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-10_Physical_AI_前沿雷达_Teradyne_Robotics_sues_China’s_Dobot_over_cobot_pate",
+      "path": "05_研究支持/行业/2026-12-10_Physical_AI_前沿雷达_Teradyne_Robotics_sues_China’s_Dobot_over_cobot_pate/content.md",
+      "original_path": "",
+      "hash": "c2e875381b1e6253e379ed27c3c07cca1fae98d1b07d66f0376af10b75a03c46",
+      "version": "v1",
+      "content_hashes": [
+        "c2e875381b1e6253e379ed27c3c07cca1fae98d1b07d66f0376af10b75a03c46"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-75889770",
+      "title": "ACM EuroSys最佳论文作者之一Yuhan Liu，将加入UT Austin，正招PhD",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型",
+        "本体"
+      ],
+      "publish_date": "2026-12-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "聚焦大模型推理系统，围绕 KV Cache 的压缩、复用与跨模型共享，探索更高效的 AI 基础设施。第九届 GAIR 大会即将召开，AIR 十年之约，雷峰网集结 AI 与机器人顶尖学者、产业领军者，共探世界模型、具身智能、空间智能前沿方向。添加微信 zhangxian2021 一键链接会场嘉宾。点击文末“阅读原文” ，即可报名参会。",
+      "source_url": "https://www.leiphone.com/category/academic/k67KjZsDQZaziPCE.html",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-10_Physical_AI_前沿雷达_ACM_EuroSys最佳论文作者之一Yuhan_Liu，将加入UT_Austin，正招PhD",
+      "path": "05_研究支持/行业/2026-12-10_Physical_AI_前沿雷达_ACM_EuroSys最佳论文作者之一Yuhan_Liu，将加入UT_Austin，正招PhD/content.md",
+      "original_path": "",
+      "hash": "75889770c37dac28516b9eada20e9f925f690e467eaf0c08045f637d06d66e7c",
+      "version": "v1",
+      "content_hashes": [
+        "75889770c37dac28516b9eada20e9f925f690e467eaf0c08045f637d06d66e7c"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
       "doc_id": "RPT-2026-12-08",
       "title": "每日政策看点（2026-12-09）",
       "issuer": "内部",
@@ -440,7 +1172,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-7c9e4549",
@@ -476,7 +1208,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-9b3ba95f",
@@ -513,7 +1245,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-dc1b9a30",
@@ -626,7 +1358,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-a0adeffc",
@@ -666,7 +1398,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-ce7d5392",
@@ -704,7 +1436,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-5754a9cb",
@@ -742,7 +1474,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-0803727e",
@@ -778,7 +1510,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-45f9e7f2",
@@ -818,7 +1550,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-8d52e41e",
@@ -856,7 +1588,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-16ed1b23",
@@ -892,7 +1624,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-aaf4680f",
@@ -928,7 +1660,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-f0ebfa36",
@@ -1036,7 +1768,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-b57e4e5d",
@@ -1147,7 +1879,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-98c3f00c",
@@ -1265,6 +1997,235 @@
       "updated_at": "2026-12-10"
     },
     {
+      "doc_id": "RES-2026-4aba0f21",
+      "title": "Ricoh 继 Panasonic、Shimizu 之后入股 Noble Machines，Moby 人形机器人开放预订、2027 年二季度交付",
+      "issuer": "Robrief·中文",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "具身智能",
+        "财政金融"
+      ],
+      "business_line": [
+        "本体"
+      ],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Ricoh 旗下风投基金投资了这家硅谷人形机器人公司，并表示将研究机器人的导入、运营和维护服务。Noble 点名的四家新战略投资方中有三家来自日本：施工测试方、探索用途的家电企业和服务网络，都在 Moby 出货前就位。",
+      "source_url": "https://robrief.com/zh/articles/noble-machines-moby-q2-2027-ricoh-panasonic-japan-backers",
+      "source_name": "Robrief·中文",
+      "source_tier": "L1",
+      "folder": "05_研究支持/行业/2026-12-09_Robrief·中文_Ricoh_继_Panasonic、Shimizu_之后入股_Noble_Machines，Moby_人形机器人开放",
+      "path": "05_研究支持/行业/2026-12-09_Robrief·中文_Ricoh_继_Panasonic、Shimizu_之后入股_Noble_Machines，Moby_人形机器人开放/content.md",
+      "original_path": "",
+      "hash": "4aba0f21adbcc408988d98433bda6f35ce1f2b89e8ae89f583b9ad39136bad6a",
+      "version": "v1",
+      "content_hashes": [
+        "4aba0f21adbcc408988d98433bda6f35ce1f2b89e8ae89f583b9ad39136bad6a"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-acbd52f6",
+      "title": "SpatialRT：面向具身仿真的纯 CUDA 渲染引擎，加速超过 200 倍",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [
+        "场景"
+      ],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "SpatialRT 是一个独立的纯 CUDA 渲染引擎，将物理与视觉渲染完全解耦，并配套城市级交互世界 SpatialWorld。它可编译静态几何与全局光照为共享的 O(1) GPU 场景缓存，支持 65,535 个并发世界、1.01M FPS，在多 GPU 集群上实现 342x-1,427x 的写实仿真加速。🔗 阅读原文 via RoboHot · https://robohot.news/items/y0mq6s17rts9zmo8ozhiv0636。",
+      "source_url": "https://robohot.news/items/y0mq6s17rts9zmo8ozhiv0636",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_SpatialRT：面向具身仿真的纯_CUDA_渲染引擎，加速超过_200_倍",
+      "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_SpatialRT：面向具身仿真的纯_CUDA_渲染引擎，加速超过_200_倍/content.md",
+      "original_path": "",
+      "hash": "acbd52f67994ee40f3b5a9f070f366d418e4e0b75af6df2f69344d11a2b800a3",
+      "version": "v1",
+      "content_hashes": [
+        "acbd52f67994ee40f3b5a9f070f366d418e4e0b75af6df2f69344d11a2b800a3"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-ea19f7aa",
+      "title": "Steer-S1：通过可引导性预训练扩展世界-动作模型",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [
+        "数据"
+      ],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Steer-S1 是一个可引导的世界-动作模型（WAM），由外部视觉语言模型（VLM）指定做什么、操作哪个物体以及如何移动，再将其转化为精确动作。研究团队用 6500 小时的 SteerData 语料做可引导性预训练，并提出 Guidance Progress Modeling（GPM）联合预测动作与未来视觉状态。🔗 阅读原文 via RoboHot · https://robohot.news/items/keclwfcbenxpt8q8wo7gx0pol。",
+      "source_url": "https://robohot.news/items/keclwfcbenxpt8q8wo7gx0pol",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_Steer-S1：通过可引导性预训练扩展世界-动作模型",
+      "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_Steer-S1：通过可引导性预训练扩展世界-动作模型/content.md",
+      "original_path": "",
+      "hash": "ea19f7aa669d1cddc2080bd394224b9b131fa2b18ee4069836b31a32000a37d8",
+      "version": "v1",
+      "content_hashes": [
+        "ea19f7aa669d1cddc2080bd394224b9b131fa2b18ee4069836b31a32000a37d8"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-7cfe6596",
+      "title": "FORM-HOI 发布大规模 4D 人-物交互数据集与无标记标注流程",
+      "issuer": "RoboHot·精选",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "internal",
+      "theme": [
+        "数据要素"
+      ],
+      "business_line": [
+        "数据"
+      ],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "FORM-HOI 是一个大规模 4D 人-物交互数据集，包含 50 名受试者与 96 件日常物品交互的 43.6 小时多视角立体视频，采集过程不使用标记或可穿戴传感器。🔗 阅读原文 via RoboHot · https://robohot.news/items/didtdbaozu4shlp8af9jrgw0t。",
+      "source_url": "https://robohot.news/items/didtdbaozu4shlp8af9jrgw0t",
+      "source_name": "RoboHot·精选",
+      "source_tier": "L2",
+      "folder": "05_研究支持/行业/2026-12-09_RoboHot·精选_FORM-HOI_发布大规模_4D_人-物交互数据集与无标记标注流程",
+      "path": "05_研究支持/行业/2026-12-09_RoboHot·精选_FORM-HOI_发布大规模_4D_人-物交互数据集与无标记标注流程/content.md",
+      "original_path": "",
+      "hash": "7cfe65968bf850bf34e2f7c76b879b0544c0b4b6885f9fd9fe16d6311ac37d22",
+      "version": "v1",
+      "content_hashes": [
+        "7cfe65968bf850bf34e2f7c76b879b0544c0b4b6885f9fd9fe16d6311ac37d22"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-fbefe9d0",
+      "title": "Efficient Real-World RL Post-Training in OOD Environments",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment…",
+      "source_url": "https://arxiv.org/abs/2612.15351",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Efficient_Real-World_RL_Post-Training_in_OOD_Environ",
+      "path": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Efficient_Real-World_RL_Post-Training_in_OOD_Environ/content.md",
+      "original_path": "",
+      "hash": "fbefe9d0f737b21de7f2ea75948e1fbadd84d5d86cc27264ae2721d32d25c782",
+      "version": "v1",
+      "content_hashes": [
+        "fbefe9d0f737b21de7f2ea75948e1fbadd84d5d86cc27264ae2721d32d25c782"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-6c819549",
+      "title": "Physical-Action Distillation: Learning VLA Policies from Heterogeneous Black-Box Teachers",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "人工智能"
+      ],
+      "business_line": [
+        "大脑/世界模型"
+      ],
+      "publish_date": "2026-12-09",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Specialist robot policies often outperform generalist vision-language-action (VLA) models on hard tasks, which makes distilling them back into the generalist attractive. A common approach is on-policy distillation, and recent methods for VLAs supervise the student with the teacher's internal outputs…",
+      "source_url": "https://arxiv.org/abs/2612.14407",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Physical-Action_Distillation_Learning_VLA_Policies_f",
+      "path": "05_研究支持/行业/2026-12-09_Physical_AI_前沿雷达_Physical-Action_Distillation_Learning_VLA_Policies_f/content.md",
+      "original_path": "",
+      "hash": "6c81954903d8e5af263fbffd0087d4a20f0e4ddbddadcad6e3f4ef601f6735f2",
+      "version": "v1",
+      "content_hashes": [
+        "6c81954903d8e5af263fbffd0087d4a20f0e4ddbddadcad6e3f4ef601f6735f2"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
       "doc_id": "RPT-2026-12-07",
       "title": "每日政策看点（2026-12-08）",
       "issuer": "内部",
@@ -1369,7 +2330,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-9b356b04",
@@ -1592,7 +2553,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-c62fafb5",
@@ -1632,7 +2593,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-3456bf2c",
@@ -1924,7 +2885,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-fb4e8f30",
@@ -2270,7 +3231,7 @@
       ],
       "first_seen": "2026-12-09",
       "imported_at": "2026-12-09",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-e6240552",
@@ -2461,7 +3422,7 @@
       ],
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-f7f24a16",
@@ -2979,7 +3940,7 @@
       ],
       "first_seen": "2026-12-08",
       "imported_at": "2026-12-08",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-04785f8c",
@@ -3018,7 +3979,7 @@
       ],
       "first_seen": "2026-12-08",
       "imported_at": "2026-12-08",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-d25a48e9",
@@ -3536,7 +4497,7 @@
       ],
       "first_seen": "2026-12-08",
       "imported_at": "2026-12-08",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-bbe9f39c",
@@ -3613,6 +4574,78 @@
       "first_seen": "2026-12-10",
       "imported_at": "2026-12-10",
       "updated_at": "2026-12-10"
+    },
+    {
+      "doc_id": "RES-2026-d98db316",
+      "title": "LinearEWM: Linear-Time Action-Conditioned Embodied World Model as Robot Simulator",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-07",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Robot policy learning requires extensive interaction, yet exploration on physical hardware is costly and poses safety risks. A substantial sim-to-real gap limits the transfer of policies trained in physics-based simulators. To address these challenges, we introduce LinearEWM, a video world model that acts as a fast…",
+      "source_url": "https://arxiv.org/abs/2612.10559",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_LinearEWM_Linear-Time_Action-Conditioned_Embodied_Wo",
+      "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_LinearEWM_Linear-Time_Action-Conditioned_Embodied_Wo/content.md",
+      "original_path": "",
+      "hash": "d98db316e61ac5bdccfcdb7e59de8e3062dc078d0cbc638419e56d8907473d33",
+      "version": "v1",
+      "content_hashes": [
+        "d98db316e61ac5bdccfcdb7e59de8e3062dc078d0cbc638419e56d8907473d33"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "RES-2026-3d454def",
+      "title": "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play",
+      "issuer": "Physical AI 前沿雷达",
+      "doc_number": "",
+      "level": "研究",
+      "type": "新闻",
+      "subtype": "其他",
+      "region": "国外",
+      "origin": "国外",
+      "redistribute": "public",
+      "theme": [
+        "综合"
+      ],
+      "business_line": [],
+      "publish_date": "2026-12-07",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 2,
+      "summary": "Action-conditioned world models promise learned simulators for robot policy evaluation and reinforcement learning, but must capture physical interactions beyond the execution patterns of individual tasks. Task-relevant play broadens interaction coverage beyond prescribed solutions, yet existing play datasets remain limited in task, robot platform…",
+      "source_url": "https://arxiv.org/abs/2612.11069",
+      "source_name": "Physical AI 前沿雷达",
+      "source_tier": "L3",
+      "folder": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_RoboWorld100_Learning_and_Evaluating_Robot_World_Mod",
+      "path": "05_研究支持/行业/2026-12-07_Physical_AI_前沿雷达_RoboWorld100_Learning_and_Evaluating_Robot_World_Mod/content.md",
+      "original_path": "",
+      "hash": "3d454def052bf37b09a7b062d41314c1f933245074ecf7ffe129693784953407",
+      "version": "v1",
+      "content_hashes": [
+        "3d454def052bf37b09a7b062d41314c1f933245074ecf7ffe129693784953407"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-12-05",
@@ -3712,7 +4745,7 @@
       "version": "v1",
       "first_seen": "2026-12-06",
       "imported_at": "2026-12-07",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-cc6d542b",
@@ -3745,7 +4778,7 @@
       "version": "v1",
       "first_seen": "2026-12-06",
       "imported_at": "2026-12-07",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-7c6298cb",
@@ -4285,7 +5318,7 @@
       ],
       "first_seen": "2026-12-08",
       "imported_at": "2026-12-08",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-12-03",
@@ -4352,7 +5385,7 @@
       "version": "v1",
       "first_seen": "2026-12-04",
       "imported_at": "2026-12-04",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-3f9bf009",
@@ -4385,7 +5418,7 @@
       "version": "v1",
       "first_seen": "2026-12-04",
       "imported_at": "2026-12-04",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-c4b803bc",
@@ -5099,7 +6132,7 @@
       "version": "v1",
       "first_seen": "2026-12-07",
       "imported_at": "2026-12-07",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-fa55d79e",
@@ -5356,7 +6389,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-12-02",
@@ -5420,7 +6453,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-447a9f8c",
@@ -6796,7 +7829,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-11",
       "content_hashes": [
         "7ce9bf8405aa43d414c8631a32236be21068a37b88aefcee18cb5aba014a1ea6"
       ]
@@ -6836,7 +7869,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-11",
       "content_hashes": [
         "8020d0f7ece4d090a18d58ef1f06268a44bc99da5bdc57a78dfb8a1cfffa752b"
       ]
@@ -6875,7 +7908,7 @@
       "version": "v1",
       "first_seen": "2026-12-02",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-10",
+      "updated_at": "2026-12-11",
       "content_hashes": [
         "f46cf70b91fa1d3de38147db007a95d6fdc0128607e0b6ee90b11a949db05b46"
       ]
@@ -8431,7 +9464,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-20901c3c",
@@ -9734,7 +10767,7 @@
       "version": "v1",
       "first_seen": "2026-12-03",
       "imported_at": "2026-12-03",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-21917bf7",
@@ -9801,7 +10834,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-c597da6a",
@@ -9907,7 +10940,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-6bfdb6f5",
@@ -9937,7 +10970,7 @@
       "version": "v1",
       "first_seen": "2026-11-30",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-8b84553c",
@@ -10922,7 +11955,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-11-29",
@@ -11395,7 +12428,7 @@
       "version": "v1",
       "first_seen": "2026-11-27",
       "imported_at": "2026-11-30",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-a9c1bfc9",
@@ -11730,7 +12763,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-11-26",
@@ -12093,7 +13126,7 @@
       "version": "v1",
       "first_seen": "2026-11-25",
       "imported_at": "2026-11-25",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-a2e597b0",
@@ -12363,7 +13396,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-108252b5",
@@ -12396,7 +13429,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-11-24",
@@ -12930,7 +13963,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-92f4afee",
@@ -13029,7 +14062,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-66649989",
@@ -13060,7 +14093,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-a2a91249",
@@ -13094,7 +14127,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-7dbeee51",
@@ -13128,7 +14161,7 @@
       "version": "v1",
       "first_seen": "2026-11-23",
       "imported_at": "2026-11-23",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-e770ca64",
@@ -13228,7 +14261,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-f6c3ef8b",
@@ -13261,7 +14294,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-371f648a",
@@ -13359,7 +14392,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-48dcbbc5",
@@ -13423,7 +14456,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-cc47c84a",
@@ -13490,7 +14523,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-82de8b7a",
@@ -13524,7 +14557,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RPT-2026-11-18",
@@ -13585,7 +14618,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-675610bb",
@@ -13618,7 +14651,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-3d7ef50e",
@@ -13651,7 +14684,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-99b54b17",
@@ -13820,7 +14853,7 @@
       "version": "v1",
       "first_seen": "2026-11-18",
       "imported_at": "2026-11-18",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-c321f562",
@@ -13853,7 +14886,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-d4b74961",
@@ -14011,7 +15044,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-3ddba2ed",
@@ -14140,7 +15173,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-1838217b",
@@ -14170,7 +15203,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-ba210841",
@@ -14235,7 +15268,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-37e8be51",
@@ -14335,7 +15368,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-873928f6",
@@ -14368,7 +15401,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "RES-2026-3bc70310",
@@ -15196,7 +16229,7 @@
       "version": "v1",
       "first_seen": "2026-12-01",
       "imported_at": "2026-12-01",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-a21e07c3",
@@ -15233,7 +16266,7 @@
       "version": "v1",
       "first_seen": "2026-12-04",
       "imported_at": "2026-12-04",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-59f50ec3",
@@ -15270,7 +16303,7 @@
       "version": "v1",
       "first_seen": "2026-12-04",
       "imported_at": "2026-12-04",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-348ffc10",
@@ -15989,7 +17022,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-4a808797",
@@ -16288,7 +17321,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-59f19a85",
@@ -16449,7 +17482,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-6d3dad69",
@@ -16945,7 +17978,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-6eff24fd",
@@ -17005,7 +18038,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-2951b8a9",
@@ -17038,7 +18071,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-ad127322",
@@ -17106,7 +18139,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-6cf35908",
@@ -17140,7 +18173,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-b4c1c030",
@@ -17171,7 +18204,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-2638dec0",
@@ -17203,7 +18236,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-68757fc2",
@@ -17268,7 +18301,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-b8aa1496",
@@ -17301,7 +18334,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-d1410ab7",
@@ -17333,7 +18366,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-b32750f0",
@@ -17367,7 +18400,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-ddb1b474",
@@ -17399,7 +18432,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "MIN-2026-213c4c58",
@@ -17432,7 +18465,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-6592982e",
@@ -17523,7 +18556,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-8b30086f",
@@ -17557,7 +18590,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-75579a20",
@@ -17590,7 +18623,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-7adbae69",
@@ -17686,7 +18719,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-121b94a0",
@@ -17783,7 +18816,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-a40b6579",
@@ -17814,7 +18847,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-1da0c839",
@@ -17911,7 +18944,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-df66d6fe",
@@ -17975,7 +19008,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-7623a255",
@@ -18036,7 +19069,7 @@
       "version": "v2",
       "first_seen": "2026-01-01",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-6d16c343",
@@ -18099,7 +19132,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-7c7f401a",
@@ -18229,7 +19262,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-9ba153c2",
@@ -18326,7 +19359,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2026-acb3bca8",
@@ -18515,7 +19548,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-6fe8a2fc",
@@ -18548,7 +19581,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-15071f46",
@@ -18607,7 +19640,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2026-1e650f2b",
@@ -18638,7 +19671,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-2bdc099f",
@@ -18734,7 +19767,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2026-68682062",
@@ -18832,7 +19865,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2025-fb67eb6f",
@@ -18927,7 +19960,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2025-d7b4c21c",
@@ -19054,7 +20087,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-ef54ffab",
@@ -19087,7 +20120,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-a24fbecf",
@@ -19121,7 +20154,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-7368c9c9",
@@ -19155,7 +20188,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2025-86d5a667",
@@ -19218,7 +20251,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-2fc07dd5",
@@ -19251,7 +20284,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-3a15112e",
@@ -19281,7 +20314,47 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
+    },
+    {
+      "doc_id": "DIST-2025-370c8be3",
+      "title": "关于公布2025年度杨浦区创新联合体认定结果的通知",
+      "issuer": "区科技经济委",
+      "doc_number": "杨科经202523",
+      "level": "区级园区",
+      "type": "申报",
+      "subtype": "申报",
+      "region": "国内",
+      "origin": "国内",
+      "redistribute": "public",
+      "theme": [
+        "人工智能",
+        "数据要素"
+      ],
+      "business_line": [
+        "数据",
+        "场景"
+      ],
+      "publish_date": "2025-10-10",
+      "effective_date": "",
+      "deadline": "",
+      "status": "待研判",
+      "priority": 5,
+      "summary": "根据《杨浦区增强科技创新策源能力支撑产业高质量发展的若干政策措施》（杨府发〔 2024〕1号）的相关规定和要求，经企业申报、专家评审、线上公示等环节，“杨浦区低空技术城市治理创新联合体”等8家单位被认定为2025年度杨浦区创新联合体。特此通知。",
+      "source_url": "https://www.shyp.gov.cn/zhengwu/kw-bmgw/2025/288/b21bb3e6c5751df9e8d36c3befd69df8.html",
+      "source_name": "杨浦区·政府文件",
+      "source_tier": "L1",
+      "folder": "04_区级园区/申报/2025-10-10_区科技经济委_关于公布2025年度杨浦区创新联合体认定结果的通知",
+      "path": "04_区级园区/申报/2025-10-10_区科技经济委_关于公布2025年度杨浦区创新联合体认定结果的通知/content.md",
+      "original_path": "04_区级园区/申报/2025-10-10_区科技经济委_关于公布2025年度杨浦区创新联合体认定结果的通知/original.html",
+      "hash": "370c8be3f7c485d0fa694606242731f9fd61878e4238bae451a557e3f63b7674",
+      "version": "v1",
+      "content_hashes": [
+        "370c8be3f7c485d0fa694606242731f9fd61878e4238bae451a557e3f63b7674"
+      ],
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-11",
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-0a1482cd",
@@ -19311,7 +20384,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-62d7ff67",
@@ -19345,7 +20418,7 @@
       "version": "v1",
       "first_seen": "2026-11-19",
       "imported_at": "2026-11-19",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-a208bc83",
@@ -19379,7 +20452,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-b169dc13",
@@ -19413,7 +20486,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2025-4e0ab089",
@@ -19447,7 +20520,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2025-ed19107a",
@@ -19478,7 +20551,7 @@
       "version": "v2",
       "first_seen": "2025-07-28",
       "imported_at": "2026-11-12",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "SH-2025-f9ea593a",
@@ -19512,7 +20585,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-ae6a4bd4",
@@ -19546,7 +20619,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "CN-2025-6c2cbe6f",
@@ -19675,7 +20748,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-a0b2b7ab",
@@ -19709,7 +20782,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-40dd3f4c",
@@ -19743,7 +20816,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-c7e21630",
@@ -19777,7 +20850,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2025-cce785b5",
@@ -19811,7 +20884,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-f32472da",
@@ -19845,7 +20918,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-5b118ca8",
@@ -19879,7 +20952,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-30f4fc9f",
@@ -19913,7 +20986,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-772e5dfc",
@@ -19947,7 +21020,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-46645394",
@@ -19981,7 +21054,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-f78eca8d",
@@ -20015,7 +21088,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-011edbab",
@@ -20049,7 +21122,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2024-fce8cfdb",
@@ -20083,7 +21156,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2023-7a89b3b5",
@@ -20113,7 +21186,7 @@
       "version": "v1",
       "first_seen": "2026-11-16",
       "imported_at": "2026-11-16",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2022-476f3cde",
@@ -20146,7 +21219,7 @@
       "version": "v1",
       "first_seen": "2026-11-17",
       "imported_at": "2026-11-17",
-      "updated_at": "2026-12-10"
+      "updated_at": "2026-12-11"
     },
     {
       "doc_id": "DIST-2021-96582c14",
@@ -20182,8 +21255,8 @@
       "updated_at": "2026-11-18"
     },
     {
-      "doc_id": "RPT-2026-12-10",
-      "title": "每日政策看点（2026-12-11）",
+      "doc_id": "RPT-2026-12-11",
+      "title": "每日政策看点（2026-12-12）",
       "issuer": "内部",
       "doc_number": "",
       "level": "报告",
@@ -20193,23 +21266,23 @@
         "政策监测"
       ],
       "business_line": [],
-      "publish_date": "2026-12-11",
+      "publish_date": "2026-12-12",
       "effective_date": "",
       "deadline": "",
       "status": "已完成",
       "priority": 5,
-      "summary": "今天新增 28 条，去重后 27 条，补录（晚收录）5 条，与近 7 天已报重复剔除 1 条；与眸深相关 18 条（过滤 3 条），进入重点 17 条，其中 1 条必看、13 条可关注，0 条带未来截止，国外动态 12 条（同事件合并 0 条）。重点：千诀 PoliAct-CA1 登顶 RoboMME-Plus：49.81。",
+      "summary": "今天新增 28 条，去重后 26 条，补录（晚收录）5 条，与近 7 天已报重复剔除 1 条；与眸深相关 15 条（过滤 3 条），进入重点 9 条，国外动态 6 条（同事件合并 0 条），没有达到 A 级的必看项，建议只做常规浏览。",
       "source_url": "",
       "source_name": "内部",
       "source_tier": "",
       "folder": "06_报告输出/日报",
-      "path": "06_报告输出/日报/2026-12-10.md",
+      "path": "06_报告输出/日报/2026-12-11.md",
       "original_path": "",
       "hash": "",
       "version": "v1",
-      "first_seen": "2026-12-10",
-      "imported_at": "2026-12-11",
-      "updated_at": "2026-12-11"
+      "first_seen": "2026-12-11",
+      "imported_at": "2026-12-12",
+      "updated_at": "2026-12-12"
     }
   ]
 }
